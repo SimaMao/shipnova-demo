@@ -301,6 +301,7 @@ tr:last-child td{border-bottom:0}
 .pbadge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12.5px;font-weight:600;margin-right:6px}.pbadge.bad{background:var(--danger-soft);color:var(--danger)}.pbadge.ok{background:var(--ok-soft);color:var(--ok)}
 .stepper{display:inline-flex;flex-direction:column;vertical-align:middle}.stepper button{border:0;background:none;padding:0 4px;line-height:0;color:var(--fg);cursor:pointer}.stepper button .i{width:16px;height:16px}
 .iconbtn.undo{color:var(--danger)}.wffoot{position:sticky;bottom:0;margin:18px -8px -24px;padding:14px 20px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:flex-end;z-index:5}
+.field.bad{border-color:var(--danger)}.acerr{display:flex;align-items:center;gap:6px;color:var(--danger-text);font-size:12px;line-height:16px}.acerr svg{width:14px;height:14px;flex:none}.acok{display:flex;align-items:flex-start;gap:8px;color:var(--ok-text);font-size:12px;line-height:16px}.acok svg{width:14px;height:14px;flex:none;margin-top:1px}
 .slipcard{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);margin-bottom:16px}.slipl{background:var(--surface-2);padding:26px 28px;border-right:1px solid var(--line)}.slipl h3{margin:0 0 12px;font-size:20px}.slipl p{margin:0 0 12px;color:var(--muted);line-height:1.5}.slipr{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
 .slipopt{display:flex;gap:12px;align-items:flex-start}.slipopt input{margin-top:4px;accent-color:var(--amber-hover);width:18px;height:18px;flex:none}.slipopt label{flex:1;display:flex;flex-direction:column;gap:2px;cursor:pointer}.slipopt label .sub{font-size:13px}.slipfield{display:flex;flex-direction:column;gap:6px}.slipfield>label{font-weight:600}
 @media (max-width:900px){.slipcard{grid-template-columns:1fr}.slipl{border-right:0;border-bottom:1px solid var(--line)}}
@@ -1692,7 +1693,7 @@ const S={route:'orders',orderId:null,pop:null,flt:FE(),fdraft:FE(),view:'all',vq
 S.inv={tracking:true,threshold:0};S.invEdit=null;S.parents=[{sku:'SOF-OSL',name:'Oslo Sofa',cat:'Sofas',created:'2026-03-12',mod:'2026-03-12 09:00',isParent:true,aliases:[],img:'https://cdn.shipnova.example/img/sof-osl.jpg'},{sku:'BED-NORDIC',name:'Nordic Bed Frame',cat:'Beds',created:'2026-03-12',mod:'2026-03-12 09:00',isParent:true,aliases:[],img:'https://cdn.shipnova.example/img/bed-nordic.jpg'},{sku:'CSH-LIN',name:'Linen Cushion Cover',cat:'Soft furnishings',created:'2026-07-15',mod:'2026-07-15 09:00',isParent:true,aliases:[],img:''}];S.parents.forEach(x=>Object.assign(x,{l:0,w:0,h:0,kg:0,pk:[],loc:'',onHand:0,unknown:true,rp:0,cls:'S',bc:null,over:null}));
 S.psel=new Set();S.pexp=new Set();S.pq='';S.pf=null;S.invf={q:'',level:'all',cdate:null};S.cdraft=null;S.pmode='prod';S.pfFrom='products';S.adj=null;S.zoom=100;S.zoomOpen=false;try{const z=parseInt(localStorage.getItem('sb-zoom'),10);if([80,90,100,110,120,130].includes(z))S.zoom=z}catch(_){}
 S.setTab='account';S.backRoute='orders';S.slipTab='pick';
-S.holdRsn='all';S.pm={method:'each',combine:'sum',boxes:[{id:'b1',name:'Small',l:30,w:25,h:12,kg:1,pw:0,min:null,max:3,unit:'Box',def:false},{id:'b2',name:'Medium',l:45,w:35,h:25,kg:3,pw:0,min:null,max:12,unit:'Box',def:true},{id:'b3',name:'Large',l:60,w:45,h:35,kg:6,pw:0,min:null,max:25,unit:'Box',def:false}]};S.pmEd=null;S.pmForm=null;S.pmOpen={};S.users=[{id:'100246',email:'manager@example.com',status:'Active',role:'manager',perms:PRESETS_U().manager,acc:'full'},{id:'100247',email:'packer@example.com',status:'Active',role:'packer',perms:PRESETS_U().packer,acc:'none'},{id:'100248',email:'newhire@example.com',status:'Active',role:'support',perms:PRESETS_U().support,acc:'none'}];S.userQ='';S.uf=null;S.usCollapse=false;S.pmCollapse=false;syncBoxes();S.auInactive=false;S.auEd=null;S.auDrag=null;
+S.holdRsn='all';S.pm={method:'each',combine:'sum',boxes:[{id:'b1',name:'Small',l:30,w:25,h:12,kg:1,pw:0,min:null,max:3,unit:'Box',def:false},{id:'b2',name:'Medium',l:45,w:35,h:25,kg:3,pw:0,min:null,max:12,unit:'Box',def:true},{id:'b3',name:'Large',l:60,w:45,h:35,kg:6,pw:0,min:null,max:25,unit:'Box',def:false}]};S.pmEd=null;S.pmForm=null;S.pmOpen={};S.users=[{id:'100246',created:'2026-08-03T09:15',name:'manager',email:'manager@example.com',status:'Active',role:'manager',perms:PRESETS_U().manager,acc:'full'},{id:'100247',created:'2026-09-14T14:40',name:'packer',email:'packer@example.com',status:'Active',role:'packer',perms:PRESETS_U().packer,acc:'none'},{id:'100248',created:'2026-10-19T11:05',name:'newhire',email:'newhire@example.com',status:'Active',role:'support',perms:PRESETS_U().support,acc:'none'}];S.userQ='';S.uf=null;S.usCollapse=false;S.pmCollapse=false;syncBoxes();S.auInactive=false;S.auEd=null;S.auDrag=null;
 S.rules=[
  {id:'au-sys2',name:'Add a note to orders with unclassified items',active:true,sys:true,mod:'12/10/2026',cond:{type:'criteria',filter:'',rows:[{f:'tags',op:'inc',v:'Unclassified item'}]},acts:[{t:'note',v:'Classify the item (size, weight) before shipping.'}]},
  {id:'au-sys4',name:'Orders with only small items use recommended packaging',active:true,sys:true,mod:'14/10/2026',cond:{type:'criteria',filter:'',rows:[{f:'itemsize',op:'all',v:'S'}]},acts:[{t:'pkgmethod',v:'recommended'}]}];
@@ -2553,28 +2554,39 @@ function PRESETS_U(){const mk=o=>{const r={};['orders','address','manifests','an
   packer:mk({orders:'full',manifests:'full',products:'read',inventory:'read'}),
   support:mk({orders:'full',address:'full',products:'read'}),
   readonly:mk({orders:'read',address:'read',manifests:'read',analytics:'read',reports:'read',products:'read',inventory:'read'})}}
-const uPermText=u=>{const g=l=>U_AREAS.filter(([k])=>u.perms[k]===l).map(a=>a[1]);const f=g('full'),r=g('read');return `${f.length?`<div><b>Full access:</b> ${f.join(', ')}</div>`:''}${r.length?`<div class="sub"><b>Read only:</b> ${r.join(', ')}</div>`:''}${!f.length&&!r.length?'<span class="sub">No access</span>':''}`};
-function usersTable(){const q=(S.userQ||'').trim().toLowerCase();const rows0=S.users.filter(u=>u.email.toLowerCase().includes(q));const PGu=pgOf('users',rows0);const rows=PGu.rows;
-  return `<div class="tbl-wrap"><table style="min-width:640px"><thead><tr><th>ID</th><th>Status</th><th>Username</th><th>Permissions</th><th></th></tr></thead><tbody>${rows.length?rows.map(u=>`<tr><td class="mono">${u.id}</td><td><span class="chip ${u.status==='Active'?'ok':'warn'}">${u.status}</span></td><td>${esc(u.email)}</td><td style="font-size:13px">${uPermText(u)}</td><td class="right"><div class="row2" style="gap:14px;justify-content:flex-end;flex-wrap:nowrap;white-space:nowrap"><button class="linkbtn" data-act="uEdit" data-id="${u.id}">Edit</button><button class="linkbtn" style="color:var(--danger-text,#b42318)" data-act="uDelAsk" data-id="${u.id}">Remove</button></div></td></tr>`).join(''):`<tr><td colspan="5" class="sub">No users found.</td></tr>`}</tbody></table></div>${pagerHtml('users')}`}
+const uFmt=t=>{const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(t||'');if(!m)return '';const h=+m[4],h12=h%12||12;return `${+m[3]} ${MON3[+m[2]-1]} ${m[1]}, ${h12}:${m[5]} ${h<12?'am':'pm'}`};
+const uNow=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${DEMO_TODAY}T${z(d.getHours())}:${z(d.getMinutes())}`};
+const uCanAn=u=>u.perms&&u.perms.analytics&&u.perms.analytics!=='none';
+const uPermText=u=>uCanAn(u)?'Can view Analytics':'<span class="sub">Cannot view Analytics</span>';
+function usersTable(){const q=(S.userQ||'').trim().toLowerCase();const rows0=S.users.filter(u=>u.name.toLowerCase().includes(q)||u.email.toLowerCase().includes(q));const PGu=pgOf('users',rows0);const rows=PGu.rows;
+  return `<div class="tbl-wrap"><table style="min-width:640px"><thead><tr><th>Username</th><th>Email</th><th>Permissions</th><th>Created at</th><th></th></tr></thead><tbody>${rows.length?rows.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td style="font-size:13px">${uPermText(u)}</td><td style="white-space:nowrap">${uFmt(u.created)}</td><td class="right"><div class="row2" style="gap:14px;justify-content:flex-end;flex-wrap:nowrap;white-space:nowrap"><button class="linkbtn" data-act="uEdit" data-id="${u.id}">Edit</button><button class="linkbtn" style="color:var(--danger-text,#b42318)" data-act="uDelAsk" data-id="${u.id}">Remove</button></div></td></tr>`).join(''):`<tr><td colspan="5" class="sub">No users found.</td></tr>`}</tbody></table></div>${pagerHtml('users')}`}
 function usersPage(){if(S.uf)return userFormPage();
   const n=S.users.length;const left=`<p>Give your team access to orders, labels and fulfilment. Set what each person can see and do.</p>`;
-  const right=`<div class="tgsearch"><span class="tgsi">${ico('search')}</span><input class="field" id="userq" placeholder="Search by username" value="${esc(S.userQ||'')}" aria-label="Search by username" autocomplete="off"></div><div id="usertbl">${usersTable()}</div>
+  const right=`<div class="tgsearch"><span class="tgsi">${ico('search')}</span><input class="field" id="userq" placeholder="Search by username or email" value="${esc(S.userQ||'')}" aria-label="Search by username or email" autocomplete="off"></div><div id="usertbl">${usersTable()}</div>
    <div class="row2"><button class="btn primary" data-act="uAdd" ${n>=U_MAX?'disabled':''}>Add user</button><span class="chip">${n} of ${U_MAX} users</span></div><p class="sub" style="margin:0">You can configure at most ${U_MAX} user accounts.</p>`;
   return settingsHead('Users','')+`<div style="max-width:1200px"><div class="slipcard ${S.usCollapse?'pmcol':''}"><div class="slipl"><div class="row2" style="justify-content:space-between;align-items:flex-start"><h3>Users</h3><button class="pmtog" data-act="usLeft" aria-label="${S.usCollapse?'Show':'Hide'} help panel">${S.usCollapse?'»':'«'}</button></div>${S.usCollapse?'':left}</div><div class="slipr">${right}</div></div></div>`}
 const uEmailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||'');
-function uErr(){const f=S.uf;if(!f)return 'x';if(!f.id){if(!uEmailOk(f.email))return 'Enter a valid email address.';if(S.users.some(u=>u.email.toLowerCase()===f.email.toLowerCase()))return 'This email already has a user.';if(!f.human)return 'Confirm the verification.';if(S.users.length>=U_MAX)return 'You can configure at most '+U_MAX+' user accounts.'}return ''}
-function uRead(){const f=S.uf;if(!f)return;const e=document.getElementById('uf-email');if(e&&!f.id)f.email=e.value.trim()}
+function uErr(){const f=S.uf;if(!f)return 'x';if(!f.id){if(!f.name)return 'Enter a username.';if(!/^[A-Za-z0-9._-]{3,30}$/.test(f.name))return 'Use 3 to 30 letters, numbers, dots, dashes or underscores for the username.';if(S.users.some(u=>u.name.toLowerCase()===f.name.toLowerCase()))return 'This username is already taken.';if(!uEmailOk(f.email))return 'Enter a valid email address.';if(S.users.some(u=>u.email.toLowerCase()===f.email.toLowerCase()))return 'This email already has a user.';if((f.pw||'').length<6)return 'Password must be at least 6 characters long.';if(!f.pw2)return 'Confirm the password.';if(f.pw2!==f.pw)return 'The passwords do not match. Enter the same password in both fields.';if(!f.human)return 'Confirm the verification.';if(S.users.length>=U_MAX)return 'You can configure at most '+U_MAX+' user accounts.'}return ''}
+function uRead(){const f=S.uf;if(!f)return;const e=document.getElementById('uf-email');if(e&&!f.id)f.email=e.value.trim();const n=document.getElementById('uf-name');if(n&&!f.id)f.name=n.value.trim();const a=document.getElementById('uf-pn'),b=document.getElementById('uf-pc');if(a)f.pn=a.value;if(b)f.pc=b.value;const w=document.getElementById('uf-pw'),w2=document.getElementById('uf-pw2');if(w)f.pw=w.value;if(w2)f.pw2=w2.value;const en=document.getElementById('uf-en'),ec=document.getElementById('uf-ec');if(en)f.en=en.value.trim();if(ec)f.ec=ec.value.trim()}
+function ufPwErrs(){const f=S.uf,e={};if((f.pn||'').length<6)e.n='Password must be at least 6 characters long.';if(!f.pc)e.c='Confirm the new password.';else if(f.pc!==f.pn)e.c='The passwords do not match. Enter the same password in both fields.';return e}
+function ufEmErrs(){const f=S.uf,e={};const n=(f.en||'').toLowerCase();if(!uEmailOk(f.en))e.n='Enter a valid email address.';else if(n===f.email.toLowerCase())e.n='This is already the user\u2019s email address. Enter a different one.';else if(S.users.some(u=>u.id!==f.id&&u.email.toLowerCase()===n))e.n='This email already has a user.';if(!f.ec)e.c='Confirm the new email address.';else if(f.ec.toLowerCase()!==n)e.c='The email addresses do not match. Enter the same address in both fields.';return e}
 function userFormPage(){const f=S.uf;const ed=!!f.id;const err=uErr();
-  const left=`<h3>${ed?'Edit user':'Add a new user'}</h3><p>Choose what this person can see and do.</p>`;
-  const right=`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>Email address</b></span><input class="field" id="uf-email" value="${esc(f.email)}" placeholder="user@example.com" autocomplete="off" ${ed?'disabled':''}></label>
+  const pe=f.pt?ufPwErrs():{};const per=m=>m?`<span class="acerr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>${m}</span>`:'';
+  const pwf=(lab,id,val,ph,er)=>`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>${lab}</b></span><input class="field${er?' bad':''}" id="${id}" type="password" value="${esc(val||'')}" placeholder="${ph}" autocomplete="new-password" ${er?'aria-invalid="true"':''}>${per(er)}</label>`;
+  const pwCard=ed?slipCard('Change password','<p>Set a new password for this user. They will use it the next time they log in.</p><p>Password must be at least 6 characters long.</p>',`${pwf('New password','uf-pn',f.pn,'Enter new password',pe.n)}${pwf('Confirm new password','uf-pc',f.pc,'Confirm new password',pe.c)}<div class="row2"><button class="btn primary" data-act="ufPw">Update password</button></div>`):'';
+  const ee=f.et?ufEmErrs():{};
+  const emCard=ed?slipCard('Change email','<p>Update the email address for this user.</p>',`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>Current email</b></span><input class="field" id="uf-cur" value="${esc(f.email)}" readonly></label>${pwf('New email','uf-en',f.en,'new@example.com',ee.n).replace('type="password"','type="text"').replace('autocomplete="new-password"','autocomplete="off"')}${pwf('Confirm new email','uf-ec',f.ec,'new@example.com',ee.c).replace('type="password"','type="text"').replace('autocomplete="new-password"','autocomplete="off"')}<div class="row2"><button class="btn primary" data-act="ufEm">Update email</button></div>`):'';
+  const left=`<h3>${ed?'Edit user':'Add a new user'}</h3><p>Choose what this person can see.</p>`;
+  const right=`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>Username</b></span><input class="field" id="uf-name" value="${esc(f.name)}" placeholder="e.g. jsmith" autocomplete="off" ${ed?'disabled':''}></label>
+   ${ed?'':`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>Email address</b></span><input class="field" id="uf-email" value="${esc(f.email)}" placeholder="user@example.com" autocomplete="off"></label>
+   <label class="slipfield" style="gap:6px;max-width:520px"><span><b>Password</b></span><input class="field" id="uf-pw" type="password" value="${esc(f.pw||'')}" placeholder="Enter password" autocomplete="new-password"><span class="sub">At least 6 characters.</span></label>
+   <label class="slipfield" style="gap:6px;max-width:520px"><span><b>Confirm password</b></span><input class="field" id="uf-pw2" type="password" value="${esc(f.pw2||'')}" placeholder="Confirm password" autocomplete="new-password"></label>`}
    ${ed?'':`<div class="slipfield" style="gap:6px"><span><b>Human verification</b></span><label class="uhuman"><input type="checkbox" data-act="ufHuman" ${f.human?'checked':''}> I am not a robot</label></div>`}
-   <label class="slipfield" style="gap:6px;max-width:520px"><span><b>Role preset</b></span><select class="select" data-in="ufRole"><option value="" ${f.role?'':'selected'}>${f.role===''&&f.touched?'Custom':'Select a role preset'}</option>${U_ROLES.map(([k,l])=>`<option value="${k}" ${f.role===k?'selected':''}>${l}</option>`).join('')}</select></label>
-   <div class="slipfield" style="gap:8px"><span><b>Permissions</b></span><div class="tbl-wrap"><table class="pmtbl" style="min-width:0"><thead><tr><th>Area</th><th>Access level</th></tr></thead><tbody>${U_AREAS.map(([k,l])=>`<tr><td>${l}</td><td><select class="select" data-in="ufPerm" data-k="${k}" style="max-width:240px" aria-label="${l} access">${U_LVL.map(([v,t])=>`<option value="${v}" ${f.perms[k]===v?'selected':''}>${t}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>`;
-  const accRows=`<tr><td class="mono">100245</td><td>demo@example.com</td><td>Parent</td><td><label class="uradio"><input type="radio" name="uacc" data-act="ufAcc" data-v="none" ${f.acc==='none'?'checked':''}> No access</label> <label class="uradio"><input type="radio" name="uacc" data-act="ufAcc" data-v="full" ${f.acc==='full'?'checked':''}> Full access</label></td></tr>`;
+   <div class="slipfield" style="gap:8px"><span><b>Permissions</b></span><div class="stopt"><label class="switch"><input type="checkbox" role="switch" data-act="ufAn" ${uCanAn(f)?'checked':''} aria-label="Analytics"><span class="track"></span></label><div><b>Analytics</b><div class="sub">Allow this user to see the Analytics page.</div></div></div></div>`;
   return `<div class="row2" style="margin:4px 0 8px"><button class="btn backbtn" data-act="ufBack">${ico('left')}Back</button></div>`+settingsHead(ed?'Edit user':'Add user',ed?'Change this user\u2019s access.':'Add a new user to your account.')+`<div class="crumbs"><button class="linkbtn" data-act="ufBack" data-k="settings">Settings</button> › <button class="linkbtn" data-act="ufBack">Users</button> › <span>${ed?'Edit user':'Add user'}</span></div><div style="max-width:1200px">
    <div class="slipcard"><div class="slipl">${left}</div><div class="slipr">${right}</div></div>
-   <div class="slipcard"><div class="slipl"><h3>Account access</h3><p>Grant this user access to other accounts within your organisation. This allows them to switch between accounts and manage multiple stores or business units from a single login. You can control whether they have full access or no access to each account.</p></div><div class="slipr"><div class="tgsearch"><span class="tgsi">${ico('search')}</span><input class="field" placeholder="Search accounts" aria-label="Search accounts" autocomplete="off"></div><div class="tbl-wrap"><table class="pmtbl" style="min-width:560px"><thead><tr><th>ID</th><th>Username</th><th>Type</th><th>Access</th></tr></thead><tbody>${accRows}</tbody></table></div></div></div>
-   <div class="savebar"><span class="sub" id="uf-msg">${err&&!ed?esc(err):''}</span><button class="btn" data-act="ufBack">Cancel</button><button class="btn primary" id="uf-save" data-act="ufSave" ${err?'disabled':''}>Save</button></div></div>`}
+   ${ed?emCard+pwCard:''}
+   <div class="savebar"><span class="sub" id="uf-msg">${(f.email||f.name||f.pw)&&err&&!ed?esc(err):''}</span><button class="btn" data-act="ufBack">Cancel</button><button class="btn primary" id="uf-save" data-act="ufSave" ${err?'disabled':''}>Save</button></div></div>`}
 const dAge=o=>{const m=/^(\d\d)\/(\d\d)\/(\d\d)/.exec(o.date);if(!m)return 0;const d=Date.UTC(2000+ +m[3],+m[2]-1,+m[1]);const t=DEMO_TODAY.split('-').map(Number);return Math.round((Date.UTC(t[0],t[1]-1,t[2])-d)/864e5)};
 function importBatch(batch){
   if(!batch.length)return {n:0};
@@ -2670,13 +2682,38 @@ function carriersPage(){
   <div class="savebar"><span class="sub">${dirty?'You have unsaved changes.':'No unsaved changes.'}</span><button class="btn" data-act="amDiscard" ${dirty?'':'disabled'}>Discard</button><button class="btn primary" data-act="amSave" ${dirty&&!bad?'':'disabled'}>Save</button></div></div>`}
 const settingsHead=(t,d)=>`<span data-settitle="${esc(t)}" hidden></span>${d?`<p class="sethead-d">${d}</p>`:''}`;
 function fillSetTitle(){const m=document.querySelector('[data-settitle]'),h=document.querySelector('.settt');if(m&&h)h.textContent=m.dataset.settitle}
+const AC=()=>S.ac||(S.ac={ce:{n:'',c:'',h:'idle',t:false,sent:''},cp:{u:'',n:'',c:'',t:false}});
+function acRead(){const a=S.ac;if(!a)return;const g=id=>{const e=document.getElementById(id);return e?e.value:null};let v;
+  if((v=g('ce-n'))!==null)a.ce.n=v.trim();if((v=g('ce-c'))!==null)a.ce.c=v.trim();
+  if((v=g('cp-u'))!==null)a.cp.u=v;if((v=g('cp-n'))!==null)a.cp.n=v;if((v=g('cp-c'))!==null)a.cp.c=v}
+function ceErrs(){const c=AC().ce,e={};
+  if(!uEmailOk(c.n))e.n='Enter a valid email address.';else if(c.n.toLowerCase()===AUE().toLowerCase())e.n='This is already your email address. Enter a different one.';
+  if(!c.c)e.c='Confirm your new email address.';else if(c.c.toLowerCase()!==c.n.toLowerCase())e.c='The email addresses do not match. Enter the same address in both fields.';
+  if(c.h!=='done')e.h='Confirm that you are human.';return e}
+function cpErrs(){const c=AC().cp,e={};
+  if(!c.u)e.u='Enter your current password.';
+  if(c.n.length<6)e.n='Password must be at least 6 characters long.';else if(c.n===c.u)e.n='Choose a password that is different from your current one.';
+  if(!c.c)e.c='Confirm your new password.';else if(c.c!==c.n)e.c='The passwords do not match. Enter the same password in both fields.';return e}
 function accountPage(){
   const row=(l,v)=>`<div class="setrow"><div class="sl">${l}</div><div class="sv" style="text-align:left">${v}</div></div>`;
-  return settingsHead('Account','')+`<div class="acct" style="max-width:760px"><div class="setcard"><div class="setcard-h"><h3>Sign-in</h3></div>
+  const A=AC(),ce=A.ce,cp=A.cp,ee=ce.t?ceErrs():{},pe=cp.t?cpErrs():{};
+  const ICE='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>',ICO='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg>';
+  const er=m=>m?`<span class="acerr">${ICE}${m}</span>`:'';
+  const hum=ce.h==='checking'?'<span class="au-spin"></span>':ce.h==='done'?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#17855A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':'';
+  const fld=(lab,id,val,ph,type,err,ro)=>`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>${lab}</b></span><input class="field${err?' bad':''}" id="${id}" type="${type||'text'}" value="${esc(val)}" placeholder="${ph||''}" autocomplete="off" ${ro?'readonly':''} ${err?'aria-invalid="true"':''}>${er(err)}</label>`;
+  const emailCard=slipCard('Change email','<p>Update the email address associated with your account. You’ll need to verify the new email address before the change takes effect.</p>',
+   `${fld('Current email','ce-cur',AUE(),'','text','',1)}${fld('New email','ce-n',ce.n,'new@example.com','text',ee.n)}${fld('Confirm new email','ce-c',ce.c,'new@example.com','text',ee.c)}
+   <div class="slipfield" style="gap:6px;max-width:520px"><span><b>reCAPTCHA verification</b></span><div class="au-human${ee.h?' err':''}"><button type="button" class="au-hbtn" data-act="ceHuman" aria-label="Verify that you are human">${hum}</button><span style="flex:1">I'm not a robot</span><span class="au-hs">${AI.shield}reCAPTCHA</span></div>${er(ee.h)}</div>
+   ${ce.sent?`<div class="acok">${ICO}We’ve sent a verification link to <b>${esc(ce.sent)}</b>. Your email changes once you verify it.</div>`:''}
+   <div class="row2"><button class="btn primary" data-act="ceSend">Update email</button></div>`);
+  const pwCard=slipCard('Change password','<p>Update your password to keep your account secure. Use a strong password with a mix of letters, numbers, and symbols.</p><p>Password must be at least 6 characters long.</p>',
+   `${fld('Current password','cp-u',cp.u,'Enter current password','password',pe.u)}${fld('New password','cp-n',cp.n,'Enter new password','password',pe.n)}${fld('Confirm new password','cp-c',cp.c,'Confirm new password','password',pe.c)}
+   <div class="row2"><button class="btn primary" data-act="cpSave">Update password</button></div>`);
+  return settingsHead('Account','')+`<div class="acct" style="max-width:1100px"><div class="setcard"><div class="setcard-h"><h3>Sign-in</h3></div>
    ${row('Email',esc(AUE()))}${row('Account ID','100245')}${row('Account','Standalone account')}${row('Type','Retail')}${row('Plan','Professional')}</div>
    <div class="setcard" style="margin-top:20px"><div class="setcard-h"><h3>Ship-from address</h3></div>
    ${row('Business','ANZ EIZ')}${row('Address','1 Warehouse Way, Alexandria NSW 2015')}</div>
-   <p class="sub" style="margin-top:12px">To change account details, contact support.</p></div>`}
+   <p class="sub" style="margin:12px 0 20px">To change other account details, contact support.</p>${emailCard}${pwCard}</div>`}
 const TPL_D=[['a4','Classic A4 template','A4 pick list with bin location and barcode where the product has one.'],['label','Classic label template (100×150)','Label-sized pick list for thermal printers. Bin location does not show.'],['editor','New custom template editor','Design your own pick list using our spreadsheet-style editor. Supports key product info like SKU, quantity, bin, colour, and size.']];
 const TPL_L={a4:'Classic A4',label:'Classic label',custom:'Classic custom',editor:'Custom editor'};
 const ED_SIZES={a4p:'A4 portrait',a4l:'A4 landscape',a5p:'A5 portrait',label:'Label 100×150'};
@@ -5730,16 +5767,22 @@ document.addEventListener('click',e=>{
     case 'resyncAll':{const m=S.modal;const all=m.ids.filter(i=>{const o=ord(i);return o&&resyncable(o)});m.pick=m.pick.length===all.length?[]:all;break}
     case 'resyncGo':{const ids=S.modal.pick.filter(i=>{const o=ord(i);return o&&resyncable(o)});S.modal=null;if(!ids.length)break;const r=resyncRun(ids);S.sel.clear();toast(resyncToast(r));break}
     case 'usLeft':S.usCollapse=!S.usCollapse;break;
-    case 'uAdd':{if(S.users.length>=U_MAX){toast('You can configure at most '+U_MAX+' user accounts');return}S.uf={id:null,email:'',human:false,role:'',touched:false,perms:Object.assign({},PRESETS_U().readonly,{address:'none',manifests:'none',analytics:'none',reports:'none',products:'none',inventory:'none',orders:'read'}),acc:'none'};break}
-    case 'uEdit':{const u=S.users.find(x=>x.id===id);S.uf={id:u.id,email:u.email,human:true,role:u.role,touched:false,perms:Object.assign({},u.perms),acc:u.acc};break}
+    case 'ceHuman':{acRead();const c=AC().ce;if(c.h!=='idle')return;c.h='checking';setTimeout(()=>{c.h='done';if(S.route==='settings'&&S.setTab==='account'){acRead();render()}},900);break}
+    case 'ceSend':{acRead();const c=AC().ce;c.t=true;if(!Object.keys(ceErrs()).length){c.sent=c.n;toast('Verification email sent to '+c.n);c.n='';c.c='';c.h='idle';c.t=false}break}
+    case 'cpSave':{acRead();const A=AC();A.cp.t=true;if(!Object.keys(cpErrs()).length){A.cp={u:'',n:'',c:'',t:false};toast('Password updated')}break}
+    case 'uAdd':{if(S.users.length>=U_MAX){toast('You can configure at most '+U_MAX+' user accounts');return}S.uf={id:null,name:'',pw:'',pw2:'',email:'',human:false,role:'',touched:false,perms:{analytics:'none'},acc:'none'};break}
+    case 'uEdit':{const u=S.users.find(x=>x.id===id);S.uf={id:u.id,name:u.name,email:u.email,pn:'',pc:'',pt:false,en:'',ec:'',et:false,human:true,role:u.role,touched:false,perms:Object.assign({},u.perms),acc:u.acc};break}
     case 'ufBack':S.uf=null;if(el.dataset.k==='settings'){S.setTab='account'}break;
     case 'ufHuman':{uRead();S.uf.human=!S.uf.human;break}
+    case 'ufEm':{uRead();const f=S.uf;f.et=true;if(!Object.keys(ufEmErrs()).length){const u=S.users.find(x=>x.id===f.id);u.email=f.en;f.email=f.en;f.en='';f.ec='';f.et=false;toast('Email updated for '+f.name)}break}
+    case 'ufPw':{uRead();const f=S.uf;f.pt=true;if(!Object.keys(ufPwErrs()).length){f.pn='';f.pc='';f.pt=false;toast('Password updated for '+f.name)}break}
+    case 'ufAn':{uRead();S.uf.perms.analytics=uCanAn(S.uf)?'none':'full';break}
     case 'ufAcc':S.uf.acc=v;break;
     case 'ufSave':{uRead();const e=uErr();if(e){toast(e);return}const f=S.uf;
-      if(f.id){const u=S.users.find(x=>x.id===f.id);u.perms=Object.assign({},f.perms);u.role=f.role;u.acc=f.acc;S.uf=null;toast('Access updated for '+u.email)}
-      else{const nid=String(100246+S.users.length+Math.floor(Date.now()/1000)%50);S.users.push({id:nid,email:f.email,status:'Active',role:f.role,perms:Object.assign({},f.perms),acc:f.acc});S.uf=null;toast('User '+f.email+' added')}break}
-    case 'uDelAsk':{const u=S.users.find(x=>x.id===id);S.modal={type:'confirm',title:'Remove user',body:'Remove <b>'+esc(u.email)+'</b>? They lose access to this account straight away.',ok:'Remove',danger:true,act:'uDelGo',uid:id};break}
-    case 'uDelGo':{const u=S.users.find(x=>x.id===S.modal.uid);S.users=S.users.filter(x=>x.id!==S.modal.uid);S.modal=null;toast('Removed '+(u?u.email:'user'));break}
+      if(f.id){const u=S.users.find(x=>x.id===f.id);u.perms=Object.assign({},f.perms);u.role=f.role;u.acc=f.acc;S.uf=null;toast('Access updated for '+u.name)}
+      else{const nid=String(100246+S.users.length+Math.floor(Date.now()/1000)%50);S.users.push({id:nid,created:uNow(),name:f.name,email:f.email,status:'Active',role:f.role,perms:Object.assign({},f.perms),acc:f.acc});S.uf=null;toast('User '+f.name+' added')}break}
+    case 'uDelAsk':{const u=S.users.find(x=>x.id===id);S.modal={type:'confirm',title:'Remove user',body:'Remove <b>'+esc(u.name)+'</b> ('+esc(u.email)+')? They lose access to this account straight away.',ok:'Remove',danger:true,act:'uDelGo',uid:id};break}
+    case 'uDelGo':{const u=S.users.find(x=>x.id===S.modal.uid);S.users=S.users.filter(x=>x.id!==S.modal.uid);S.modal=null;toast('Removed '+(u?u.name:'user'));break}
     case 'pmMethod':S.pmEd.method=v;break;
     case 'pmAcc':S.pmOpen[v]=!S.pmOpen[v];break;
     case 'pmLeft':S.pmCollapse=!S.pmCollapse;break;
@@ -5817,7 +5860,7 @@ document.addEventListener('click',e=>{
     case 'zoomMenu':S.zoomOpen=!S.zoomOpen;break;
     case 'zoomSet':S.zoom=parseInt(v,10);S.zoomOpen=false;S.pop=null;try{localStorage.setItem('sb-zoom',String(S.zoom))}catch(_){}break;
     case 'demoNA':toast(v+' is not available yet.');break;
-    case 'logout':S.pop=null;auOut();break;
+    case 'logout':S.pop=null;S.ac=null;auOut();break;
     case 'invEdit':S.invEdit=clone(S.inv);break;
     case 'invCancel':S.invEdit=null;break;
     case 'invSave':{S.inv=clone(S.invEdit);S.invEdit=null;const r=reeval();const bits=[];if(r.held)bits.push(r.held+(r.held===1?' order moved':' orders moved')+' to Hold');if(r.rel)bits.push(r.rel+(r.rel===1?' order':' orders')+' released to New');toast('Inventory settings saved'+(bits.length?'. '+bits.join(', ')+'.':'.'));break}
@@ -6017,7 +6060,7 @@ document.addEventListener('input',e=>{
   if(e.target.dataset&&e.target.dataset.in==='carQ'){S.carQ=e.target.value;render();const q=document.querySelector('[data-in=carQ]');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}return}
   if(e.target.dataset&&AUK.test(e.target.dataset.in||'')&&e.target.tagName==='INPUT'){auSet(e.target.dataset.in,e.target);auSaveRefresh();return}
   if(e.target.id==='userq'){S.userQ=e.target.value;const t=document.getElementById('usertbl');if(t)t.innerHTML=usersTable();return}
-  if(e.target.id==='uf-email'&&S.uf){S.uf.email=e.target.value.trim();const er=uErr();const b=document.getElementById('uf-save');if(b)b.disabled=!!er;const m=document.getElementById('uf-msg');if(m)m.textContent=S.uf.email&&er?er:'';return}
+  if(['uf-email','uf-name','uf-pw','uf-pw2'].includes(e.target.id)&&S.uf&&!S.uf.id){uRead();const er=uErr();const b=document.getElementById('uf-save');if(b)b.disabled=!!er;const m=document.getElementById('uf-msg');if(m)m.textContent=(S.uf.email||S.uf.name||S.uf.pw)&&er?er:'';return}
   if(e.target.dataset&&e.target.dataset.in==='clsName'&&S.modal&&S.modal.draft){const dr=S.modal.draft;dr.classes[+e.target.dataset.ci].name=e.target.value;return}
   if(e.target.id==='tagq'){S.tagQ=e.target.value;if(S.pgs&&S.pgs.tags)S.pgs.tags.p=1;const t=document.getElementById('tagtbl');if(t)t.innerHTML=tagsTable();return}
   if(e.target.id==='edsearch'){S.edQ=e.target.value;const q=S.edQ.toLowerCase();document.querySelectorAll('.edvar').forEach(b=>{b.style.display=b.dataset.var.toLowerCase().includes(q)?'':'none'});return}
@@ -6193,10 +6236,11 @@ S.stores=[{id:'st1',channel:'Shopify',name:'shipnova-home.myshopify.com',last:'2
 reeval();runRules(ORDERS.find(x=>x.no==='SO-20452'));ORDERS.concat(SYNCQ).forEach(o=>{S.rules.filter(r=>r.active&&r.acts.some(a=>a.t==='pkgmethod')&&ruleMatch(r,o)).forEach(r=>r.acts.filter(a=>a.t==='pkgmethod').forEach(a=>applyAct(o,a,r)))});S.orders.filter(o=>o.status==='short'&&o.holdWhy!=='manual').forEach((o,i)=>{o.heldAt=hNow()-(i%3)*864e5-36e5})})();
 S.orders.forEach(o=>{if(o.carrier==='allied'&&o.label&&o.label.kind==='purchased')o.label.price=priceFor(o,'allied')});
 /* ShipNova sign-in flow: Log in, Create an account, Verify your email. Renders into #auth; the app stays hidden until the user gets in. */
-const AU={page:'login',pw:false,sub:false,open:'',qC:'',qP:'',code:'',tried:false,verified:false,sent:false,left:39,iv:null,email:'',f:null,lg:null};
+const AU={page:'login',pw:false,sub:false,open:'',qC:'',qP:'',qH:'',code:'',tried:false,verified:false,sent:false,left:39,iv:null,email:'',f:null,lg:null};
 function AUE(){return AU.email||'demo@example.com'}
-function auReset(){AU.f={first:'',last:'',company:'',postcode:'',email:'',pw:'',phone:'',ship:'',hear:'',couriers:[],platforms:[],cOther:'',pOther:'',agree:false,human:'idle'};AU.lg={email:'',pw:'',tried:false};AU.sub=false;AU.open='';AU.qC='';AU.qP='';AU.pw=false;AU.code='';AU.tried=false;AU.verified=false;AU.sent=false}
+function auReset(){AU.f={first:'',last:'',company:'',postcode:'',email:'',pw:'',phone:'',ship:'',hear:'',hOther:'',couriers:[],platforms:[],cOther:'',pOther:'',agree:false,human:'idle'};AU.lg={email:'',pw:'',tried:false};AU.sub=false;AU.open='';AU.qC='';AU.qP='';AU.qH='';AU.pw=false;AU.code='';AU.tried=false;AU.verified=false;AU.sent=false}
 auReset();
+const AU_HEAR=["Google","Instagram","Facebook","ChatGPT","Linkedin","Existing Customer","Other"];
 const AU_SHIP=["I only need to ship one package","≤30 shipments","31–250 shipments","251–1,000 shipments","1,001–3,000 shipments",">3,000 shipments","My business is not live yet"];
 const AU_C=["I do not have a courier yet","Allied Express","Aramex","Australia Post eParcel","AusPost On Demand","Hunter Express","StarTrack","Team Global Express","Other"];
 const AU_P=["I do not have a platform yet","Shopify","Amazon","BigCommerce","eBay","Kogan","MyDeal","WooCommerce","Other"];
@@ -6256,6 +6300,13 @@ function auMulti(k){
   return `<div class="au-fg"><span class="au-lbl">${lbl}</span><div class="au-rel"><div class="au-fld ms" data-au="menu" data-v="${isC?'courier':'platform'}"><div class="au-chips">${sel.length?chips:'<span class="au-ph">Please select</span>'}</div><button type="button" class="au-eye" aria-haspopup="listbox" aria-expanded="${open}" aria-label="Open list">${AI.down}</button></div>
    ${open?`<div class="au-back" data-au="close"></div><div class="au-menu"><div class="au-fld" style="margin-bottom:4px"><input data-ai="${isC?'qC':'qP'}" placeholder="Search..." aria-label="Search" value="${esc(q)}"></div><div class="au-list">${rows}</div></div>`:''}</div></div>`}
 
+function auHear(){
+  const f=AU.f,open=AU.open==='hear',oth=f.hOther,sel=f.hear;
+  const rows=AU_HEAR.map(l=>{const on=sel===l;return `<div class="au-opt" role="option" aria-selected="${on}" data-au="hear" data-v="${esc(l)}"><span style="width:16px;display:inline-flex;flex:none">${on?AI.tick:''}</span>${esc(l)}${l==='Other'&&on?`<input class="au-oin" data-ai="hOther" placeholder="Please specify" aria-label="Other" value="${esc(oth)}">`:''}</div>`}).join('');
+  const txt=sel?esc(sel==='Other'&&oth.trim()?'Other: '+oth.trim():sel):'';
+  return `<div class="au-fg"><span class="au-lbl">How did you hear about us?</span><div class="au-rel"><div class="au-fld ms" data-au="menu" data-v="hear"><div class="au-chips">${sel?`<span style="padding:2px 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${txt}</span>`:'<span class="au-ph">Please select</span>'}</div><button type="button" class="au-eye" aria-haspopup="listbox" aria-expanded="${open}" aria-label="Open list">${AI.down}</button></div>
+   ${open?`<div class="au-back" data-au="close"></div><div class="au-menu"><div class="au-list" role="listbox">${rows}</div></div>`:''}</div></div>`}
+
 function signupPage(){
   const f=AU.f,s=AU.sub,eF=s&&!f.first.trim(),eL=s&&!f.last.trim(),eE=s&&!auEmailOk(f.email),eP=s&&!f.pw,eT=s&&!f.phone.trim(),eS=s&&!f.ship,eA=s&&!f.agree,eH=s&&f.human!=='done';
   const shipOpen=AU.open==='ship';
@@ -6274,12 +6325,11 @@ function signupPage(){
    ${auField('au-email','Email',1,auInp('au-email','email',f.email,{err:eE,type:'text',ac:'email',em:1}),eE,emailEmpty?'Please enter your email address':'Please enter a valid email address')}
    ${auField('au-pw','Password',1,auInp('au-pw','pw',f.pw,{err:eP,type:AU.pw?'text':'password',ac:'new-password',eye:1}),eP,'Please enter a password')}
    ${auField('au-phone','Phone',1,auInp('au-phone','phone',f.phone,{err:eT,type:'tel',ac:'tel'}),eT,'Please enter your phone number','For phone numbers outside Australia, start with a + and your country code.')}
-   <div class="au-fg"><span class="au-lbl">Select your current number of shipments per month <span aria-hidden="true">*</span></span><div class="au-rel">
-     <button type="button" class="au-fld au-selb${eS?' err':''}" data-au="menu" data-v="ship" aria-haspopup="listbox" aria-expanded="${shipOpen}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${f.ship?'':'color:var(--muted)'}">${esc(f.ship||'Select an option')}</span>${AI.down}</button>
-     ${shipOpen?`<div class="au-back" data-au="close"></div><div class="au-menu" role="listbox"><div class="au-opt" style="color:var(--muted);cursor:default"><span style="width:16px;display:inline-flex">${f.ship?'':AI.tick}</span>Select an option</div>${AU_SHIP.map(l=>`<button type="button" class="au-opt" role="option" data-au="ship" data-v="${esc(l)}"><span style="width:16px;display:inline-flex">${f.ship===l?AI.tick:''}</span>${esc(l)}</button>`).join('')}</div>`:''}
+   <div class="au-fg"><span class="au-lbl">Select your current number of shipments per month <span aria-hidden="true">*</span></span><div class="au-rel"><div class="au-fld ms${eS?' err':''}" data-au="menu" data-v="ship"><div class="au-chips">${f.ship?`<span style="padding:2px 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.ship)}</span>`:'<span class="au-ph">Please select</span>'}</div><button type="button" class="au-eye" aria-haspopup="listbox" aria-expanded="${shipOpen}" aria-label="Open list">${AI.down}</button></div>
+     ${shipOpen?`<div class="au-back" data-au="close"></div><div class="au-menu"><div class="au-list" role="listbox">${AU_SHIP.map(l=>`<div class="au-opt" role="option" aria-selected="${f.ship===l}" data-au="ship" data-v="${esc(l)}"><span style="width:16px;display:inline-flex;flex:none">${f.ship===l?AI.tick:''}</span>${esc(l)}</div>`).join('')}</div></div>`:''}
    </div>${eS?auMsg('This field is required'):''}</div>
    ${auMulti('c')}${auMulti('p')}
-   ${auField('au-hear','How did you hear about us?',0,`<div class="au-fld"><input id="au-hear" data-ai="hear" placeholder="Google, a friend, Shopify App Store, a podcast?" value="${esc(f.hear)}"></div>`)}
+   ${auHear()}
    <div class="au-fg" style="margin-top:4px"><label class="au-terms"><span class="au-cbw" style="margin-top:2px"><input type="checkbox" class="au-cb" data-auc="agree" ${f.agree?'checked':''}>${AI.cb}</span><span>I have read and agree to the <a href="#" data-au="noop" class="au-lnk u">Terms of service</a> and acknowledge the <a href="#" data-au="noop" class="au-lnk u">Privacy Policy</a>.</span></label>${eA?auMsg('Please agree to the Terms of service and Privacy Policy'):''}</div>
    <div class="au-fg"><div class="au-human${eH?' err':''}"><button type="button" class="au-hbtn" data-au="human" aria-label="Verify that you are human">${human}</button><span style="flex:1">I'm not a robot</span><span class="au-hs">${AI.shield}Human check</span></div>${eH?auMsg('Please confirm that you are human'):''}</div>
    <button type="button" class="au-go" data-au="submit">Create account</button>
@@ -6323,6 +6373,7 @@ document.addEventListener('click',e=>{
     case 'menu':AU.open=AU.open===v?'':v;break;
     case 'close':AU.open='';break;
     case 'ship':f.ship=v;AU.open='';break;
+    case 'hear':if(e.target.closest('.au-oin'))return;f.hear=v;if(v!=='Other'){AU.open='';AU.qH=''}break;
     case 'rm':{const w=v.slice(0,1),l=v.slice(2),key=w==='c'?'couriers':'platforms';f[key]=f[key].filter(x=>x!==l);break}
     case 'human':if(f.human!=='idle')return;f.human='checking';setTimeout(()=>{if(AU.f.human==='checking'){AU.f.human='done';if(AU.page==='signup')authRender()}},900);break;
     case 'submit':AU.sub=true;if(auValid()){AU.email=f.email.trim().toLowerCase();auGo('verify');return}break;
@@ -6333,7 +6384,7 @@ document.addEventListener('click',e=>{
   authRender()});
 document.addEventListener('input',e=>{
   const t=e.target,k=t.dataset&&t.dataset.ai;if(!k||!t.closest||!t.closest('#auth'))return;let v=t.value;
-  if(k==='lem')AU.lg.email=v;else if(k==='lpw')AU.lg.pw=v;else if(k==='qC')AU.qC=v;else if(k==='qP')AU.qP=v;
+  if(k==='lem')AU.lg.email=v;else if(k==='lpw')AU.lg.pw=v;else if(k==='qC')AU.qC=v;else if(k==='qP')AU.qP=v;else if(k==='qH')AU.qH=v;else if(k==='hOther')AU.f.hOther=v;
   else if(k==='code'){v=v.replace(/\D/g,'').slice(0,6);AU.code=v;AU.verified=false}
   else if(k==='postcode'){AU.f.postcode=v.replace(/\D/g,'').slice(0,4)}
   else AU.f[k]=v;
