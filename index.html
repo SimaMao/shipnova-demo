@@ -43,11 +43,11 @@ button{cursor:pointer}
 td,th{font-variant-numeric:tabular-nums}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.app{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%}
 :root{--z:1}#app{transform:scale(var(--z));transform-origin:0 0;width:calc(100vw / var(--z));height:calc(100vh / var(--z))}
 #overlay{position:fixed;left:0;top:0;width:calc(100vw / var(--z));height:calc(100vh / var(--z));transform:scale(var(--z));transform-origin:0 0;pointer-events:none}#overlay>*{pointer-events:auto}
 .zwrap{position:relative}.pop.zsub{top:-6px;right:calc(100% + 8px);left:auto;width:150px;padding:6px}.pop.zsub button{display:flex;justify-content:space-between;width:100%}.pop.zsub button.cur{font-weight:600;background:var(--amber-soft)}.zv{margin-left:auto;margin-right:6px;color:var(--muted);font-size:12.5px}
-.side{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:12px;padding-block:18px 14px}
+.side{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:8px;padding-block:18px 14px}
 .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
 .brand-logo{height:34px;width:auto;display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-logo{background:#fff;border-radius:8px;padding:4px 8px;height:38px}}
@@ -589,7 +589,7 @@ select.select{appearance:none;-webkit-appearance:none;background-image:url("data
 .side .nav button{padding-top:8px;padding-bottom:8px;line-height:18px}
 .side .nav{gap:3px}
 /* Left menu: normal weight, bold only when selected. Settings and Support 10px */
-.side .nav button{font-weight:400;font-size:13px}.side .nav button.on{font-weight:600}.side .side-links button{font-size:10px}
+.side .nav button{font-weight:400;font-size:12px}.side .back{font-size:12px}.side .nav button svg.i,.side .back svg.i{width:16px;height:16px;flex:none}.side{--nav-ink:color-mix(in srgb,var(--muted) 60%,var(--fg))}.side .nav button:not(.on),.side .back{color:var(--nav-ink)}.side .nav button:hover:not(.on),.side .back:hover{color:var(--fg)}.side .nav button.on{font-weight:600}.side .side-links button{font-size:10px}
 /* Orders > Hold: search and account 32px, a little taller than the 28px tabs */
 .main .topbar .iconsq{width:32px;height:32px}.main .topbar .user{height:32px;padding-top:0;padding-bottom:0}
 /* Every page follows the Orders > Hold look: buttons are 12px */
@@ -1389,7 +1389,7 @@ table[data-rs="1"] th,table[data-rs="1"] td{overflow:hidden}
 th.lk2>.rzh::after{opacity:0}
 th.lk2>.rzh:hover::after,body.rz-active th.lk2>.rzh::after{opacity:1}
 
-.side .nav .nav-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:16px 10px 6px;line-height:14px}
+.side .nav .nav-label{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:16px 10px 6px;line-height:14px}
 @media (max-width:860px){.side .nav .nav-label{display:none}}
 
 .iconsq.on{background:var(--surface-2)}
@@ -2557,7 +2557,7 @@ function PRESETS_U(){const mk=o=>{const r={};['orders','address','manifests','an
 const uFmt=t=>{const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(t||'');if(!m)return '';const h=+m[4],h12=h%12||12;return `${+m[3]} ${MON3[+m[2]-1]} ${m[1]}, ${h12}:${m[5]} ${h<12?'am':'pm'}`};
 const uNow=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${DEMO_TODAY}T${z(d.getHours())}:${z(d.getMinutes())}`};
 const uCanAn=u=>u.perms&&u.perms.analytics&&u.perms.analytics!=='none';
-const uPermText=u=>uCanAn(u)?'Can view Analytics':'<span class="sub">Cannot view Analytics</span>';
+const uPermText=u=>uCanAn(u)?'Can view Analytics':'<span style="color:var(--muted)">Cannot view Analytics</span>';
 function usersTable(){const q=(S.userQ||'').trim().toLowerCase();const rows0=S.users.filter(u=>u.name.toLowerCase().includes(q)||u.email.toLowerCase().includes(q));const PGu=pgOf('users',rows0);const rows=PGu.rows;
   return `<div class="tbl-wrap"><table style="min-width:640px"><thead><tr><th>Username</th><th>Email</th><th>Permissions</th><th>Created at</th><th></th></tr></thead><tbody>${rows.length?rows.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td style="font-size:13px">${uPermText(u)}</td><td style="white-space:nowrap">${uFmt(u.created)}</td><td class="right"><div class="row2" style="gap:14px;justify-content:flex-end;flex-wrap:nowrap;white-space:nowrap"><button class="linkbtn" data-act="uEdit" data-id="${u.id}">Edit</button><button class="linkbtn" style="color:var(--danger-text,#b42318)" data-act="uDelAsk" data-id="${u.id}">Remove</button></div></td></tr>`).join(''):`<tr><td colspan="5" class="sub">No users found.</td></tr>`}</tbody></table></div>${pagerHtml('users')}`}
 function usersPage(){if(S.uf)return userFormPage();
