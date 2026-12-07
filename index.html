@@ -1466,8 +1466,8 @@ body[data-auth] #app,body[data-auth] #overlay,body[data-auth] #support{display:n
 :root{--auf:#8a5a00;--aut:#f2f0ea;--autf:#181818}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--auf:#f5b000;--aut:#2a2723;--autf:#ece8df}}
 :root[data-theme="dark"]{--auf:#f5b000;--aut:#2a2723;--autf:#ece8df}
-.au-split{display:flex;flex-wrap:wrap;min-height:100vh;background:var(--surface)}
-.au-hero{flex:1.05 1 560px;min-width:0;margin:16px 0 16px 16px;background:#1D1A13;border:1px solid #332F24;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;padding:48px 40px;color:#fff}
+.au-split{display:flex;flex-wrap:wrap;min-height:100vh;background:var(--bg)}
+.au-hero{order:2;flex:1.05 1 560px;min-width:0;margin:16px 16px 16px 0;background:#1D1A13;border:1px solid #332F24;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;padding:48px 40px;color:#fff}
 .au-cards{position:relative;width:520px;max-width:100%;height:340px}
 .au-c{position:absolute;background:#fff;color:#1D1A13;border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.35);overflow:hidden}
 .au-c1{left:0;top:0;width:224px}.au-c2{right:0;top:28px;width:256px}.au-c3{left:96px;top:176px;width:320px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
@@ -1488,7 +1488,7 @@ body[data-auth] #app,body[data-auth] #overlay,body[data-auth] #support{display:n
 .au-h2{margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
 .au-fields{display:flex;flex-direction:column;gap:20px}.au-fg{display:flex;flex-direction:column;gap:6px;min-width:0}
 .au-lbl{font-size:14px;font-weight:500}.au-sp{display:flex;justify-content:space-between;align-items:baseline}
-#auth a.au-lnk{font-size:14px;font-weight:500;color:var(--amber-text);text-decoration:none}#auth a.au-lnk.u{text-decoration:underline}#auth a.au-lnk:hover{text-decoration:underline}
+#auth a.au-lnk{font-size:14px;font-weight:500;color:var(--amber-text);text-decoration:underline;text-underline-offset:2px}
 .au-fld{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;height:32px;padding:0 10px;background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;font:400 14px var(--ui);color:var(--fg);text-align:left}
 .au-fld.err{border-color:var(--danger)}.au-fld:focus-within,.au-selb:focus-visible{outline:2px solid var(--auf);outline-offset:2px}
 .au-fld input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:400 14px var(--ui);color:var(--fg)}.au-fld input::placeholder{color:var(--muted)}
@@ -1498,11 +1498,11 @@ body[data-auth] #app,body[data-auth] #overlay,body[data-auth] #support{display:n
 .au-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 4px 0 8px;border-radius:4px;background:var(--aut);color:var(--autf);font-size:14px}
 .au-chipx{display:flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;cursor:pointer}.au-chipx:hover{background:var(--line)}
 .au-eye{display:flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;margin-right:-4px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}.au-eye:hover{background:var(--surface-2);color:var(--fg)}
-.au-go{height:32px;width:100%;border:0;border-radius:4px;background:var(--amber);color:var(--amber-ink);font:500 14px var(--ui);cursor:pointer}.au-go:hover{background:var(--amber-hover)}
+.au-go{height:32px;width:100%;border:0;border-radius:4px;background:var(--amber);color:var(--amber-ink);font:500 14px var(--ui);cursor:pointer}.au-go:hover{background:var(--amber-hover)}.au-go{font-weight:600}
 .au-sec{height:32px;padding:0 12px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);color:var(--fg);font:400 14px var(--ui);cursor:pointer}.au-sec:hover{background:var(--bg)}.au-sec:disabled{color:var(--muted);opacity:.6;cursor:default}.au-sec:disabled:hover{background:var(--surface)}
 .au-msg,.au-okm{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px}.au-msg{color:var(--danger-text)}.au-okm{color:var(--ok-text)}
 .au-hint{font-size:12px;line-height:16px;color:var(--muted)}.au-alt{text-align:center;font-size:14px;color:var(--muted)}
-.au-foot{display:flex;gap:10px;font-size:13px;color:var(--muted)}#auth .au-foot a{color:var(--muted);text-decoration:none}#auth .au-foot a:hover{text-decoration:underline}
+.au-foot{display:flex;gap:10px;font-size:13px;color:var(--muted)}#auth .au-foot a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .au-rel{position:relative}.au-back{position:fixed;inset:0;z-index:10}
 .au-menu{position:absolute;left:0;right:0;top:36px;z-index:20;background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;padding:4px;box-shadow:var(--shadow)}.au-list{max-height:192px;overflow-y:auto}
 .au-opt{display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 10px;border:0;border-radius:4px;background:transparent;font:400 14px var(--ui);color:var(--fg);text-align:left;cursor:pointer}.au-opt:hover{background:var(--bg)}
@@ -1520,7 +1520,7 @@ body[data-auth] #app,body[data-auth] #overlay,body[data-auth] #support{display:n
 .au-card{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:32px 36px 28px;display:flex;flex-direction:column;gap:18px}
 .au-su .au-h2{margin-bottom:6px}.au-vf{padding:36px 40px 32px;gap:20px}
 .au-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 16px}
-.au-next{margin-top:-8px;text-align:right;font-size:12px;line-height:16px;color:var(--muted)}
+.au-next{margin-top:-8px;text-align:left;font-size:12px;line-height:16px;color:var(--muted)}
 .au-p{margin:0;font-size:14px;line-height:20px}.au-p.mu{color:var(--muted)}.au-p b{font-weight:500}.au-sp2{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 @media (max-width:900px){.au-hero{display:none}.au-right,.au-page{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 /* ShipNova-Design Dialog (orders) */
@@ -6256,7 +6256,7 @@ S.orders.forEach(o=>{if(o.carrier==='allied'&&o.label&&o.label.kind==='purchased
 /* ShipNova sign-in flow: Log in, Create an account, Verify your email. Renders into #auth; the app stays hidden until the user gets in. */
 const AU={page:'login',pw:false,sub:false,open:'',qC:'',qP:'',qH:'',code:'',tried:false,verified:false,sent:false,left:39,iv:null,email:'',f:null,lg:null};
 function AUE(){return AU.email||'demo@example.com'}
-function auReset(){AU.f={first:'',last:'',company:'',postcode:'',email:'',pw:'',phone:'',ship:'',hear:'',hOther:'',couriers:[],platforms:[],cOther:'',pOther:'',agree:false,human:'idle'};AU.lg={email:'',pw:'',tried:false};AU.sub=false;AU.open='';AU.qC='';AU.qP='';AU.qH='';AU.pw=false;AU.code='';AU.tried=false;AU.verified=false;AU.sent=false}
+function auReset(){AU.f={first:'',last:'',company:'',postcode:'',email:'',pw:'',phone:'',ship:'',hear:'',hOther:'',couriers:[],platforms:[],cOther:'',pOther:'',agree:false,human:'idle'};AU.lg={email:'',pw:'',tried:false};AU.fp={email:'',tried:false,sent:false};AU.sub=false;AU.open='';AU.qC='';AU.qP='';AU.qH='';AU.pw=false;AU.code='';AU.tried=false;AU.verified=false;AU.sent=false}
 auReset();
 const AU_HEAR=["Google","Instagram","Facebook","ChatGPT","Linkedin","Existing Customer","Other"];
 const AU_SHIP=["I only need to ship one package","≤30 shipments","31–250 shipments","251–1,000 shipments","1,001–3,000 shipments",">3,000 shipments","My business is not live yet"];
@@ -6289,8 +6289,8 @@ function auHero(){
      <div class="au-cr on"><span class="au-tl dk">AE</span><div><div>Allied Express <u><s></s>Cheapest</u></div><small>Bulky freight · 3–5 days</small></div><b>$48.20</b></div>
      <div class="au-cr"><span class="au-tl">AX</span><div><div>Aramex</div><small>Standard freight · 3–6 days</small></div><b>$52.90</b></div>
    </div></div>
-   <div class="au-hb"><span class="au-hm"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFB617" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span>
-   <h1>Ship the big stuff for less.</h1><p>Compare freight for bulky items, print labels in bulk and keep stock in sync across your stores, all from one list of orders.</p></div></div>`}
+   <div class="au-hb">
+   <h1>Ship the big stuff for less</h1><p>Compare freight for bulky items, print labels in bulk and keep stock in sync across your stores, all from one list of orders.</p></div></div>`}
 function auFoot(){return `<div class="au-foot"><a href="#" data-au="noop">Terms</a><span aria-hidden="true">·</span><a href="#" data-au="noop">Privacy</a><span aria-hidden="true">·</span><a href="#" data-au="noop">Help</a></div>`}
 
 function loginPage(){
@@ -6299,7 +6299,7 @@ function loginPage(){
    <div class="au-form"><h2 class="au-h2">Log in to ShipNova</h2>
     <div class="au-fields">
      <div class="au-fg"><label class="au-lbl" for="au-lem">Email</label><div class="au-fld${ee?' err':''}"><input id="au-lem" data-ai="lem" type="text" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="email" value="${esc(l.email)}"></div>${ee?auMsg('Please enter your email address'):''}</div>
-     <div class="au-fg"><div class="au-sp"><label class="au-lbl" for="au-lpw">Password</label><a href="#" data-au="noop" class="au-lnk">Forgot password?</a></div><div class="au-fld${pe?' err':''}"><input id="au-lpw" data-ai="lpw" type="${AU.pw?'text':'password'}" autocomplete="current-password" value="${esc(l.pw)}">${auEye()}</div>${pe?auMsg('Please enter your password'):''}</div>
+     <div class="au-fg"><div class="au-sp"><label class="au-lbl" for="au-lpw">Password</label><a href="#" data-au="go" data-v="forgot" class="au-lnk">Forgot password?</a></div><div class="au-fld${pe?' err':''}"><input id="au-lpw" data-ai="lpw" type="${AU.pw?'text':'password'}" autocomplete="current-password" value="${esc(l.pw)}">${auEye()}</div>${pe?auMsg('Please enter your password'):''}</div>
     </div>
     <button type="button" class="au-go" data-au="login">Log in</button>
     <div class="au-alt">New to ShipNova? <a href="#" data-au="go" data-v="signup" class="au-lnk b">Create an account</a></div>
@@ -6315,14 +6315,14 @@ function auMulti(k){
   const shown=all.filter(l=>l.toLowerCase().includes(q.trim().toLowerCase()));
   const rows=shown.map(l=>{const on=sel.includes(l);return `<label class="au-opt"><span class="au-cbw"><input type="checkbox" class="au-cb" data-auc="${k}:${esc(l)}" ${on?'checked':''}>${AI.cb}</span>${esc(l)}${l==='Other'&&on?`<input class="au-oin" data-ai="${isC?'cOther':'pOther'}" placeholder="Please specify" aria-label="Other" value="${esc(oth)}">`:''}</label>`}).join('')||'<div class="au-hint" style="padding:8px 10px">No matches</div>';
   const lbl=isC?'Which couriers will you be integrating with ShipNova?':'Which platforms will you be integrating with ShipNova?';
-  return `<div class="au-fg"><span class="au-lbl">${lbl}</span><div class="au-rel"><div class="au-fld ms" data-au="menu" data-v="${isC?'courier':'platform'}"><div class="au-chips">${sel.length?chips:'<span class="au-ph">Please select</span>'}</div><button type="button" class="au-eye" aria-haspopup="listbox" aria-expanded="${open}" aria-label="Open list">${AI.down}</button></div>
+  return `<div class="au-fg"><span class="au-lbl">${lbl}</span><div class="au-rel"><div class="au-fld ms" data-au="menu" data-v="${isC?'courier':'platform'}"><div class="au-chips">${sel.length?chips:'<span class="au-ph">Select</span>'}</div><button type="button" class="au-eye" aria-haspopup="listbox" aria-expanded="${open}" aria-label="Open list">${AI.down}</button></div>
    ${open?`<div class="au-back" data-au="close"></div><div class="au-menu"><div class="au-fld" style="margin-bottom:4px"><input data-ai="${isC?'qC':'qP'}" placeholder="Search..." aria-label="Search" value="${esc(q)}"></div><div class="au-list">${rows}</div></div>`:''}</div></div>`}
 
 function auHear(){
   const f=AU.f,open=AU.open==='hear',oth=f.hOther,sel=f.hear;
   const rows=AU_HEAR.map(l=>{const on=sel===l;return `<div class="au-opt" role="option" aria-selected="${on}" data-au="hear" data-v="${esc(l)}"><span style="width:16px;display:inline-flex;flex:none">${on?AI.tick:''}</span>${esc(l)}${l==='Other'&&on?`<input class="au-oin" data-ai="hOther" placeholder="Please specify" aria-label="Other" value="${esc(oth)}">`:''}</div>`}).join('');
   const txt=sel?esc(sel==='Other'&&oth.trim()?'Other: '+oth.trim():sel):'';
-  return `<div class="au-fg"><span class="au-lbl">How did you hear about us?</span><div class="au-rel"><div class="au-fld ms" data-au="menu" data-v="hear"><div class="au-chips">${sel?`<span style="padding:2px 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${txt}</span>`:'<span class="au-ph">Please select</span>'}</div><button type="button" class="au-eye" aria-haspopup="listbox" aria-expanded="${open}" aria-label="Open list">${AI.down}</button></div>
+  return `<div class="au-fg"><span class="au-lbl">How did you hear about us?</span><div class="au-rel"><div class="au-fld ms" data-au="menu" data-v="hear"><div class="au-chips">${sel?`<span style="padding:2px 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${txt}</span>`:'<span class="au-ph">Select</span>'}</div><button type="button" class="au-eye" aria-haspopup="listbox" aria-expanded="${open}" aria-label="Open list">${AI.down}</button></div>
    ${open?`<div class="au-back" data-au="close"></div><div class="au-menu"><div class="au-list" role="listbox">${rows}</div></div>`:''}</div></div>`}
 
 function signupPage(){
@@ -6333,8 +6333,8 @@ function signupPage(){
   return `<div class="au-page">${auLogo()}<div class="au-wrap"><div class="au-card au-su">
    <h1 class="au-h2" style="text-align:center">Create your ShipNova account</h1>
    <div class="au-grid2">
-    ${auField('au-first','First Name',1,auInp('au-first','first',f.first,{err:eF,ac:'given-name'}),eF,'Please enter your first name')}
-    ${auField('au-last','Last Name',1,auInp('au-last','last',f.last,{err:eL,ac:'family-name'}),eL,'Please enter your last name')}
+    ${auField('au-first','First name',1,auInp('au-first','first',f.first,{err:eF,ac:'given-name'}),eF,'Please enter your first name')}
+    ${auField('au-last','Last name',1,auInp('au-last','last',f.last,{err:eL,ac:'family-name'}),eL,'Please enter your last name')}
    </div>
    <div class="au-grid2">
     ${auField('au-company','Company',0,auInp('au-company','company',f.company,{ac:'organization'}))}
@@ -6343,7 +6343,7 @@ function signupPage(){
    ${auField('au-email','Email',1,auInp('au-email','email',f.email,{err:eE,type:'text',ac:'email',em:1}),eE,emailEmpty?'Please enter your email address':'Please enter a valid email address')}
    ${auField('au-pw','Password',1,auInp('au-pw','pw',f.pw,{err:eP,type:AU.pw?'text':'password',ac:'new-password',eye:1}),eP,'Please enter a password')}
    ${auField('au-phone','Phone',1,auInp('au-phone','phone',f.phone,{err:eT,type:'tel',ac:'tel'}),eT,'Please enter your phone number','For phone numbers outside Australia, start with a + and your country code.')}
-   <div class="au-fg"><span class="au-lbl">Select your current number of shipments per month <span aria-hidden="true">*</span></span><div class="au-rel"><div class="au-fld ms${eS?' err':''}" data-au="menu" data-v="ship"><div class="au-chips">${f.ship?`<span style="padding:2px 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.ship)}</span>`:'<span class="au-ph">Please select</span>'}</div><button type="button" class="au-eye" aria-haspopup="listbox" aria-expanded="${shipOpen}" aria-label="Open list">${AI.down}</button></div>
+   <div class="au-fg"><span class="au-lbl">How many shipments do you currently send per month? <span aria-hidden="true">*</span></span><div class="au-rel"><div class="au-fld ms${eS?' err':''}" data-au="menu" data-v="ship"><div class="au-chips">${f.ship?`<span style="padding:2px 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.ship)}</span>`:'<span class="au-ph">Select</span>'}</div><button type="button" class="au-eye" aria-haspopup="listbox" aria-expanded="${shipOpen}" aria-label="Open list">${AI.down}</button></div>
      ${shipOpen?`<div class="au-back" data-au="close"></div><div class="au-menu"><div class="au-list" role="listbox">${AU_SHIP.map(l=>`<div class="au-opt" role="option" aria-selected="${f.ship===l}" data-au="ship" data-v="${esc(l)}"><span style="width:16px;display:inline-flex;flex:none">${f.ship===l?AI.tick:''}</span>${esc(l)}</div>`).join('')}</div></div>`:''}
    </div>${eS?auMsg('This field is required'):''}</div>
    ${auMulti('c')}${auMulti('p')}
@@ -6355,6 +6355,17 @@ function signupPage(){
   </div><div class="au-alt">Already have an account? <a href="#" data-au="go" data-v="login" class="au-lnk b">Log in</a></div></div></div>`}
 
 function auMask(){const e=(AU.f.email||'').trim();const m=e.match(/^(.)[^@]*@(.+)$/);return m?m[1]+'•••@'+m[2]:'j•••@yourstore.com.au'}
+const AU_EMRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function forgotPage(){
+  const p=AU.fp,em=p.email.trim(),empty=!em,bad=p.tried&&(empty||!AU_EMRE.test(em));
+  return `<div class="au-page">${auLogo()}<div class="au-wrap"><div class="au-card au-vf">
+   <h1 class="au-h2">Forgot your password?</h1>
+   <p class="au-p">Enter the email address associated with your account below and we\u2019ll email you a link to reset your password.</p>
+   <div class="au-fg" style="margin-top:4px"><label class="au-lbl" for="au-fem">Email</label>${auInp('au-fem','fem',p.email,{err:bad,type:'text',ac:'email',em:1})}${bad?auMsg(empty?'Please enter your email address':'Please enter a valid email address'):''}</div>
+   <button type="button" class="au-go" data-au="forgot">Reset password</button>
+   ${p.sent&&!bad?`<div class="au-okm" style="margin-top:-8px">${AI.ok}<span>If an account exists for <b>${esc(em)}</b>, we\u2019ve sent a reset link.</span></div>`:''}
+   <div style="margin-top:4px"><a href="#" data-au="go" data-v="login" class="au-lnk">Return to login</a></div>
+  </div></div></div>`}
 function verifyPage(){
   const bad=AU.tried&&!/^\d{6}$/.test(AU.code),ver=AU.verified&&!bad;
   return `<div class="au-page">${auLogo()}<div class="au-wrap"><div class="au-card au-vf">
@@ -6373,10 +6384,10 @@ function authRender(){
   const ae=document.activeElement;let key=null,ss=null,se=null;
   if(ae&&root.contains(ae)&&ae.dataset&&ae.dataset.ai){key=ae.dataset.ai;try{ss=ae.selectionStart;se=ae.selectionEnd}catch(_){}}
   const ol=root.querySelector('.au-list'),st=ol?ol.scrollTop:0;
-  root.innerHTML=AU.page==='login'?loginPage():AU.page==='signup'?signupPage():verifyPage();
+  root.innerHTML=AU.page==='login'?loginPage():AU.page==='signup'?signupPage():AU.page==='forgot'?forgotPage():verifyPage();
   if(key){const n=root.querySelector('[data-ai="'+key+'"]');if(n){n.focus({preventScroll:true});try{if(ss!=null)n.setSelectionRange(ss,se);else{const L=n.value.length;n.setSelectionRange(L,L)}}catch(_){}}}
   const nl=root.querySelector('.au-list');if(nl)nl.scrollTop=st}
-function auGo(p){AU.page=p;AU.pw=false;AU.open='';AU.sub=false;if(p==='verify'){AU.code='';AU.tried=false;AU.verified=false;AU.sent=false;auStart()}else clearInterval(AU.iv);authRender();window.scrollTo(0,0)}
+function auGo(p){AU.page=p;AU.pw=false;AU.open='';AU.sub=false;if(p==='forgot')AU.fp={email:(AU.lg&&AU.lg.email||'').trim(),tried:false,sent:false};if(p==='verify'){AU.code='';AU.tried=false;AU.verified=false;AU.sent=false;auStart()}else clearInterval(AU.iv);authRender();window.scrollTo(0,0)}
 function auStart(){clearInterval(AU.iv);AU.left=39;AU.iv=setInterval(()=>{if(AU.page!=='verify'){clearInterval(AU.iv);return}AU.left=Math.max(0,AU.left-1);if(AU.left===0)clearInterval(AU.iv);authRender()},1000)}
 function auEnter(route){clearInterval(AU.iv);document.body.removeAttribute('data-auth');if(route){S.route=route;S.pop=null;S.sel.clear();S.drawer=null;S.modal=null}render();window.scrollTo(0,0)}
 function auOut(){auReset();AU.page='login';AU.email='';document.body.setAttribute('data-auth','1');authRender();window.scrollTo(0,0)}
@@ -6397,12 +6408,13 @@ document.addEventListener('click',e=>{
     case 'submit':AU.sub=true;if(auValid()){AU.email=f.email.trim().toLowerCase();auGo('verify');return}break;
     case 'vfy':AU.tried=true;AU.sent=false;AU.verified=/^\d{6}$/.test(AU.code);if(AU.verified){authRender();setTimeout(()=>{if(AU.page==='verify'&&AU.verified)auEnter('start')},700);return}break;
     case 'resend':if(AU.left>0)return;AU.sent=true;AU.code='';AU.tried=false;AU.verified=false;auStart();break;
+    case 'forgot':{const q=AU.fp;q.tried=true;q.sent=AU_EMRE.test(q.email.trim());break}
     case 'noop':return;
   }
   authRender()});
 document.addEventListener('input',e=>{
   const t=e.target,k=t.dataset&&t.dataset.ai;if(!k||!t.closest||!t.closest('#auth'))return;let v=t.value;
-  if(k==='lem')AU.lg.email=v;else if(k==='lpw')AU.lg.pw=v;else if(k==='qC')AU.qC=v;else if(k==='qP')AU.qP=v;else if(k==='qH')AU.qH=v;else if(k==='hOther')AU.f.hOther=v;
+  if(k==='fem'){AU.fp.email=v;AU.fp.sent=false}else if(k==='lem')AU.lg.email=v;else if(k==='lpw')AU.lg.pw=v;else if(k==='qC')AU.qC=v;else if(k==='qP')AU.qP=v;else if(k==='qH')AU.qH=v;else if(k==='hOther')AU.f.hOther=v;
   else if(k==='code'){v=v.replace(/\D/g,'').slice(0,6);AU.code=v;AU.verified=false}
   else if(k==='postcode'){AU.f.postcode=v.replace(/\D/g,'').slice(0,4)}
   else AU.f[k]=v;
@@ -6415,7 +6427,7 @@ document.addEventListener('change',e=>{
   authRender()});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.isComposing)return;const t=e.target;if(!t||!t.closest||!t.closest('#auth')||!t.dataset||!t.dataset.ai)return;
-  const b=AU.page==='login'?'login':AU.page==='verify'&&t.dataset.ai==='code'?'vfy':null;if(!b)return;
+  const b=AU.page==='login'?'login':AU.page==='verify'&&t.dataset.ai==='code'?'vfy':AU.page==='forgot'&&t.dataset.ai==='fem'?'forgot':null;if(!b)return;
   e.preventDefault();const btn=document.querySelector('#auth [data-au="'+b+'"]');if(btn)btn.click()});
 document.body.setAttribute('data-auth','1');authRender();
 syncClassViews();render();authRender();
