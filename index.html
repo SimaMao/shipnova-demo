@@ -1600,6 +1600,26 @@ body .btn.primary:not(#_):not(#_):not(#_){font-weight:600}
 .main.ordl #content .seg.seg2:not(#_):not(#__){gap:4px;background:color-mix(in srgb,var(--fg) 6%,var(--bg))}
 .main.ordl #content .seg.seg2 button:not(#_):not(#__){padding:0 16px}
 .seg.seg2 button:focus-visible:not(#_){outline:2px solid var(--amber);outline-offset:-2px}
+/* Transit timeline (Printed order detail) */
+.tlc .tl-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 8px}
+.tl{list-style:none;margin:0;padding:6px 20px 4px;display:flex;flex-direction:column}
+.tl li{position:relative;display:flex;align-items:center;gap:16px;min-height:34px;color:var(--muted)}
+.tl li::before{content:"";position:absolute;left:10px;top:-50%;bottom:50%;width:2px;background:var(--line-strong);transform:translateX(-1px)}
+.tl li:first-child::before{display:none}
+.tl li.done::before{background:var(--ok)}
+.tl-dot{position:relative;z-index:1;flex:none;width:12px;height:12px;margin:0 4px;border-radius:50%;background:var(--line-strong)}
+.tl li.done .tl-dot{background:var(--ok)}
+.tl li.cur .tl-dot{background:var(--ok);width:16px;height:16px;margin:0 2px}
+.tl li.cur .tl-n{color:var(--fg);font-weight:600}
+.tl li.done .tl-n{color:var(--muted)}
+.tl-t{margin-left:auto;font-size:12px;color:var(--muted)}
+.tl-r{display:inline-flex;align-items:center;gap:6px;margin:8px 20px 16px;color:var(--blue-text);font-weight:500}
+.tl-r svg{width:16px;height:16px}
+.rs-tbl.ocm th:nth-child(2){width:auto}.rs-tbl.ocm th:nth-child(3){width:110px}.rs-tbl.ocm th:nth-child(4){width:150px}.rs-tbl.ocm tr.dis:not(.rs-g) td:last-child{opacity:.45}
+.hv-l1 .hv-price{margin-left:auto;padding-left:12px;flex:none;color:var(--h-ink);font-variant-numeric:tabular-nums}.main.ordl #content #tblcard .hv-l1.hv-man:not(#_){color:var(--danger-text)}
+#tblcard td button.cell>.hv-l1:not(#_){display:flex;width:100%;max-width:none}
+.main.ordl #content #tblcard.hv2 .cell[data-act=courierOpen]:not(#_){padding-right:6px}.main.ordl #content #tblcard.hv2 .cell[data-act=courierOpen]:not(#_)::after{display:none}
+.main.ordl #content #tblcard.hv2 .hv-l1>.cdot:not(#_){margin-right:0}.main.ordl #content #tblcard.hv2 .hv-l1>.hv-sub.hv-ink:not(#_){margin-left:0}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -1707,7 +1727,7 @@ let ORDERS=[
  mk('SO-20435','21/10/26 11:34','Shopify','Mia Hartley','Perth WA',[['KIT-NORDIC',2]]),
  mk('SO-20434','21/10/26 10:45','Amazon AU','Ethan Ng','Gold Coast QLD',[['MRR-ARCH',1]]),
  mk('SO-20432','21/10/26 10:36','Amazon AU','Hannah Cole','Adelaide SA',[['TOY-BOX',1],['TLS-ALLEN',1]]),
- mk('SO-20409','20/10/26 15:20','Shopify','Oliver Grant','Hobart TAS',[['BED-NQ',1]],{status:'printed',flow:'large',carrier:'allied',label:{kind:'purchased',price:70.4,tracking:'AE4821903'},tags:['Pick list printed']}),
+ mk('SO-20409','20/10/26 15:20','Shopify','Oliver Grant','Hobart TAS',[['BED-NQ',1]],{status:'printed',flow:'large',carrier:'allied',label:{kind:'purchased',price:70.4,tracking:'AE4821903'},wbErr:'Shopify could not be reached. Try again.',tags:['Pick list printed']}),
  mk('SO-20410','20/10/26 15:44','eBay','Sofia Marin','Canberra ACT',[['LMP-ARC',2],['CSH-LIN45',4]],{status:'printed',flow:'small',carrier:'aramex',label:{kind:'purchased',price:15.64,tracking:'AX7734120045'},pkg:{box:'Medium',l:45,w:35,h:25,kg:4}}),
  mk('SO-20411','20/10/26 16:02','Amazon AU','Jack Evans','Newcastle NSW',[['BKS-ROW5',2],['DIN-ATL18',1]],{status:'printed',flow:'large',carrier:'allied',label:{kind:'purchased',price:112.7,tracking:'AE90044172'},tags:['Pick list printed']}),
  mk('SO-20412','20/10/26 16:30','Shopify','Hannah Reid','Adelaide SA',[['KIT-NORDIC',2]],{status:'printed',flow:'large',carrier:'allied',label:{kind:'purchased',price:152.4,tracking:'AE90055120'},tags:['Pick list printed']}),
@@ -1719,9 +1739,9 @@ let ORDERS=[
  mk('SO-20436','21/10/26 08:40','eBay','Mason Pike','Geelong VIC',[['CSH-LIN60',3]],{status:'printed',flow:'small',carrier:'aramex',label:{kind:'purchased',price:14.1,tracking:'AX7734233019'},pkg:{box:'Medium',l:45,w:35,h:25,kg:3}}),
  mk('SO-20437','21/10/26 09:05','Amazon AU','Ruby Lang','Townsville QLD',[['BKS-ROW5',1],['TLS-ALLEN',1]],{status:'printed',flow:'large',carrier:'allied',label:{kind:'purchased',price:76.5,tracking:'AE90066262'},tags:['Pick list printed']}),
  mk('SO-20438','21/10/26 09:20','Shopify','Ethan Cole','Adelaide SA',[['MRR-ARCH',1]],{status:'printed',flow:'large',carrier:'allied',label:{kind:'purchased',price:61.8,tracking:'AE90066273'}}),
- mk('SO-20401','19/10/26 11:05','Shopify','Emma Fischer','Sydney NSW',[['SOF-OSL3',1]],{status:'shipped',flow:'large',carrier:'allied',label:{kind:'purchased',price:81.2,tracking:'AE4821877'},manifest:'M-1001'}),
+ mk('SO-20401','19/10/26 11:05','Shopify','Emma Fischer','Sydney NSW',[['SOF-OSL3',1]],{status:'shipped',flow:'large',carrier:'allied',label:{kind:'purchased',price:81.2,tracking:'AE4821877'},manifest:'M-1001',wb:{t:'2026-10-19 11:30',auto:true}}),
  mk('SO-20402','19/10/26 13:40','eBay','Ben Carter','Darwin NT',[['LNG-OUT',1]],{status:'shipped',flow:'large',carrier:'allied',label:{kind:'purchased',price:73.2,tracking:'AE55128830'}}),
- mk('SO-20403','19/10/26 14:12','Shopify','Nina Rossi','Gold Coast QLD',[['KBD-BUNK',1]],{status:'shipped',flow:'large',carrier:'allied',label:{kind:'purchased',price:84.8,tracking:'AE4821880'},manifest:'M-1001'}),
+ mk('SO-20403','19/10/26 14:12','Shopify','Nina Rossi','Gold Coast QLD',[['KBD-BUNK',1]],{status:'shipped',flow:'large',carrier:'allied',label:{kind:'purchased',price:84.8,tracking:'AE4821880'},manifest:'M-1001',wbErr:'Shopify rejected the request: this order is already fulfilled in Shopify.'}),
  mk('SO-20404','20/10/26 09:25','eBay','Lena Wu','Wollongong NSW',[['TOY-BOX',1],['TLS-ALLEN',2]],{status:'shipped',flow:'small',carrier:'aramex',label:{kind:'purchased',price:13.1,tracking:'AX7733987120'},pkg:{box:'Small',l:30,w:25,h:12,kg:2.0}}),
  mk('SO-20379','15/10/26 10:35','Shopify','Grace Liu','Sydney NSW',[['SOF-OSL2',1]],{status:'shipped',flow:'large',carrier:'allied',label:{kind:'purchased',price:74.5,tracking:'AE4821810'},manifest:'M-0996'}),
  mk('SO-20380','16/10/26 15:05','eBay','Mark Ellis','Newcastle NSW',[['MRR-ARCH',1]],{status:'shipped',flow:'large',carrier:'allied',label:{kind:'purchased',price:58.9,tracking:'AE4821811'},manifest:'M-0996'}),
@@ -1787,7 +1807,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const money=n=>'$'+Number(n).toFixed(2);
 const pad=n=>String(n).padStart(2,'0');
 const nowStr=()=>{const d=new Date();return pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
-S.sup={open:false,tab:'ai',hist:false,draft:'',busy:false,focus:false,msgs:null,past:[],newTk:null,tq:'',tst:'all',tsort:'new',tickets:[{id:'T-10411',subj:'Carrier invoice does not match manifest',st:'Open',d:'08/10/2026'},{id:'T-10410',subj:'Parcel MP0097220442 stuck in transit',st:'Pending',d:'06/10/2026'},{id:'T-10409',subj:'Label printing error on Australia Post',st:'Resolved',d:'03/10/2026'},{id:'T-10402',subj:'Eagle Direct tracking not updating',st:'Resolved',d:'24/09/2026'}]};
+S.sup={open:false,tab:'ai',hist:false,draft:'',busy:false,focus:false,msgs:null,past:[],newTk:null,tq:'',tst:'all',tsort:'new',tickets:[{id:'T-10411',subj:'Carrier invoice does not match manifest',st:'Open',d:'08/10/2026'},{id:'T-10410',subj:'Package MP0097220442 stuck in transit',st:'Pending',d:'06/10/2026'},{id:'T-10409',subj:'Label printing error on Australia Post',st:'Resolved',d:'03/10/2026'},{id:'T-10402',subj:'Eagle Direct tracking not updating',st:'Resolved',d:'24/09/2026'}]};
 const LISTINGS={'EBAY-LST-77241':'Rattan Side Table 45cm (eBay listing)','EBAY-LST-88310':'Bamboo Shelf 3-Tier (eBay listing)','SHP-LST-5521':'Cane Pendant Light 40cm (Shopify listing)','AMZ-LST-3090':'Bamboo Shelf 3-Tier (Amazon AU listing)','AMZ-LST-4410':'Teak Outdoor Bench 120cm (Amazon AU listing)','AMZ-LST-4120':'Garden Trellis 180cm (Amazon AU listing)'};
 const LSTD={'EBAY-LST-77241':{seller:'RAT-ST45',bc:'9300000099011'},'EBAY-LST-88310':{seller:'BKS-BAM3',bc:'9300000099028'},'SHP-LST-5521':{seller:'LGT-CANE40',bc:'9300000099035'},'AMZ-LST-3090':{seller:'BKS-BAM3',bc:'9300000099028'},'AMZ-LST-4410':{seller:'BNC-TK120',bc:'9300000099042'},'AMZ-LST-4120':{seller:'GDN-TRL180',bc:'9300000099059'}};
 const PLATFORMS=['Shopify','Amazon AU','eBay','Kogan','Catch','WooCommerce','BigCommerce'];
@@ -2201,7 +2221,7 @@ const lowAt=p=>p.rp>0?p.rp:(S.inv.threshold||0);
 function holdBanner(){const h=S.dispHold?ord(S.dispHold):null;if(!h)return '';
   const blocked=holdBlocked(h);
   return `<div class="note warn" style="margin:0"><b>${h.no} is on hold.</b>${holdBlock(h)}<div class="row2" style="margin-top:10px">${blocked?'':'<button class="btn sm primary" data-act="dispRelease">Release to New and continue</button>'}<button class="btn sm" data-act="dispHoldClear">Leave it held</button></div></div>`}
-initHold();(function(){const N={'SO-20429':'Customer asked to wait until Friday. Call before releasing.','SO-20431':'Gift order, add a gift note to the parcel.','SO-20444':'Customer wants one delivery for all items.','SO-20449':'Check the address with the customer.','SO-20450':'Waiting for payment confirmation.'};S.orders.forEach(o=>{if(N[o.no])o.note=N[o.no]});const X={new:['Leave at the front door.','Fragile, wrap the glass top.'],printed:['Ship before Friday.'],shipped:['Customer requested a signature.'],archived:['Cancelled by the customer.']};Object.keys(X).forEach(s=>S.orders.filter(o=>o.status===s&&!o.note).slice(0,X[s].length).forEach((o,i)=>{o.note=X[s][i]}))})();
+initHold();(function(){const N={'SO-20429':'Customer asked to wait until Friday. Call before releasing.','SO-20431':'Gift order, add a gift note to the package.','SO-20444':'Customer wants one delivery for all items.','SO-20449':'Check the address with the customer.','SO-20450':'Waiting for payment confirmation.'};S.orders.forEach(o=>{if(N[o.no])o.note=N[o.no]});const X={new:['Leave at the front door.','Fragile, wrap the glass top.'],printed:['Ship before Friday.'],shipped:['Customer requested a signature.'],archived:['Cancelled by the customer.']};Object.keys(X).forEach(s=>S.orders.filter(o=>o.status===s&&!o.note).slice(0,X[s].length).forEach((o,i)=>{o.note=X[s][i]}))})();
 seedLedger.called=0;
 function seedLedger(){[['TRD-T200',6,'Stock receipt','ASN-0001'],['KBD-BUNK',8,'Stock receipt','ASN-0001'],['LMP-ARC',20,'Stock receipt','ASN-0002'],['LNG-OUT',-1,'Shipped','SO-20402'],['SOF-OSL3',-1,'Shipped','SO-20401'],['TOY-BOX',2,'Return','SO-20390']].forEach(([a,b,c,d])=>S.ledger.push({t:'19/10 '+pad(9+S.ledger.length)+':00',sku:a,d:b,why:c,ref:d}))}
 function buyLabel(o){
@@ -2234,7 +2254,7 @@ function wbDo(o,auto){
   p.push(w.noNotify?'customer not notified':'customer notified by '+ch);
   if(w.events&&!w.noNotify)p.push('tracking events will be sent');
   if(ch==='Shopify'&&w.pickup&&o.delivery==='pickup')p.push('marked ready for pickup');
-  o.wb={t:nowMod(),auto:!!auto};hist(o,'Written back to '+ch+(auto?' automatically':'')+': '+p.join('; '));
+  o.wb={t:nowMod(),auto:!!auto};delete o.wbErr;hist(o,'Written back to '+ch+(auto?' automatically':'')+': '+p.join('; '));
 }
 function wbAuto(os,node){let n=0;os.forEach(o=>{const t=storeOf(o);if(!t||wbOf(t).node!==node||wbBlock(o))return;wbDo(o,true);n++});S.wbN=(S.wbN||0)+n;return n}
 const wbNote=()=>{const n=S.wbN||0;S.wbN=0;return n?' '+n+(n===1?' order':' orders')+' written back to source.':''};
@@ -2254,6 +2274,7 @@ function eligibleManifest(){return S.orders.filter(o=>o.status==='shipped'&&o.la
 function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
 const statusOf=t=>S.orders.filter(o=>o.status===t);
 /* Unshipped = archived from New (never had a label); Shipped = archived from any other status */
+const shipCols=()=>S.tab==='shipped'||(S.tab==='archived'&&S.archSub==='shipped');
 const archKind=o=>o.deleted?'deleted':o.prev==='new'?'unshipped':'shipped';
 function softDelete(x){if(x.status!=='archived'){x.prev=x.status;x.status='archived'}x.deleted=true;hist(x,'Deleted');S.sel.delete(x.id)}
 function visibleOrders(){
@@ -2447,7 +2468,7 @@ function anBuild(){
       const lines=[],nl=1+Math.floor(R()*R()*3.2);
       for(let j=0;j<nl;j++){const p=wp(pw);if(lines.find(x=>x.p===p))continue;lines.push({p,qty:p.cls==='S'?1+Math.floor(R()*2.5):1,price:unitPrice(p)})}
       const large=lines.some(l=>l.p.cls==='L'),pickup=R()<.08;
-      const cls=pickup?'Pickup':large?'Large freight':'Small parcel',car=pickup?'Pickup':large?'Allied Express':'Aramex';
+      const cls=pickup?'Pickup':large?'Large freight':'Small package',car=pickup?'Pickup':large?'Allied Express':'Aramex';
       const ago=AN_N-1-d;let shipped=ago>=3?R()<.97:R()<.15;
       const hr=8+Math.floor(R()*9.5);const age=ago*24+(17-hr)+R();
       const free=R()<.2;
@@ -2527,7 +2548,7 @@ function anAgingCard(A){return anCard('Open order aging',`<p class="ansub">Curre
 function anShip(A){const k=A.k;return anKpi([['Shipments',anInt(k.shipN)],['Shipping revenue',anMoney(k.shipRev)],['Shipping cost',anMoney(k.cost)],['Net shipping revenue',anMoney(k.net)],['Avg cost per label',anMoney(k.avgCost)]])
   +anCard('Shipments',anBars(A,[{name:'Shipments',cls:'an-s1',vals:A.shipments}],{label:'Shipments per day'}))
   +`<div class="angrid">${anCarrierCard(A)}${anAgingCard(A)}</div>`
-  +`<div class="angrid">${anCard('Shipments by user',anTable([['User name'],['Qty','r'],['Share','r']],anTop(A.user,'qty',9).map(r=>`<tr><td>${esc(r.k)}</td><td class="r">${anInt(r.qty)}</td><td class="r">${anShare(r.qty,k.shipN)}</td></tr>`),'No shipments in this period.'))}${anCard('Shipments by class',anTable([['Class'],['Qty','r'],['Share','r']],['Small parcel','Large freight','Pickup'].map(c=>A.cls[c]||{k:c,qty:0}).map(r=>`<tr><td>${esc(r.k)}</td><td class="r">${r.qty?anInt(r.qty):'--'}</td><td class="r">${r.qty?anShare(r.qty,k.shipN):'--'}</td></tr>`)))}</div>`}
+  +`<div class="angrid">${anCard('Shipments by user',anTable([['User name'],['Qty','r'],['Share','r']],anTop(A.user,'qty',9).map(r=>`<tr><td>${esc(r.k)}</td><td class="r">${anInt(r.qty)}</td><td class="r">${anShare(r.qty,k.shipN)}</td></tr>`),'No shipments in this period.'))}${anCard('Shipments by class',anTable([['Class'],['Qty','r'],['Share','r']],['Small package','Large freight','Pickup'].map(c=>A.cls[c]||{k:c,qty:0}).map(r=>`<tr><td>${esc(r.k)}</td><td class="r">${r.qty?anInt(r.qty):'--'}</td><td class="r">${r.qty?anShare(r.qty,k.shipN):'--'}</td></tr>`)))}</div>`}
 function anOrd(A){const k=A.k;return anKpi([['New orders',anInt(k.orders)],['Orders shipped',anInt(k.orders-k.unshipped)],['Orders unshipped',anInt(k.unshipped)]])
   +anCard('Orders',anBars(A,[{name:'Orders shipped',cls:'an-s2',vals:A.shipped},{name:'Orders unshipped',cls:'an-s1',vals:A.unshipped}],{label:'New orders per day'}))
   +`<div class="angrid">${anStoreCard(A)}${anAgingCard(A)}</div>`+anCarrierCard(A)}
@@ -2735,24 +2756,28 @@ function storeModal(){const d=S.stEd;if(!d)return '';const ed=!!d.id;const avail
 const hrLbl=h=>(h%12===0?12:h%12)+(h<12?' am':' pm');
 const amOn=a=>a.carriers.length>0&&a.hours.length>0;
 const amNorm=a=>JSON.stringify({c:[...a.carriers].sort(),h:[...a.hours].sort((x,y)=>x-y)});
-function amGuard(){const on=S.route==='settings'&&S.setTab==='carriers';if(on&&!S.amEd)S.amEd=clone(S.autoMan);if(!on&&S.amEd)S.amEd=null}
+function amGuard(){const on=(S.route==='settings'&&S.setTab==='carriers')||(S.modal&&S.modal.type==='autoMan');if(on&&!S.amEd)S.amEd=clone(S.autoMan);if(!on&&S.amEd)S.amEd=null}
 function amWhen(a){const h=[...a.hours].sort((x,y)=>x-y);return h.length===24?'every hour':h.length<=3?'at '+h.map(hrLbl).join(', '):h.length+' times a day'}
 function amSummary(a){const n=a.carriers.length;return (n===1?CARR[a.carriers[0]].name:n+' carriers')+', '+amWhen(a)}
-function carriersPage(){
-  amGuard();const E=S.amEd,conn=S.carriers.filter(c=>c.on);
-  const dirty=amNorm(E)!==amNorm(S.autoMan),bad=(E.carriers.length>0)!==(E.hours.length>0);
-  const rows=S.carriers.map(c=>{const k=CARR[c.id],inAm=S.autoMan.carriers.includes(c.id);
-    return `<tr><td><span class="carrier"><span class="cdot" style="background:${k.color}">${esc(k.name[0])}</span><b>${esc(k.name)}</b></span></td><td>${c.on?`<span class="mono">${esc(c.acc)}</span>`:'<span class="sub">-</span>'}</td><td>${c.on?'<span class="chip ok">Connected</span>':'<span class="chip tag">Not connected</span>'}</td><td>${c.on?(inAm?esc(amWhen(S.autoMan)).replace(/^./,x=>x.toUpperCase()):'<span class="sub">Off</span>'):'<span class="sub">-</span>'}</td><td class="right">${c.on?`<button class="btn sm" data-act="carConn" data-v="${c.id}">Disconnect</button>`:`<button class="btn sm primary" data-act="carConn" data-v="${c.id}">Connect</button>`}</td></tr>`}).join('');
+function amFormHtml(E,full){
+  const conn=S.carriers.filter(c=>c.on),bad=(E.carriers.length>0)!==(E.hours.length>0);
   const sel=E.carriers.filter(id=>conn.some(c=>c.id===id));
   const lbl=!sel.length?'<span class="amph">Please select</span>':sel.length===conn.length?'All carriers':sel.length<=2?sel.map(id=>esc(CARR[id].name)).join(', '):sel.length+' carriers selected';
   const allOn=conn.length>0&&sel.length===conn.length;
   const pop=S.pop==='amcar'?`<div class="pop amcar"><label class="amrow amall"><input type="checkbox" data-act="amCarAll" ${allOn?'checked':''}><span>Check all</span></label>${conn.map(c=>`<label class="amrow"><input type="checkbox" data-act="amCarTog" data-v="${c.id}" ${E.carriers.includes(c.id)?'checked':''}><span>${esc(CARR[c.id].name)}</span></label>`).join('')||'<div class="sub" style="padding:10px 12px">No carriers are connected.</div>'}</div>`:'';
   const every=E.hours.length===24;
   const times=Array.from({length:24},(_,h)=>`<label class="amrow"><input type="checkbox" data-act="amHour" data-v="${h}" ${E.hours.includes(h)?'checked':''}><span>${hrLbl(h)}</span></label>`).join('');
-  const left=`<p>Select which carriers you would like to auto manifest.</p><p>Be sure to monitor your printed orders for any errors that may occur.</p><p>Choose one or more local account times. Select Every hour to manifest hourly.</p>`;
-  const right=`<div class="amform"><div class="amfield"><b>Select carriers</b><div class="pw amsw"><button class="amsel" data-act="pop" data-v="amcar" data-popbtn aria-haspopup="listbox" aria-expanded="${S.pop==='amcar'}"><span>${lbl}</span>${ico('down')}</button>${pop}</div></div>
+  return `<div class="amform"><div class="amfield"><b>Select carriers</b><div class="pw amsw"><button class="amsel" data-act="pop" data-v="amcar" data-popbtn aria-haspopup="listbox" aria-expanded="${S.pop==='amcar'}"><span>${lbl}</span>${ico('down')}</button>${pop}</div></div>
    <div class="amfield"><b>Select manifest times</b><div class="amtimes"><label class="amrow amevery"><input type="checkbox" data-act="amEvery" ${every?'checked':''}><span>Every hour</span></label><div class="amgrid">${times}</div></div></div>
-   ${bad?`<div class="note warn" style="margin:0">${E.carriers.length?'Choose at least one manifest time.':'Choose at least one carrier.'}</div>`:`<div class="sub">${amOn(E)?'A manifest is created for each selected carrier '+amWhen(E)+'. Only shipped orders with a purchased label are included. Pickup orders are left out.':'Auto manifest is off. Choose carriers and times to turn it on.'}</div>`}</div>`;
+   ${bad?`<div class="note warn" style="margin:0">${E.carriers.length?'Choose at least one manifest time.':'Choose at least one carrier.'}</div>`:!full?'':`<div class="sub">${amOn(E)?'A manifest is created for each selected carrier '+amWhen(E)+'. Only shipped orders with a purchased label are included. Pickup orders are left out.':'Auto manifest is off. Choose carriers and times to turn it on.'}</div>`}</div>`;
+}
+function carriersPage(){
+  amGuard();const E=S.amEd,conn=S.carriers.filter(c=>c.on);
+  const dirty=amNorm(E)!==amNorm(S.autoMan),bad=(E.carriers.length>0)!==(E.hours.length>0);
+  const rows=S.carriers.map(c=>{const k=CARR[c.id],inAm=S.autoMan.carriers.includes(c.id);
+    return `<tr><td><span class="carrier"><span class="cdot" style="background:${k.color}">${esc(k.name[0])}</span><b>${esc(k.name)}</b></span></td><td>${c.on?`<span class="mono">${esc(c.acc)}</span>`:'<span class="sub">-</span>'}</td><td>${c.on?'<span class="chip ok">Connected</span>':'<span class="chip tag">Not connected</span>'}</td><td>${c.on?(inAm?esc(amWhen(S.autoMan)).replace(/^./,x=>x.toUpperCase()):'<span class="sub">Off</span>'):'<span class="sub">-</span>'}</td><td class="right">${c.on?`<button class="btn sm" data-act="carConn" data-v="${c.id}">Disconnect</button>`:`<button class="btn sm primary" data-act="carConn" data-v="${c.id}">Connect</button>`}</td></tr>`}).join('');
+  const right=amFormHtml(E,true);
+  const left=`<p>Select which carriers you would like to auto manifest.</p><p>Be sure to monitor your printed orders for any errors that may occur.</p><p>Choose one or more local account times. Select Every hour to manifest hourly.</p>`;
   return settingsHead('Carriers','Manage your carrier connections and choose which carriers are manifested automatically.')+`<div style="max-width:1100px"><div class="aucard" style="margin-bottom:16px"><div class="aubar"><span class="sub">${conn.length} of ${S.carriers.length} carriers connected</span></div>
   <table class="autbl"><thead><tr><th>Carrier</th><th>Account number</th><th>Status</th><th>Auto manifest</th><th class="right">Actions</th></tr></thead><tbody>${rows}</tbody></table></div>
   ${slipCard('Auto manifest',left,right)}
@@ -2979,14 +3004,14 @@ function pmFormHtml(){const f=S.pmForm;if(!f)return '';const inp=(id,l,v,w,ph)=>
    ${ck('def','Make this the default package','')}
    <div><b>Dimensions</b><div class="pmdims">${inp('pmf-l','Length (cm)',f.l)}${inp('pmf-w','Width (cm)',f.w)}${inp('pmf-h','Height (cm)',f.h)}</div></div>
    <label class="slipfield" style="gap:6px;max-width:300px"><span>Unit type</span><select class="select" id="pmf-unit"><option value="" ${f.unit?'':'selected'}>Select</option>${['Box','Carton','Pallet'].map(u=>`<option ${f.unit===u?'selected':''}>${u}</option>`).join('')}</select><span class="sub">Satchels are disabled for this account.</span></label>
-   ${ck('addPw','Add packaging weight','This weight is added to all parcels that use this package.')}${f.addPw?inp('pmf-pw','Packaging weight (kg)',f.pw,'200px'):''}
+   ${ck('addPw','Add packaging weight','This weight is added to all packages that use this package.')}${f.addPw?inp('pmf-pw','Packaging weight (kg)',f.pw,'200px'):''}
    ${ck('addMM','Add minimum and maximum weight','Use this package when the order weight is inside this range. Used by recommended packaging.')}${f.addMM?`<div class="pmdims" style="max-width:420px">${inp('pmf-min','Min (kg)',f.min)}${inp('pmf-max','Max (kg)',f.max)}</div>`:''}
    ${f.err?`<p class="note" style="margin:0;color:var(--danger-text,#b42318)">${esc(f.err)}</p>`:''}
    <div class="row2"><button class="btn primary" data-act="pmfSave">Save</button><button class="btn" data-act="pmfCancel">Cancel</button></div></div>`}
 function packagingSettings(){
   pmGuard();const E=S.pmEd;const B=E.boxes;
   const acc=PM_M.map(([k,t,d,b])=>{const op=!!S.pmOpen[k];return `<div class="pmacc ${op?'open':''}"><button class="pmacch" data-act="pmAcc" data-v="${k}" aria-expanded="${op}"><span>${t}</span><span class="pmchev">${op?'▴':'▾'}</span></button>${op?`<div class="pmaccb"><ul><li>${d}</li><li>Best for: ${b}</li></ul></div>`:''}</div>`}).join('');
-  const left=`<p>Create preset boxes. Assign them with rules or choose one during fulfilment.</p><h4 style="margin:18px 0 8px">Packaging method options</h4><p>The method sets how parcels are built when orders are imported. Some methods need item weights and dimensions from your stores or the Products page.</p><div class="pmaccs">${acc}</div>`;
+  const left=`<p>Create preset boxes. Assign them with rules or choose one during fulfilment.</p><h4 style="margin:18px 0 8px">Packaging method options</h4><p>The method sets how packages are built when orders are imported. Some methods need item weights and dimensions from your stores or the Products page.</p><div class="pmaccs">${acc}</div>`;
   const radios=PM_M.map(([k,t])=>`<div><div class="slipopt"><input type="radio" id="pm-${k}" name="pm-method" data-act="pmMethod" data-v="${k}" ${E.method===k?'checked':''}><label for="pm-${k}"><b style="font-weight:500">${t}</b></label></div>${k==='weightsDims'&&E.method==='weightsDims'?`<div class="pmsub"><b>Combine item dimensions</b><select class="select" data-in="pmCombine" style="max-width:420px">${PM_COMB.map(([v,l])=>`<option value="${v}" ${E.combine===v?'selected':''}>${l}</option>`).join('')}</select></div>`:''}</div>`).join('');
   const rows=B.map((b,i)=>`<tr><td>${esc(b.name)}</td><td class="right mono">${b.l}</td><td class="right mono">${b.w}</td><td class="right mono">${b.h}</td><td class="right mono">${b.kg}</td><td class="right mono">${b.pw?b.pw:'0'}</td><td class="right mono">${pmNum(b.min)}</td><td class="right mono">${pmNum(b.max)}</td><td class="center"><input type="checkbox" data-act="pmDef" data-id="${b.id}" ${b.def?'checked':''} aria-label="Default: ${esc(b.name)}"></td><td class="right" style="white-space:nowrap"><button class="pmic" data-act="pmUp" data-id="${b.id}" ${i===0?'disabled':''} aria-label="Move up">↑</button><button class="pmic" data-act="pmDn" data-id="${b.id}" ${i===B.length-1?'disabled':''} aria-label="Move down">↓</button><button class="linkbtn" data-act="pmEdit" data-id="${b.id}">Edit</button><button class="pmic del" data-act="pmDel" data-id="${b.id}" aria-label="Delete ${esc(b.name)}">${ico('trash')||'🗑'}</button></td></tr>`).join('');
   const right=`<div class="pmsec"><h4>Packaging method</h4><div class="stack" style="gap:14px">${radios}</div><p class="sub" style="margin-top:6px">An automation rule can set a different method for some orders. Orders with only small items use recommended packaging by default. <button class="linkbtn" data-act="setnav" data-k="automation">Open automation</button></p></div>
@@ -3195,7 +3220,7 @@ function selBar(){
   return `<div class="selbar"><b>${n} selected</b>${b}<button class="linkbtn" data-act="clearSel" style="margin-left:auto">Clear</button></div>`;
 }
 function hintLine(){
-  let strip='';if(S.tab==='shipped'){const n=eligibleManifest().length;const am=S.autoMan,on=amOn(am);strip=`<div class="hintbar"><span><b>${n}</b> shipped ${n===1?'order is':'orders are'} waiting for a manifest</span><span>${on?'Auto manifest is on. '+amSummary(am)+'.':'Auto manifest is off.'} ${setLink('carriers',on?'Change':'Turn on')}</span></div>`}
+  let strip='';if(S.tab==='shipped'){const n=eligibleManifest().length;const am=S.autoMan,on=amOn(am);strip=`<div class="hintbar"><span><b>${n}</b> shipped ${n===1?'order is':'orders are'} waiting for a manifest</span><span>${on?'Auto manifest is on. '+amSummary(am)+'.':'Auto manifest is off.'} <button class="linkbtn" data-act="autoManOpen">${on?'Change':'Turn on'}</button></span></div>`}
   return strip}
 function tableBlock(){
   const isShort=S.tab==='short';
@@ -3203,7 +3228,7 @@ function tableBlock(){
   let strip='';
   let bar;if(S.tab==='short')bar=(S.sel.size?selBar():'');else bar=S.sel.size?selBar():strip;
   if(!rows.length)return bar+hvEmpty();
-  return bar+`<div class="tbl-wrap"><table class="otbl" data-ct="orders-${S.tab}"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" data-act="toggleAll" ${all?'checked':''} aria-label="Select all"></th>${sth('orders','no','Order #','lk lk2')}${sth('orders','date','Order date')}${sth('orders','channel','Source')}${sth('orders','customer','Customer')}<th>Items</th>${isShort?'<th>Packaging</th><th>Release date</th>':sth('orders','carrier','Carrier')+'<th>Packaging</th>'}${S.tab==='shipped'?'<th>Manifest</th>':''}<th>Tags</th><th>Order note</th>${S.tab==='new'||S.tab==='short'?'<th class="rt rtp">Actions</th>':''}<th class="rt rtt"></th></tr></thead><tbody>${rows.map(isShort?holdRowHtml:(o=>isUnl(o)?unlRowHtml(o):newRowHtml(o))).join('')}</tbody></table></div>`;
+  return bar+`<div class="tbl-wrap"><table class="otbl" data-ct="orders-${S.tab}"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" data-act="toggleAll" ${all?'checked':''} aria-label="Select all"></th>${sth('orders','no','Order #','lk lk2')}${sth('orders','date','Order date')}${sth('orders','channel','Source')}${sth('orders','customer','Customer')}<th>Items</th>${isShort?'<th>Packaging</th><th>Release date</th>':sth('orders','carrier','Carrier')+'<th>Packaging</th>'}${shipCols()?'<th>Transit status</th><th>Manifest</th>':''}${S.tab==='printed'||shipCols()?'<th>Writeback</th>':''}<th>Tags</th><th>Order note</th>${S.tab==='new'||S.tab==='short'?'<th class="rt rtp">Actions</th>':''}<th class="rt rtt"></th></tr></thead><tbody>${rows.map(isShort?holdRowHtml:(o=>isUnl(o)?unlRowHtml(o):newRowHtml(o))).join('')}</tbody></table></div>`;
 }
 function carrierCell(o){
   if(o.delivery==='pickup'&&o.flow)return `<div class="carrier"><span class="cdot" style="background:${CARR.pickup.color}">P</span><div>Pickup<div class="sub">${purchased(o)?'Plain label printed':'Plain label'}</div></div></div>`;
@@ -3219,7 +3244,7 @@ function rowMenuItems(o){
   const mi=(a,l,c,x)=>`<button class="${c||''}" data-act="${a}" data-id="${o.id}" ${x||''}>${l}</button>`;const hr='<div class="hr"></div>';
   let it='';
   if(o.status==='archived')return mi('restoreOne','Restore order')+(archKind(o)==='unshipped'?mi('deleteAsk','Delete order','danger'):'');
-  if(o.status==='shipped'){return (shippedManifestable([o.id]).length?mi('manifestOne','Manifest order'):'')+mi('wbOne','Writeback to source')+(purchased(o)?mi('reprintOne','Reprint label'):'')+mi('packOne','Print packing slip')+mi('cloneOne','Clone')+hr+mi('archiveOne','Archive')}
+  if(o.status==='shipped'){return (shippedManifestable([o.id]).length?mi('manifestOne','Manifest order'):mi('manifestOne','Manifest order','',`disabled title="${o.manifest?'Already on manifest '+esc(o.manifest):'No purchased label to manifest'}"`))+mi('wbOne','Writeback to source')+(purchased(o)?mi('reprintOne','Reprint label'):'')+mi('packOne','Print packing slip')+mi('cloneOne','Clone')+hr+mi('archiveOne','Archive')}
   if(o.status==='printed'){
     it+=mi('dispOne','Dispatch order')+mi('shipOne','Mark shipped')+mi('wbOne','Writeback to source')+mi('archiveOne','Archive order')+hr+mi('tagsOne','Edit tags')+mi('reprintOne','Reprint label')+mi('pickOne','Print pick list')+mi('packOne','Print packing slip')+hr+mi('dropLabelAsk','Delete label','danger')+mi('dispatchOpen','Open with packing validation')+mi('cloneOne','Clone');
     return it}
@@ -3303,19 +3328,21 @@ function pkgList(o){
   else if(!pmRecO(o)){const pl=pmPlan(o);n=pl.length;kg=pl.reduce((a,x)=>a+x.kg,0)}
   else{n=parcelsOf(o);kg=kgOf(o)}
   if(!n)return '';
-  return n+(n===1?' parcel':' parcels')+' · '+(Math.round(kg*100)/100).toFixed(2)+' kg';
+  return n+(n===1?' package':' packages')+' · '+(Math.round(kg*100)/100).toFixed(2)+' kg';
 }
 function pkgSummary(o){
   if(o.delivery==='pickup')return {a:'No package',b:'Pickup order'};
-  if(!pmRecO(o)&&!o.pkg&&!o.parcels){const pl=pmPlan(o),n=pl.length,kg=PM_R1(pl.reduce((a,x)=>a+x.kg,0));return {a:n===1?(pl[0].box&&pl[0].box!=='Custom'?pl[0].box+' · ':'1 parcel · ')+kg+' kg':n+' parcels · '+kg+' kg',b:(n===1?pl[0].l+' × '+pl[0].w+' × '+pl[0].h+' cm · ':'')+PM_LBL[pmOf(o)]}}
+  if(!pmRecO(o)&&!o.pkg&&!o.parcels){const pl=pmPlan(o),n=pl.length,kg=PM_R1(pl.reduce((a,x)=>a+x.kg,0));return {a:n===1?(pl[0].box&&pl[0].box!=='Custom'?pl[0].box+' · ':'1 package · ')+kg+' kg':n+' packages · '+kg+' kg',b:(n===1?pl[0].l+' × '+pl[0].w+' × '+pl[0].h+' cm · ':'')+PM_LBL[pmOf(o)]}}
   if(o.flow==='small'||(!o.flow&&cls(o)==='small')){const p=o.pkg||suggestBox(o);return {a:(p.box==='Custom'?'Custom package':p.box+' box')+' · '+p.kg+' kg',b:p.l+' × '+p.w+' × '+p.h+' cm'+(o.pkg?'':' · suggested')}}
   if(o.parcels){const n=o.parcels.length,kg=Math.round(o.parcels.reduce((a,x)=>a+x.kg,0)*10)/10;return {a:n+(n===1?' package':' packages')+' · '+kg+' kg',b:'edited by you'}}
-  if(!pmRecO(o)){const pl=pmPlan(o),n=pl.length,kg=PM_R1(pl.reduce((a,x)=>a+x.kg,0));return {a:n===1?(pl[0].box&&pl[0].box!=='Custom'?pl[0].box+' · ':'1 parcel · ')+kg+' kg':n+' parcels · '+kg+' kg',b:(n===1?pl[0].l+' × '+pl[0].w+' × '+pl[0].h+' cm · ':'')+PM_LBL[pmOf(o)]}}
-  const n=parcelsOf(o);return {a:n+(n===1?' parcel':' parcels')+' · '+Math.round(kgOf(o)*10)/10+' kg',b:'from product data'};
+  if(!pmRecO(o)){const pl=pmPlan(o),n=pl.length,kg=PM_R1(pl.reduce((a,x)=>a+x.kg,0));return {a:n===1?(pl[0].box&&pl[0].box!=='Custom'?pl[0].box+' · ':'1 package · ')+kg+' kg':n+' packages · '+kg+' kg',b:(n===1?pl[0].l+' × '+pl[0].w+' × '+pl[0].h+' cm · ':'')+PM_LBL[pmOf(o)]}}
+  const n=parcelsOf(o);return {a:n+(n===1?' package':' packages')+' · '+Math.round(kgOf(o)*10)/10+' kg',b:'from product data'};
 }
 const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function isoShort(i,noTime){const m=/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/.exec(String(i||''));if(!m)return '-';return +m[3]+' '+MON3[+m[2]-1]+(m[1]==='2026'?'':' '+m[1])+(m[4]&&!noTime?', '+m[4]:'')}
 function odFmt(d){const m=/^(\d{2})\/(\d{2})\/(\d{2}) (\d{2}):(\d{2})$/.exec(String(d));if(!m)return d;const h=+m[4],h12=String(h%12||12).padStart(2,'0');return m[1]+'/'+m[2]+'/'+m[3]+' '+h12+':'+m[5]+' '+(h<12?'AM':'PM')}
+function lastUpd(o){const h=o.hist&&o.hist.length?o.hist[o.hist.length-1].t:'';let m=/^(\d{2})\/(\d{2}) (\d{2}):(\d{2})$/.exec(String(h));const yy=(/^\d{2}\/\d{2}\/(\d{2})/.exec(String(o.date))||[])[1]||String(new Date().getFullYear()).slice(2);
+  if(m)return odFmt(m[1]+'/'+m[2]+'/'+yy+' '+m[3]+':'+m[4]);m=/^(\d{2}\/\d{2}\/\d{2} \d{2}:\d{2})$/.exec(String(h));return odFmt(m?m[1]:o.date)}
 function odShort(d){const t=odFmt(d);return t===d?d:'<span class="nofix">'+t+'</span>'}
 /* ---------- Hold page, ShipNova design style: two-line cells, icon + text for problems, only the order number opens the order ---------- */
 const HV_TONE={stock:'danger',unmapped:'danger',address:'warning',manual:'neutral'};
@@ -3366,14 +3393,23 @@ function hvCarrierCell(o){
   if(!o.carrier&&(o.status==='shipped'||o.status==='archived'))return `<td><span class="hv-l1">-</span></td>`;
   if(!o.carrier)return `<td><button class="sb-todo" data-act="courierOpen" data-id="${o.id}">Choose carrier</button></td>`;
   const c=CARR[o.carrier];let sub='';
-  if(o.label&&o.label.kind==='draft')sub=esc(money(o.label.price));
+  if(o.label&&o.label.kind==='draft')sub='';
   else if(purchased(o)){const tr=trackAll(o);const tt=tr.length>1?tr[0]+' +'+(tr.length-1):(o.label.tracking||'');sub=`<span class="linkbtn" role="link" tabindex="0" data-act="lprev" data-id="${o.id}" title="Preview ${tr.length>1?tr.length+' labels':'label'}">${esc(tt)}</span>`}
   else sub='Label at packing';
-  const btn=`<button class="cell" data-act="courierOpen" data-id="${o.id}" title="${esc(c.svc)} · change carrier"><span class="hv-l1"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}<span class="hv-sub hv-ink">${sub}</span></span></button>`;
+  const pr=(purchased(o)||(o.label&&o.label.kind==='draft'))&&o.label.price>0?`<span class="hv-price">${esc(money(o.label.price))}</span>`:'';
+  const btn=`<button class="cell" data-act="courierOpen" data-id="${o.id}" title="${esc(c.svc)} · change carrier"><span class="hv-l1"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}${sub?`<span class="hv-sub hv-ink">${sub}</span>`:''}${pr}</span></button>`;
   if(o.status==='printed'&&purchased(o)&&!o.manifest)return `<td><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;min-width:0">${btn}</div><button class="iconsq sm dropl" data-act="dropLabelAsk" data-id="${o.id}" aria-label="Delete label for ${o.no}" title="Delete label">${ico('trash')}</button></div></td>`;
   return `<td>${btn}</td>`}
 function hvWarns(o){return stockWarn(o).map(([l,t])=>`<span class="hv-l1 warning hv-warn" title="${esc(t)}"><span class="hv-ic warning" aria-hidden="true">${ico('alert')}</span><span class="hv-t">${esc(l)}</span></span>`).join('')}
-function hvManCell(o){if(o.manifest)return `<td><span class="hv-l1">${esc(o.manifest)}</span></td>`;if(o.delivery==='pickup')return `<td><span class="hv-l1 neutral">No manifest</span></td>`;return `<td><span class="hv-l1 warning">No manifest yet</span></td>`}
+const hvOk=t=>`<span class="hv-l1"><span class="hv-ic hv-addr ok" aria-hidden="true">${ico('addrok')}</span>${t}</span>`;
+const hvBad=(t,why)=>`<span class="hv-l1" title="${esc(why||'')}"><span class="hv-ic hv-addr bad" aria-hidden="true">${ico('addrbad')}</span>${t}</span>`;
+function hvManCell(o){return o.manifest?`<td><span class="hv-l1 hv-man">Manifested</span></td>`:'<td></td>'}
+function hvTrkCell(o){if(!trkBought(o))return '<td></td>';const s=trkStatus(o),ev=trkEvents(o)[0];const tip=ev.x+' · '+odFmt(ev.t);
+  return `<td><span class="hv-l1" title="${esc(tip)}">${esc(s.label)}</span></td>`}
+function hvWbCell(o){const t=storeOf(o);if(!t)return '<td></td>';
+  if(o.wb)return `<td><span title="Written back ${fmtDT(o.wb.t)}${o.wb.auto?' automatically':''}">${hvOk('Written back')}</span></td>`;
+  if(o.wbErr)return `<td>${hvBad('Failed',o.wbErr)}</td>`;
+  return '<td></td>'}
 /* read-only row: the only thing you can do with this order is link its listing */
 function unlRowHtml(o){
   const items=o.items.map(i=>{const q=prod(i.sku);return q.name+(q.unmapped?' (not linked)':'')+' (x'+i.qty+')'}).join(', ');
@@ -3404,7 +3440,7 @@ function newRowHtml(o){
    <td><button class="cell" data-act="itemsEdit" data-id="${o.id}" title="${esc(items)}"><span class="hv-l1 hv-clip">${oosIc(o)}${esc(items)}</span></button></td>
    ${hvCarrierCell(o)}
    <td><button class="cell" data-act="pkgOpen" data-id="${o.id}" title="Edit packaging · ${esc(ps.b)}"><span class="hv-l1">${pkgList(o)}</span></button></td>
-   ${S.tab==='shipped'?hvManCell(o):''}${hvTagCell(o,tags,warnChips(o))}
+   ${shipCols()?hvTrkCell(o)+hvManCell(o):''}${S.tab==='printed'||shipCols()?hvWbCell(o):''}${hvTagCell(o,tags,warnChips(o))}
    <td><span class="hv-l1 hv-clip hv-note" title="${esc(o.note||'')}">${o.note?esc(o.note):'<span class="hv-ink2">-</span>'}</span></td>
    ${S.tab==='new'?`<td class="rt rtp rtsh">${actionCell(o)}</td>`:''}<td class="rt rtt ${S.tab==='new'?'':'rtsh'}"><button class="iconsq sm" data-act="rowMenu" data-id="${o.id}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${o.no}" title="More actions">${ico('dots')}</button></td></tr>`}
 function hvEmpty(){const f=nFilters(S.flt)||S.q||(S.holdRsn&&S.holdRsn!=='all');
@@ -3457,7 +3493,7 @@ function orderHead(){
   if(o.status==='archived')items+=mi('restoreOne','Restore');else if(o.status!=='shipped')items+=mi('archiveOne','Archive');else items+=mi('archiveOne','Archive');
   if(((o.status==='new'||o.status==='short')&&!purchased(o))||(o.status==='archived'&&archKind(o)==='unshipped'))items+=mi('deleteAsk','Delete order','danger');
   if(o.status==='printed'){items=mi('shipOne','Mark shipped')+mi('wbOne','Writeback to source')+mi('pickOne','Print pick list')+mi('packOne','Print packing slip')+mi('dispatchOpen','Open with packing validation')+hr0+mi('reprintOne','Reprint label')+mi('dropLabelAsk','Delete label','danger')+mi('cloneOne','Clone')+hr0+mi('tagsOne','Edit tags')+mi('archiveOne','Archive order')}
-  if(o.status==='shipped')items=(shippedManifestable([o.id]).length?mi('manifestOne','Manifest order'):'')+mi('wbOne','Writeback to source')+hr0+items;
+  if(o.status==='shipped')items=(shippedManifestable([o.id]).length?mi('manifestOne','Manifest order'):`<button data-act="manifestOne" data-id="${o.id}" disabled title="${o.manifest?'Already on manifest '+esc(o.manifest):'No purchased label to manifest'}">Manifest order</button>`)+mi('wbOne','Writeback to source')+hr0+items;
   if(o.status==='archived')items=mi('restoreOne','Restore order')+(archKind(o)==='unshipped'?mi('deleteAsk','Delete order','danger'):'');
   if(isNew){
     const rs=resyncable(o);
@@ -3570,9 +3606,13 @@ function orderPage(){
   const histBody=`<ul class="hist">${o.hist.slice().reverse().map(h=>`<li><time>${h.t}</time><span>${esc(h.x)}</span></li>`).join('')}</ul>`;
   const tags=o.tags.map(t=>SYS_TAGS.includes(t)?`<span class="chip bad">${esc(t)}</span>`:t==='Hold'?`<span class="chip tag">Hold</span>`:`<span class="chip tag">${esc(t)}<button class="tagx" data-act="tagDel" data-id="${o.id}" data-v="${esc(t)}" aria-label="Remove tag">×</button></span>`).join(' ');
   const refNo=o.no.replace('SO-','');
+  const tlOpen=!S.sec.tlC,tlSt=['Delivered','In transit','Shipped','Packed','Order placed'];
+  const tlTrk=o.status==='shipped'&&trkBought(o);const tlCur=o.status==='printed'?3:(tlTrk?(trkGet(o).stage>=4?0:trkGet(o).stage>=2?1:2):2);
+  const tlWhen=tlTrk?odFmt(trkEvents(o)[0].t):lastUpd(o);
+  const tlCard=o.status==='shipped'?`<div class="oc tlc"><div class="tl-h"><b style="font-size:15px">Transit timeline</b><button class="iconbtn" data-act="sec" data-v="tlC" aria-expanded="${tlOpen}" aria-label="${tlOpen?'Collapse':'Expand'} transit timeline">${ico(tlOpen?'up':'down')}</button></div>${tlOpen?`<ol class="tl">${tlSt.map((x,i)=>`<li class="${i<tlCur?'todo':i===tlCur?'cur':'done'}"><span class="tl-dot"></span><span class="tl-n">${x}</span>${i===tlCur?`<span class="tl-t">Last updated: <span class="nofix">${tlWhen}</span></span>`:''}</li>`).join('')}</ol><button class="linkbtn tl-r" data-act="tlRefresh">${ico('refresh')}Refresh</button>`:''}</div>`:'';
   const right=`<div class="stack">
-   <div class="oc"><div class="oc-row" style="border:0"><b style="font-size:15px">Order details</b></div>
-    <dl class="dl"><dt>Tags</dt><dd><div class="row2">${tags}<button class="iconbtn" data-act="tagsOne" data-id="${o.id}" aria-label="Add tag">${ico('plus')}</button></div></dd><dt>Size class</dt><dd>${ochip(o)}</dd><dt>Order #</dt><dd>${o.draft?'<span class="sub">Assigned when created</span>':o.no}</dd><dt>Our ref</dt><dd>${o.draft?'<span class="sub">-</span>':refNo+'-1'}</dd><dt>Reference #</dt><dd>${o.draft?'<span class="sub">-</span>':refNo}</dd><dt>Order date</dt><dd class="mono"><span class="nofix">${odFmt(o.date)}</span></dd>${!o.draft&&storeOf(o)?`<dt>Writeback</dt><dd>${o.wb?`Written back ${fmtDT(o.wb.t)}`:wbOf(storeOf(o)).off?'<span class="sub">Disabled for this store</span>':'<span class="sub">Not written back</span>'}</dd>`:''}</dl>
+   ${tlCard}<div class="oc"><div class="oc-row" style="border:0"><b style="font-size:15px">Order details</b></div>
+    <dl class="dl"><dt>Tags</dt><dd><div class="row2">${tags}<button class="iconbtn" data-act="tagsOne" data-id="${o.id}" aria-label="Add tag">${ico('plus')}</button></div></dd><dt>Size class</dt><dd>${ochip(o)}</dd><dt>Order #</dt><dd>${o.draft?'<span class="sub">Assigned when created</span>':o.no}</dd><dt>Our ref</dt><dd>${o.draft?'<span class="sub">-</span>':refNo+'-1'}</dd><dt>Reference #</dt><dd>${o.draft?'<span class="sub">-</span>':refNo}</dd><dt>Platform</dt><dd>${esc(o.channel||'-')}</dd><dt>Order date</dt><dd class="mono"><span class="nofix">${odFmt(o.date)}</span></dd><dt>Last updated</dt><dd class="mono"><span class="nofix">${lastUpd(o)}</span></dd>${!o.draft&&storeOf(o)?`<dt>Writeback</dt><dd>${o.wb?`Written back ${fmtDT(o.wb.t)}`:o.wbErr?`<span class="chip bad">Failed</span> <span class="sub">${esc(o.wbErr)}</span>`:wbOf(storeOf(o)).off?'<span class="sub">Disabled for this store</span>':'<span class="sub">Not written back</span>'}</dd>`:''}</dl>
     <div class="oc-row" style="border-top:1px solid var(--line);margin-top:8px"><b style="font-size:15px">Receiver details</b><button class="iconbtn" style="margin-left:auto" data-act="customerEdit" data-id="${o.id}" aria-label="Edit receiver">${ico('edit')}</button></div>
     <dl class="dl"><dt>Receiver</dt><dd>${esc(o.customer)}</dd><dt>Phone</dt><dd>${esc(o.phone||'-')}</dd><dt>Email</dt><dd>${esc(o.email||'-')}</dd></dl>
     <div class="osec" style="margin-top:8px"><h3>Notes</h3><textarea class="field" data-in="note" rows="3" style="height:auto;padding:8px 12px;width:100%" placeholder="Add a note">${esc(o.note||'')}</textarea></div>
@@ -3779,8 +3819,8 @@ function drawerHtml(o){
   let pkg;
   if(o.delivery==='pickup')pkg=`<p class="note" style="margin:0">Customer collects from the warehouse. Committed stock is released when you mark it shipped.</p>`;
   else if((o.flow==='small'||(c==='small'))&&(pmRecO(o)||o.pkg)){const p=o.pkg||suggestBox(o);pkg=`<dl class="kv"><dt>Box</dt><dd><b>${p.box}</b> · ${p.l} × ${p.w} × ${p.h} cm · ${p.kg} kg ${o.pkg?'':'<span class="chip warn">Suggested</span>'}</dd></dl><p class="note" style="margin:8px 0 0">Confirm or change the package during dispatch.</p>`}
-  else if(!pmRecO(o)){const pl=defaultParcels(o);pkg=`<dl class="kv"><dt>Parcels</dt><dd><b>${pl.length}</b> · ${PM_R1(pl.reduce((a,x)=>a+x.kg,0))} kg total</dd><dt>Sizes</dt><dd>${pl.map(k=>`${k.l} × ${k.w} × ${k.h} cm`).join(', ')} <span class="sub">${PM_LBL[pmOf(o)]}</span></dd></dl>`}
-  else pkg=`<dl class="kv"><dt>Parcels</dt><dd><b>${parcelsOf(o)}</b> · ${Math.round(kgOf(o)*10)/10} kg total</dd><dt>Sizes</dt><dd>${shipUnits(o).flatMap(u=>shipPk(u.p).map(k=>`${k.l} × ${k.w} × ${k.h} cm`)).join(', ')} <span class="sub">from product data</span></dd></dl>`;
+  else if(!pmRecO(o)){const pl=defaultParcels(o);pkg=`<dl class="kv"><dt>Packages</dt><dd><b>${pl.length}</b> · ${PM_R1(pl.reduce((a,x)=>a+x.kg,0))} kg total</dd><dt>Sizes</dt><dd>${pl.map(k=>`${k.l} × ${k.w} × ${k.h} cm`).join(', ')} <span class="sub">${PM_LBL[pmOf(o)]}</span></dd></dl>`}
+  else pkg=`<dl class="kv"><dt>Packages</dt><dd><b>${parcelsOf(o)}</b> · ${Math.round(kgOf(o)*10)/10} kg total</dd><dt>Sizes</dt><dd>${shipUnits(o).flatMap(u=>shipPk(u.p).map(k=>`${k.l} × ${k.w} × ${k.h} cm`)).join(', ')} <span class="sub">from product data</span></dd></dl>`;
   return `<div class="dr-head"><div><h2>${o.no}</h2><div class="row2" style="margin-top:6px">${ochip(o)}<span class="chip ${o.status==='shipped'?'ok':o.status==='printed'||o.status==='short'?'warn':'small'}">${STAT[o.status]}</span><span class="sub">${esc(o.channel)}</span></div></div><button class="x" data-act="closeDrawer" aria-label="Close">${ico('close')}</button></div>
   <div class="dr-body">
    <div class="sec"><h3>Customer</h3><div class="sec-b"><dl class="kv"><dt>Name</dt><dd>${esc(o.customer)}</dd><dt>${o.delivery==='pickup'?'Handover':'Ship to'}</dt><dd>${esc(o.place)}${o.delivery==='pickup'?'':', Australia'}</dd><dt>Placed</dt><dd class="mono">${o.date}</dd></dl></div></div>
@@ -3896,7 +3936,7 @@ function pickSlipHtml(o,C,sort,pk){
   const no7=String(parseInt(String(o.no).replace(/\D/g,''),10)||0).padStart(7,'0');
   const right=[['ORDER ID:',o.no],['REFERENCE:',o.ref||''],['ORDER DATE:',slipDate(o)]];
   if(pick)right.push(['Shipping Method:','Pickup']);
-  else if(car){right.push(['Shipping Method:',car]);right.push(['Shipping Desc.:',o.flow==='large'?'Large item freight':'Small parcel'])}
+  else if(car){right.push(['Shipping Method:',car]);right.push(['Shipping Desc.:',o.flow==='large'?'Large item freight':'Small package'])}
   if(pk){right.push(['PACKAGE:',pk.i+' of '+pk.n]);if(pk.ref)right.push(['PACKAGE REF:',pk.ref])}
   if(C.delivery&&o.delInstr)right.push(['Instructions:',o.delInstr]);
   return `<div class="psl${C.tpl==='label'?' sm':''}"><div class="pst">Pick list</div><div class="psh"><div class="pss"><span class="psl-l">Ship to:</span><span>${ship.map(esc).join('<br>')}</span></div><div class="pso">${right.map(([l,v])=>`<span class="psl-l">${l}</span><span>${esc(v)}</span>`).join('')}</div></div>
@@ -4028,6 +4068,7 @@ function modalHtml0(m){
     return modalShell(`<div class="md-head"><div><h2>Why ${esc(o.no)} is on hold</h2><div class="sub">${esc(o.customer)} · ${esc(o.channel)}</div></div><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body hinfo">${holdBlock(o)}</div><div class="md-foot"><button class="btn primary" data-act="closeModal">Close</button></div>`,true)}
   if(m.type==='syncord')return syncModal(m);
   if(m.type==='resyncconf')return resyncConfModal(m);
+  if(m.type==='ocman')return ocManModal(m);
   if(m.type==='adjust')return adjModal();if(m.type==='adjbulk')return adjBulkModal();
   const nm=modalNew(m)||modalProd(m);if(nm)return nm;
   if(m.type==='confirm')return modalShell(`<div class="md-head"><h2>${esc(m.title)}</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body"><p style="margin:0">${m.body}</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn ${m.danger?'danger':'primary'}" data-act="${m.act}">${esc(m.ok)}</button></div>`,true);
@@ -4097,6 +4138,10 @@ function modalHtml0(m){
      ${[0,1,2].map(n=>`<div class="fgrid" style="grid-template-columns:3fr 1fr"><label>Item ${n+1}<select class="select" id="c-s${n}">${opt}</select></label><label>Qty<input class="field" id="c-q${n}" type="number" min="1" value="1"></label></div>`).join('')}</div>
      <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="createGo">Create order</button></div>`);
   }
+  if(m.type==='autoMan'){
+    amGuard();const E=S.amEd,bad=(E.carriers.length>0)!==(E.hours.length>0),dirty=amNorm(E)!==amNorm(S.autoMan);
+    return modalShell(`<div class="md-head"><h2>Schedule auto manifests</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body">${amFormHtml(E,false)}</div>
+     <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="amSave" ${dirty&&!bad?'':'disabled'}>Save</button></div>`,true)}
   if(m.type==='manifest'){
     const el=m.ids?shippedManifestable(m.ids):shippedManifestable();const carriers=[...new Set(el.map(o=>o.carrier))];
     const cur=m.carrier&&carriers.includes(m.carrier)?m.carrier:carriers[0];m.carrier=cur;
@@ -4125,7 +4170,7 @@ function modalHtml0(m){
     const plain=L&&L.kind==='plain';
     if(!plain){const ls=labelSet(o);
       return modalShell(`<div class="md-head"><div><h2>Label preview</h2><div class="sub">${ls.length} ${ls.length===1?'label':'labels'} · ${esc(o.no)}</div></div><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body lblstack">${ls.map(l=>labelHtml(o,l)).join('')}</div><div class="md-foot"><button class="btn" data-act="closeModal">Close</button></div>`,true)}
-    return modalShell(`<div class="md-head"><h2>Label preview</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body" style="align-items:center"><div class="label"><div style="display:flex;justify-content:space-between"><b>Pickup</b><span></span></div><div class="big">${esc(o.customer)}</div><div>${esc(o.place)}</div><div class="bars"></div><div class="mono">${o.no}</div><div style="display:flex;justify-content:space-between"><span>${o.no}</span><span>${parcelsOf(o)} ${parcelsOf(o)===1?'parcel':'parcels'} · ${Math.round(kgOf(o)*10)/10} kg</span></div><div>${esc(o.items.map(i=>prod(i.sku).name+' x'+i.qty).join(', '))}</div></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Close</button></div>`,true);
+    return modalShell(`<div class="md-head"><h2>Label preview</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body" style="align-items:center"><div class="label"><div style="display:flex;justify-content:space-between"><b>Pickup</b><span></span></div><div class="big">${esc(o.customer)}</div><div>${esc(o.place)}</div><div class="bars"></div><div class="mono">${o.no}</div><div style="display:flex;justify-content:space-between"><span>${o.no}</span><span>${parcelsOf(o)} ${parcelsOf(o)===1?'package':'packages'} · ${Math.round(kgOf(o)*10)/10} kg</span></div><div>${esc(o.items.map(i=>prod(i.sku).name+' x'+i.qty).join(', '))}</div></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Close</button></div>`,true);
   }
   return '';
 }
@@ -4135,7 +4180,7 @@ const supZh=t=>/[一-鿿]/.test(t);
 function supReply(t){
   const zh=supZh(t),m=t.match(/\b[A-Za-z]{0,3}\d{8,}[A-Za-z]{0,3}\b/);
   if(m)return {r:'ai',tk:true,t:zh?`目前暂时无法确认运单 ${m[0]} 的最新状态，建议联系专员核实。`:`This requires specialist verification. I can't confirm the latest status of tracking number ${m[0]}.`};
-  if(/丢|退款|退回|延误|没轨迹|parcel|refund|lost|delay|rts|return|track/i.test(t))return {r:'ai',t:zh?'请提供包裹的运单号，以便专员核实是否可以退回或赔付。':"Please provide the parcel's tracking number so a specialist can check the shipment. I can't confirm this without checking it."};
+  if(/丢|退款|退回|延误|没轨迹|parcel|package|refund|lost|delay|rts|return|track/i.test(t))return {r:'ai',t:zh?'请提供包裹的运单号，以便专员核实是否可以退回或赔付。':"Please provide the package's tracking number so a specialist can check the shipment. I can't confirm this without checking it."};
   return {r:'ai',tk:true,t:zh?'这个问题需要专员核实。':'This needs specialist verification.'};
 }
 function supArchive(){const s=S.sup;if(s.msgs&&s.msgs.some(m=>m.r==='me'))s.past.unshift(s.msgs)}
@@ -4396,23 +4441,39 @@ function trkBox(){const m=trkModel(),{T,fil,foundAll,tab}=m;
 function trkDrawer(){const d=S.trkDr,o=d&&ord(d.id);if(!o||!trkBought(o))return '';
   const all=trackAll(o),tn=d.tn||all[0],i=Math.max(0,all.indexOf(tn)),s=trkStatus(o),t=trkGet(o),c=CARR[o.carrier],ev=trkEvents(o);
   const warn=t.exc?`<div class="note warn" style="margin-bottom:12px"><b>${esc(t.exc)}.</b> Contact the carrier or the customer to sort out delivery.</div>`:(o.status==='shipped'&&!o.manifest?'<div class="note warn" style="margin-bottom:12px">This order is not on a manifest yet. The carrier is not told to collect it until you add it to one.</div>':'');
-  return `<div class="dr-head"><div><h2 class="mono">${tn}</h2><div class="row2" style="margin-top:6px"><span class="chip ${s.cls}">${s.label}</span>${all.length>1?`<span class="sub">Parcel ${i+1} of ${all.length}</span>`:''}</div></div><button class="x" data-act="closeTrk" aria-label="Close">${ico('close')}</button></div>
-  <div class="dr-body">${warn}<div class="sec"><h3>Shipment</h3><div class="sec-b"><dl class="kv"><dt>Order</dt><dd><span class="linkbtn" role="link" tabindex="0" data-act="trkOrder" data-id="${o.id}">${o.no}</span></dd><dt>Customer</dt><dd>${esc(o.customer)}</dd><dt>Ship from</dt><dd>${esc(trkFrom(o))}</dd><dt>Deliver to</dt><dd>${esc(o.place||'-')}</dd><dt>Carrier</dt><dd>${esc(c.name)} <span class="sub">${esc(c.svc)}</span></dd><dt>Manifest</dt><dd>${trkManCell(o)}</dd><dt>Parcels</dt><dd>${parcelsOf(o)}</dd></dl></div></div>
+  return `<div class="dr-head"><div><h2 class="mono">${tn}</h2><div class="row2" style="margin-top:6px"><span class="chip ${s.cls}">${s.label}</span>${all.length>1?`<span class="sub">Package ${i+1} of ${all.length}</span>`:''}</div></div><button class="x" data-act="closeTrk" aria-label="Close">${ico('close')}</button></div>
+  <div class="dr-body">${warn}<div class="sec"><h3>Shipment</h3><div class="sec-b"><dl class="kv"><dt>Order</dt><dd><span class="linkbtn" role="link" tabindex="0" data-act="trkOrder" data-id="${o.id}">${o.no}</span></dd><dt>Customer</dt><dd>${esc(o.customer)}</dd><dt>Ship from</dt><dd>${esc(trkFrom(o))}</dd><dt>Deliver to</dt><dd>${esc(o.place||'-')}</dd><dt>Carrier</dt><dd>${esc(c.name)} <span class="sub">${esc(c.svc)}</span></dd><dt>Manifest</dt><dd>${trkManCell(o)}</dd><dt>Packages</dt><dd>${parcelsOf(o)}</dd></dl></div></div>
   <div class="sec"><h3>Tracking events</h3><div class="sec-b"><ul class="hist">${ev.map(e=>`<li class="${e.ex?'ex':''}"><time>${e.t}</time><span><b>${esc(e.x)}</b><div class="sub">${esc(e.loc)}</div></span></li>`).join('')}</ul></div></div>
   <div class="sec"><div class="sec-b row2" style="flex-wrap:wrap"><button class="btn sm" data-act="trkRefresh">Refresh tracking</button><button class="btn sm" data-act="trkCarrier">Open on carrier site</button><span class="sub">Updated ${S.trk.at}</span></div></div></div>`}
 const openCons=()=>S.orders.filter(o=>trkBought(o)&&!o.manifest&&(o.status==='printed'||o.status==='shipped'));
 function ocRows(){const f=S.oc,terms=f.q.toLowerCase().split(/[\s,;]+/).filter(Boolean);
   return openCons().filter(o=>(!f.carrier||o.carrier===f.carrier)&&(!terms.length||terms.some(t=>o.no.toLowerCase().includes(t)||trackAll(o).some(n=>n.toLowerCase().includes(t))))).sort((a,b)=>String(a.carrier).localeCompare(String(b.carrier))||String(a.no).localeCompare(String(b.no)))}
+const OCS=()=>S.ocSel||(S.ocSel=new Set());
+function ocBar(){const ids=openCons().map(o=>o.id);const n=[...OCS()].filter(i=>ids.includes(i)).length;if(!n)return '';
+  return `<div class="selbar"><b>${n} selected</b><button class="btn sm primary" data-act="ocMan">Create manifest</button><button class="linkbtn" data-act="ocClearSel" style="margin-left:auto">Clear</button></div>`}
+const ocmEligible=ids=>shippedManifestable(ids);
+function ocManModal(m){
+  const os=m.ids.map(ord).filter(Boolean);const ok=ocmEligible(m.ids),okIds=ok.map(o=>o.id),skipN=os.length-ok.length;
+  const pick=(m.pick||[]).filter(i=>okIds.includes(i)),pn=pick.length;
+  const g={};os.forEach(o=>{(g[o.carrier]=g[o.carrier]||[]).push(o)});
+  const keys=Object.keys(g).sort((a,b)=>CARR[a].name.localeCompare(CARR[b].name));
+  const nc=[...new Set(pick.map(i=>ord(i).carrier))].length;
+  const grp=k=>{const l=g[k],e=l.filter(o=>okIds.includes(o.id)),tk=e.filter(o=>pick.includes(o.id)).length,c=CARR[k];
+    const head=`<tr class="rs-g ${e.length?'':'dis'}"><td><input type="checkbox" data-act="ocmGrp" data-v="${k}" ${e.length&&tk===e.length?'checked':''} ${e.length?'':'disabled'} aria-label="Select all ${esc(c.name)} consignments"></td><td colspan="2"><b>${esc(c.name)}</b> <span class="sub">${l.length} ${l.length===1?'consignment':'consignments'}</span></td><td class="rs-gr">${e.length?`<span class="sub">${tk} of ${e.length} ticked</span>`:`<span class="rs-st warn">${ico('alert')}Not dispatched yet</span>`}</td></tr>`;
+    return head+l.map(o=>{const r=okIds.includes(o.id),tr=trackAll(o);return `<tr class="${r?'':'dis'}"><td><input type="checkbox" data-act="ocmTog" data-id="${o.id}" ${pick.includes(o.id)?'checked':''} ${r?'':'disabled'} aria-label="Include ${esc(o.no)}"></td><td class="mono" ${tr.length>1?`title="${esc(tr.join(', '))}"`:''}>${esc(tr[0]||'')}${tr.length>1?` <span class="sub">+${tr.length-1} more</span>`:''}</td><td class="mono">${esc(o.no)}</td><td>${parcelsOf(o)}</td></tr>`}).join('')};
+  return modalShell(`<div class="md-head"><h2>Create manifest</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body rsm"><p style="margin:0">You selected ${os.length} ${os.length===1?'consignment':'consignments'} from ${keys.length} ${keys.length===1?'carrier':'carriers'}. One manifest is created for each carrier. Untick any consignment you do not want to include.${skipN?` ${skipN} ${skipN===1?'consignment is':'consignments are'} not dispatched yet and ${skipN===1?'is':'are'} greyed out.`:''}</p>
+   <div class="rs-scroll"><table class="rs-tbl ocm"><thead><tr><th><input type="checkbox" data-act="ocmAll" ${ok.length&&pn===ok.length?'checked':''} ${ok.length?'':'disabled'} aria-label="Select all consignments that can be manifested"></th><th>Tracking</th><th>Order #</th><th># of packages</th></tr></thead><tbody>${keys.map(grp).join('')}</tbody></table></div></div>
+   <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="ocmGo" ${pn?'':'disabled'}>${pn?'Create '+nc+(nc===1?' manifest':' manifests')+' with '+pn+(pn===1?' consignment':' consignments'):'No consignments ticked'}</button></div>`)}
 function ocTable(){const all0=ocRows();const PGo=pgOf('openc',all0);const all=PGo.rows;
   if(!all.length)return openCons().length?`<div class="empty"><b>No consignments match</b>Change or clear the search and carrier filter to see more.</div>`:`<div class="empty"><b>No open consignments</b>Every order with a purchased label is already on a manifest.</div>`;
-  return `<div class="tbl-wrap"><table style="min-width:0"><thead><tr><th>Carrier</th><th>Tracking</th><th>Customer</th><th>Order</th><th class="right">Parcels</th></tr></thead><tbody>${all.map(o=>{const c=CARR[o.carrier];return `<tr class="row" data-act="openMan" data-id="${o.id}"><td><span class="carrier"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}</span></td><td class="mono" ${trackAll(o).length>1?`title="${trackAll(o).join(', ')}"`:''}>${trackAll(o)[0]}${trackAll(o).length>1?` <span class="sub">+${trackAll(o).length-1} more</span>`:''}</td><td>${esc(o.customer)}</td><td>${o.no}</td><td class="right">${parcelsOf(o)}</td></tr>`}).join('')}</tbody></table></div>`}
+  return `<div class="tbl-wrap"><table style="min-width:0"><thead><tr><th class="lk lk1"><input type="checkbox" data-act="ocAll" ${all.length&&all.every(o=>OCS().has(o.id))?'checked':''} aria-label="Select all consignments on this page"></th><th>Carrier</th><th>Tracking</th><th># of packages</th><th>Shipping cost</th><th>Order #</th><th>Order date</th></tr></thead><tbody>${all.map(o=>{const c=CARR[o.carrier];return `<tr class="row" data-act="openMan" data-id="${o.id}"><td class="lk lk1"><input type="checkbox" data-act="ocTog" data-id="${o.id}" ${OCS().has(o.id)?'checked':''} aria-label="Select ${o.no}"></td><td><span class="carrier"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}</span></td><td class="mono" ${trackAll(o).length>1?`title="${trackAll(o).join(', ')}"`:''}>${trackAll(o)[0]}${trackAll(o).length>1?` <span class="sub">+${trackAll(o).length-1} more</span>`:''}</td><td>${parcelsOf(o)}</td><td title="Incl. GST">${o.label&&o.label.price!=null?money(o.label.price):''}</td><td><button class="linkbtn ordno" data-act="openMan" data-id="${o.id}">${o.no}</button></td><td class="odate" title="${o.date}">${odShort(o.date)}</td></tr>`}).join('')}</tbody></table></div>`}
 function openPage(){
   const f=S.oc,n=eligibleManifest().length,cs=[...new Set(openCons().map(o=>o.carrier))];
-  const btn=`<button class="btn primary" style="margin-left:auto" data-act="manifestModal" ${n?'':'disabled'}>Create manifest</button>`;
+  const btn=`<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="autoManOpen">Schedule auto manifests</button><button class="btn primary" data-act="manifestModal" ${n?'':'disabled'}>Create manifest</button></div>`;
   const tb=`<div class="toolbar hvrad"><div class="filters" style="flex-wrap:wrap"><div class="pw fw" style="max-width:320px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="ocq" placeholder="Search tracking number or order number" value="${esc(f.q)}" aria-label="Search tracking number or order number" autocomplete="off"></div>
    <select class="select" data-in="ocCar" style="width:200px" aria-label="Carrier filter"><option value="">All carriers</option>${cs.map(c=>`<option value="${c}" ${f.carrier===c?'selected':''}>${esc(CARR[c].name)}</option>`).join('')}</select>
    ${f.q||f.carrier?'<button class="linkbtn" data-act="ocClear">Clear filters</button>':''}</div>${btn}</div>`;
-  return tb+`<div class="card hv2 hvhold" id="tblcard">${ocTable()}</div><div id="tblcardpg" class="hvrad">${pagerHtml('openc')}</div>`}
+  return tb+`<div class="card hv2 hvhold" id="tblcard">${ocBar()}${ocTable()}</div><div id="tblcardpg" class="hvrad">${pagerHtml('openc')}</div>`}
 function manPkgs(m){return m.ids.map(ord).filter(Boolean).reduce((a,o)=>a+parcelsOf(o),0)}
 function manifestTable(){
   const PGm=pgOf('manifests',S.manifests.slice().reverse());
@@ -4448,7 +4509,7 @@ function productDrawer(p){
   const mv=S.ledger.filter(x=>x.sku===p.sku).slice().reverse();
   const res=p.bundle?0:reservedOf(p.sku);const a=p.onHand-res;
   const stock=p.bundle?`<dl class="kv"><dt>Sets possible</dt><dd><b>${onHandOf(p)}</b> <span class="sub">limited by the scarcest component</span></dd></dl>`:`<dl class="kv"><dt>Product type</dt><dd>${ptype(p)} <span class="sub">Read-only</span></dd><dt>Parent SKU</dt><dd>${p.parent?'<span class="mono">'+esc(p.parent)+'</span> <span class="sub">'+S.products.filter(x=>x.parent===p.parent).length+' variants. Read-only.</span>':'<span class="sub">None. No variations. Read-only.</span>'}</dd><dt>On hand</dt><dd>${p.unknown?'<span class="chip warn">Unknown</span> <span class="sub">set it by receiving, counting or importing</span>':'<b>'+p.onHand+'</b>'}</dd><dt>Committed</dt><dd>${res} <span class="sub">open orders</span></dd><dt>Available</dt><dd class="${a<0?'neg':''}"><b>${a}</b></dd><dt>Bin location</dt><dd><input class="loc" style="width:100%" data-in="loc" data-sku="${p.sku}" value="${esc(p.loc)}" aria-label="Location"></dd><dt>Safety stock</dt><dd><input class="loc" style="width:100%" type="number" min="0" data-in="rp" data-sku="${p.sku}" value="${p.rp||''}" placeholder="${S.inv.threshold>0?S.inv.threshold:'Off'}" aria-label="Safety stock"></dd><dt>Created at</dt><dd>${fmtD(p.created)}</dd></dl>`;
-  const comps=p.bundle?`<div class="sec"><h3>Bundle components</h3><div class="sec-b"><table class="mini"><tbody>${p.bundle.map(([c,q])=>{const cp=prod(c);return `<tr><td>${esc(cp.name)}<div class="sub mono">${c}</div></td><td class="right">× ${q}</td><td class="right sub">${cp.onHand} on hand</td></tr>`}).join('')}</tbody></table><p class="note" style="margin:8px 0 0">Selling this bundle reserves and deducts the components. Labels and parcels follow the components.</p></div></div>`:'';
+  const comps=p.bundle?`<div class="sec"><h3>Bundle components</h3><div class="sec-b"><table class="mini"><tbody>${p.bundle.map(([c,q])=>{const cp=prod(c);return `<tr><td>${esc(cp.name)}<div class="sub mono">${c}</div></td><td class="right">× ${q}</td><td class="right sub">${cp.onHand} on hand</td></tr>`}).join('')}</tbody></table><p class="note" style="margin:8px 0 0">Selling this bundle reserves and deducts the components. Labels and packages follow the components.</p></div></div>`:'';
   const codes=p.bundle?'':`<div class="sec"><h3>Barcodes</h3><div class="sec-b stack">${codesOf(p).length?codesOf(p).map(c=>`<span class="mono">${esc(c)}</span>`).join(''):'<span class="sub">No barcode. Scan dispatch accepts the SKU or typing.</span>'}<div class="row2"><input class="field" id="newcode" placeholder="Add a barcode or supplier code" style="flex:1"><button class="btn sm" data-act="addCode" data-sku="${p.sku}">Add</button></div><div><button class="btn sm" data-act="skuLabel">${ico('print')}Print SKU label</button></div></div></div>`;
   const adj=p.bundle?'':`<div class="sec"><h3>Adjust stock</h3><div class="sec-b stack"><div class="fgrid"><label>Counted quantity<input class="field" id="adj-n" type="number" min="0" value="${p.onHand}"></label><label>Reason<select class="select" id="adj-why"><option value="">Select reason</option>${ADJ_REASONS.map(x=>`<option>${x}</option>`).join('')}</select></label></div><div><button class="btn sm primary" data-act="adjustGo" data-sku="${p.sku}">Set count</button></div></div></div>`;
   const sz=p.bundle?`<div class="sec"><h3>Size class</h3><div class="sec-b"><span class="sub">A bundle has no size class of its own. Only its components are classified, so orders and filters use the size class of each component.</span></div></div>`:`<div class="sec"><h3>Size class</h3><div class="sec-b stack">
@@ -4495,7 +4556,7 @@ function repSchModal(){const d=S.modal.d;
   <div class="md-foot"><button class="btn primary" data-act="repSchSave">Save</button></div>`)}
 function repData(r){const t=r.t,inR=o=>{const iso=trkIso(trkParse(o.date).getTime());return iso>=r.s&&iso<=r.e&&(r.arch||o.status!=='archived')};
   const os=S.orders.filter(o=>o.status!=='draft'&&!o.draft),bought=o=>o.label&&o.label.kind==='purchased'&&o.label.tracking;
-  if(t==='package')return {h:['Order','Order date','Customer','Carrier','Tracking','Parcels','Weight (kg)','Label cost'],r:os.filter(o=>bought(o)&&inR(o)).map(o=>[o.no,o.date,o.customer,CARR[o.carrier].name,trackAll(o).join(' '),parcelsOf(o),(o.pkg?o.pkg.kg:kgOf(o)),o.label.price])};
+  if(t==='package')return {h:['Order','Order date','Customer','Carrier','Tracking','Packages','Weight (kg)','Label cost'],r:os.filter(o=>bought(o)&&inR(o)).map(o=>[o.no,o.date,o.customer,CARR[o.carrier].name,trackAll(o).join(' '),parcelsOf(o),(o.pkg?o.pkg.kg:kgOf(o)),o.label.price])};
   if(t==='items')return {h:['Order','Order date','SKU','Product','Qty'],r:os.filter(o=>o.status==='shipped'||(r.arch&&o.status==='archived'&&o.prev==='shipped')).filter(inR).flatMap(o=>o.items.map(i=>[o.no,o.date,i.sku,prod(i.sku).name,i.qty]))};
   if(t==='packing'){const m={};os.filter(o=>o.status==='new'||o.status==='printed').filter(inR).forEach(o=>o.items.forEach(i=>{m[i.sku]=(m[i.sku]||0)+i.qty}));return {h:['SKU','Product','Bin location','Qty to pack'],r:Object.entries(m).map(([k,q])=>[k,prod(k).name,prod(k).loc||'',q])}}
   if(t==='station'){const m={};os.filter(o=>o.status==='shipped').filter(inR).forEach(o=>{const w='Workstation '+(1+trkHash(o.no)%3);m[w]=(m[w]||0)+parcelsOf(o)});return {h:['Workstation','Packages sent'],r:Object.entries(m).sort()}}
@@ -4846,7 +4907,7 @@ function productFormPage(){
   // size, dimensions and location live in Details (bundles keep size and dimensions, but have no bin location)
   const tip=t=>`<span class="tip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}">i</span>`;
   const rowBL=f.bundle?'':`<div class="fgrid" style="grid-template-columns:1fr 1fr;margin-top:14px">${fl('Bin location','pfLoc',f.loc,'placeholder="e.g. A-01-2"')}<label><span>Size class</span><select class="select" data-in="pfOver"><option value="" ${f.over&&clsDef(f.over)?'':'selected'}>Automatic${p?' ('+esc(clsLabelOf(p.cls))+')':''}</option>${clsList().map(c=>`<option value="${c.id}" ${f.over===c.id?'selected':''}>Always ${esc(c.name)}</option>`).join('')}</select></label></div>`;
-  const pkTable=`<div class="dims"><div class="pf-h"><h4 class="dim-t">Packages${tip(f.bundle?'Add a row for each box this bundle ships in. Package size and weight set the shipping rate. In Reference, describe the package shape (for example Long strip or Flat round). It is printed on the label so the parcel can be matched.':'Add a row for each box this product ships in. Package size and weight set the size class and the shipping rate. Leave it empty to ship by the item size. In Reference, describe the package shape (for example Long strip or Flat round). It is printed on the label so the parcel can be matched.')}</h4><button class="btn" data-act="pfPkAdd">${ico('plus')}Add package</button></div>
+  const pkTable=`<div class="dims"><div class="pf-h"><h4 class="dim-t">Packages${tip(f.bundle?'Add a row for each box this bundle ships in. Package size and weight set the shipping rate. In Reference, describe the package shape (for example Long strip or Flat round). It is printed on the label so the package can be matched.':'Add a row for each box this product ships in. Package size and weight set the size class and the shipping rate. Leave it empty to ship by the item size. In Reference, describe the package shape (for example Long strip or Flat round). It is printed on the label so the package can be matched.')}</h4><button class="btn" data-act="pfPkAdd">${ico('plus')}Add package</button></div>
     ${f.pk.length?`<table class="mini pkgtbl"><thead><tr><th style="width:80px">Qty</th><th style="width:120px">WGT (kg)</th><th style="width:100px">L (cm)</th><th style="width:100px">W (cm)</th><th style="width:100px">H (cm)</th><th>Reference</th><th style="width:40px"></th></tr></thead><tbody>${f.pk.map((k,i)=>{const c=(fld,ty,ex)=>`<td><input class="field" ${ty==='n'?'type="number" min="0" step="any"':''} data-in="pfPkF" data-i="${i}" data-f="${fld}" value="${esc(k[fld])}" aria-label="${fld} of package ${i+1}" ${ex||''}></td>`;return `<tr>${c('qty','n','min="1" step="1"')}${c('kg','n')}${c('l','n')}${c('w','n')}${c('h','n')}${c('ref','t',f.pk.length>1?'placeholder="Shape, e.g. Long strip"':'placeholder="Optional"')}<td class="right"><button class="iconsq sm" data-act="pfPkRm" data-i="${i}" aria-label="Remove package ${i+1}">${ico('close')}</button></td></tr>`}).join('')}</tbody></table>`:'<div class="sub" style="padding:6px 0">No packages. The components ship on their own.</div>'}</div>`;
   const itemRow=f.bundle?'':`<div class="dims"><h4 class="dim-t">Item${tip('The size of the product itself. It is not used for shipping rates.')}</h4><div class="fgrid" style="grid-template-columns:repeat(4,1fr)">${num('WGT (kg)','pfKg',f.kg)}${num('L (cm)','pfL',f.l)}${num('W (cm)','pfW',f.w)}${num('H (cm)','pfH',f.h)}</div></div>`;
   const dimsUI=pkTable+itemRow;
@@ -5563,6 +5624,17 @@ document.addEventListener('click',e=>{
       if(!d.types.length)d.err='Choose at least one report type.';else if(!em.length)d.err='Enter at least one email address.';else if(em.length>3)d.err='Enter 3 recipients or fewer.';else if(em.some(x=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)))d.err='One of the email addresses is not valid.';else{S.rep.sch={types:d.types.slice(),rec:em.join(', '),freq:d.freq};S.modal=null;toast('Scheduled reports saved. Sent '+d.freq.toLowerCase()+' to '+em.length+(em.length===1?' recipient.':' recipients.'));break}
       break}
     case 'ocClear':S.oc={q:'',carrier:''};break;
+    case 'ocTog':{const k=OCS();k.has(id)?k.delete(id):k.add(id);break}
+    case 'ocAll':{const k=OCS();const rows=pgOf('openc',ocRows()).rows;const all=rows.length&&rows.every(o=>k.has(o.id));rows.forEach(o=>all?k.delete(o.id):k.add(o.id));break}
+    case 'ocClearSel':OCS().clear();break;
+    case 'ocMan':{const ids=openCons().map(o=>o.id).filter(i=>OCS().has(i));if(!ids.length)return;S.modal={type:'ocman',ids,pick:ocmEligible(ids).map(o=>o.id)};break}
+    case 'ocmTog':{const m=S.modal;m.pick=m.pick.includes(id)?m.pick.filter(x=>x!==id):m.pick.concat(id);break}
+    case 'ocmGrp':{const m=S.modal;const l=ocmEligible(m.ids).filter(o=>o.carrier===v).map(o=>o.id);const all=l.every(i=>m.pick.includes(i));m.pick=all?m.pick.filter(i=>!l.includes(i)):m.pick.concat(l.filter(i=>!m.pick.includes(i)));break}
+    case 'ocmAll':{const m=S.modal;const l=ocmEligible(m.ids).map(o=>o.id);m.pick=l.every(i=>m.pick.includes(i))?[]:l.slice();break}
+    case 'ocmGo':{const m=S.modal;const all=ocmEligible(m.pick);if(!all.length)break;S.wbN=0;const cs=[...new Set(all.map(x=>x.carrier))];const mids=[];
+      cs.forEach(c=>{const list=all.filter(x=>x.carrier===c);const mid='M-'+(S.mNo++);mids.push(mid);list.forEach(x=>{x.manifest=mid;OCS().delete(x.id);hist(x,'Added to manifest '+mid)});S.manifests.push({id:mid,carrier:c,date:newDate(),ids:list.map(x=>x.id)})});
+      wbAuto(all,'manifest');S.modal=null;toast((mids.length===1?'Manifest '+mids[0]+' created':mids.length+' manifests created ('+mids.join(', ')+')')+' with '+all.length+(all.length===1?' consignment':' consignments')+'.'+wbNote());break}
+
     case 'abAdd':S.modal={type:'abc',id:null,f:abBlank(),err:{},as:'',sug:false,chk:null};S.pop=null;break;
     case 'abEdit':{const c=S.ab.find(x=>x.id===id);if(c)S.modal={type:'abc',id:c.id,f:Object.assign({},c),err:{},as:'',sug:false,chk:null};break}
     case 'abAll':{const q=(S.abq||'').trim().toLowerCase();const P=S.pgs&&S.pgs.address;const vis=abVisible();const all=vis.every(r=>S.abSel.has(r.id));vis.forEach(r=>all?S.abSel.delete(r.id):S.abSel.add(r.id));break}
@@ -5588,11 +5660,12 @@ document.addEventListener('click',e=>{
     case 'atab':S.atab=el.dataset.k;break;
     case 'mtab':S.mtab=el.dataset.k;S.trkDr=null;S.manHi=null;break;
     case 'openMan':S.route='order';S.orderId=id;S.ordFrom='manifests';S.pdrawer=null;S.modal=null;S.pop=null;break;
-    case 'manDl':{const m=S.manifests.find(x=>x.id===v);if(!m)break;const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';const rows=[['Manifest','Carrier','Date','Order','Customer','Deliver to','Tracking','Parcels']];m.ids.map(ord).filter(Boolean).forEach(o=>rows.push([m.id,CARR[m.carrier].name,m.date,o.no,o.customer,o.place,trackAll(o).join(' '),parcelsOf(o)]));dlCsv('manifest-'+m.id+'.csv',rows.map(r=>r.map(q).join(',')).join('\n'));toast('Report for '+m.id+' downloaded');break}
+    case 'manDl':{const m=S.manifests.find(x=>x.id===v);if(!m)break;const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';const rows=[['Manifest','Carrier','Date','Order','Customer','Deliver to','Tracking','Packages']];m.ids.map(ord).filter(Boolean).forEach(o=>rows.push([m.id,CARR[m.carrier].name,m.date,o.no,o.customer,o.place,trackAll(o).join(' '),parcelsOf(o)]));dlCsv('manifest-'+m.id+'.csv',rows.map(r=>r.map(q).join(',')).join('\n'));toast('Report for '+m.id+' downloaded');break}
     case 'trkMan':{S.route='manifests';S.mtab='manifest';S.manHi=v;S.trkDr=null;setTimeout(()=>{const e=document.getElementById('man-'+v);if(e)e.scrollIntoView({block:'center',behavior:'smooth'})},30);break}
     case 'trkCarrier':toast("Demo only: this opens the carrier's own tracking page.");return;
     case 'trkRefresh':{let n=0;S.orders.filter(trkBought).forEach(x=>{const t=trkGet(x);if(!x.manifest||t.exc||t.stage>=4)return;t.stage++;n++;if(t.stage===3&&trkHash(t.tn)%5===0)t.exc=TRK_EXC[trkHash(t.tn)%TRK_EXC.length]});S.trk.at=newDate();toast(n?n+(n===1?' shipment':' shipments')+' updated.':'Nothing has moved since the last refresh.');break}
-    case 'closeModal':case 'scrimModal':S.modal=null;break;
+    case 'closeModal':case 'scrimModal':if(S.modal&&S.modal.type==='autoMan'){S.amEd=null;S.pop=null}S.modal=null;break;
+    case 'autoManOpen':S.pop=null;S.amEd=clone(S.autoMan);S.modal={type:'autoMan'};break;
     case 'pop':S.pop=S.pop===v?null:v;if(S.pop==='filter'){S.fdraft=clone(S.flt);S.fdraft.mode='inc'}if(S.pop==='views')S.vq='';if(S.pop==='gsearch')S.gq='';if(S.pop==='trkcd')S.cdraft=Object.assign({t:'last7',x:'7',d1:'',d2:''},S.trk.cd||{});if(S.pop==='cdate')S.cdraft=Object.assign({t:'last7',x:'7',d1:'',d2:''},S.invf.cdate||{});S.zoomOpen=false;break;
     case 'popOpen':{if(S.pop==='filter')return;S.pop='filter';S.fdraft=clone(S.flt);S.fdraft.mode='inc';const pw=el.closest('.pw');pw.insertAdjacentHTML('beforeend',filterPanel());const fb=pw.querySelector('.fbox');if(fb)fb.classList.add('open');const qi=document.getElementById('q');if(qi&&e.target!==qi)qi.focus();return}
     case 'fchip':{const g=el.dataset.g,d=S.fdraft,m=d.mode||'inc',oth=m==='inc'?'exc':'inc';d[m][g]=d[m][g]||[];d[oth][g]=(d[oth][g]||[]).filter(x=>x!==v);const arr=d[m][g],i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);break}
@@ -5614,6 +5687,7 @@ document.addEventListener('click',e=>{
     case 'backOrders':S.route=S.ordFrom||'orders';S.ordFrom=null;break;
     case 'orderNav':{const cur=ord(S.orderId);const L=orderList(cur);const i=L.findIndex(x=>x.id===cur.id)+parseInt(v,10);if(L[i])S.orderId=L[i].id;break}
     case 'sec':S.sec[v]=!S.sec[v];break;
+    case 'tlRefresh':toast('Transit timeline is up to date.');break;
     case 'itCol':{const on=icOn();on[v]=on[v]?0:1;break}
     case 'itColAll':{const on=icOn();const all=ITC.filter(c=>c[2]!==0).every(c=>on[c[0]]);ITC.filter(c=>c[2]!==0).forEach(c=>{on[c[0]]=all?0:1});break}
     case 'pkAdd':{const x=ord(S.orderId);if(!x||!editable(x))return;const rows=pkRows(x);rows.push({l:30,w:25,h:12,kg:1,qty:1});pkApply(x,rows,'Packaging updated: package added');break}
@@ -5767,7 +5841,7 @@ document.addEventListener('click',e=>{
     case 'amCarAll':{const E=S.amEd,ids=S.carriers.filter(c=>c.on).map(c=>c.id);E.carriers=ids.every(x=>E.carriers.includes(x))?[]:ids;break}
     case 'amHour':{const E=S.amEd,h=parseInt(v,10),i=E.hours.indexOf(h);if(i>=0)E.hours.splice(i,1);else E.hours.push(h);break}
     case 'amEvery':{const E=S.amEd;E.hours=E.hours.length===24?[]:Array.from({length:24},(_,i)=>i);break}
-    case 'amSave':{const E=S.amEd;S.autoMan={carriers:[...E.carriers],hours:[...E.hours].sort((x,y)=>x-y)};S.amEd=clone(S.autoMan);S.pop=null;toast(amOn(S.autoMan)?'Auto manifest saved. '+amSummary(S.autoMan)+'.':'Auto manifest is off.');break}
+    case 'amSave':{const E=S.amEd;S.autoMan={carriers:[...E.carriers],hours:[...E.hours].sort((x,y)=>x-y)};S.amEd=clone(S.autoMan);S.pop=null;if(S.modal&&S.modal.type==='autoMan'){S.modal=null;S.amEd=null}toast(amOn(S.autoMan)?'Auto manifest saved. '+amSummary(S.autoMan)+'.':'Auto manifest is off.');break}
     case 'amDiscard':S.amEd=clone(S.autoMan);S.pop=null;break;
     case 'carConn':{const c=S.carriers.find(x=>x.id===v);if(!c)break;c.on=!c.on;if(!c.on){S.autoMan.carriers=S.autoMan.carriers.filter(x=>x!==v);if(S.amEd)S.amEd.carriers=S.amEd.carriers.filter(x=>x!==v);toast(CARR[v].name+' disconnected. It is removed from Auto manifest.')}else toast(CARR[v].name+' connected.');break}
     case 'viewLabelsSel':if(!S.sel.size)return;S.pop=null;S.modal={type:'reprint',ids:selIds(),view:true};break;
@@ -6535,7 +6609,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   seg.querySelectorAll('[data-look]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});
   const inp=seg.parentElement.querySelector('input.field');if(inp){inp.placeholder=lookPh(mode);inp.setAttribute('aria-label',mode==='contact'?'Contact search':'Address prefix');inp.value='';const pp=seg.parentElement.querySelector('.lkpop');if(pp)pp.hidden=true}
   if(w==='modal'){if(S.modal)S.modal.look=mode}else{S.look=S.look||{};S.look[w]=mode}});
-document.body.setAttribute('data-auth','1');authRender();
+/* demo opens straight on Orders; the sign-in screens are still reachable via Sign out */
+authRender();
 syncClassViews();render();authRender();
 
 /* AU display formats: dd/mm/yyyy and 5:00 pm. Stored values stay as they are. */
