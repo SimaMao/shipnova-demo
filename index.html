@@ -1620,6 +1620,40 @@ body .btn.primary:not(#_):not(#_):not(#_){font-weight:600}
 #tblcard td button.cell>.hv-l1:not(#_){display:flex;width:100%;max-width:none}
 .main.ordl #content #tblcard.hv2 .cell[data-act=courierOpen]:not(#_){padding-right:6px}.main.ordl #content #tblcard.hv2 .cell[data-act=courierOpen]:not(#_)::after{display:none}
 .main.ordl #content #tblcard.hv2 .hv-l1>.cdot:not(#_){margin-right:0}.main.ordl #content #tblcard.hv2 .hv-l1>.hv-sub.hv-ink:not(#_){margin-left:0}
+.tbl-wrap td.oos-on .oos-val{color:var(--amber-text);font-weight:600}
+.main.ordp #content .itx-t tbody tr:hover td :is(.itx-q,.itx-i,.select):not(#_){border-color:var(--line-strong);background-color:var(--surface)}
+.bsu{width:min(720px,100%)}
+.bsu-body{gap:22px;padding-top:18px;padding-bottom:20px}
+.bsu-step{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bsu-h{display:flex;align-items:center;gap:10px}.bsu-h b{font-weight:600;font-size:13px}
+.bsu-n{width:22px;height:22px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);display:inline-grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.bsu-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bsu-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);cursor:pointer;font:inherit}
+.bsu-card b{font-weight:600}.bsu-card span{color:var(--muted);font-size:12px;line-height:18px}
+.bsu-card:hover{border-color:var(--line-strong)}
+.bsu-card.on{border-color:var(--fg);background:var(--surface-2)}
+.bsu-tpl{display:flex;align-items:center;gap:16px;justify-content:space-between}.bsu-tpl p{margin:0;color:var(--muted);line-height:20px}.bsu-tpl p b{color:var(--fg);font-weight:600}.bsu-tpl .btn{flex:none;display:inline-flex;align-items:center;gap:6px}.bsu-tpl .btn .i{width:16px;height:16px}
+.bsu-dz{border:1px dashed var(--line-strong);border-radius:8px;background:var(--surface-2);min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted)}
+.bsu-dz.over{border-color:var(--fg)}.bsu-dzi .i{width:22px;height:22px}
+.bsu-file{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.bsu-fi .i{width:22px;height:22px;color:var(--muted)}.bsu-fn{display:flex;flex-direction:column;flex:1;min-width:0}.bsu-fn b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bsu-sum{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}.bsu-badt{color:var(--danger-text,#B3243A);font-weight:600}
+.note.bsu-bad{background:var(--danger-soft,#FFE4E8);color:var(--danger-text,#B3243A);border:1px solid var(--danger,#D32F45);padding:8px 10px;border-radius:6px;display:flex;gap:8px;align-items:center}.note.bsu-bad .i{width:14px;height:14px;flex:none}
+.btn.ghost{border-color:transparent;background:transparent}.btn.ghost:hover{background:var(--surface-2)}
+.as-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.as-box{background:var(--surface-2);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.as-box span{color:var(--muted);font-size:12px}.as-box b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.as-f{display:flex;flex-direction:column;gap:6px}.as-f>label{font-weight:600;font-size:12px}
+.as-qty{display:flex;gap:6px;align-items:center}.as-qty .field{width:120px;text-align:center;font-variant-numeric:tabular-nums}.as-qty .btn.sm{width:32px;padding:0;justify-content:center}
+.field.bad{border-color:var(--danger,#D32F45)}.as-err{color:var(--danger-text,#B3243A);font-size:12px}
+.as-prev{background:var(--surface-2);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.invtbl th.rt,.invtbl td.rt{position:sticky;z-index:2;white-space:nowrap;padding-left:8px;padding-right:8px}.invtbl th.rt{background:var(--surface-2)}.invtbl td.rt{background:var(--surface)}
+.invtbl .rtt{right:0;width:44px;min-width:44px;text-align:center}.invtbl .rtp{right:44px;border-left:1px solid var(--line)}
+.invtbl tbody tr:hover td.rt{background:var(--surface-2)}
+.invtbl .oos-ic{margin-left:6px;vertical-align:-2px}.invtbl .oos-ic svg path:first-child{fill:currentColor;stroke:currentColor;stroke-linejoin:round}.invtbl .oos-ic svg path:last-child{stroke:var(--surface);stroke-width:2}
+.invtbl{width:100%}.invtbl input.loc[data-in=loc]{width:100%;min-width:130px}
+.as-f .seg{align-self:flex-start}
+.crgrid.one{grid-template-columns:minmax(0,1fr)}
+.modal:has(.courgrid){width:min(720px,94vw)}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -1631,6 +1665,7 @@ body .btn.primary:not(#_):not(#_):not(#_){font-weight:600}
 "use strict";
 /* ---------- icons ---------- */
 const IC={
+ upload:'<path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19.5h14"/>',csvfile:'<path d="M6 2.8h8l5 5V20a1.2 1.2 0 01-1.2 1.2H6A1.2 1.2 0 014.8 20V4A1.2 1.2 0 016 2.8zM14 2.8v5h5"/>',
  start:'<path d="M5 12.5l4.5 4.5L19 7.5"/><circle cx="12" cy="12" r="9.5"/>',
  orders:'<path d="M12 2.8l8 4.2v10L12 21.2 4 17V7z"/><path d="M4.4 7.2L12 11.4l7.6-4.2M12 11.4v9.6"/>',
  search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
@@ -2217,6 +2252,23 @@ const oosIc=(o,sku)=>{const l=sku?(oosSkus(o).includes(sku)?[sku]:[]):oosSkus(o)
 const unlIc=o=>{const l=unmappedOf(o);return l.length?`<span class="unl-ic" role="img" aria-label="Listing not linked" title="Listing not linked: ${esc(l.map(k=>prod(k).name).join(', '))}">${ico('unlink')}</span>`:''};
 const warnChips=o=>stockWarn(o).map(([l,t])=>`<span class="chip warn" title="${esc(t)}">${l}</span>`).join(' ');
 function reeval(){return {held:0,rel:0}}
+/* stock check for the Edit items dialog: what is left for this order after printed orders and older New orders take theirs */
+function itemsStock(o,draft){const res={oos:{},rows:[],names:[]};if(!S.inv.tracking)return res;const base={};
+  S.products.forEach(p=>{if(!p.bundle)base[p.sku]=p.onHand-S.orders.filter(x=>x.status==='printed'&&x.id!==o.id).reduce((a,x)=>a+(needOf(x)[p.sku]||0),0)});
+  S.orders.filter(x=>x.status==='new'&&x.id!==o.id&&byDate(x,o)<0).forEach(x=>Object.entries(needOf(x)).forEach(([k,q])=>{base[k]=(base[k]||0)-q}));
+  const need=needOf({items:draft});
+  Object.entries(need).forEach(([k,q])=>{const p=prod(k);if(!p||p.unmapped||p.unknown)return;if((base[k]||0)<q)res.oos[k]={need:q,avail:Math.max(0,base[k]||0)}});
+  draft.forEach(it=>{const p=prod(it.sku);const sk=p.bundle?p.bundle.map(([c])=>c):[p.sku];res.rows.push(sk.some(k=>res.oos[k]))});
+  const seen=new Set();draft.forEach((it,i)=>{if(!res.rows[i])return;const p=prod(it.sku);const sk=p.bundle?p.bundle.map(([c])=>c).filter(k=>res.oos[k]):[p.sku];sk.forEach(k=>{if(seen.has(k))return;seen.add(k);const x=res.oos[k];res.names.push(esc(prod(k).name)+' (needs '+x.need+', '+x.avail+' available)')})});
+  return res}
+const itemsOnHand=p=>p.bundle?Math.min(...p.bundle.map(([c,q])=>Math.floor((prod(c).onHand||0)/q))):(p.unmapped?'-':p.unknown?'Unknown':p.onHand);
+const itemsOosChip='<span class="chip warn" style="margin-left:8px">Out of stock</span>';
+const itemsOosNote=st=>st.names.length?`<b>Stock warning.</b> Out of stock: ${st.names.join('; ')}. Your inventory settings allow this order to ship. Stock may go negative until the next count.`:'';
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.in==='itemQty'&&S.modal&&S.modal.type==='items'){S.modal.draft[+t.dataset.i].qty=Math.max(0,parseInt(t.value,10)||0);itemsLive()}});
+function itemsLive(){const m=S.modal;if(!m||m.type!=='items')return;const o=ord(m.id),st=itemsStock(o,m.draft);
+  m.draft.forEach((it,i)=>{const on=!!st.rows[i];const c=document.querySelector(`[data-oosm="${i}"]`);if(c)c.innerHTML=on?itemsOosChip:'';const h=document.querySelector(`[data-oosh="${i}"]`);if(h)h.classList.toggle('oos-on',on)});
+  const n=document.getElementById('itnote');if(n){n.innerHTML=itemsOosNote(st);n.hidden=!st.names.length}
+  const t=document.getElementById('ittot');if(t)t.textContent=m.draft.reduce((a,i)=>a+i.qty,0)}
 const lowAt=p=>p.rp>0?p.rp:(S.inv.threshold||0);
 function holdBanner(){const h=S.dispHold?ord(S.dispHold):null;if(!h)return '';
   const blocked=holdBlocked(h);
@@ -2236,7 +2288,9 @@ function buyLabel(o){
   }
   if(o.status==='new')o.status='printed';
 }
-function dropLabel(o){if(!purchased(o))return;o.label=null;if(o.status==='printed')o.status='new';hist(o,'Label deleted');refresh(o)}
+const dlOk=o=>purchased(o)&&!o.manifest;
+const dlBtn=(o,c='danger')=>`<button class="${c}" data-act="dropLabelAsk" data-id="${o.id}" ${dlOk(o)?'':`disabled title="${o.manifest?'Already on manifest '+esc(o.manifest)+', so the label cannot be deleted':'No purchased label to delete'}"`}>Delete label</button>`;
+function dropLabel(o){if(!purchased(o))return;o.label=null;if(o.status==='printed'||o.status==='shipped')o.status='new';hist(o,'Label deleted');refresh(o)}
 const WB_DEF={node:'manifest',off:false,noNotify:false,events:false,tag:false,noFul:false,pickup:false};
 const WB_NODE_L={manifest:'After manifest',shipped:'After dispatch or mark shipped',manual:'Only when I use Writeback to source'};
 const wbOf=t=>Object.assign({},WB_DEF,t&&t.wb);
@@ -3149,7 +3203,7 @@ const fnorm=f=>{['inc','exc'].forEach(m=>{f[m]=f[m]||{};Object.keys(f[m]).forEac
 function fchip(g,v){const d=S.fdraft;const st=(d.inc[g]||[]).includes(v)?'inc':(d.exc[g]||[]).includes(v)?'exc':'';return `<button class="fc ${st?'on '+st:''}" data-act="fchip" data-g="${g}" data-v="${esc(v)}">${st==='inc'?'<span class="fcm">'+FCK+'</span>':st==='exc'?'<span class="fcm">'+FMN+'</span>':''}${esc(v)}</button>`}
 const FCK='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',FMN='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>';
 function fchips(){const out=[];['inc','exc'].forEach(k=>{FGROUPS.forEach(g=>{((S.flt[k]||{})[g[0]]||[]).forEach(v=>out.push(`<span class="fchx ${k}"><span class="fcm">${k==='inc'?FCK:FMN}</span>${g[1]}: ${esc(v)}<button type="button" class="fcx" data-act="fdel" data-k="${k}" data-g="${g[0]}" data-v="${esc(v)}" aria-label="Remove filter ${esc(g[1])} ${esc(v)}">${ico('close')}</button></span>`))})});return out.join('')}
-const fgShow=g=>{const t=S.tab,k=g[0];if(k==='carrier'&&t==='short')return false;if(k==='manifest'&&['short','new','printed'].includes(t))return false;if(k==='wb'&&['short','new'].includes(t))return false;return true};
+const fgShow=g=>{const t=S.tab,k=g[0];if(k==='manifest'&&['short','new','printed'].includes(t))return false;if(k==='wb'&&['short','new'].includes(t))return false;return true};
 function filterPanel(){
   return `<div class="pop fpanel"><div class="fp-top"><div class="seg"><button class="${(S.fdraft.mode||'inc')==='inc'?'on':''}" data-act="fmode" data-v="inc">${ico('chk2')}Include</button><button class="${S.fdraft.mode==='exc'?'on':''}" data-act="fmode" data-v="exc">${ico('minus')}Exclude</button></div></div><div class="fp-body">${FGROUPS.filter(fgShow).map(g=>{const vals=g[2]();if(!vals.length)return '';return `<div class="fg"><div class="fgl">${g[1]}</div><div class="fgv">${g[0]==='class'?'<div class="sub" style="flex:0 0 100%;font-size:11px;margin-bottom:2px">Matches orders that contain the class. Pick several to find orders that contain all of them.</div>':''}${vals.map(v=>fchip(g[0],v)).join('')}</div></div>`}).join('')}</div><div class="fp-foot"><button class="btn primary" data-act="fapply">Apply</button><button class="btn" data-act="fclear">Clear</button></div></div>`;
 }
@@ -3212,10 +3266,10 @@ function selBar(){
   const pk=(c)=>`<button class="btn sm ${c||''}" data-act="packModal">Print packing slip</button>`;
   const ps=`<button class="btn sm" data-act="pickModal">Print pick lists</button>`;
   const spl=()=>{const o=n===1?ord([...S.sel][0]):null;const ok=o&&unitsOf(o)>=2;return `<button data-act="splitSel" ${ok?'':'disabled'} title="${n!==1?'Select one order to split':ok?'':'This order has only one item'}">Split order</button>`};
-  if(t==='new')b=`<button class="btn sm primary" data-act="labelsModal">Print labels</button>${ps}${pk()}`+more(mi('holdSel','Put on hold')+mi('pkgBulk','Update packaging')+mi('mergeSel','Merge orders')+spl()+mi('resyncSel','Resync from platform')+mi('tagsSel','Edit tags')+hr+mi('archiveSel','Archive')+mi('deleteSelAsk','Delete','danger'));
-  if(t==='short')b=`<button class="btn sm primary" data-act="releaseSel">Release to New</button><button class="btn sm" data-act="holdSetSel">Set release date</button>`+more(mi('pkgBulk','Update packaging')+spl()+mi('resyncSel','Resync from platform')+mi('tagsSel','Edit tags')+hr+mi('archiveSel','Archive')+mi('deleteSelAsk','Delete','danger'));
-  if(t==='printed')b=`<div class="pw split"><button class="btn sm primary" data-act="dispSel">Dispatch orders</button><button class="btn sm primary scaret" data-act="pop" data-v="dispsel" data-popbtn aria-haspopup="menu" aria-label="More dispatch options">${ico('down')}</button>${S.pop==='dispsel'?`<div class="pop menu slim"><button data-act="dispManSel">Dispatch &amp; manifest</button></div>`:''}</div><button class="btn sm" data-act="archiveSel">Archive orders</button>`+more(mi('shipModal','Mark shipped')+mi('wbSel','Writeback to source')+hr+mi('tagsSel','Edit tags')+mi('reprintModal','Reprint label')+mi('pickModal','Print pick lists')+mi('packModal','Print packing slip')+hr+mi('dropLabelSelAsk','Delete label','danger'));
-  if(t==='shipped')b=`<button class="btn sm primary" data-act="manifestSel">Manifest orders</button><button class="btn sm" data-act="archiveSel">Archive orders</button>`+more(mi('wbSel','Writeback to source')+mi('reprintModal','Reprint labels')+mi('packModal','Print packing slip'));
+  if(t==='new')b=`<button class="btn sm primary" data-act="labelsModal">Print labels</button>${ps}${pk()}`+more(mi('holdSel','Put on hold')+mi('pkgBulk','Update packaging')+mi('mergeSel','Merge orders')+spl()+mi('resyncSel','Resync from platform')+mi('tagsSel','Edit tags')+hr+mi('archiveSel','Archive orders')+mi('deleteSelAsk','Delete orders','danger'));
+  if(t==='short')b=`<button class="btn sm primary" data-act="releaseSel">Release to New</button><button class="btn sm" data-act="holdSetSel">Set release date</button>`+more(mi('pkgBulk','Update packaging')+spl()+mi('resyncSel','Resync from platform')+mi('tagsSel','Edit tags')+hr+mi('archiveSel','Archive orders')+mi('deleteSelAsk','Delete orders','danger'));
+  if(t==='printed')b=`<div class="pw split"><button class="btn sm primary" data-act="dispSel">Dispatch orders</button><button class="btn sm primary scaret" data-act="pop" data-v="dispsel" data-popbtn aria-haspopup="menu" aria-label="More dispatch options">${ico('down')}</button>${S.pop==='dispsel'?`<div class="pop menu slim"><button data-act="dispManSel">Dispatch &amp; manifest</button></div>`:''}</div><button class="btn sm" data-act="archiveSel">Archive orders</button>`+more(mi('shipModal','Mark shipped')+mi('wbSel','Writeback to source')+mi('tagsSel','Edit tags')+mi('reprintModal','Reprint label')+mi('pickModal','Print pick lists')+mi('packModal','Print packing slip')+mi('dropLabelSelAsk','Delete label','danger'));
+  if(t==='shipped'){const mn=shippedManifestable(selIds()).length;b=`<button class="btn sm primary" data-act="manifestSel" ${mn?'':'disabled title="The selected orders are already on a manifest or have no purchased label"'}>Manifest orders</button><button class="btn sm" data-act="archiveSel">Archive orders</button>`+more(mi('wbSel','Writeback to source')+mi('reprintModal','Reprint labels')+mi('packModal','Print packing slip'))}
   if(t==='archived')b=`<button class="btn sm" data-act="restoreSel">Restore orders</button>${S.archSub==='unshipped'?`<button class="btn sm danger" data-act="deleteSelAsk">Delete orders</button>`:''}`;
   return `<div class="selbar"><b>${n} selected</b>${b}<button class="linkbtn" data-act="clearSel" style="margin-left:auto">Clear</button></div>`;
 }
@@ -3228,7 +3282,7 @@ function tableBlock(){
   let strip='';
   let bar;if(S.tab==='short')bar=(S.sel.size?selBar():'');else bar=S.sel.size?selBar():strip;
   if(!rows.length)return bar+hvEmpty();
-  return bar+`<div class="tbl-wrap"><table class="otbl" data-ct="orders-${S.tab}"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" data-act="toggleAll" ${all?'checked':''} aria-label="Select all"></th>${sth('orders','no','Order #','lk lk2')}${sth('orders','date','Order date')}${sth('orders','channel','Source')}${sth('orders','customer','Customer')}<th>Items</th>${isShort?'<th>Packaging</th><th>Release date</th>':sth('orders','carrier','Carrier')+'<th>Packaging</th>'}${shipCols()?'<th>Transit status</th><th>Manifest</th>':''}${S.tab==='printed'||shipCols()?'<th>Writeback</th>':''}<th>Tags</th><th>Order note</th>${S.tab==='new'||S.tab==='short'?'<th class="rt rtp">Actions</th>':''}<th class="rt rtt"></th></tr></thead><tbody>${rows.map(isShort?holdRowHtml:(o=>isUnl(o)?unlRowHtml(o):newRowHtml(o))).join('')}</tbody></table></div>`;
+  return bar+`<div class="tbl-wrap"><table class="otbl" data-ct="orders-${S.tab}"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" data-act="toggleAll" ${all?'checked':''} aria-label="Select all"></th>${sth('orders','no','Order #','lk lk2')}${sth('orders','date','Order date')}${sth('orders','channel','Source')}${sth('orders','customer','Customer')}<th>Items</th>${isShort?sth('orders','carrier','Carrier')+'<th>Packaging</th><th>Release date</th>':sth('orders','carrier','Carrier')+'<th>Packaging</th>'}${shipCols()?'<th>Transit status</th><th>Manifest</th>':''}${S.tab==='printed'||shipCols()?'<th>Writeback</th>':''}<th>Tags</th><th>Order note</th>${S.tab==='new'||S.tab==='short'?'<th class="rt rtp">Actions</th>':''}<th class="rt rtt"></th></tr></thead><tbody>${rows.map(isShort?holdRowHtml:(o=>isUnl(o)?unlRowHtml(o):newRowHtml(o))).join('')}</tbody></table></div>`;
 }
 function carrierCell(o){
   if(o.delivery==='pickup'&&o.flow)return `<div class="carrier"><span class="cdot" style="background:${CARR.pickup.color}">P</span><div>Pickup<div class="sub">${purchased(o)?'Plain label printed':'Plain label'}</div></div></div>`;
@@ -3244,9 +3298,9 @@ function rowMenuItems(o){
   const mi=(a,l,c,x)=>`<button class="${c||''}" data-act="${a}" data-id="${o.id}" ${x||''}>${l}</button>`;const hr='<div class="hr"></div>';
   let it='';
   if(o.status==='archived')return mi('restoreOne','Restore order')+(archKind(o)==='unshipped'?mi('deleteAsk','Delete order','danger'):'');
-  if(o.status==='shipped'){return (shippedManifestable([o.id]).length?mi('manifestOne','Manifest order'):mi('manifestOne','Manifest order','',`disabled title="${o.manifest?'Already on manifest '+esc(o.manifest):'No purchased label to manifest'}"`))+mi('wbOne','Writeback to source')+(purchased(o)?mi('reprintOne','Reprint label'):'')+mi('packOne','Print packing slip')+mi('cloneOne','Clone')+hr+mi('archiveOne','Archive')}
+  if(o.status==='shipped'){return (shippedManifestable([o.id]).length?mi('manifestOne','Manifest order'):mi('manifestOne','Manifest order','',`disabled title="${o.manifest?'Already on manifest '+esc(o.manifest):'No purchased label to manifest'}"`))+mi('wbOne','Writeback to source')+(purchased(o)?mi('reprintOne','Reprint label'):'')+mi('packOne','Print packing slip')+mi('cloneOne','Clone')+dlBtn(o)+hr+mi('archiveOne','Archive order')}
   if(o.status==='printed'){
-    it+=mi('dispOne','Dispatch order')+mi('shipOne','Mark shipped')+mi('wbOne','Writeback to source')+mi('archiveOne','Archive order')+hr+mi('tagsOne','Edit tags')+mi('reprintOne','Reprint label')+mi('pickOne','Print pick list')+mi('packOne','Print packing slip')+hr+mi('dropLabelAsk','Delete label','danger')+mi('dispatchOpen','Open with packing validation')+mi('cloneOne','Clone');
+    it+=mi('dispOne','Dispatch order')+mi('shipOne','Mark shipped')+mi('dispatchOpen','Open with packing validation')+mi('wbOne','Writeback to source')+mi('reprintOne','Reprint label')+mi('pickOne','Print pick list')+mi('packOne','Print packing slip')+mi('tagsOne','Edit tags')+mi('cloneOne','Clone')+mi('dropLabelAsk','Delete label','danger')+hr+mi('archiveOne','Archive order');
     return it}
   if(o.status==='short')it+=mi('releaseOne','Release to New','',holdBlocked(o)?'disabled title="Link the listing to a product first"':'');
   if(o.status==='new'||o.status==='printed')it+=mi('dispatchOpen','Open with packing validation');
@@ -3259,8 +3313,8 @@ function rowMenuItems(o){
   it+=resyncBtn(o);
   if(o.status==='new'||o.status==='short')it+=mi('splitOne','Split order','',unitsOf(o)>=2?'':'disabled title="This order has only one item"');
   if(o.status==='new')it+=mi('cloneOne','Clone');
-  it+=hr+mi('tagsOne','Edit tags')+hr;
-  it+=o.status==='archived'?mi('restoreOne','Restore'):mi('archiveOne','Archive');
+  it+=mi('tagsOne','Edit tags')+hr;
+  it+=o.status==='archived'?mi('restoreOne','Restore'):mi('archiveOne','Archive order');
   if(((o.status==='new'||o.status==='short')&&!purchased(o))||(o.status==='archived'&&archKind(o)==='unshipped'))it+=mi('deleteAsk','Delete order','danger');
   return it;
 }
@@ -3348,7 +3402,10 @@ function odShort(d){const t=odFmt(d);return t===d?d:'<span class="nofix">'+t+'</
 const HV_TONE={stock:'danger',unmapped:'danger',address:'warning',manual:'neutral'};
 const hvPlain=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const TAG_LOCK=['Invalid address','Out of stock','Listing not linked','Hold','Unclassified item'];
+const noteCell=o=>{const t=`<span class="hv-l1 hv-clip hv-note" title="${esc(o.note||'')}">${o.note?esc(o.note):'<span class="hv-ink2">-</span>'}</span>`;return o.status==='archived'?`<td>${t}</td>`:`<td><button class="cell" data-act="noteEdit" data-id="${o.id}" title="Edit order note">${t}</button></td>`};
+const fcell=(o,act,title,inner)=>(o.status==='new'||o.status==='short')?`<button class="cell" data-act="${act}" data-id="${o.id}" title="${title}">${inner}</button>`:inner;
 function hvTagCell(o,shown,warn){
+  if(o.status==='archived')return `<td><div class="hv-tags">${warn||''}${shown.map(t=>`<span class="chip tag">${esc(t)}</span>`).join('')}</div></td>`;
   const chips=shown.map(t=>TAG_LOCK.includes(t)?`<span class="chip tag">${esc(t)}</span>`:`<span class="chip tag tgrm"><span class="tgl">${esc(t)}</span><button class="tgx" data-act="tagX" data-id="${o.id}" data-v="${esc(t)}" aria-label="Remove tag ${esc(t)}" title="Remove tag">${ico('close')}</button></span>`).join('');
   return `<td><div class="hv-tags"><button class="tgadd" data-act="tagEdit" data-id="${o.id}" aria-label="Add or remove tags for ${o.no}" title="Add or remove tags">${ico('plus')}</button>${warn||''}${chips}</div></td>`}
 function tgOpts(){const m=S.modal;if(!m||m.type!=='tagEdit')return '';tagSync();const q=(m.q||'').trim(),ql=q.toLowerCase();
@@ -3380,16 +3437,17 @@ function holdRowHtml(o){
    <td class="lk lk2 lksh"><button class="linkbtn ordno" data-act="open" data-id="${o.id}">${o.no}</button></td>
    <td class="odate" title="${o.date}"><span class="hv-l1">${odShort(o.date)}</span></td>
    <td><span class="hv-l1">${esc(o.channel)}</span></td>
-   <td><button class="cell" data-act="customerEdit" data-id="${o.id}" title="Edit customer details"><span class="hv-l1">${hvAddr(o)}${esc(o.customer)}</span></button></td>
-   <td><button class="cell" data-act="itemsEdit" data-id="${o.id}" title="${esc(items)}"><span class="hv-l1 hv-clip">${esc(items)}</span></button></td>
-   <td><button class="cell" data-act="pkgOpen" data-id="${o.id}" title="Edit packaging · ${esc(ps.b)}"><span class="hv-l1">${pkgList(o)}</span></button></td>
+   <td>${fcell(o,'customerEdit','Edit customer details',`<span class="hv-l1">${hvAddr(o)}${esc(o.customer)}</span>`)}</td>
+   <td>${fcell(o,'itemsEdit',esc(items),`<span class="hv-l1 hv-clip">${esc(items)}</span>`)}</td>
+   ${hvCarrierCell(o)}
+   <td>${fcell(o,'pkgOpen','Edit packaging · '+esc(ps.b),`<span class="hv-l1">${pkgList(o)}</span>`)}</td>
    ${hvReleaseCell(o)}
    ${hvTagCell(o,tags)}
-   <td><span class="hv-l1 hv-clip hv-note" title="${esc(o.note||'')}">${o.note?esc(o.note):'<span class="hv-ink2">-</span>'}</span></td>
+   ${noteCell(o)}
    <td class="rt rtp rtsh"><button class="btn sm" data-act="releaseOne" data-id="${o.id}" ${holdBlocked(o)?'disabled title="Link the listing to a product first"':''}>Release</button></td>
    <td class="rt rtt"><button class="iconsq sm" data-act="rowMenu" data-id="${o.id}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${o.no}" title="More actions">${ico('dots')}</button></td></tr>`}
 function hvCarrierCell(o){
-  if(o.delivery==='pickup'&&o.flow)return `<td><button class="cell" data-act="courierOpen" data-id="${o.id}" title="Change carrier"><span class="hv-l1"><span class="cdot" style="background:${CARR.pickup.color}">P</span>Pickup<span class="hv-sub hv-ink">${purchased(o)?'Plain label printed':'Plain label'}</span></span></button></td>`;
+  if(o.delivery==='pickup'&&o.flow)return `<td>${fcell(o,'courierOpen','Change carrier',`<span class="hv-l1"><span class="cdot" style="background:${CARR.pickup.color}">P</span>Pickup<span class="hv-sub hv-ink">${purchased(o)?'Plain label printed':'Plain label'}</span></span>`)}</td>`;
   if(!o.carrier&&(o.status==='shipped'||o.status==='archived'))return `<td><span class="hv-l1">-</span></td>`;
   if(!o.carrier)return `<td><button class="sb-todo" data-act="courierOpen" data-id="${o.id}">Choose carrier</button></td>`;
   const c=CARR[o.carrier];let sub='';
@@ -3397,8 +3455,7 @@ function hvCarrierCell(o){
   else if(purchased(o)){const tr=trackAll(o);const tt=tr.length>1?tr[0]+' +'+(tr.length-1):(o.label.tracking||'');sub=`<span class="linkbtn" role="link" tabindex="0" data-act="lprev" data-id="${o.id}" title="Preview ${tr.length>1?tr.length+' labels':'label'}">${esc(tt)}</span>`}
   else sub='Label at packing';
   const pr=(purchased(o)||(o.label&&o.label.kind==='draft'))&&o.label.price>0?`<span class="hv-price">${esc(money(o.label.price))}</span>`:'';
-  const btn=`<button class="cell" data-act="courierOpen" data-id="${o.id}" title="${esc(c.svc)} · change carrier"><span class="hv-l1"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}${sub?`<span class="hv-sub hv-ink">${sub}</span>`:''}${pr}</span></button>`;
-  if(o.status==='printed'&&purchased(o)&&!o.manifest)return `<td><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;min-width:0">${btn}</div><button class="iconsq sm dropl" data-act="dropLabelAsk" data-id="${o.id}" aria-label="Delete label for ${o.no}" title="Delete label">${ico('trash')}</button></div></td>`;
+  const btn=fcell(o,'courierOpen',esc(c.svc)+' · change carrier',`<span class="hv-l1"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}${sub?`<span class="hv-sub hv-ink">${sub}</span>`:''}${pr}</span>`);
   return `<td>${btn}</td>`}
 function hvWarns(o){return stockWarn(o).map(([l,t])=>`<span class="hv-l1 warning hv-warn" title="${esc(t)}"><span class="hv-ic warning" aria-hidden="true">${ico('alert')}</span><span class="hv-t">${esc(l)}</span></span>`).join('')}
 const hvOk=t=>`<span class="hv-l1"><span class="hv-ic hv-addr ok" aria-hidden="true">${ico('addrok')}</span>${t}</span>`;
@@ -3424,7 +3481,7 @@ function unlRowHtml(o){
    <td><span class="hv-l1 hv-ink2">-</span></td>
    <td></td>
    <td><div class="hv-tags">${tags.map(t=>`<span class="chip ${tagCls(t)}">${esc(t)}</span>`).join('')}</div></td>
-   <td><span class="hv-l1 hv-clip hv-note" title="${esc(o.note||'')}">${o.note?esc(o.note):'<span class="hv-ink2">-</span>'}</span></td>
+   ${noteCell(o)}
    <td class="rt rtp rtsh"><button class="btn sm" data-act="linkOpen" data-id="${o.id}" data-sku="${esc(sku)}">Link listing</button></td>
    <td class="rt rtt rtsh"></td></tr>`}
 function newRowHtml(o){
@@ -3436,12 +3493,12 @@ function newRowHtml(o){
    <td class="lk lk2 lksh"><button class="linkbtn ordno" data-act="open" data-id="${o.id}">${o.no}</button></td>
    <td class="odate" title="${o.date}"><span class="hv-l1">${odShort(o.date)}</span></td>
    <td><span class="hv-l1">${esc(o.channel)}</span></td>
-   <td><button class="cell" data-act="customerEdit" data-id="${o.id}" title="Edit customer details"><span class="hv-l1">${S.tab==='shipped'||S.tab==='archived'?'':hvAddr(o)}${esc(o.customer)}</span></button></td>
-   <td><button class="cell" data-act="itemsEdit" data-id="${o.id}" title="${esc(items)}"><span class="hv-l1 hv-clip">${oosIc(o)}${esc(items)}</span></button></td>
+   <td>${fcell(o,'customerEdit','Edit customer details',`<span class="hv-l1">${S.tab==='shipped'||S.tab==='archived'?'':hvAddr(o)}${esc(o.customer)}</span>`)}</td>
+   <td>${fcell(o,'itemsEdit',esc(items),`<span class="hv-l1 hv-clip">${oosIc(o)}${esc(items)}</span>`)}</td>
    ${hvCarrierCell(o)}
-   <td><button class="cell" data-act="pkgOpen" data-id="${o.id}" title="Edit packaging · ${esc(ps.b)}"><span class="hv-l1">${pkgList(o)}</span></button></td>
+   <td>${fcell(o,'pkgOpen','Edit packaging · '+esc(ps.b),`<span class="hv-l1">${pkgList(o)}</span>`)}</td>
    ${shipCols()?hvTrkCell(o)+hvManCell(o):''}${S.tab==='printed'||shipCols()?hvWbCell(o):''}${hvTagCell(o,tags,warnChips(o))}
-   <td><span class="hv-l1 hv-clip hv-note" title="${esc(o.note||'')}">${o.note?esc(o.note):'<span class="hv-ink2">-</span>'}</span></td>
+   ${noteCell(o)}
    ${S.tab==='new'?`<td class="rt rtp rtsh">${actionCell(o)}</td>`:''}<td class="rt rtt ${S.tab==='new'?'':'rtsh'}"><button class="iconsq sm" data-act="rowMenu" data-id="${o.id}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${o.no}" title="More actions">${ico('dots')}</button></td></tr>`}
 function hvEmpty(){const f=nFilters(S.flt)||S.q||(S.holdRsn&&S.holdRsn!=='all');
   if(S.tab==='new'&&!f)return `<div class="empty hv-empty"><b>No new orders</b>Orders that are ready to ship appear here.</div>`;
@@ -3489,15 +3546,15 @@ function orderHead(){
   items+=resyncBtn(o);
   if(o.status==='shipped')items+=mi('cloneOne','Clone');
   if(o.status==='short')items+=`<button data-act="splitOne" data-id="${o.id}" ${unitsOf(o)>=2?'':'disabled title="This order has only one item"'}>Split order</button>`;
-  items+=mi('tagsOne','Edit tags')+'<div class="hr"></div>';
-  if(o.status==='archived')items+=mi('restoreOne','Restore');else if(o.status!=='shipped')items+=mi('archiveOne','Archive');else items+=mi('archiveOne','Archive');
+  items+=mi('tagsOne','Edit tags')+hr0;
+  if(o.status==='archived')items+=mi('restoreOne','Restore');else if(o.status!=='shipped')items+=mi('archiveOne','Archive order');else items+=mi('archiveOne','Archive order');
   if(((o.status==='new'||o.status==='short')&&!purchased(o))||(o.status==='archived'&&archKind(o)==='unshipped'))items+=mi('deleteAsk','Delete order','danger');
-  if(o.status==='printed'){items=mi('shipOne','Mark shipped')+mi('wbOne','Writeback to source')+mi('pickOne','Print pick list')+mi('packOne','Print packing slip')+mi('dispatchOpen','Open with packing validation')+hr0+mi('reprintOne','Reprint label')+mi('dropLabelAsk','Delete label','danger')+mi('cloneOne','Clone')+hr0+mi('tagsOne','Edit tags')+mi('archiveOne','Archive order')}
-  if(o.status==='shipped')items=(shippedManifestable([o.id]).length?mi('manifestOne','Manifest order'):`<button data-act="manifestOne" data-id="${o.id}" disabled title="${o.manifest?'Already on manifest '+esc(o.manifest):'No purchased label to manifest'}">Manifest order</button>`)+mi('wbOne','Writeback to source')+hr0+items;
+  if(o.status==='printed'){items=mi('shipOne','Mark shipped')+mi('dispatchOpen','Open with packing validation')+mi('wbOne','Writeback to source')+mi('reprintOne','Reprint label')+mi('pickOne','Print pick list')+mi('packOne','Print packing slip')+mi('cloneOne','Clone')+mi('dropLabelAsk','Delete label','danger')+hr0+mi('archiveOne','Archive order')}
+  if(o.status==='shipped')items=(shippedManifestable([o.id]).length?mi('manifestOne','Manifest order'):`<button data-act="manifestOne" data-id="${o.id}" disabled title="${o.manifest?'Already on manifest '+esc(o.manifest):'No purchased label to manifest'}">Manifest order</button>`)+mi('wbOne','Writeback to source')+mi('packOne','Print packing slip')+mi('cloneOne','Clone')+dlBtn(o)+hr0+mi('archiveOne','Archive order');
   if(o.status==='archived')items=mi('restoreOne','Restore order')+(archKind(o)==='unshipped'?mi('deleteAsk','Delete order','danger'):'');
   if(isNew){
     const rs=resyncable(o);
-    items=mi('pickOne','Print pick list')+mi('packOne','Print packing slip')+mi('dispatchOpen','Open with packing validation')+hr0+`<button data-act="holdOne" data-id="${o.id}">Put on hold</button>${resyncBtn(o)}<button data-act="splitOne" data-id="${o.id}" ${unitsOf(o)>=2?'':'disabled title="This order has only one item"'}>Split order</button><button data-act="cloneOne" data-id="${o.id}">Clone</button>`+hr0+mi('archiveOne','Archive order')}
+    items=mi('pickOne','Print pick list')+mi('packOne','Print packing slip')+mi('dispatchOpen','Open with packing validation')+`<button data-act="holdOne" data-id="${o.id}">Put on hold</button>${resyncBtn(o)}<button data-act="splitOne" data-id="${o.id}" ${unitsOf(o)>=2?'':'disabled title="This order has only one item"'}>Split order</button><button data-act="cloneOne" data-id="${o.id}">Clone</button>`+hr0+mi('archiveOne','Archive order')+mi('deleteAsk','Delete order','danger',purchased(o)?'disabled title="Delete the label first"':'')}
   return `<div class="topbar ohead">${back}<span style="color:var(--blue-text)">${ico('orders')}</span><h1>${title}</h1><span class="chip ${o.status==='shipped'?'ok':(o.status==='printed'||o.status==='short')?'warn':'small'}">${STAT[o.status]}</span>
    <div class="top-right"><div class="pw"><button class="btn" data-act="pop" data-v="omore" data-popbtn>More actions${ico('down')}</button>${S.pop==='omore'?`<div class="pop menu slim right">${items}</div>`:''}</div>${isNew?'':`<button class="btn sm" data-act="orderNav" data-v="-1" ${i>0?'':'disabled'} aria-label="Previous order">${ico('left')}</button><button class="btn sm" data-act="orderNav" data-v="1" ${i>=0&&i<L.length-1?'':'disabled'} aria-label="Next order">${ico('right')}</button>`}</div></div>`;
 }
@@ -3510,9 +3567,9 @@ function itemsTable(o){const low=new Set(o.status==='short'?[...(o.holdSkus||[])
   return `<table class="mini"><thead><tr><th>Item</th><th>Location</th><th class="right">Qty</th><th class="right">On hand</th><th class="right">Available</th></tr></thead><tbody>${irows}</tbody></table>`}
 
 
-const ITC=[['ship','To ship',0],['price','Unit price',1],['weight','Weight',0],['size','Size',1],['loc','Location',2],['onhand','On hand',2],['avail','Available',2],['colour','Colour',2],['hs','HS code',2]];
+const ITC=[['ship','To ship',0],['price','Unit price',1],['weight','Weight',1],['size','Size',1],['loc','Location',2],['onhand','On hand',2],['avail','Available',2],['colour','Colour',2],['hs','HS code',2]];
 const unitPrice=p=>p.price!=null?p.price:Math.round(((p.kg||1)*7+25)*100)/100;
-function icOn(){S.ic=S.ic||{price:1,size:1};return S.ic}
+function icOn(){S.ic=S.ic||{onhand:1};return S.ic}
 function itemsApply(x,d,msg){const oldFlow=x.flow;x.items=d;x.parcels=null;x.pkg=null;x.manual=false;x.flow=null;x.carrier=null;x.label=null;if(x.delivery==='pickup'||cls(x)==='mixed'||cls(x)==='unknown')x.flow=oldFlow;refresh(x);checkClass(x);hist(x,msg||'Items edited');if(!x.draft&&(x.status==='new'||x.status==='short')){x.status='short';placeOrder(x)}}
 function itemsCard(o,ed){
   const on=icOn(),open=!!S.sec.items;
@@ -3532,7 +3589,7 @@ function itemsCard(o,ed){
     case 'avail':{const a=p.unmapped||p.unknown?'-':p.onHand-reservedOf(p.sku);return low.has(p.sku)?'<b>'+a+'</b>':a}
     case 'colour':return esc(p.colour||'-');
     case 'hs':return esc(p.hs||'-')}return ''};
-  const acts=(sku,row)=>`<td class="itx-a">${ed?`<span class="pw">${row?`<button class="iconbtn" data-act="itRow" data-v="${esc(sku)}" aria-label="${S.itEd===sku?'Done editing':'Edit'} ${esc(sku)}">${ico(S.itEd===sku?'check':'edit')}</button>`:`<button class="iconbtn" data-act="itemsEdit" data-id="${o.id}" aria-label="Edit items">${ico('edit')}</button>`}<button class="iconbtn" data-act="pop" data-v="itm-${esc(sku)}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${esc(sku)}">${ico('dots')}</button>${S.pop==='itm-'+sku?`<div class="pop menu right" role="menu"><button data-act="itDup" data-v="${esc(sku)}">Duplicate</button><button class="danger" data-act="itDel" data-v="${esc(sku)}">Delete</button></div>`:''}</span>`:''}</td>`;
+  const acts=(sku,row)=>`<td class="itx-a">${ed?`<span class="pw">${row?'':`<button class="iconbtn" data-act="itemsEdit" data-id="${o.id}" aria-label="Edit items">${ico('edit')}</button>`}<button class="iconbtn" data-act="pop" data-v="itm-${esc(sku)}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${esc(sku)}">${ico('dots')}</button>${S.pop==='itm-'+sku?`<div class="pop menu right" role="menu"><button data-act="itDup" data-v="${esc(sku)}">Duplicate</button><button class="danger" data-act="itDel" data-v="${esc(sku)}">Delete</button></div>`:''}</span>`:''}</td>`;
   const line=(p,qty,own,sub)=>{tShip+=qty;tPrice+=qty*unitPrice(p);tKg+=qty*(p.kg||0);
     const re=rowEd(p,own);return `<tr class="${low.has(p.sku)?'lowrow':''}${re?' itx-editing':''}"><td class="itx-c1"><span class="itx-n">${re?fin('name',p,p.name||'','text','Name'):`<span class="itx-pn">${oosIc(o,p.sku)}${esc(p.name||p.sku)}</span>`}${sub?`<span class="sub">${sub}</span>`:''}</span></td><td class="itx-sku mono">${esc(p.sku)}</td>${cols.map(c=>`<td${c[0]==='size'?' class="itx-sz"':''}>${cell(c[0],p,qty,own)}</td>`).join('')}${own?acts(p.sku,true):'<td class="itx-a"></td>'}</tr>`};
   const body=o.items.map(i=>{const p=prod(i.sku);if(!p.bundle)return line(p,i.qty,true);return `<tr><td class="itx-c1" colspan="${cols.length+2}"><b>${esc(p.name)}</b> <span class="chip mixed">Bundle × ${i.qty}</span></td>${acts(i.sku)}</tr>`+p.bundle.map(([cc,q])=>line(prod(cc),q*i.qty,false,'from bundle')).join('')}).join('');
@@ -3598,10 +3655,9 @@ function orderPage(){
   const crowR=id=>{const cc=CARR[id];const why=kind==='pickup'?'':carrOk(o,id);const pr=priceFor(o,id);return `<button class="crow gr cr2 ${o.carrier===id?'on':''} ${why?'na':''}" data-act="pickCarrier" data-id="${o.id}" data-v="${id}" ${ed&&!why?'':'disabled'}><span class="cdot" style="background:${cc.color}">${cc.name[0]}</span><span class="cr2n"><span class="row2" style="gap:8px"><b>${esc(cc.name)}</b>${!why&&low!==null&&pr===low?'<span class="chip ok">Lowest</span>':''}</span><span class="sub">${why?esc(why):cc.svc}</span></span><span class="eta">${why||kind==='pickup'?'':etaOf(id)}</span><b class="mono rate">${kind==='pickup'||noRate?'-':why?'':arate(id)}</b><span></span></button>`};
   const carK=o.status==='short'?'carrH':'carr';
   const carHead=`<div class="crow gr cr2 hd"><button class="itx-tog" data-act="sec" data-v="${carK}" aria-expanded="${!!S.sec[carK]}" aria-label="Carrier">${ico(S.sec[carK]?'up':'down')}</button>${S.sec[carK]?`<span class="cr2h">${S.carSearch?`<input class="field itx-i cr2q" data-in="carQ" value="${esc(S.carQ||'')}" placeholder="Search carriers" aria-label="Search carriers">`:'<span>Carrier name</span>'}<button class="iconbtn" data-act="carSearch" aria-label="Search carriers">${ico('search')}</button></span><span>ETA</span><span class="rate">Rate (incl. GST)</span><button class="iconbtn" data-act="carRefresh" aria-label="Refresh rates">${ico('refresh')}</button>`:`<span class="cr2h"><span>Carrier</span></span><span class="sum row2" style="grid-column:3/-1;gap:8px;justify-content:flex-start">${cSum}</span>`}</div>`;
-  const carrierCard=`<div class="oc crc">${S.sec[carK]?`<div class="crgrid"><div class="crleft">${carHead}<div id="carrows">${cvis.map(crowR).join('')||'<p class="sub" style="padding:12px 16px;margin:0">No carriers match.</p>'}</div>
+  const carrierCard=`<div class="oc crc">${S.sec[carK]?`<div class="crgrid one"><div class="crleft">${carHead}<div id="carrows">${cvis.map(crowR).join('')||'<p class="sub" style="padding:12px 16px;margin:0">No carriers match.</p>'}</div>
     ${noRate?'<p class="note warn" style="margin:8px 16px 0">Rates need the size and weight of every item. Add them on the product, or set the package above.</p>':''}</div>
-    <div class="crright"><h3>Options</h3><div class="stack" style="gap:8px">${opt('sig','Signature required')}${opt('atl','Authority to leave')}</div>
-     <h3 style="margin-top:16px">Shipping selection</h3><dl class="kv" style="grid-template-columns:100px 1fr"><dt>Method</dt><dd>${o.carrier?esc(CARR[o.carrier].name):'-'}</dd><dt>Service</dt><dd>${o.carrier?CARR[o.carrier].svc:'-'}</dd><dt>${purchased(o)?'Shipping paid':'Estimate'}</dt><dd>${noRate?'-':money(totInc).replace('$','')+' AUD'}</dd></dl></div></div>
+</div>
     ${purchased(o)&&o.status!=='printed'&&o.status!=='shipped'?`<div class="osec"><h3>Label</h3>${labelCard(o)}</div>`:''}`:carHead}</div>`;
   const histBody=`<ul class="hist">${o.hist.slice().reverse().map(h=>`<li><time>${h.t}</time><span>${esc(h.x)}</span></li>`).join('')}</ul>`;
   const tags=o.tags.map(t=>SYS_TAGS.includes(t)?`<span class="chip bad">${esc(t)}</span>`:t==='Hold'?`<span class="chip tag">Hold</span>`:`<span class="chip tag">${esc(t)}<button class="tagx" data-act="tagDel" data-id="${o.id}" data-v="${esc(t)}" aria-label="Remove tag">×</button></span>`).join(' ');
@@ -3613,9 +3669,9 @@ function orderPage(){
   const right=`<div class="stack">
    ${tlCard}<div class="oc"><div class="oc-row" style="border:0"><b style="font-size:15px">Order details</b></div>
     <dl class="dl"><dt>Tags</dt><dd><div class="row2">${tags}<button class="iconbtn" data-act="tagsOne" data-id="${o.id}" aria-label="Add tag">${ico('plus')}</button></div></dd><dt>Size class</dt><dd>${ochip(o)}</dd><dt>Order #</dt><dd>${o.draft?'<span class="sub">Assigned when created</span>':o.no}</dd><dt>Our ref</dt><dd>${o.draft?'<span class="sub">-</span>':refNo+'-1'}</dd><dt>Reference #</dt><dd>${o.draft?'<span class="sub">-</span>':refNo}</dd><dt>Platform</dt><dd>${esc(o.channel||'-')}</dd><dt>Order date</dt><dd class="mono"><span class="nofix">${odFmt(o.date)}</span></dd><dt>Last updated</dt><dd class="mono"><span class="nofix">${lastUpd(o)}</span></dd>${!o.draft&&storeOf(o)?`<dt>Writeback</dt><dd>${o.wb?`Written back ${fmtDT(o.wb.t)}`:o.wbErr?`<span class="chip bad">Failed</span> <span class="sub">${esc(o.wbErr)}</span>`:wbOf(storeOf(o)).off?'<span class="sub">Disabled for this store</span>':'<span class="sub">Not written back</span>'}</dd>`:''}</dl>
-    <div class="oc-row" style="border-top:1px solid var(--line);margin-top:8px"><b style="font-size:15px">Receiver details</b><button class="iconbtn" style="margin-left:auto" data-act="customerEdit" data-id="${o.id}" aria-label="Edit receiver">${ico('edit')}</button></div>
+    <div class="oc-row" style="border-top:1px solid var(--line);margin-top:8px"><b style="font-size:15px">Receiver details</b>${ed?`<button class="iconbtn" style="margin-left:auto" data-act="rcvOpen" data-id="${o.id}" aria-label="Edit receiver">${ico('edit')}</button>`:''}</div>
     <dl class="dl"><dt>Receiver</dt><dd>${esc(o.customer)}</dd><dt>Phone</dt><dd>${esc(o.phone||'-')}</dd><dt>Email</dt><dd>${esc(o.email||'-')}</dd></dl>
-    <div class="osec" style="margin-top:8px"><h3>Notes</h3><textarea class="field" data-in="note" rows="3" style="height:auto;padding:8px 12px;width:100%" placeholder="Add a note">${esc(o.note||'')}</textarea></div>
+    <div class="osec" style="margin-top:8px"><h3>Notes</h3><textarea class="field" data-in="note" rows="3" style="height:auto;padding:8px 12px;width:100%" placeholder="Add a note" ${o.status==='archived'?'disabled':''}>${esc(o.note||'')}</textarea></div>
     ${o.status==='short'?'':`<div class="osec"><h3>Shipping breakdown</h3>${shipBreak(o,a,total)}</div>`}</div></div>`;
   const dNote=(()=>{if(!o.draft)return '';const av=availMap(),nd=needOf(o);const sh=Object.keys(nd).filter(k=>{const q=prod(k);return q&&!q.unmapped&&!q.unknown&&(av[k]||0)<nd[k]});
     return `<div class="note warn"><b>This is a copy of ${esc(o.cloneOf)}. It is not created yet.</b> Check the details and change anything you need, then choose Create order. Stock is checked when you create it.${sh.length?`<div class="hrt">Right now there is not enough stock for ${sh.map(k=>esc(prod(k).name)).join(', ')}, so the order would be created with an out of stock warning.</div>`:''}</div>`})();
@@ -3634,8 +3690,10 @@ function orderPage(){
   else if(o.status==='new'){const dis=o.carrier?'':'disabled title="Choose a carrier first"';
     foot=`<button class="btn" data-act="pickOne" data-id="${o.id}">Print pick list</button><button class="btn primary" data-act="orderPrint" data-id="${o.id}" data-v="stay" ${dis}>${ico('print')}${pk?'Print plain label':'Print label'}</button>`}
   else if(o.status==='printed')foot=`<button class="btn" data-act="reprintOne" data-id="${o.id}">${ico('print')}Reprint label</button><div class="pw split"><button class="btn primary" data-act="dispOne" data-id="${o.id}">Dispatch</button><button class="btn primary scaret" data-act="pop" data-v="ofd" data-popbtn aria-haspopup="menu" aria-label="More dispatch options">${ico('down')}</button>${S.pop==='ofd'?`<div class="pop menu up right slim"><button data-act="dispManOne" data-id="${o.id}">Dispatch &amp; manifest</button></div>`:''}</div>`;
-  else if(o.status==='shipped')foot=`${purchased(o)?`<button class="btn" data-act="reprintOne" data-id="${o.id}">${ico('print')}Reprint label</button>`:''}${shippedManifestable([o.id]).length?`<button class="btn primary" data-act="manifestOne" data-id="${o.id}">Manifest order</button>`:''}`;
+  else if(o.status==='shipped')foot=`${purchased(o)?`<button class="btn" data-act="reprintOne" data-id="${o.id}">${ico('print')}Reprint label</button>`:''}<button class="btn primary" data-act="manifestOne" data-id="${o.id}" ${shippedManifestable([o.id]).length?'':`disabled title="${o.manifest?'Already on manifest '+esc(o.manifest):'No purchased label to manifest'}"`}>Manifest order</button>`;
   else foot='';
+  if(foot&&!o.draft&&o.status!=='archived')foot=`<button class="btn" data-act="orderSave" data-id="${o.id}">Save</button>`+foot;
+  else if(!foot&&!o.draft&&o.status==='shipped')foot=`<button class="btn" data-act="orderSave" data-id="${o.id}">Save</button>`;
   return `<div class="ogrid">${main}${right}</div>${foot?`<div class="ofoot">${foot}</div>`:''}`;
 }
 /* ---------- new modals: customer, items, courier, packaging, tags, merge ---------- */
@@ -3706,14 +3764,15 @@ function modalNew(m){
   }
   if(m.type==='items'){
     const o=ord(m.id);const ed=editable(o);const dd=ed?'':'disabled';
-    const kg=m.draft.reduce((a,it)=>{const p=prod(it.sku);return a+(p.bundle?p.bundle.reduce((b,[c,q])=>b+prod(c).kg*q,0):p.kg)*it.qty},0);
-    const rows=m.draft.map((it,i)=>{const p=prod(it.sku);return `<tr><td>${esc(p.name)}${p.bundle?' <span class="chip mixed">Bundle</span>':''}</td><td class="mono">${p.sku}</td><td><input class="field" style="width:76px;height:32px" type="number" min="0" value="${it.qty}" data-in="itemQty" data-i="${i}" ${dd}></td><td class="mono">${p.bundle?'-':Math.round(p.kg*it.qty*10)/10+' kg'}</td><td class="mono sub">${p.bundle?'-':p.l+' × '+p.w+' × '+p.h}</td><td class="right">${ed?`<button class="btn sm" data-act="itemRm" data-i="${i}">Remove</button>`:''}</td></tr>`}).join('');
+    const st=itemsStock(o,m.draft);
+    const rows=m.draft.map((it,i)=>{const p=prod(it.sku);return `<tr><td>${esc(p.name)}${p.bundle?' <span class="chip mixed">Bundle</span>':''}<span data-oosm="${i}">${st.rows[i]?itemsOosChip:''}</span></td><td class="mono">${p.sku}</td><td><input class="field" style="width:76px;height:32px" type="number" min="0" value="${it.qty}" data-in="itemQty" data-i="${i}" ${dd}></td><td class="mono ${st.rows[i]?'oos-on':''}" data-oosh="${i}"><span class="oos-val">${itemsOnHand(p)}</span></td><td class="right">${ed?`<button class="btn sm" data-act="itemRm" data-i="${i}">Remove</button>`:''}</td></tr>`}).join('');
     const qq=(m.q||'').trim().toLowerCase();
     const hits=S.products.filter(p=>!qq||(p.name+' '+p.sku+' '+(p.bc||'')).toLowerCase().includes(qq)).slice(0,8);
     const res=m.qopen?`<div class="itres pop menu" role="listbox">${hits.length?hits.map(p=>`<button data-act="itemRes" data-v="${esc(p.sku)}" role="option">${esc(p.name)}<span class="sub mono" style="margin-left:auto">${esc(p.sku)}</span></button>`).join(''):'<div class="sub" style="padding:10px 12px">No products match.</div>'}</div>`:'';
     return modalShell(`<div class="md-head"><div><h2>Edit items</h2><div class="sub">Edit the items for order ${o.no}</div></div>${X}</div><div class="md-body">
-     <div class="tbl-wrap"><table style="min-width:0"><thead><tr><th>Items</th><th>SKU</th><th>To ship</th><th>Weight</th><th>Size (cm)</th><th></th></tr></thead><tbody>${rows}<tr><td><b>Total</b></td><td></td><td><b>${m.draft.reduce((a,i)=>a+i.qty,0)}</b></td><td class="mono"><b>${Math.round(kg*10)/10} kg</b></td><td></td><td></td></tr></tbody></table></div>
+     <div class="tbl-wrap"><table style="min-width:0"><thead><tr><th>Items</th><th>SKU</th><th>To ship</th><th>On hand</th><th></th></tr></thead><tbody>${rows}<tr><td><b>Total</b></td><td></td><td><b id="ittot">${m.draft.reduce((a,i)=>a+i.qty,0)}</b></td><td></td><td></td></tr></tbody></table></div>
      ${ed?`<div class="row2"><div class="itsrch">${ico('search')}<input class="field" type="search" autocomplete="off" placeholder="Search by name, SKU or barcode" value="${esc(m.q||'')}" data-in="itemQ" aria-label="Search products">${res}</div><input class="field" type="number" min="1" value="${m.addQty||1}" style="width:80px" data-in="itemAddQty" aria-label="Quantity"><button class="btn primary" data-act="itemAdd">Add item</button></div>`:`<p class="note warn" style="margin:0">${purchased(o)?'Delete the label first to change the items.':'Items can only be changed on orders in New or Stock short.'}</p>`}
+     <p class="note warn" id="itnote" style="margin:0" ${st.names.length?'':'hidden'}>${itemsOosNote(st)}</p>
      <p class="note" style="margin:0">Stock is checked again when you save. Packaging is recalculated from the new items.</p></div>
      <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="itemsSave" ${ed?'':'disabled'}>Save</button></div>`);
   }
@@ -3731,10 +3790,8 @@ function modalNew(m){
     const sc=m.sel&&CARR[m.sel]?CARR[m.sel]:null;
     const opt=(k,l)=>`<label class="row2" style="gap:8px"><input type="checkbox" data-act="optToggle" data-id="${o.id}" data-v="${k}" ${o.opts&&o.opts[k]?'checked':''} ${ed?'':'disabled'}> ${l}</label>`;
     return modalShell(`<div class="md-head"><div><h2>Select carrier</h2><div class="sub">Select a carrier for order ${o.no}</div></div>${X}</div><div class="md-body">
-     <div class="crgrid courgrid"><div class="crleft">${head}${rows}${noRate?'<p class="note warn" style="margin:12px 16px">Rates need the size and weight of every item. Add them on the product, or edit the package.</p>':''}</div>
-     <div class="crright"><h3>Options</h3><div class="stack" style="gap:8px">${opt('sig','Signature required')}${opt('atl','Authority to leave')}</div>
-      <h3 style="margin-top:16px">Delivery instructions</h3><textarea class="field" rows="3" style="height:auto;padding:8px 12px;width:100%" data-in="delInstr" placeholder="Gate code, specific door, etc." ${ed?'':'disabled'}>${esc(m.instr||'')}</textarea>
-      <h3 style="margin-top:16px">Shipping selection</h3><dl class="kv" style="grid-template-columns:100px 1fr"><dt>Method</dt><dd>${sc?esc(sc.name):'-'}</dd><dt>Service</dt><dd>${sc?sc.svc:'-'}</dd><dt>Estimate</dt><dd>${sc&&!pk&&!noRate?money(priceFor(o,m.sel)).replace('$','')+' AUD':'-'}</dd></dl></div></div>
+     <div class="crgrid one courgrid"><div class="crleft">${head}${rows}${noRate?'<p class="note warn" style="margin:12px 16px">Rates need the size and weight of every item. Add them on the product, or edit the package.</p>':''}</div>
+</div>
      ${ed?'':`<p class="note warn" style="margin:0">${purchased(o)?'The label is already purchased. Delete it to change the carrier.':'This order can no longer be changed.'}</p>`}</div>
      <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="courierGo" ${ed&&!pk&&m.sel&&m.sel!=='pickup'?'':'disabled'}>Save</button></div>`);
   }
@@ -3751,6 +3808,9 @@ function modalNew(m){
      <p class="note" style="margin:0">Weight is per package. Choosing a package fills in its weight from Predefined packaging (package weight plus packaging weight). You can still edit it. Use Qty for identical packages. Carrier rates update from the new weight. Cubic weight is length × width × height ÷ 4000, and carriers charge on the greater of weight and cubic weight. Large orders start from product sizes; small orders start from the suggested box.</p></div>
      <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pkgSave" ${lockedN===os.length?'disabled':''}>Save</button></div>`);
   }
+  if(m.type==='note'){const o=ord(m.id);if(!o)return '';
+    return modalShell(`<div class="md-head"><div><h2>Edit order note</h2><div class="sub">Internal note for order <b>${o.no}</b></div></div>${X}</div><div class="md-body"><textarea class="field" id="note-ta" data-in="noteDraft" rows="5" style="height:auto;padding:8px 12px;width:100%" placeholder="Add a note" autofocus>${esc(m.v||'')}</textarea></div>
+     <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="noteSave">Save</button></div>`,true)}
   if(m.type==='tagEdit'){const o=ord(m.id);if(!o)return '';
     const changed=m.cur.length!==m.base.length||m.cur.some(t=>!m.base.includes(t));
     return modalShell(`<div class="md-head tg-head"><div><h2>Edit tags</h2><div class="sub">Add or remove tags from the order <b>${o.no}</b></div></div>${X}</div><div class="md-body tg-body">
@@ -4160,6 +4220,8 @@ function modalHtml0(m){
   }
   if(m.type==='receive')return receiveModalHtml(m);
   if(m.type==='impflow')return impFlowHtml();
+  if(m.type==='bulkstock')return bsuModal(m);
+  if(m.type==='adjstock')return asModal(m);
   if(m.type==='impsimple')return impsHtml();
   if(m.type==='impres')return impResHtml(m);
   if(m.type==='reprint'){const os=m.ids.map(ord).filter(x=>x&&(m.view||x.status==='printed'||x.status==='shipped')&&purchased(x));
@@ -4493,18 +4555,102 @@ function invRows(){const f=S.invf;const q=f.q.trim().toLowerCase();
     if(f.level==='ok'&&isLow(p))return false;
     if(f.cdate){const [a,b]=cdRange(f.cdate);const c=p.created||'';if(a&&c<a)return false;if(b&&c>b)return false}
     return true}))}
-function invRow(p){const r=reservedOf(p.sku);const a=p.onHand-r;
-  return `<tr class="row" data-act="invOpen" data-sku="${p.sku}"><td class="mono" style="white-space:nowrap">${p.sku}${isLow(p)?`<span class="lowalert" role="img" aria-label="Below safety stock" title="Below safety stock: ${p.unknown?'stock unknown':a+' available'}, safety stock ${lowAt(p)}">${ico('alert')}</span>`:''}</td><td>${esc(p.name)}</td><td class="mono" style="white-space:nowrap">${p.parent?esc(p.parent):'<span class="sub">-</span>'}</td><td>${p.parent?'<span class="chip large">Variant</span>':'<span class="chip small">Standalone</span>'}</td><td><input class="loc" data-in="loc" data-sku="${p.sku}" value="${esc(p.loc)}" aria-label="Bin location for ${p.sku}"></td><td class="right mono">${p.unknown?'<span class="chip warn">Unknown</span>':p.onHand}</td><td class="right mono">${r}</td><td class="right mono ${a<0&&!p.unknown?'neg':''}">${p.unknown?'-':a}</td><td class="right mono">${incCell(p.sku)}</td><td class="right"><input class="loc" style="width:72px;text-align:right" type="number" min="0" data-in="rp" data-sku="${p.sku}" value="${p.rp||''}" placeholder="${S.inv.threshold>0?S.inv.threshold:'Off'}" aria-label="Safety stock for ${p.sku}"></td><td style="white-space:nowrap">${p.lastCounted?fmtD(p.lastCounted):'<span class="sub">Never</span>'}</td></tr>`}
+function invRow(p){const r=reservedOf(p.sku);const a=p.onHand-r;const bad=!p.unknown&&(isLow(p)||a<0);
+  return `<tr class="row" data-act="invOpen" data-sku="${p.sku}"><td class="mono" style="white-space:nowrap">${p.sku}${bad?`<span class="oos-ic" role="img" aria-label="${a<0?'Negative available stock':'Below safety stock'}" title="${a<0?'Negative available stock: '+a+' available':'Below safety stock: '+a+' available, safety stock '+lowAt(p)}">${ico('alert')}</span>`:''}</td><td>${esc(p.name)}</td><td>${p.parent?'<span class="chip large">Variant</span>':'<span class="chip small">Standalone</span>'}</td><td><input class="loc" data-in="loc" data-sku="${p.sku}" value="${esc(p.loc)}" aria-label="Bin location for ${p.sku}"></td><td class="right mono">${p.unknown?'<span class="chip warn">Unknown</span>':p.onHand}</td><td class="right mono">${r}</td><td class="right mono ${a<0&&!p.unknown?'neg':''}">${p.unknown?'-':a}</td><td class="right mono">${incCell(p.sku)}</td><td class="right"><input class="loc" style="width:72px;text-align:right" type="number" min="0" data-in="rp" data-sku="${p.sku}" value="${p.rp||''}" placeholder="${S.inv.threshold>0?S.inv.threshold:'Off'}" aria-label="Safety stock for ${p.sku}"></td><td style="white-space:nowrap">${p.lastCounted?fmtD(p.lastCounted):'<span class="sub">Never</span>'}</td><td class="rt rtp"><button class="btn sm" data-act="invAdj" data-sku="${p.sku}">Adjust stock</button></td><td class="rt rtt"></td></tr>`}
 function invTable(){const rows0=invRows();const PGi=pgOf('inventory',rows0);const rows=PGi.rows;const tot=stockPool().length;
   if(!rows.length)return `<div class="empty"><b>No SKUs match</b>Change or clear the filters to see more of your stock.</div>`;
-  return `<div class="tbl-wrap"><table class="invtbl" data-ct="inventory" data-defhide="Last counted"><thead><tr>${sth('inventory','sku','SKU')}${sth('inventory','name','Product name')}${sth('inventory','parent','Parent SKU')}${sth('inventory','type','Product type')}${sth('inventory','loc','Bin location')}${sth('inventory','onhand','On hand','right')}${sth('inventory','committed','Committed','right')}${sth('inventory','avail','Available','right')}${sth('inventory','incoming','Incoming','right')}${sth('inventory','rp','Safety stock','right')}${sth('inventory','last','Last counted')}</tr></thead><tbody>${rows.map(invRow).join('')}</tbody></table></div>`}
-function inventoryPage(){const f=S.invf;const act=f.q||f.level!=='all'||f.cdate;
-  return `<div class="toolbar"><div class="filters" style="flex-wrap:wrap"><div class="pw fw" style="max-width:260px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="ivq" placeholder="Search SKU or product" value="${esc(f.q)}" aria-label="Search SKU or product" autocomplete="off"></div>
-   <select class="select" data-in="ivLevel" style="width:220px" aria-label="Safety stock filter"><option value="all" ${f.level==='all'?'selected':''}>All stock levels</option><option value="below" ${f.level==='below'?'selected':''}>Below safety stock</option><option value="ok" ${f.level==='ok'?'selected':''}>Not below safety stock</option></select>
-   <div class="pw"><button class="btn viewbtn ${f.cdate?'on':''}" data-act="pop" data-v="cdate" data-popbtn aria-haspopup="dialog" style="${f.cdate?'border-color:var(--blue-text);color:var(--blue-text)':''}">${f.cdate?'Created at: '+esc(cdLabel(f.cdate)):'Created at'}${ico('down')}</button>${S.pop==='cdate'?cdPop():''}</div>
-   ${act?'<button class="linkbtn" data-act="invClear">Clear filters</button>':''}</div>
-   <div class="actions"><button class="btn" data-act="invExport">Export</button><button class="btn" data-act="invImport">Import</button><button class="btn primary" data-act="nav" data-k="inbound">Inbound</button></div></div>
+  return `<div class="tbl-wrap"><table class="invtbl" data-ct="inventory-v2" data-defhide="Product type,Last counted"><thead><tr>${sth('inventory','sku','SKU')}${sth('inventory','name','Product name')}${sth('inventory','type','Product type')}${sth('inventory','loc','Bin location')}${sth('inventory','onhand','On hand','right')}${sth('inventory','committed','Committed','right')}${sth('inventory','avail','Available','right')}${sth('inventory','incoming','Incoming','right')}${sth('inventory','rp','Safety stock','right')}${sth('inventory','last','Last counted')}<th class="rt rtp"></th><th class="rt rtt"></th></tr></thead><tbody>${rows.map(invRow).join('')}</tbody></table></div>`}
+function inventoryPage(){const f=S.invf;
+  return `<div class="toolbar"><div class="filters" style="flex-wrap:wrap"><div class="pw fw" style="max-width:260px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="ivq" placeholder="Search SKU or product" value="${esc(f.q)}" aria-label="Search SKU or product" autocomplete="off"></div></div>
+   <div class="actions"><button class="btn" data-act="invExport">Export</button><button class="btn" data-act="bsuOpen">Bulk update</button><button class="btn primary" data-act="nav" data-k="inbound">Inbound</button></div></div>
   <div class="card" id="ivtbl">${invTable()}</div><div id="ivtblpg">${pagerHtml('inventory')}</div>`}
+/* ---------- Inventory: Bulk update stock (CSV) and per-row Adjust stock ---------- */
+const BSU=[['bin','Bin location','Move SKUs to new bin locations.','Bin location','New bin location'],['safety','Safety stock','Set a safety stock level for each SKU. Enter 0 to turn it off.','Safety stock','New safety stock'],['stock','Stock quantity','Set the on-hand quantity for each SKU, e.g. after a cycle count.','On hand','New on hand']];
+const bsuDef=k=>BSU.find(x=>x[0]===k);
+const csvQ=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
+function dlCsv(name,rows){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(csvQ).join(',')).join('\n')],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(_){}}
+const todayISO=()=>new Date().toISOString().slice(0,10);
+function bsuParse(m,name,text){
+  const d=bsuDef(m.mode);m.file=name;m.res=null;m.err='';
+  const rows=csvRows(text);if(!rows.length){m.err='The file is empty.';return}
+  const h=rows[0].map(x=>String(x).trim().toLowerCase());const si=h.indexOf('sku'),vi=h.indexOf(d[3].toLowerCase());
+  if(si<0||vi<0){m.err='Missing column: '+(si<0?'SKU':d[3])+'. Download the template to see the format.';return}
+  const pool=stockPool(),seen=new Set(),res={rows:rows.length-1,ok:[],skip:0,errs:[],neg:0};
+  rows.slice(1).forEach((r,n)=>{const sku=String(r[si]||'').trim(),val=String(r[vi]==null?'':r[vi]).trim(),line=n+2;
+    if(!sku&&!val){res.skip++;return}
+    const p=pool.find(x=>x.sku.toLowerCase()===sku.toLowerCase());
+    if(!p){res.errs.push({line,sku,msg:'SKU not found'});return}
+    if(seen.has(p.sku)){res.errs.push({line,sku,msg:'Duplicate SKU in this file'});return}
+    seen.add(p.sku);
+    if(val===''){res.skip++;return}
+    if(m.mode!=='bin'&&!/^\d+$/.test(val)){res.errs.push({line,sku,msg:'Enter a whole number, 0 or more'});return}
+    if(m.mode==='bin'&&val.length>40){res.errs.push({line,sku,msg:'Bin location is longer than 40 characters'});return}
+    res.ok.push({sku:p.sku,val:m.mode==='bin'?val:parseInt(val,10)});
+    if(m.mode==='stock'&&parseInt(val,10)-reservedOf(p.sku)<0)res.neg++});
+  m.res=res}
+function bsuModal(m){
+  const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
+  const d=bsuDef(m.mode),n=stockPool().length;
+  const cards=BSU.map(c=>`<button type="button" class="bsu-card ${m.mode===c[0]?'on':''}" data-act="bsuMode" data-v="${c[0]}" aria-pressed="${m.mode===c[0]}"><b>${c[1]}</b><span>${c[2]}</span></button>`).join('');
+  const how=m.mode==='safety'?`It lists your current stock (${n} rows). Fill in <b>${d[4]}</b>; enter 0 to turn it off, rows you leave empty are skipped.`:`It lists your current stock (${n} rows). Fill in <b>${d[4]}</b>; rows you leave empty are skipped.`;
+  const R=m.res,bad=R?R.errs.length:0,ok=R?R.ok.length:0;
+  const plural=(k,a,b)=>k+' '+(k===1?a:b);
+  let up;
+  if(!m.file)up=`<div class="bsu-dz" data-dz2="1"><span class="bsu-dzi">${ico('upload')}</span><span>Drop a CSV file here or <button type="button" class="linkbtn" data-act="bsuPick">choose a file</button></span></div>`;
+  else up=`<div class="bsu-file"><span class="bsu-fi">${ico('csvfile')}</span><div class="bsu-fn"><b>${esc(m.file)}</b>${R?`<span class="sub">${plural(R.rows,'row','rows')}</span>`:''}</div><button type="button" class="btn sm" data-act="bsuPick">Replace</button><button type="button" class="iconbtn" data-act="bsuClear" aria-label="Remove file" title="Remove file">${ico('trash')}</button></div>`
+   +(m.err?`<p class="note bsu-bad" style="margin:0">${ico('alert')}<span>${esc(m.err)}</span></p>`:'')
+   +(R?`<div class="bsu-sum"><span><b>${plural(ok,'row will','rows will')}</b> be updated · ${R.skip} skipped · <span class="${bad?'bsu-badt':''}">${plural(bad,'error','errors')}</span></span>${bad?`<button type="button" class="linkbtn" data-act="bsuErr">Download error report</button>`:''}</div>`:'')
+   +(R&&m.mode==='stock'&&R.neg?`<p class="note warn" style="margin:0">${plural(R.neg,'SKU will','SKUs will')} have negative available stock</p>`:'');
+  const step=(i,t,b)=>`<section class="bsu-step"><div class="bsu-h"><span class="bsu-n">${i}</span><b>${t}</b></div>${b}</section>`;
+  return modalShell2(`<div class="md-head"><div><h2>Bulk update stock</h2><div class="sub">Update many SKUs at once from a CSV file</div></div>${X}</div><div class="md-body bsu-body">
+   ${step(1,'What to update',`<div class="bsu-cards">${cards}</div>`)}
+   ${step(2,'Download the template',`<div class="bsu-tpl"><p>${how}</p><button type="button" class="btn" data-act="bsuTpl">${ico('download')}Download template</button></div>`)}
+   ${step(3,'Upload the file',up)}</div>
+   <div class="md-foot"><button class="btn ghost" data-act="closeModal">Cancel</button><button class="btn primary" data-act="bsuGo" ${ok?'':'disabled'}>Update</button></div>`,'bsu')}
+function modalShell2(inner,cls){return `<div class="scrim center" style="z-index:50" data-act="scrimModal"><div class="modal ${cls||''}" role="dialog">${inner}</div></div>`}
+const AS_REASONS=['Cycle count','Damaged','Lost','Found','Returned to stock','Other'];
+function asCalc(m){const p=prod(m.sku)||stockPool().find(x=>x.sku===m.sku)||{onHand:0};const on=p.unknown?0:p.onHand,r=reservedOf(m.sku),a=on-r;
+  const q=m.qty===''?null:parseInt(m.qty,10);let nOn=null,err='';
+  if(q!=null){if(m.mode==='add')nOn=on+q;else if(m.mode==='remove'){if(q>on)err='You cannot remove more than the '+on+' on hand.';else nOn=on-q}else nOn=q}
+  return {p,on,r,a,q,nOn,err,nA:nOn==null?null:nOn-r}}
+function asPrev(m){const c=asCalc(m);if(c.nOn==null)return '<span class="sub">Enter a quantity to see the result.</span>';
+  return `On hand ${c.on} → <b>${c.nOn}</b> · Available ${c.a} → <b class="${c.nA<0?'neg':''}">${c.nA}</b>`}
+function asWarn(m){const c=asCalc(m);return c.nA!=null&&c.nA<0?`Available stock will be negative (${c.nA}). You can still save.`:''}
+function asOk(m){const c=asCalc(m);return c.q!=null&&!c.err&&!!m.reason}
+function asModal(m){
+  const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
+  const c=asCalc(m),p=c.p;
+  const box=(l,v,neg)=>`<div class="as-box"><span>${l}</span><b class="${neg?'neg':''}">${v}</b></div>`;
+  const seg=[['add','Add'],['remove','Remove'],['set','Set to']].map(([k,l])=>`<button type="button" class="${m.mode===k?'on':''}" data-act="asMode" data-v="${k}">${l}</button>`).join('');
+  return modalShell2(`<div class="md-head"><div><h2>Adjust stock</h2><div class="sub"><span class="mono">${esc(m.sku)}</span> · ${esc(p.name||'')} · ${esc(p.loc||'No bin location')}</div></div>${X}</div><div class="md-body bsu-body">
+   <div class="as-stats">${box('On hand',p.unknown?'Unknown':c.on,!p.unknown&&c.on<0)}${box('Committed',c.r)}${box('Available',p.unknown?'-':c.a,!p.unknown&&c.a<0)}</div>
+   <div class="as-f"><label>Adjustment</label><div class="seg" role="group" aria-label="Adjustment">${seg}</div></div>
+   <div class="as-f"><label for="as-q">Quantity</label><div class="as-qty"><button type="button" class="btn sm" data-act="asStep" data-v="-1" aria-label="Decrease">&minus;</button><input class="field ${c.err?'bad':''}" id="as-q" type="text" inputmode="numeric" autocomplete="off" data-as="qty" value="${esc(m.qty)}" placeholder="0" aria-label="Quantity"><button type="button" class="btn sm" data-act="asStep" data-v="1" aria-label="Increase">+</button></div><div class="as-err" id="as-err" ${c.err?'':'hidden'}>${esc(c.err)}</div></div>
+   <div class="as-prev" id="as-prev">${asPrev(m)}</div>
+   <p class="note warn" id="as-warn" style="margin:0" ${asWarn(m)?'':'hidden'}>${esc(asWarn(m))}</p>
+   <div class="as-f"><label for="as-r">Reason <span class="req">*</span></label><select class="select" id="as-r" data-as="reason"><option value="" ${m.reason?'':'selected'} disabled>Select a reason</option>${AS_REASONS.map(x=>`<option ${m.reason===x?'selected':''}>${x}</option>`).join('')}</select></div>
+   ${m.reason==='Other'?`<div class="as-f"><label for="as-n">Note</label><input class="field" id="as-n" data-as="note" value="${esc(m.note)}" placeholder="Add a note" autocomplete="off"></div>`:''}</div>
+   <div class="md-foot"><button class="btn ghost" data-act="closeModal">Cancel</button><button class="btn primary" id="as-save" data-act="asSave" ${asOk(m)?'':'disabled'}>Save</button></div>`,'narrow')}
+function asLive(){const m=S.modal;if(!m||m.type!=='adjstock')return;const c=asCalc(m);
+  const q=document.getElementById('as-q');if(q)q.classList.toggle('bad',!!c.err);
+  const e=document.getElementById('as-err');if(e){e.textContent=c.err;e.hidden=!c.err}
+  const pv=document.getElementById('as-prev');if(pv)pv.innerHTML=asPrev(m);
+  const w=document.getElementById('as-warn');if(w){w.textContent=asWarn(m);w.hidden=!asWarn(m)}
+  const sv=document.getElementById('as-save');if(sv)sv.disabled=!asOk(m)}
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.as||!S.modal||S.modal.type!=='adjstock')return;
+  if(t.dataset.as==='qty'){const v=t.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');if(v!==t.value)t.value=v;S.modal.qty=v;asLive()}
+  else if(t.dataset.as==='note')S.modal.note=t.value});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.as!=='reason'||!S.modal||S.modal.type!=='adjstock')return;S.modal.reason=t.value;render()});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-dz2]');if(!z)return;e.preventDefault();z.classList.add('over')});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('[data-dz2]');if(z)z.classList.remove('over')});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-dz2]');if(!z)return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f||!S.modal||S.modal.type!=='bulkstock')return;const rd=new FileReader();rd.onload=()=>{bsuParse(S.modal,f.name,String(rd.result));render()};rd.readAsText(f)});
+function bsuApply(m){const d=bsuDef(m.mode);let n=0;const pool=stockPool();
+  m.res.ok.forEach(x=>{const p=pool.find(q=>q.sku===x.sku);if(!p)return;
+    if(m.mode==='bin')p.loc=x.val;
+    else if(m.mode==='safety')p.rp=x.val;
+    else{const was=p.unknown?0:p.onHand;p.onHand=x.val;p.unknown=false;p.lastCounted=todayISO();if(x.val-was)logMove(p.sku,x.val-was,'Bulk update','')}
+    n++});
+  return n}
 function productDrawer(p){
   const mv=S.ledger.filter(x=>x.sku===p.sku).slice().reverse();
   const res=p.bundle?0:reservedOf(p.sku);const a=p.onHand-res;
@@ -5627,6 +5773,7 @@ document.addEventListener('click',e=>{
     case 'ocTog':{const k=OCS();k.has(id)?k.delete(id):k.add(id);break}
     case 'ocAll':{const k=OCS();const rows=pgOf('openc',ocRows()).rows;const all=rows.length&&rows.every(o=>k.has(o.id));rows.forEach(o=>all?k.delete(o.id):k.add(o.id));break}
     case 'ocClearSel':OCS().clear();break;
+    case 'orderSave':{const o=ord(id);toast((o?o.no:'Order')+' saved.');break}
     case 'ocMan':{const ids=openCons().map(o=>o.id).filter(i=>OCS().has(i));if(!ids.length)return;S.modal={type:'ocman',ids,pick:ocmEligible(ids).map(o=>o.id)};break}
     case 'ocmTog':{const m=S.modal;m.pick=m.pick.includes(id)?m.pick.filter(x=>x!==id):m.pick.concat(id);break}
     case 'ocmGrp':{const m=S.modal;const l=ocmEligible(m.ids).filter(o=>o.carrier===v).map(o=>o.id);const all=l.every(i=>m.pick.includes(i));m.pick=all?m.pick.filter(i=>!l.includes(i)):m.pick.concat(l.filter(i=>!m.pick.includes(i)));break}
@@ -5701,6 +5848,7 @@ document.addEventListener('click',e=>{
     case 'itDel':{S.pop=null;const x=ord(S.orderId);if(!x||!editable(x))return;const d=clone(x.items).filter(i=>i.sku!==v);if(!d.length){toast('An order needs at least one item');return}itemsApply(x,d,'Items edited: '+v+' removed');toast(v+' removed');break}
     case 'addrRefresh':{if(v==='snd'){toast('Sender address is up to date');return}const x=ord(S.orderId);if(!x)return;if(x.delivery==='pickup'){toast('Pickup order: no address to check');return}const was=x.status==='short';const pr=checkAddr(x);if(was)releaseHeld();toast(pr.length?'Address check failed: '+pr[0]:'Address checked: valid');break}
     case 'customerEdit':S.modal={type:'customer',id};break;
+    case 'rcvOpen':S.sec.rcv=true;S.pop=null;setTimeout(()=>{const r=[...document.querySelectorAll('.oc-row.addr')][1];if(r)r.scrollIntoView({behavior:'smooth',block:'start'})},30);break;
     case 'custCheck':{const g=i=>{const e=$('#'+i);return e?e.value.trim():''};const pr=addrProblems(null,{street:g('cu-street'),suburb:g('cu-suburb'),state:g('cu-state'),pc:g('cu-pc')});const e=$('#cu-status');if(e)e.innerHTML=addrStat(pr);toast(pr.length?'Address check failed: '+pr[0]:'Address checked: valid');return}
     case 'customerSave':{const x=ord(S.modal.id);const g=i=>{const e=$('#'+i);return e?e.value.trim():''};
       const nm=g('cu-name');if(!nm){toast('Name is required');return}
@@ -5739,6 +5887,8 @@ document.addEventListener('click',e=>{
     case 'orderDownload':{const o2=ord(id),n=o2&&o2.label&&o2.label.kind==='purchased'?labelSet(o2).length:1;toast(n>1?n+' labels downloaded':'Label downloaded');break}
     case 'tagsOne':S.modal={type:'tags',ids:[id],add:[],rem:[]};break;
     case 'tagEdit':{if(!o)return;const cur=o.tags.filter(t=>!TAG_LOCK.includes(t));S.modal={type:'tagEdit',id:o.id,base:cur.slice(),cur:cur.slice(),q:''};break}
+    case 'noteEdit':{if(!o||o.status==='archived')return;S.modal={type:'note',id:o.id,v:o.note||''};break}
+    case 'noteSave':{const x=ord(S.modal.id);const ta=document.getElementById('note-ta');if(x&&ta){x.note=ta.value.trim();hist(x,x.note?'Note updated':'Note removed')}S.modal=null;toast('Note saved');break}
     case 'tagX':{if(!o||v==='Hold')return;o.tags=o.tags.filter(t=>t!==v);hist(o,'Tag removed: '+v);toast('Tag removed: '+v);break}
     case 'tagPick':{const m=S.modal;if(!m||m.type!=='tagEdit')return;const t=(v||'').trim();if(t&&!m.cur.includes(t)&&!TAG_LOCK.includes(t))m.cur.push(t);m.q='';render();setTimeout(()=>{const i=document.getElementById('tg-q');if(i)i.focus()},0);return}
     case 'tagDrop':{const m=S.modal;if(!m||m.type!=='tagEdit')return;m.cur=m.cur.filter(t=>t!==v);break}
@@ -5816,12 +5966,12 @@ document.addEventListener('click',e=>{
     case 'restoreSel':{const ids=selIds();ids.map(ord).forEach(x=>{const pv=x.prev||'new';x.status=pv==='short'?'new':pv;delete x.deleted;hist(x,'Restored');if(x.status==='new')placeOrder(x)});S.sel.clear();toast(ids.length+' restored');break}
     case 'deleteAsk':S.modal={type:'confirm',title:'Delete order',body:'Delete <b>'+o.no+'</b>?'+'<div class="note" style="margin:12px 0 0;display:flex;gap:8px;align-items:flex-start"><span>'+ico('info')+'</span><span><b>Deleted orders move to Archived &gt; Deleted.</b> You can restore them from there.</span></div>',ok:'Delete order',danger:true,act:'deleteGo',ids:[id]};break;
     case 'deleteGo':{const x=ord(S.modal.ids[0]);if(x&&purchased(x)){toast('Delete the label first');S.modal=null;break}softDelete(x);S.modal=null;if(S.route==='order')S.route='orders';toast('Order deleted. Find it under Archived > Deleted.'+relMsg());break}
-    case 'dropLabelAsk':{S.pop=null;if(!o||o.status!=='printed'||!purchased(o))return;if(o.manifest){toast('This order is in a manifest, so its label cannot be deleted.');return}
+    case 'dropLabelAsk':{S.pop=null;if(!o||!(o.status==='printed'||o.status==='shipped')||!purchased(o))return;if(o.manifest){toast('This order is in a manifest, so its label cannot be deleted.');return}
       S.modal={type:'confirm',title:'Delete label',body:'Delete the label for <b>'+o.no+'</b>?<div class="note" style="margin:12px 0 0;display:flex;gap:8px;align-items:flex-start"><span>'+ico('info')+'</span><span><b>The order moves back to New.</b> You can choose a carrier and print a new label from there.</span></div>',ok:'Delete label',danger:true,act:'dropLabelGo',ids:[id]};break}
-    case 'dropLabelGo':{const x=ord(S.modal.ids[0]);S.modal=null;if(x&&x.status==='printed'&&purchased(x)&&!x.manifest){dropLabel(x);toast('Label deleted. '+x.no+' is back in New.')}else toast('This order has no label to delete.');break}
-    case 'dropLabelSelAsk':{S.pop=null;const all=selIds();const ids=all.filter(i=>{const x=ord(i);return x&&x.status==='printed'&&purchased(x)&&!x.manifest});if(!ids.length){toast('Nothing to delete. The selected orders have no label.');return}const skip=all.length-ids.length;
-      S.modal={type:'confirm',title:ids.length===1?'Delete label':'Delete labels',body:'Delete the '+(ids.length===1?'label':'labels')+' for <b>'+ids.length+(ids.length===1?' order':' orders')+'</b>?<div class="note" style="margin:12px 0 0;display:flex;gap:8px;align-items:flex-start"><span>'+ico('info')+'</span><span><b>The '+(ids.length===1?'order moves':'orders move')+' back to New.</b> You can choose a carrier and print new labels from there.</span></div>'+(skip?'<p class="note warn" style="margin:10px 0 0">'+skip+(skip===1?' selected order has':' selected orders have')+' no label to delete and will be skipped.</p>':''),ok:ids.length===1?'Delete label':'Delete labels',danger:true,act:'dropLabelSelGo',ids};break}
-    case 'dropLabelSelGo':{const ids=S.modal.ids;let n=0;ids.map(ord).forEach(x=>{if(x&&x.status==='printed'&&purchased(x)&&!x.manifest){dropLabel(x);n++}});S.modal=null;S.sel.clear();toast(n+(n===1?' label':' labels')+' deleted. '+(n===1?'The order is':'The orders are')+' back in New.');break}
+    case 'dropLabelGo':{const x=ord(S.modal.ids[0]);S.modal=null;if(x&&(x.status==='printed'||x.status==='shipped')&&purchased(x)&&!x.manifest){dropLabel(x);toast('Label deleted. '+x.no+' is back in New.')}else toast('This order has no label to delete.');break}
+    case 'dropLabelSelAsk':{S.pop=null;const all=selIds();const ids=all.filter(i=>{const x=ord(i);return x&&(x.status==='printed'||x.status==='shipped')&&purchased(x)&&!x.manifest});if(!ids.length){toast('Nothing to delete. The selected orders have no label.');return}const skip=all.length-ids.length;
+      S.modal={type:'confirm',title:ids.length===1?'Delete label':'Delete labels',body:'Delete the '+(ids.length===1?'label':'labels')+' for <b>'+ids.length+(ids.length===1?' order':' orders')+'</b>?<div class="note" style="margin:12px 0 0;display:flex;gap:8px;align-items:flex-start"><span>'+ico('info')+'</span><span><b>The '+(ids.length===1?'order moves':'orders move')+' back to New.</b> You can choose a carrier and print new labels from there.</span></div>'+(skip?'<p class="note warn" style="margin:10px 0 0">'+skip+(skip===1?' selected order is':' selected orders are')+' on a manifest or without a purchased label and will be skipped.</p>':''),ok:ids.length===1?'Delete label':'Delete labels',danger:true,act:'dropLabelSelGo',ids};break}
+    case 'dropLabelSelGo':{const ids=S.modal.ids;let n=0;ids.map(ord).forEach(x=>{if(x&&(x.status==='printed'||x.status==='shipped')&&purchased(x)&&!x.manifest){dropLabel(x);n++}});S.modal=null;S.sel.clear();toast(n+(n===1?' label':' labels')+' deleted. '+(n===1?'The order is':'The orders are')+' back in New.');break}
     case 'setFlow':o.flow=v;hist(o,'Flow set to '+(v==='large'?'Large':'Small'));refresh(o);if(S.modal&&S.modal.type==='courier'&&S.modal.id===o.id)S.modal.sel=o.carrier;break;
     case 'lprev':S.modal={type:'lprev',id};break;
     case 'manifestModal':S.modal={type:'manifest',carrier:null};break;
@@ -6098,6 +6248,17 @@ document.addEventListener('click',e=>{
     case 'addCode':{const p=prod(el.dataset.sku);const c=($('#newcode').value||'').trim();if(!c){toast('Enter a barcode');return}codesOf(p).push(c);toast('Barcode added to '+p.sku);break}
     case 'skuLabel':toast('SKU label sent to the printer');return;
     case 'invImport':S.imp=impInit('inv');S.modal={type:'impflow'};S.pop=null;break;
+    case 'bsuOpen':S.modal={type:'bulkstock',mode:'bin',file:'',res:null,err:''};S.pop=null;break;
+    case 'bsuMode':{const m=S.modal;if(m.mode!==v){m.mode=v;m.file='';m.res=null;m.err=''}break}
+    case 'bsuTpl':{const m=S.modal,d=bsuDef(m.mode);dlCsv('stock-'+m.mode+'-template.csv',[['SKU',d[3]]].concat(stockPool().map(p=>[p.sku,''])));toast('Template downloaded');break}
+    case 'bsuPick':{const inp=document.createElement('input');inp.type='file';inp.accept='.csv,text/csv';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{if(S.modal&&S.modal.type==='bulkstock'){bsuParse(S.modal,f.name,String(rd.result));render()}};rd.readAsText(f)};inp.click();return}
+    case 'bsuClear':{const m=S.modal;m.file='';m.res=null;m.err='';break}
+    case 'bsuErr':{const m=S.modal;if(m.res)dlCsv('error-report.csv',[['Row','SKU','Error']].concat(m.res.errs.map(x=>[x.line,x.sku,x.msg])));break}
+    case 'bsuGo':{const m=S.modal;if(!m.res||!m.res.ok.length)return;const n=bsuApply(m);S.modal=null;toast(n+(n===1?' SKU updated':' SKUs updated'));break}
+    case 'invAdj':{S.modal={type:'adjstock',sku:el.dataset.sku,mode:'add',qty:'',reason:'',note:''};break}
+    case 'asMode':{S.modal.mode=v;break}
+    case 'asStep':{const m=S.modal;const q=Math.max(0,(m.qty===''?0:parseInt(m.qty,10))+parseInt(v,10));m.qty=String(q);break}
+    case 'asSave':{const m=S.modal;if(!asOk(m))return;const c=asCalc(m);const p=c.p;const was=c.on;p.onHand=c.nOn;p.unknown=false;if(m.reason==='Cycle count')p.lastCounted=todayISO();if(c.nOn-was)logMove(p.sku,c.nOn-was,'Adjustment: '+m.reason+(m.reason==='Other'&&m.note?' ('+m.note+')':''),'');S.modal=null;toast('Stock updated for '+p.sku);break}
     case 'impPick':{const inp=document.createElement('input');inp.type='file';inp.accept='.csv,text/csv';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{impLoad(f.name,String(rd.result));render()};rd.readAsText(f)};inp.click();break}
     case 'impSample':impLoad('sample-'+S.imp.kind+'-import.csv',IMP_SAMPLE[S.imp.kind]);break;
     case 'impTemplate':impTemplate();break;
@@ -6358,6 +6519,7 @@ document.addEventListener('change',e=>{
   else if(k==='pDim'){const p=prod(e.target.dataset.sku);reclass(()=>{p[e.target.dataset.f]=parseFloat(val)||0})}
   else if(k==='pOver'){const p=prod(e.target.dataset.sku);const n=reclass(()=>{p.over=val||null});toast(val?p.sku+' is always '+clsLabelOf(val):p.sku+' follows the size rules'+(n?'. '+n+' open '+(n===1?'order':'orders')+' reclassified':''))}
   else if(k==='delInstr'){S.modal.instr=val;return}
+  else if(k==='noteDraft'){S.modal.v=val;return}
   else if(k==='note'){const x=ord(S.orderId);if(x){x.note=val;toast('Note saved')}return}
   else return;
   render();
