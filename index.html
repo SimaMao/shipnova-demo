@@ -1654,6 +1654,100 @@ body .btn.primary:not(#_):not(#_):not(#_){font-weight:600}
 .as-f .seg{align-self:flex-start}
 .crgrid.one{grid-template-columns:minmax(0,1fr)}
 .modal:has(.courgrid){width:min(720px,94vw)}
+/* ===== Products v2 ===== */
+.pxlogo{width:18px;height:18px;border-radius:5px;display:inline-grid;place-items:center;color:#fff;font-size:10px;font-weight:700;flex:none}
+.pxstore{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.pxsn{max-width:150px;overflow:hidden;text-overflow:ellipsis}.pxmore{color:var(--muted);font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 6px}
+.pxlogos{display:inline-flex;gap:4px}
+.pxtbl{min-width:1000px}.pxtbl th,.pxtbl td{font-size:12px;vertical-align:middle}.pxtbl td{padding-top:8px;padding-bottom:8px}
+.pxtbl th.lk,.pxtbl td.lk{position:sticky;z-index:2}.pxtbl th.lk{background:var(--surface-2);z-index:3}.pxtbl td.lk{background:var(--surface)}
+.pxtbl .lk1{left:0;width:36px;min-width:36px;max-width:36px}.pxtbl .lk2{left:36px;min-width:262px;width:262px}.pxtbl .lk3{left:298px;min-width:280px;width:280px;box-shadow:inset -1px 0 0 var(--line)}
+.pxtbl th.rt,.pxtbl td.rt{position:sticky;z-index:2;white-space:nowrap;padding-left:8px;padding-right:8px}.pxtbl th.rt{background:var(--surface-2);z-index:3}.pxtbl td.rt{background:var(--surface)}
+.pxtbl .rtt{right:0;width:44px;min-width:44px;text-align:center}.pxtbl .rtp{right:44px;border-left:1px solid var(--line);min-width:128px}
+.pxtbl tbody tr:hover td.lk,.pxtbl tbody tr:hover td.rt{background:var(--surface-2)}.pxtbl tr.sel td.lk,.pxtbl tr.sel td.rt{background:var(--amber-soft)}
+.pxtbl tr.pxedit td{background:var(--surface-2)}.pxtbl tr.pxedit td.lk,.pxtbl tr.pxedit td.rt{background:var(--surface-2)}
+.pxtbl td{white-space:nowrap}.pxtbl td.lk3{white-space:normal}
+.pxsku{display:inline-flex;align-items:center;gap:4px}.pxcp{border:0;background:none;color:var(--muted);padding:2px;border-radius:4px;display:inline-grid;place-items:center;opacity:.55}.pxcp:hover{opacity:1;background:var(--surface-2)}.pxcp svg{width:13px;height:13px}
+.pxsku{white-space:nowrap}.pxpb{display:inline-flex;align-items:center;margin-left:4px;border:0;background:color-mix(in srgb,var(--fg) 6%,var(--surface));color:var(--fg);font:inherit;font-size:12px;font-weight:400;line-height:18px;border-radius:4px;padding:2px 8px;cursor:pointer;white-space:nowrap}.pxpb:hover{background:color-mix(in srgb,var(--fg) 11%,var(--surface))}.pxpb:focus-visible{outline:2px solid #FF5000;outline-offset:2px}
+.pxtitle{display:flex;align-items:center;gap:8px}.pxtitle .pimg{flex:none}.pxt2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.pxadd{border:1px dashed var(--line-strong);background:none;color:var(--blue-text);border-radius:6px;padding:1px 8px;font-size:11.5px;cursor:pointer}.pxadd:hover{background:var(--blue-soft)}
+.pxcrit{display:inline-flex;vertical-align:-2px;margin-right:4px}.pxcrit svg{width:13px;height:13px}
+.pxnos{border-style:dashed;color:var(--muted)}
+.pxin{height:28px;padding:0 8px;font-size:12px;min-width:110px;width:100%}.pxin.pxw{min-width:230px}.pxin.pxn{min-width:60px;width:68px}.pxin.bad{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+.pxsz{display:inline-flex;gap:4px}.pxcost{display:inline-flex;align-items:center;gap:3px}.pxcost i{font-style:normal;color:var(--muted)}
+.pxerr{color:var(--danger-text);font-size:11px;min-height:0;margin-top:2px;white-space:normal}.pxerr:empty{display:none}.pxerr.show{display:block;margin:6px 0}
+.pxact{display:inline-flex;gap:6px;align-items:center}.pxsv{display:inline-flex}
+tr.pxhl td{animation:pxhl 1.6s ease-out}@keyframes pxhl{0%{background:var(--amber-soft)}100%{background:transparent}}
+tr.pxhl td.lk,tr.pxhl td.rt{animation:none}
+tr.pxfade{opacity:0;transition:opacity .25s}
+.pxcard{position:relative}.pxcard.pxdim .tbl-wrap{opacity:.55;transition:opacity .12s}
+.pxbanner{padding:8px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:12px;text-align:center}
+.pxbulk{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;background:var(--fg);color:var(--bg);padding:8px 10px 8px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;max-width:calc(100vw - 32px);flex-wrap:wrap}
+.pxbulk .btn{background:var(--surface);color:var(--fg)}.pxbulk .btn.danger{color:var(--danger-text)}.pxbulk .iconsq{background:transparent;color:var(--bg);border-color:transparent}.pxbulk .iconsq:hover{background:rgba(255,255,255,.12)}
+.pxbw{display:inline-flex;align-items:center;gap:5px;color:var(--amber-text)}.pxbulk .pxbw{color:#FFB38F}.pxbw svg{width:13px;height:13px}
+.pxfoot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.pxr{text-align:right}.pxwait{font-weight:700;color:var(--amber-text)}.pxtl{text-align:left}
+.pxmenu{min-width:260px}.pxmenu button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}.pxmenu button small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:1px}.pxmenu button b{font-weight:600;font-size:12px}.pxmenu button.on{background:var(--surface-2)}
+.pxcnt{font-size:11px;color:var(--muted);display:inline-flex;gap:4px;align-items:center}.pxcnt.warn{color:var(--amber-text);font-weight:600}.pxcnt svg{width:12px;height:12px}
+.pxrmenu{position:fixed;z-index:62;min-width:160px;padding:6px}.pxrmenu button{display:block;width:100%}
+.pxclr{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);width:22px;height:22px;display:grid;place-items:center;border-radius:5px;padding:0}.pxclr:hover{background:var(--surface-2)}.pxclr svg{width:13px;height:13px}
+.pxsync{margin-right:4px}
+.pxsk td{padding:14px 12px}.pxbar{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--line),var(--surface-2),var(--line));background-size:200% 100%;animation:pxsh 1.2s linear infinite}@keyframes pxsh{to{background-position:-200% 0}}
+/* popovers */
+.pxpop{position:fixed;z-index:62;padding:0;display:flex;flex-direction:column;max-height:min(560px,calc(100vh - 40px));overflow:hidden}
+.pxph{padding:12px 14px 6px}.pxph h3{margin:0 0 2px;font-size:13px}.pxnote{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.pxps{padding:6px 14px}.pxpb2{overflow:auto;padding:0 6px;flex:0 1 auto;min-height:0}.pxpb3{padding:4px 14px 6px}.pxpf{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--surface-2)}
+.pxmsg{padding:12px 10px;color:var(--muted);font-size:12px;text-align:center}
+.pxg{margin:4px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.pxg.dis{opacity:.5}
+.pxgh{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--surface-2);font-size:12px;cursor:pointer}.pxgh .sub{margin-left:auto}
+.pxit{display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid var(--line);cursor:pointer}.pxit:hover{background:var(--surface-2)}.pxit2{display:flex;flex-direction:column;min-width:0}.pxit2 b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pxit2 small{color:var(--muted);font-size:11px}
+.pxsel{margin-top:4px}.pxl{font-size:11px;color:var(--muted);text-transform:none;margin-bottom:4px}
+.pxsr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.pxsn2{display:flex;flex-direction:column;flex:1;min-width:0}.pxsn2 b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pxsn2 small{color:var(--muted);font-size:11px}
+.pxstep{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden}.pxstep button{border:0;background:var(--surface-2);width:24px;height:26px;color:var(--fg)}.pxstep button:disabled{opacity:.4}.pxstep input{width:40px;height:26px;border:0;border-radius:0;text-align:center;padding:0}
+.pxout{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-size:12px}.pxout.bun{background:var(--blue-soft);border-color:transparent;color:var(--blue-text)}
+.pxalso{display:flex;gap:8px;align-items:center;font-size:12px;padding:4px 0}
+.pxdz{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 16px;border:1.5px dashed var(--line-strong);border-radius:10px;background:var(--surface-2);cursor:pointer;text-align:center}.pxdz:hover{border-color:var(--amber)}.pxdz svg{width:22px;height:22px;color:var(--muted)}
+.pxex{min-width:900px}.pxtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.pxtile{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column}.pxtile b{font-size:18px}.pxtile span{font-size:11px;color:var(--muted)}.pxtile.error b{color:var(--danger)}.pxtile.new b{color:var(--ok)}.pxtile.update b{color:var(--amber-text)}
+.pxrev{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+/* new bundle drawer */
+.pxnb{width:min(560px,100%)}.pxh3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px}.pxnum{width:20px;height:20px;border-radius:50%;background:var(--amber-soft);color:var(--amber-text);display:inline-grid;place-items:center;font-size:11px;font-weight:700}
+.pxstep2{border-top:1px solid var(--line);padding-top:14px}.pxstep2.off{opacity:.55}.pxnbres{margin-top:8px}
+.pxsug{border:1px solid var(--line);border-radius:8px;margin-top:6px;overflow:hidden}.pxsug button{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:7px 10px;text-align:left}.pxsug button:first-child{border-top:0}.pxsug button:hover{background:var(--surface-2)}.pxsug small{color:var(--muted)}
+.pxces{margin-top:8px}
+.pxsd{width:min(480px,100%)}
+@media (max-width:700px){.pxpop{left:8px!important;right:8px;width:auto!important}.pxtiles{grid-template-columns:repeat(2,1fr)}}
+.cm-fixed{border-top:1px solid var(--line);padding:6px 12px;font-size:12px}.cm-fixed div{display:flex;justify-content:space-between;padding:3px 0}.cm-fixed em{font-style:normal;color:var(--muted)}
+.pxu .rtp{right:0}.pxu th,.pxu td{white-space:nowrap}.pxu td.lk{background:var(--surface)}
+.pxb2 th,.pxb2 td{white-space:nowrap}.pxb2 td:nth-child(3){white-space:normal}
+.pxtbl td.pxst{min-width:200px}
+/* ---- Products batch 2 ---- */
+.pxdt{margin:0 0 14px}.pxdt .tab{height:28px}
+.pxdg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}.pxdm,.pxds{min-width:0}
+.pxdc{padding:16px 18px;margin-bottom:16px}.pxdc>h3,.pxdh h3{margin:0 0 12px;font-size:12px;font-weight:600;color:var(--fg)}.pxdh{display:flex;align-items:center;gap:8px;margin-bottom:12px}.pxdh h3{margin:0}
+.pxg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pxg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.pxg6{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.pxsp2{grid-column:1/-1}
+.pxxcol{display:flex;flex-direction:column;gap:12px}
+.pxxf{min-width:0}.pxxf label{display:block;font-size:12px;font-weight:500;margin-bottom:4px}.pxxf .field,.pxxf .select{width:100%;box-sizing:border-box;height:32px}.pxxh{font-size:11.5px;color:var(--muted);margin-top:4px}
+.field.bad,.select.bad{border-color:var(--danger)}.field.ro{background:var(--surface-2);color:var(--muted)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pxpk{border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px}.pxpkh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px}
+.pxtag{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:2px 8px;background:color-mix(in srgb,var(--fg) 6%,var(--surface));color:var(--fg);font-size:12px;line-height:18px;font-weight:400;white-space:nowrap}.pxtag i{font-style:normal;color:var(--muted);font-size:11px}
+.pxbcrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:32px}
+.pxmet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.pxmet>div{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.pxmet span{font-size:11px;color:var(--muted)}.pxmet b{font-size:15px;font-weight:600}
+.pxck{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}.pxck input{margin:0}
+.pxh4{font-size:12px;font-weight:600;margin:0 0 6px}
+.pxsi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:8px 2px;text-align:left;cursor:pointer;color:var(--fg);font:inherit}.pxsi:first-of-type{border-top:0}.pxsi:hover{background:var(--surface-2)}.pxsi1{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}.pxsi1 b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pxsi small{color:var(--muted);font-size:11px;padding-left:0}.pxqty{font-style:normal;color:var(--muted);font-size:12px}
+.pxtl{list-style:none;margin:0;padding:0}.pxtl li{display:flex;gap:10px;padding:0 0 14px;position:relative}.pxtl li:not(:last-child)::before{content:"";position:absolute;left:4px;top:12px;bottom:0;width:1px;background:var(--line)}.pxdot{width:9px;height:9px;border-radius:50%;background:var(--line-strong);margin-top:4px;flex:none}.pxtl b{font-weight:500;font-size:12px;display:block}.pxtl small{color:var(--muted);font-size:11px}
+.pxmeta{display:flex;flex-wrap:wrap;gap:24px;margin:0 0 16px;padding:12px 18px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}.pxmeta span{display:flex;flex-direction:column;gap:2px}.pxmeta small{font-size:11px;color:var(--muted)}.pxmeta b{font-weight:600;font-size:12px}
+.main.prd .ofoot.pxsave{justify-content:space-between}.pxsl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pxdirty{display:inline-flex;align-items:center;gap:6px;color:var(--amber-text);font-size:12px;font-weight:500}.pxdirty svg{width:14px;height:14px}
+.pxlim{display:inline-flex;align-items:center;gap:4px;color:var(--amber-text);font-size:12px}.pxlim svg{width:14px;height:14px}
+.pxpush{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);font-size:12px}.pxpush b{font-size:15px;font-weight:600}
+.pxqin{width:76px!important;height:30px}.pxmap td,.pxpkt td{vertical-align:top}.pxpkt .field{height:30px;width:100%;min-width:60px}
+.pxkv{grid-template-columns:150px minmax(0,1fr)}
+.pxoff{opacity:.5;pointer-events:none}.pxcr{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pxdc .kv{font-size:12px}.pxxnf{padding:36px 16px}.pxbs{margin:0 0 14px}.pxbs:last-child{margin-bottom:0}.pxcnt2{display:inline-block;min-width:18px;padding:0 6px;margin-left:4px;border-radius:9px;background:color-mix(in srgb,var(--fg) 8%,var(--surface));font-size:11px;font-weight:500;text-align:center}.pxbr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:12px}.pxbs .pxh4+.pxbr{border-top:0}.pxbn{font-weight:500}.pxbr2{flex-wrap:wrap}.pxds .pxmsg{text-align:left;padding:4px 0}.pxone{max-width:960px}
+.pxlog td,.pxlog th{white-space:nowrap}
+@media (max-width:1100px){.pxdg{grid-template-columns:minmax(0,1fr)}.pxg5{grid-template-columns:repeat(3,minmax(0,1fr))}.pxg6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.pxg2,.pxg5,.pxg6{grid-template-columns:repeat(2,minmax(0,1fr))}.pxmet{grid-template-columns:repeat(2,minmax(0,1fr))}.pxmeta{gap:14px}.main.prd .subbar{flex-wrap:wrap}}
+/* Products list in narrow windows */
+@media (max-width:900px){.pxtbl .lk3{position:static!important;box-shadow:none}.pxtbl .lk2{box-shadow:inset -1px 0 0 var(--line)}.pxtbl .rtp{position:static!important}.toolbar{flex-wrap:wrap;gap:8px}.toolbar .filters,.toolbar .actions{flex-wrap:wrap}.toolbar .pw.fw{max-width:100%!important;flex:1 1 220px}}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -2365,13 +2459,13 @@ function topTools(){
   const hs=`<div class="pw"><button class="iconsq ${S.sup.open?'on':''}" data-act="supToggle" aria-label="Support" aria-expanded="${S.sup.open}">${ico('headset')}</button></div>`;
   return gs+bellHtml()+hs+ac}
 function renderApp(){
-  const active=S.route==='order'?'orders':S.route==='inbound'||S.route==='asn'?'inventory':S.route==='product'?(S.pfFrom==='inventory'?'inventory':'products'):S.route;
+  const active=S.route==='order'?'orders':S.route==='inbound'||S.route==='asn'?'inventory':S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?(S.pfFrom==='inventory'?'inventory':'products'):S.route;
   $('#app').innerHTML=`<aside class="side">
     <div class="brand">${logoImgs()}</div>
     ${S.route==='settings'?settingsNav():`<nav class="nav">${NAVG.map(([g,ks])=>(g?`<div class="nav-label">${g}</div>`:'')+ks.map(k=>{const [,l,i]=NAV.find(x=>x[0]===k);return `<button class="${active===k?'on':''}" data-act="nav" data-k="${k}">${ico(i)}<span>${l}</span></button>`}).join('')).join('')}</nav>`}
  <div class="side-foot">${S.route==='settings'?'':`<nav class="nav foot-nav"><button class="${active==='billing'?'on':''}" data-act="nav" data-k="billing">${ico('card')}<span>Billing</span></button><button data-act="settingsOpen" data-v="account">${ico('gear')}<span>Settings</span></button></nav>`}</div>
   </aside>
-  <section class="main ${S.route==='settings'?'set':''} ${S.route==='order'||(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find')?'ordp':''} ${S.route==='orders'?'ordl':''} ${S.route==='manifests'||S.route==='tracking'?'ordl mnf':''} ${S.route==='quotes'?'quo':''} ${S.route==='analytics'?'ana':''} ${S.route==='product'?'prd':''} ${S.route==='products'||S.route==='inventory'||S.route==='address'?'lst':''}">${topbar()}<div class="content" id="content">${page()}</div></section>`;
+  <section class="main ${S.route==='settings'?'set':''} ${S.route==='order'||(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find')?'ordp':''} ${S.route==='orders'?'ordl':''} ${S.route==='manifests'||S.route==='tracking'?'ordl mnf':''} ${S.route==='quotes'?'quo':''} ${S.route==='analytics'?'ana':''} ${S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?'prd':''} ${S.route==='products'||S.route==='inventory'||S.route==='address'?'lst':''}">${topbar()}<div class="content" id="content">${page()}</div></section>`;
 }
 function gbar(name,mid){return `<div class="topbar gbar"><h1>${name}</h1>${mid||''}<div class="top-right">${topTools()}</div></div>`}
 function subbar(inner){return `<div class="topbar subbar">${inner}</div>`}
@@ -2379,6 +2473,7 @@ function topbar(){
   if(S.route==='order'){const oo=ord(S.orderId);return gbar('Orders')+(oo&&oo.status==='archived'?`<div class="alertbar" role="alert">${ico('info')}<span>This order is <b>${oo.deleted?'deleted':'archived'}</b>.</span></div>`:'')+orderHead()}
   if(S.route==='manifests'){const tb=(k,l,n)=>`<button class="tab ${S.mtab===k?'on':''}" data-act="mtab" data-k="${k}">${l}${n!=null?`<span class="count">${n}</span>`:''}</button>`;return gbar('Manifests',`<div class="tabs">${tb('open','Open consignments',openCons().length)}${tb('manifest','Manifest',S.manifests.length)}</div>`)}
   if(S.route==='tracking')return gbar('Tracking');
+  if(S.route==='products')return gbar('Products',pxTabs());
   if(S.route==='analytics'){const tb=(k,l)=>`<button class="tab ${(S.atab||'ship')===k?'on':''}" data-act="atab" data-k="${k}">${l}</button>`;return gbar('Analytics',`<div class="tabs">${[['ship','Shipments overview'],['orders','Orders overview'],['sales','Sales & customers'],['products','Products']].map(([k,l])=>tb(k,l)).join('')}</div>`)}
   if(S.route==='orders'){
     const tb=(k,l)=>{const n=statusOf(k).length;const sh=k==='short';return `<button class="tab ${S.tab===k?'on':''}" data-act="tab" data-k="${k}"${sh?' title="Orders you put on hold."':''}>${l}<span class="count">${n}</span></button>`};
@@ -2389,6 +2484,7 @@ function topbar(){
   const back='';
   if(S.route==='inbound')return gbar('Inventory')+subbar(`${bk('nav','inventory')}<h1>Inbound</h1>`);
   if(S.route==='asn')return gbar('Inventory')+subbar(`${bk('nav','inbound')}<h1>${S.asnd&&S.asnd.id?S.asnd.id:'New ASN'}</h1>`);
+  if(S.route==='pxd'||S.route==='pxb'||S.route==='pxs')return pxxTopbar();
   if(S.route==='product')return gbar(S.pfFrom==='inventory'?'Inventory':'Products')+subbar(`${bk('pfBack')}<h1>${esc(pfTitle())}</h1>${S.pf&&S.pf.mode==='edit'?`<button class="btn danger" data-act="pfDelete" style="margin-left:auto">${ico('trash')}Delete</button>`:''}`);
   return gbar(TITLES[S.route]||'',back);
 }
@@ -2403,6 +2499,7 @@ function page(){
     case 'products':return productsPage();
     case 'inventory':return inventoryPage();
     case 'product':return productFormPage();
+    case 'pxd':case 'pxb':case 'pxs':return pxxPageHtml();
     case 'inbound':return inboundPage();
     case 'asn':return asnPage();
     case 'settings':return settingsPage();
@@ -4117,6 +4214,7 @@ function modalShell(inner,narrow){return `<div class="scrim center" style="z-ind
 const MODAL_WIDE=new Set(['create','items','pkgs','courier','customer','syncord']);
 function modalHtml(m){const h=modalHtml0(m);return h&&MODAL_WIDE.has(m.type)?h.replace('class="modal ','class="modal wide '):h}
 function modalHtml0(m){
+  if(m.type&&String(m.type).slice(0,2)==='px')return pxModal(m);
   if(m.type==='abc')return abModal(m);
   if(m.type==='abdelall'||m.type==='abdelsel')return abConfirm(m);
   if(m.type==='repgen')return repGenModal();
@@ -4292,8 +4390,8 @@ function renderOverlay(){
   if(S.trkDr)h+=`<div class="scrim" data-act="scrimTrk"><div class="drawer" role="dialog" aria-label="Tracking">${trkDrawer()}</div></div>`;
   if(S.modal)h+=modalHtml(S.modal);
   if(S.pvw)h+=pvwHtml();
-  h+=colMenuHtml();h+=pfPopHtml();h+=rowMenuHtml();
-  $('#overlay').innerHTML=h;
+  h+=colMenuHtml();h+=pfPopHtml();h+=rowMenuHtml();h+=pxOverlay();
+  $('#overlay').innerHTML=h;pxPost();
 }
 
 /* ---------- workflows: scan to verify & print / scan to print ---------- */
@@ -4850,7 +4948,7 @@ function colMenuHtml(){
   const st=colState(m.id);if(!st.order.length)return '';
   const hid=new Set(st.hidden);const all=!hid.size;
   const row=(l,i)=>`<div class="cm-row" draggable="true" data-cmrow="${esc(l)}"><span class="cm-grip" aria-hidden="true">${ico('grip')}</span><span class="cm-chk" data-act="colTog" data-k="${esc(l)}">${hid.has(l)?'':ico('check')}</span><button class="cm-lbl" data-act="colTog" data-k="${esc(l)}" role="menuitemcheckbox" aria-checked="${!hid.has(l)}">${esc(l)}</button><button class="cm-mv" data-act="colMv" data-k="${esc(l)}" data-d="-1" aria-label="Move ${esc(l)} up" ${i===0?'disabled':''}>${ico('up')}</button><button class="cm-mv" data-act="colMv" data-k="${esc(l)}" data-d="1" aria-label="Move ${esc(l)} down" ${i===st.order.length-1?'disabled':''}>${ico('down')}</button></div>`;
-  return `<div class="colmenu" role="menu" aria-label="Columns" style="top:${m.top}px;right:${m.right}px;max-height:${m.maxH}px"><div class="cm-row cm-all" data-act="colAll"><span class="cm-grip"></span><span class="cm-chk">${all?ico('check'):''}</span><span class="cm-lbl" style="padding:9px 4px">All</span></div><div class="cm-list">${st.order.map(row).join('')}</div><div class="cm-foot"><button data-act="colReset">Reset to default</button></div></div>`;
+  return `<div class="colmenu" role="menu" aria-label="Columns" style="top:${m.top}px;right:${m.right}px;max-height:${m.maxH}px"><div class="cm-row cm-all" data-act="colAll"><span class="cm-grip"></span><span class="cm-chk">${all?ico('check'):''}</span><span class="cm-lbl" style="padding:9px 4px">All</span></div><div class="cm-list">${st.order.map(row).join('')}</div>${m.id==='products-v3'?'<div class="cm-fixed"><div><span>SKU</span><em>Always shown</em></div><div><span>Title</span><em>Always shown</em></div></div>':''}<div class="cm-foot"><button data-act="colReset">Reset to default</button></div></div>`;
 }
 function colMutate(id,fn){const st=colState(id);const c={order:st.order.slice(),hidden:st.hidden.slice()};fn(c);S.colCfg[id]=c;saveCols();render()}
 document.addEventListener('mousedown',e=>{const h=e.target.closest&&e.target.closest('.pf-drag');if(h){const c=h.closest('.pfmod');if(c)c.draggable=true}},true);
@@ -4991,7 +5089,894 @@ function sizeRulesCard(){
   const cnt=clsList().map(c=>real.filter(p=>p.cls===c.id).length+' '+esc(c.name)).concat(nN?[nN+' with no class']:[]).join(' · ');
   return `<div class="card rules-card"><div><h3>Size rules</h3><p class="note" style="margin:4px 0 0">${esc(rulesText())}</p><p class="note" style="margin:4px 0 0">${cnt}${nU?` · <b>${nU} Unclassified</b>`:''}. Bundles have no size class. Only the smallest items, the components, are classified.</p></div><button class="btn" data-act="rulesOpen">Edit size rules${nU?`<span class="count alert">${nU}</span>`:''}</button></div>`;
 }
+/* ===================== Products v2 (tabs: Products / Bundled Products / Unlinked store items) ===================== */
+const PX_SH={amz:{ch:'Amazon AU',name:'Amazon AU',c:'#E08A00',i:'A'},eb1:{ch:'eBay',name:'Oak & Ash',c:'#2563EB',i:'e'},eb2:{ch:'eBay',name:'Outlet',c:'#2563EB',i:'e'},shp:{ch:'Shopify',name:'Oak & Ash',c:'#1F8A4C',i:'S'},kog:{ch:'Kogan',name:'Kogan',c:'#C62839',i:'K'}};
+const pxShLabel=k=>{const s=PX_SH[k];return s.ch===s.name?s.ch:s.ch+' · '+s.name};
+const pxLogo=k=>`<span class="pxlogo" style="background:${PX_SH[k].c}" aria-hidden="true">${PX_SH[k].i}</span>`;
+const pxShName=k=>{const s=PX_SH[k];return s.ch===s.name?s.ch:s.ch+' · '+s.name};
+(function pxInit(){
+  const mod=d=>d+' 09:00';
+  [{sku:'STL-OAK-45',created:'2026-10-20',cat:'Furniture',name:'Oak bar stool 45 cm',cls:'S',l:0,w:0,h:0,kg:0,loc:'F-01-1',onHand:0,bc:null,rp:0,aliases:[],pk:[],img:''},
+   {sku:'CND-SOY-300',created:'2026-10-20',cat:'Candles',name:'Soy candle 300 g',cls:'S',l:0,w:0,h:0,kg:0,loc:'F-02-1',onHand:0,bc:null,rp:0,aliases:[],pk:[],img:'',dg:true}]
+   .forEach(p=>{if(!S.products.some(x=>x.sku===p.sku)){p.mod=mod(p.created);S.products.push(p)}});
+  const BR={Sofas:'Oak & Ash',Beds:'Oak & Ash',Tables:'Oak & Ash',Storage:'Nordhaus',Fitness:'FlexRun',Outdoor:'Terra',Lighting:'Lumen','Soft furnishings':'Linen Co',Kids:'Little Nest',Hardware:'Forge',Garden:'Terra',Decor:'Lumen',Furniture:'Oak & Ash',Candles:'Wick & Wax'};
+  S.products.forEach(p=>{if(p.bundle)return;if(p.short===undefined)p.short=p.name.split(' ').slice(0,2).join(' ');
+    if(p.brand===undefined)p.brand=BR[p.cat]||'House brand';
+    if(p.cost===undefined)p.cost=Math.round((p.kg||1)*14+30)});
+  ['GDN-PLT','TLS-ALLEN','STL-OAK-45'].forEach(k=>{const p=S.products.find(x=>x.sku===k);if(p)p.review=true});
+  /* store items */
+  const ST={'SOF-OSL3':['amz','eb1','shp'],'BED-NQ':['eb1','shp'],'DIN-ATL18':['shp','kog'],'BKS-ROW5':['amz'],'TRD-T200':['kog','amz'],'KBD-BUNK':['eb1'],'LNG-OUT':['shp','kog'],'CSH-LIN45':['amz','shp'],'LMP-ARC':['eb1','kog'],'RAIL-BED':['amz'],'TOY-BOX':['amz','eb2'],'SOF-OSL2':['shp'],'BED-NK':['eb1'],'CSH-LIN60':['amz'],'BKS-BAM3':['amz','eb2','shp','kog']};
+  const PRE={amz:'B0CK',eb1:'3342',eb2:'3351',shp:'gid-',kog:'KG-'};let n=1000;
+  const id=sh=>PRE[sh]+(++n)+'X';
+  S.si=[];
+  Object.keys(ST).forEach(sku=>{const p=S.products.find(x=>x.sku===sku);if(!p)return;ST[sku].forEach(sh=>S.si.push({id:id(sh),sh,sku:sku,title:p.name+(sh==='eb2'?' (outlet)':''),price:Math.round(p.cost*2.4)+(sh==='amz'?5:0)+.5,tax:10,inc:true,status:'Live',links:[[sku,1]]}))});
+  const bun=(sku,title,links,shs,pr)=>shs.forEach(sh=>S.si.push({id:id(sh),sh,sku,title,price:pr,tax:10,inc:true,status:'Live',links}));
+  bun('KIT-NORDIC','Nordic Bedroom Set',[['BED-NQ',1],['RAIL-BED',1]],['eb1','amz','kog'],649.5);
+  bun('KIT-NORDIC','Nordic Bedroom Set (King)',[['BED-NK',1],['RAIL-BED',1]],['shp'],699.5);
+  bun('KIT-PLAY','Kids Playroom Set',[['KBD-BUNK',1],['TOY-BOX',2]],['shp'],799.5);
+  bun('CSH-LIN45-4PK','Linen Cushion Cover 45cm - Set of 4',[['CSH-LIN45',4]],['amz','eb1','kog'],89.5);
+  const un=(sh,sku,title,extra)=>S.si.push(Object.assign({id:id(sh),sh,sku,title,price:59.5,tax:10,inc:true,status:'Live',links:[]},extra||{}));
+  un('kog','','Rattan Pendant Light 40cm - Natural',{wait:3,price:129});
+  un('amz','CUS-LIN-2PK','Linen Cushion Cover Pair',{wait:2,price:34.5});un('eb1','CUS-LIN-2PK','Linen Cushion Cover Pair',{price:32.5});un('shp','CUS-LIN-2PK','Linen Cushion Cover Pair',{price:35});
+  Object.keys(LISTINGS).forEach(l=>{const sh=l.startsWith('EBAY')?'eb1':l.startsWith('SHP')?'shp':'amz';un(sh,(LSTD[l]||{}).seller||'',LISTINGS[l].replace(/ \([^)]*listing\)$/,''),{lid:l,price:79})});
+  un('shp','','Gift card $50',{digital:true,price:50,tax:0});un('amz','','Extended warranty - 2 years',{digital:true,price:39});
+  S.sort.pt={k:null,dir:1};
+  Object.assign(S,{pt:'products',pview:'all',pq:S.pq||'',bq:'',uq:'',pxsel:new Set(),pxall:false,pe:null,pxSeen:{},pxLoading:null,pxKeep:null,pxHl:null,pxFade:null,pxp:null,usel:new Set(),pxbq:'',pxSync:'Just now'});
+  S.pgs=S.pgs||{};S.pgs.pt={p:1,n:10};S.pgs.pb={p:1,n:10};S.pgs.pu={p:1,n:10};
+})();
+const pxReal=()=>S.products.filter(p=>!p.bundle);
+const pxSIOf=id=>S.si.find(i=>i.id===id);
+const pxName=sku=>{const p=findP(sku)||prod(sku);return p?p.name:sku};
+const pxIsBun=i=>!i.digital&&(i.links.length>=2||(i.links.length===1&&i.links[0][1]>1));
+const pxSolo=sku=>S.si.filter(i=>!i.digital&&i.links.length===1&&i.links[0][0]===sku&&i.links[0][1]===1);
+const pxInBundle=sku=>S.si.some(i=>pxIsBun(i)&&i.links.some(l=>l[0]===sku));
+const pxMissing=p=>!(p.kg>0&&p.l>0&&p.w>0&&p.h>0);
+const pxAvail=p=>p.onHand-reservedOf(p.sku);
+const pxLinked=sku=>S.si.some(i=>i.links.some(l=>l[0]===sku));
+const pxCanDel=p=>!(p.onHand>0||incomingOf(p.sku).n>0||reservedOf(p.sku)>0||pxLinked(p.sku));
+const pxUnl=()=>S.si.filter(i=>!i.links.length&&!i.digital);
+const pxWait=i=>i.lid?S.orders.filter(o=>(o.status==='new'||o.status==='short')&&o.items.some(x=>x.sku===i.lid)).length:(i.wait||0);
+const pxCounts=()=>{const r=pxReal();return {all:r.filter(p=>!p.deleted).length,unm:r.filter(p=>!p.deleted&&p.review).length,mis:r.filter(p=>!p.deleted&&pxMissing(p)).length,del:r.filter(p=>p.deleted).length}};
+const PX_VIEWS=[['all','All products'],['unm','Unmapped'],['mis','Missing weight or size'],['del','Deleted']];
+const pxPl=(n,a,b)=>n+' '+(n===1?a:b);
+function pxBundles(){const m=new Map();S.si.filter(pxIsBun).forEach(i=>{const key=(i.sku||'')+'|'+i.links.map(l=>l.join('x')).join(',');if(!m.has(key))m.set(key,{key,sku:i.sku,title:i.title,links:i.links,items:[]});m.get(key).items.push(i)});return [...m.values()]}
+const pxRel=b=>b.links.map(l=>esc(pxName(l[0]))+' ×'+l[1]).join(' + ');
+function pxFiltered(){
+  let L=pxReal().filter(p=>S.pview==='del'?p.deleted:!p.deleted);
+  if(S.pview==='unm')L=L.filter(p=>p.review);if(S.pview==='mis')L=L.filter(pxMissing);
+  const q=(S.pq||'').trim().toLowerCase();
+  if(q)L=L.filter(p=>(p.name+' '+(p.short||'')+' '+p.sku+' '+(p.bc||'')).toLowerCase().includes(q));
+  const st=S.sort.pt;
+  if(st.k){const g={sku:p=>p.sku,name:p=>p.name,short:p=>p.short||'',bc:p=>p.bc||'',kg:p=>p.kg||0,dims:p=>(p.l||0)*(p.w||0)*(p.h||0),cat:p=>p.cat||'',brand:p=>p.brand||'',avail:pxAvail,cost:p=>p.cost||0}[st.k];
+    L=L.slice().sort((a,b)=>{const x=g(a),y=g(b);return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*st.dir})}
+  if(S.pxKeep&&!L.some(p=>p.sku===S.pxKeep)){const k=findP(S.pxKeep);if(k)L.unshift(k)}
+  return L;
+}
+const pxDirty=()=>{const e=S.pe;return !!e&&JSON.stringify(e.d)!==JSON.stringify(e.o)};
+const pxEdD=p=>({name:p.name||'',short:p.short||'',bc:p.bc||'',cat:p.cat||'',brand:p.brand||'',kg:p.kg>0?String(p.kg):'',l:p.l>0?String(p.l):'',w:p.w>0?String(p.w):'',h:p.h>0?String(p.h):'',cost:p.cost!=null?String(p.cost):''});
+function pxErrs(d){const e={};
+  if(!String(d.name).trim())e.name='Title is required';
+  if(String(d.bc).trim()&&!/^\d{8,14}$/.test(String(d.bc).trim()))e.bc='Barcode must be 8 to 14 digits';
+  const pos=(k,l)=>{const v=String(d[k]).trim();if(v!==''&&!(isFinite(+v)&&+v>0))e[k]=l+' must be a number more than 0'};
+  pos('kg','Weight');pos('l','Length');pos('w','Width');pos('h','Height');
+  const c=String(d.cost).trim();if(c!==''&&!(isFinite(+c)&&+c>=0))e.cost='Unit cost must be a number, 0 or more';
+  return e}
+const pxCopy=t=>{try{navigator.clipboard.writeText(t).catch(()=>{})}catch(_){}toast('Copied '+t)};
+
+/* ---- Products tab ---- */
+function pxSkel(cols,rows){return `<div class="tbl-wrap"><table class="pxsk"><tbody>${Array.from({length:rows||6}).map(()=>`<tr>${Array.from({length:cols||7}).map((_,i)=>`<td><span class="pxbar" style="width:${i===1?'70%':i===0?'50%':'60%'}"></span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function pxEmpty(t,s,btn){return `<div class="empty"><b>${t}</b>${s}${btn?`<div style="margin-top:10px">${btn}</div>`:''}</div>`}
+function pxViewMenu(){const c=pxCounts();const cnt={all:c.all,unm:c.unm,mis:c.mis,del:c.del};
+  return `<div class="pop menu pxmenu" role="menu">${PX_VIEWS.map(([k,l])=>{const n=cnt[k];const warn=(k==='unm'||k==='mis')&&n>0;return `<button role="menuitemradio" aria-checked="${S.pview===k}" data-act="pxView" data-v="${k}" class="${S.pview===k?'on':''}"><span>${l}</span><span class="pxcnt ${warn?'warn':''}">${warn?ico('alert'):''}${n}</span></button>`}).join('')}</div>`}
+function pxProducts(){
+  const all=pxFiltered();const PG=pgOf('pt',all);const rows=PG.rows;const c=pxCounts();
+  const vl=PX_VIEWS.find(x=>x[0]===S.pview)[1];
+  const bar=`<div class="toolbar"><div class="filters"><div class="pw"><button class="btn" data-act="pop" data-v="pxview" data-popbtn aria-haspopup="menu" aria-expanded="${S.pop==='pxview'}">View: ${vl}${ico('down')}</button>${S.pop==='pxview'?pxViewMenu():''}</div>
+   <div class="pw fw" style="max-width:340px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="pxq" placeholder="Search by title, short name, SKU or barcode" value="${esc(S.pq)}" autocomplete="off" aria-label="Search products">${S.pq?`<button class="pxclr" data-act="pxQClear" aria-label="Clear search">${ico('close')}</button>`:''}</div></div>
+   <div class="actions"><div class="pw"><button class="btn primary" data-act="pop" data-v="pxadd" data-popbtn aria-haspopup="menu">${ico('plus')}Add product${ico('down')}</button>${S.pop==='pxadd'?`<div class="pop menu right pxmenu" role="menu"><button data-act="pxAddManual"><span><b>Manual Entry</b><small>Create one physical product by hand</small></span></button><button data-act="pxImport"><span><b>Import</b><small>Bulk upload via CSV</small></span></button></div>`:''}</div></div></div>`;
+  let body;
+  if(S.pxLoading==='products')body=pxSkel(8,8);
+  else if(!all.length){const nodata=!pxReal().length;
+    body=S.pq?pxEmpty('No products match your search','Try a different title, SKU or barcode.','<button class="linkbtn" data-act="pxQClear">Clear search</button>'):S.pview==='del'?pxEmpty('No deleted products','Products you delete stay here for 30 days.'):S.pview!=='all'?pxEmpty('Nothing to show here','Every product is complete.'):pxEmpty('No products yet','Add a product or import a CSV to get started.')}
+  else{
+    const allSel=rows.length&&rows.every(p=>S.pxall||S.pxsel.has(p.sku));
+    const banner=allSel&&all.length>rows.length&&!S.pxall?`<div class="pxbanner">${pxPl(rows.length,'product','products')} on this page selected · <button class="linkbtn" data-act="pxSelEvery">Select all ${all.length} products</button></div>`:(S.pxall?`<div class="pxbanner">All ${all.length} products selected · <button class="linkbtn" data-act="pxSelClear">Clear selection</button></div>`:'');
+    const th=(k,l)=>sth('pt',k,l);
+    body=`${banner}<div class="tbl-wrap"><table class="pxtbl" data-ct="products-v3" data-defhide="Short name,Barcode,Category,Brand,Unit cost"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" id="pxhdr" data-act="pxSelPage" ${allSel?'checked':''} ${!allSel&&rows.some(p=>S.pxall||S.pxsel.has(p.sku))?'data-ind="1"':''} aria-label="Select this page"></th>${sth('pt','sku','SKU','lk lk2')}${sth('pt','name','Title','lk lk3')}${th('short','Short name')}${th('bc','Barcode')}${th('kg','Weight (kg)')}${th('dims','L × W × H (cm)')}${th('cat','Category')}${th('brand','Brand')}${th('avail','Available')}${th('cost','Unit cost')}<th>Store</th><th class="rt rtp">Actions</th><th class="rt rtt"></th></tr></thead><tbody class="pxb">${rows.map(pxRow).join('')}</tbody></table></div>`;
+  }
+  return `${bar}<div class="card pxcard" id="pxcard">${body}</div><div id="pxpg">${S.pxLoading==='products'||!all.length?'':pagerHtml('pt')}</div>${pxBulkBar(all)}`;
+}
+function pxBulkBar(all){const sel=pxSelSkus(all);if(!sel.length)return '';
+  const bad=sel.filter(k=>!pxCanDel(findP(k))).length;const del=S.pview==='del';
+  return `<div class="pxbulk" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b>${bad&&!del?`<span class="pxbw">${ico('alert')}${pxPl(bad,'product','products')} with stock or a linked store item can’t be deleted</span>`:''}<button class="btn sm" data-act="pxExport">${ico('download')}Export</button>${del?`<button class="btn sm" data-act="pxBulkRestore">Restore</button>`:`<button class="btn sm danger" data-act="pxBulkDel">${ico('trash')}Delete</button>`}<button class="iconsq sm" data-act="pxSelClear" aria-label="Close bulk actions">${ico('close')}</button></div>`}
+function pxSelSkus(all){all=all||pxFiltered();return S.pxall?all.map(p=>p.sku):[...S.pxsel].filter(k=>all.some(p=>p.sku===k))}
+function pxStoreCell(p){const s=pxSolo(p.sku);
+  if(!s.length&&p.deleted)return '<td class="pxst"><span class="sub">-</span></td>';
+  if(!s.length)return `<td class="pxst"><button class="btn sm pxnos" data-act="pxLinkOpen" data-sku="${p.sku}" data-popbtn aria-haspopup="dialog">Not in any store</button></td>`;
+  const uniq=[...new Set(s.map(i=>i.sh))];
+  return `<td class="pxst"><span class="pxstore" title="${esc(uniq.map(pxShLabel).join(', '))}">${pxLogo(uniq[0])}<span class="pxsn">${esc(pxShName(uniq[0]))}</span>${uniq.length>1?`<span class="pxmore">+${uniq.length-1}</span>`:''}</span></td>`}
+function pxRow(p){
+  const ed=S.pe&&S.pe.sku===p.sku,d=ed?S.pe.d:null,er=ed?pxErrs(d):{};const dis=S.pe&&!ed;const sel=S.pxall||S.pxsel.has(p.sku);
+  const inp=(f,ph,cls,mode)=>`<input class="field pxin ${er[f]?'bad':''} ${cls||''}" data-px="ef" data-f="${f}" value="${esc(d[f])}" ${ph?`placeholder="${ph}"`:''} ${mode?`inputmode="${mode}"`:''} aria-label="${f}" ${er[f]?'aria-invalid="true"':''}>`;
+  const E=(f,t)=>`<div class="pxerr" data-e="${f}">${t||''}</div>`;
+  const a=pxAvail(p),crit=a<=0;
+  const add=(f)=>`<button class="pxadd" data-act="pxEdit" data-sku="${p.sku}" data-f="${f}">+ Add</button>`;
+  const sk=`<td class="lk lk2"><span class="pxsku"><button class="linkbtn mono" data-act="pxOpen" data-sku="${p.sku}">${esc(p.sku)}</button><button class="pxcp" data-act="pxCopy" data-v="${esc(p.sku)}" aria-label="Copy SKU ${esc(p.sku)}" title="Copy SKU">${ico('copy')}</button>${pxInBundle(p.sku)?`<button class="pxpb" data-act="pxPB" data-sku="${p.sku}" title="Show the bundles that use this product">Part of bundle</button>`:''}</span></td>`;
+  const tt=ed?`<td class="lk lk3">${inp('name','Title','pxw')}${E('name',er.name)}</td>`:`<td class="lk lk3"><span class="pxtitle">${hasImg(p)?thumb(p):''}<span class="pxt2">${esc(p.name)}${p.dg?' <span class="chip bad">DG</span>':''}</span></span></td>`;
+  const cells=ed?[
+   `<td>${inp('short','Short name')}${E('short',er.short)}</td>`,
+   `<td>${inp('bc','Barcode','mono','numeric')}${E('bc',er.bc)}</td>`,
+   `<td>${inp('kg','kg','pxn','decimal')}${E('kg',er.kg)}</td>`,
+   `<td><span class="pxsz">${inp('l','L','pxn','decimal')}${inp('w','W','pxn','decimal')}${inp('h','H','pxn','decimal')}</span>${E('size',er.l||er.w||er.h||'')}</td>`,
+   `<td>${inp('cat','Category')}${E('cat',er.cat)}</td>`,
+   `<td>${inp('brand','Brand')}${E('brand',er.brand)}</td>`,
+   `<td class="mono ${crit?'neg':''}">${a}</td>`,
+   `<td><span class="pxcost"><i>$</i>${inp('cost','0.00','pxn','decimal')}</span>${E('cost',er.cost)}</td>`
+  ]:[
+   `<td>${p.short?esc(p.short):'<span class="sub">-</span>'}</td>`,
+   `<td class="mono">${p.bc?esc(p.bc):'<span class="sub">-</span>'}</td>`,
+   `<td class="mono">${p.kg>0?p.kg:(p.deleted?'<span class="sub">-</span>':add('kg'))}</td>`,
+   `<td class="mono" style="white-space:nowrap">${p.l>0&&p.w>0&&p.h>0?`${p.l} × ${p.w} × ${p.h}`:(p.deleted?'<span class="sub">-</span>':add('l'))}</td>`,
+   `<td>${p.cat?esc(p.cat):'<span class="sub">-</span>'}</td>`,
+   `<td>${p.brand?esc(p.brand):'<span class="sub">-</span>'}</td>`,
+   `<td class="mono ${crit?'neg':''}">${crit?`<span class="pxcrit" title="${a<0?'Negative available stock':'Out of stock'}">${ico('alert')}</span>`:''}${a}</td>`,
+   `<td class="mono">${p.cost!=null?'$'+Number(p.cost).toFixed(2):'<span class="sub">-</span>'}</td>`
+  ];
+  const act=ed?`<td class="rt rtp"><span class="pxact"><button class="btn sm" data-act="pxCancel">Cancel</button><span class="pxsv" title="${Object.keys(er).length?'Fix the highlighted fields first':''}"><button class="btn sm primary" data-act="pxSave" ${Object.keys(er).length?'disabled':''}>Save</button></span></span></td>`
+   :`<td class="rt rtp"><span class="pxact">${S.pview==='del'?'':`<span title="${dis?'Save or cancel the row you’re editing first':''}"><button class="btn sm" data-act="pxEdit" data-sku="${p.sku}" ${dis?'disabled':''}>Edit</button></span>`}</span></td>`;
+  const menu=`<td class="rt rtt"><button class="iconsq sm" data-act="pxRowMenu" data-sku="${p.sku}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${esc(p.sku)}" title="More actions">${ico('dots')}</button></td>`;
+  return `<tr class="row ${sel?'sel':''} ${S.pxHl===p.sku?'pxhl':''} ${S.pxFade===p.sku?'pxfade':''} ${ed?'pxedit':''}" data-sku="${p.sku}"><td class="lk lk1"><input type="checkbox" data-act="pxSel" data-sku="${p.sku}" ${sel?'checked':''} aria-label="Select ${esc(p.sku)}"></td>${sk}${tt}${cells.join('')}${pxStoreCell(p)}${act}${menu}</tr>`;
+}
+
+/* ---- Bundled Products tab ---- */
+function pxBundlesPg(){
+  const q=(S.bq||'').trim().toLowerCase();
+  let all=pxBundles();
+  if(q)all=all.filter(b=>((b.sku||'')+' '+b.title+' '+b.links.map(l=>l[0]+' '+pxName(l[0])).join(' ')).toLowerCase().includes(q));
+  const PG=pgOf('pb',all);
+  const bar=`<div class="toolbar"><div class="filters"><div class="pw fw" style="max-width:340px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="pxbq" placeholder="Search by bundle SKU, title or product" value="${esc(S.bq)}" autocomplete="off" aria-label="Search bundles">${S.bq?`<button class="pxclr" data-act="pxBClear" aria-label="Clear search">${ico('close')}</button>`:''}</div></div>
+   <div class="actions"><div class="pw"><button class="btn primary" data-act="pop" data-v="pxnewb" data-popbtn aria-haspopup="menu">${ico('plus')}New bundle${ico('down')}</button>${S.pop==='pxnewb'?`<div class="pop menu right pxmenu" role="menu"><button data-act="pxNewBundle"><span><b>Manual Entry</b><small>Pick store items and the products they ship</small></span></button><button data-act="pxxImpB"><span><b>Import</b><small>Bulk upload via CSV</small></span></button></div>`:''}</div></div></div>`;
+  let body;
+  if(S.pxLoading==='bundles')body=pxSkel(5,6);
+  else if(!all.length)body=q?pxEmpty('No bundles match “'+esc(S.bq)+'”','Try a different SKU, title or product.','<button class="linkbtn" data-act="pxBClear">Clear search</button>'):pxEmpty('No bundles yet','A store item that ships 2 or more products, or more than 1 of a product, shows here.','<button class="btn primary" data-act="pxNewBundle">'+ico('plus')+'New bundle</button>');
+  else body=`<div class="tbl-wrap"><table class="pxtbl pxb2"><thead><tr><th>Bundle SKU</th><th>Bundle title</th><th>Related products</th><th>Store</th><th class="rt rtt" style="width:48px"></th></tr></thead><tbody>${PG.rows.map(b=>{const shs=[...new Set(b.items.map(i=>i.sh))];
+    return `<tr class="row ${S.pxHl===b.key?'pxhl':''}"><td>${b.sku?`<button class="linkbtn mono" data-act="pxEditBundle" data-k="${esc(b.key)}">${esc(b.sku)}</button>`:'<span class="sub">No SKU</span>'}</td><td>${esc(b.title)}</td><td>${pxRel(b)}</td><td><span class="pxlogos">${shs.map(k=>`<span title="${esc(pxShLabel(k))}">${pxLogo(k)}</span>`).join('')}</span></td><td class="rt rtt"><button class="iconsq sm" data-act="pxBRowMenu" data-k="${esc(b.key)}" data-popbtn aria-haspopup="menu" aria-label="More actions for bundle ${esc(b.sku||b.title)}">${ico('dots')}</button></td></tr>`}).join('')}</tbody></table></div>`;
+  const pg=S.pxLoading==='bundles'||!all.length?'':`<div class="pgr"><span class="sub">Showing ${PG.st.from+1}–${PG.st.from+PG.st.shown} of ${pxPl(all.length,'bundle','bundles')}</span><span style="margin-left:auto"></span><button class="btn" data-act="pgGo" data-v="pb|-1" ${PG.st.p<=1?'disabled':''}>Previous</button><span class="pgl">Page ${PG.st.p} of ${PG.st.pages}</span><button class="btn" data-act="pgGo" data-v="pb|1" ${PG.st.p>=PG.st.pages?'disabled':''}>Next</button></div>`;
+  return `${bar}<div class="card pxcard">${body}</div>${pg}`;
+}
+/* ---- Unlinked store items tab ---- */
+function pxUnlList(){const q=(S.uq||'').trim().toLowerCase();let L=pxUnl();if(q)L=L.filter(i=>((i.sku||'')+' '+i.title).toLowerCase().includes(q));return L.slice().sort((a,b)=>pxWait(b)-pxWait(a)||a.title.localeCompare(b.title))}
+function pxUnlinked(){
+  const all=pxUnlList();const PG=pgOf('pu',all);const tot=pxUnl();const wait=tot.reduce((a,i)=>a+pxWait(i),0);
+  const bar=`<div class="toolbar"><div class="filters"><div class="pw fw" style="max-width:340px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="pxuq" placeholder="Search by store item title or SKU" value="${esc(S.uq)}" autocomplete="off" aria-label="Search store items">${S.uq?`<button class="pxclr" data-act="pxUClear" aria-label="Clear search">${ico('close')}</button>`:''}</div></div>
+   <div class="actions"><span class="sub pxsync">Last synced ${esc(S.pxSync)}</span><button class="btn" data-act="pxAutoAsk" ${tot.some(i=>i.sku&&pxReal().some(p=>p.sku===i.sku&&!p.deleted))?'':'disabled'}>${ico('auto')}Auto-link by SKU</button><button class="btn" data-act="pxSyncGo" ${S.pxSyncing?'disabled':''}>${ico('refresh')}${S.pxSyncing?'Syncing…':'Sync stores'}</button></div></div>`;
+  let body;
+  if(S.pxLoading==='unlinked')body=pxSkel(6,6);
+  else if(!all.length)body=S.uq?pxEmpty('No store items match “'+esc(S.uq)+'”','Try a different title or SKU.','<button class="linkbtn" data-act="pxUClear">Clear search</button>'):pxEmpty('Every store item is linked','New store items that don’t match a product show up here after each sync.');
+  else{const allSel=PG.rows.length&&PG.rows.every(i=>S.usel.has(i.id));
+    body=`<div class="tbl-wrap"><table class="pxtbl pxu"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" data-act="pxUSelAll" ${allSel?'checked':''} aria-label="Select this page"></th><th>SKU</th><th>Store item</th><th>Store</th><th class="pxr">Orders waiting</th><th class="rt rtp">Actions</th></tr></thead><tbody>${PG.rows.map(i=>{const w=pxWait(i);return `<tr class="row ${S.usel.has(i.id)?'sel':''} ${S.pxFade===i.id?'pxfade':''}"><td class="lk lk1"><input type="checkbox" data-act="pxUSel" data-id="${i.id}" ${S.usel.has(i.id)?'checked':''} aria-label="Select ${esc(i.title)}"></td><td>${i.sku?`<span class="mono">${esc(i.sku)}</span>`:'<span class="sub">No SKU</span>'}</td><td><button class="linkbtn pxtl" data-act="pxSIOpen" data-id="${i.id}">${esc(i.title)}</button></td><td><span class="pxstore">${pxLogo(i.sh)}<span class="pxsn">${esc(pxShLabel(i.sh))}</span></span></td><td class="pxr ${w?'pxwait':'sub'}">${w}</td><td class="rt rtp"><span class="pxact"><button class="btn sm" data-act="pxLPOpen" data-id="${i.id}" data-popbtn aria-haspopup="dialog">Link to product</button><button class="iconsq sm" data-act="pxURowMenu" data-id="${i.id}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${esc(i.title)}">${ico('dots')}</button></span></td></tr>`}).join('')}</tbody></table></div>
+    <div class="pxfoot"><span>Store items not linked to a product or bundle · <b>${tot.length}</b></span>${wait?`<span class="pxbw">${ico('alert')}${wait} ${wait===1?'order':'orders'} waiting can’t be sent to pick until linked</span>`:''}</div>`}
+  const sel=S.usel.size;
+  const ubulk=sel?`<div class="pxbulk" role="region" aria-label="Bulk actions"><b>${sel} selected</b><button class="btn sm" data-act="pxUBulkLink" data-popbtn>Link to product</button><button class="btn sm" data-act="pxUBulkDigital">Mark as digital</button><button class="iconsq sm" data-act="pxUSelClear" aria-label="Close bulk actions">${ico('close')}</button></div>`:'';
+  const pg=S.pxLoading==='unlinked'||!all.length?'':pagerHtml('pu');
+  return `${bar}<div class="card pxcard">${body}</div>${pg?`<div>${pg}</div>`:''}${ubulk}`;
+}
 function productsPage(){
+  const t=S.pt;
+  if(!S.pxSeen[t]){S.pxSeen[t]=1;S.pxLoading=t;setTimeout(()=>{if(S.pxLoading===t){S.pxLoading=null;if(S.route==='products')render()}},650)}
+  return t==='bundles'?pxBundlesPg():t==='unlinked'?pxUnlinked():pxProducts();
+}
+function pxTabs(){const n=pxUnl().length;const tb=(k,l,c)=>`<button class="tab ${S.pt===k?'on':''}" data-act="pxTab" data-k="${k}">${l}${c?`<span class="count alert">${c}</span>`:''}</button>`;
+  return `<div class="tabs">${tb('products','Products')}${tb('bundles','Bundled Products')}${tb('unlinked','Unlinked store items',n)}</div>`}
+
+/* ---- popovers, dialogs, drawers ---- */
+function pxAnch(el,w){const r=el.getBoundingClientRect(),z=S.zoom/100;const vw=window.innerWidth/z;let left=Math.round(r.right/z-w);left=Math.max(8,Math.min(left,vw-w-8));return {top:Math.round(r.bottom/z+6),left}}
+function pxPos(w){const p=S.pxp;return p?`style="top:${p.top}px;left:${p.left}px;${w?'width:'+w+'px':''}"`:''}
+function pxChk(on,partial,attrs){return `<input type="checkbox" ${on?'checked':''} ${partial?'data-ind="1"':''} ${attrs||''}>`}
+/* Link store items (popover from a product) */
+function pxLinkRes(p,m){
+  const q=(m.q||'').trim().toLowerCase();
+  let L=pxUnl().filter(i=>!q||((i.sku||'')+' '+i.title).toLowerCase().includes(q));
+  if(m.ld)return '<div class="pxmsg">Loading store items…</div>';
+  if(!pxUnl().length)return '<div class="pxmsg">Every store item is linked. New store items show up after each sync.</div>';
+  if(!L.length)return `<div class="pxmsg">No unlinked store items match “${esc(m.q)}”.</div>`;
+  const groups=new Map();L.forEach(i=>{const k=i.sku||'';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)});
+  let G=[...groups.entries()].sort((a,b)=>(b[0]===p.sku)-(a[0]===p.sku));
+  let shown=0;const out=[];
+  G.forEach(([k,items])=>{if(shown>=5)return;const take=items.slice(0,5-shown);shown+=take.length;
+    const tk=items.filter(i=>m.sel.has(i.id)).length;
+    out.push(`<div class="pxg"><label class="pxgh">${pxChk(tk===items.length,tk>0&&tk<items.length,`data-act="pxLinkGrp" data-v="${esc(k)}"`)}<span class="mono">${k?esc(k):'No SKU'}</span>${k===p.sku?'<span class="chip ok">Matches this SKU</span>':''}<span class="sub">${pxPl(items.length,'store item','store items')}</span></label>${take.map(i=>`<label class="pxit">${pxChk(m.sel.has(i.id),0,`data-act="pxLinkTog" data-id="${i.id}"`)}${pxLogo(i.sh)}<span class="pxit2"><b>${esc(i.title)}</b><small>${esc(pxShName(i.sh).replace(' · ',' · '))} · ${esc(i.id)}</small></span></label>`).join('')}</div>`)});
+  const tot=L.length;
+  return out.join('')+(tot>shown?`<div class="pxmsg sub">Showing ${shown} of ${tot}. Keep typing to narrow it down.</div>`:'');
+}
+function pxLinkFoot(m){const n=m.sel.size;return `<span class="sub">${n} ticked${n?' · <button class="linkbtn" data-act="pxLinkClr">Clear</button>':''}</span><span style="margin-left:auto"></span><button class="btn" data-act="pxPopClose">Cancel</button><button class="btn primary" data-act="pxLinkGo" ${n?'':'disabled'}>${n?'Link '+pxPl(n,'store item','store items'):'Link'}</button>`}
+function pxLinkPop(){const m=S.pxp;const p=findP(m.sku);if(!p)return '';
+  return `<div class="pop pxpop" role="dialog" aria-label="Link store items" ${pxPos(440)}><div class="pxph"><h3>Link store items</h3><div class="sub">Each ticked store item sells ${esc(p.name)} ×1.</div><p class="pxnote">Select a SKU. All stores selling it are included — untick any you don’t want.</p></div><div class="pxps"><div class="pw fw"><span class="ficon">${ico('search')}</span><input class="field search finput" id="pxls" data-px="lq" placeholder="Search store item title or SKU" value="${esc(m.q||'')}" autocomplete="off"></div></div><div class="pxpb2" id="pxlres">${pxLinkRes(p,m)}</div><div class="pxpf" id="pxlfoot">${pxLinkFoot(m)}</div></div>`}
+/* Link to product (popover from an unlinked store item) */
+function pxLPItems(m){return m.ids.map(pxSIOf).filter(Boolean)}
+function pxLPOthers(m){const its=pxLPItems(m);const sk=its.length===1?its[0].sku:'';if(!sk)return [];return pxUnl().filter(i=>i.sku===sk&&!m.ids.includes(i.id))}
+function pxLPRes(m){const q=(m.q||'').trim().toLowerCase();if(!q)return '';
+  const L=pxReal().filter(p=>!p.deleted&&(p.name+' '+p.sku+' '+(p.bc||'')).toLowerCase().includes(q));
+  if(!L.length)return `<div class="pxmsg">No products match “${esc(m.q)}”.</div>`;
+  return L.slice(0,5).map(p=>`<label class="pxit"><input type="checkbox" data-act="pxLPTog" data-sku="${p.sku}" ${m.picks.some(x=>x.sku===p.sku)?'checked':''}><span class="pxit2"><b>${esc(p.name)}</b><small class="mono">${esc(p.sku)} · ${pxAvail(p)} available</small></span></label>`).join('')+(L.length>5?`<div class="pxmsg sub">Showing 5 of ${L.length}. Keep typing to narrow it down.</div>`:'')}
+function pxLPBody(m){
+  const oth=pxLPOthers(m);const its=pxLPItems(m);
+  const sel=m.picks.length?`<div class="pxsel"><div class="pxl">Selected</div>${m.picks.map(x=>`<div class="pxsr"><span class="pxsn2"><b>${esc(pxName(x.sku))}</b><small class="mono">${esc(x.sku)}</small></span><span class="pxstep"><button data-act="pxLPQ" data-sku="${x.sku}" data-d="-1" aria-label="Decrease quantity" ${x.qty<=1?'disabled':''}>−</button><input class="field" data-px="lpq" data-sku="${x.sku}" value="${x.qty}" inputmode="numeric" aria-label="Quantity"><button data-act="pxLPQ" data-sku="${x.sku}" data-d="1" aria-label="Increase quantity">+</button></span><button class="iconsq sm" data-act="pxLPDel" data-sku="${x.sku}" aria-label="Remove ${esc(x.sku)}">${ico('close')}</button></div>`).join('')}</div>`:'';
+  const bun=m.picks.length>1||(m.picks.length===1&&m.picks[0].qty>1);
+  const out=m.picks.length?`<div class="pxout ${bun?'bun':''}">${bun?`<b>Bundle.</b> Each sale ships ${m.picks.map(x=>esc(pxName(x.sku))+' ×'+x.qty).join(' + ')}.`:`<b>Sold as itself.</b> Each sale ships ${esc(pxName(m.picks[0].sku))} ×1.`}</div>`:'';
+  const alsoN=oth.length;
+  return `${sel}${out}${alsoN?`<label class="pxalso"><input type="checkbox" data-act="pxLPAlso" ${m.also?'checked':''}>Also link ${pxPl(alsoN,'other store item','other store items')} with SKU ${esc(its[0].sku)}</label>`:''}`}
+function pxLPFoot(m){return `<span style="margin-left:auto"></span><button class="btn" data-act="pxPopClose">Cancel</button><button class="btn primary" data-act="pxLPGo" ${m.picks.length?'':'disabled'}>Link</button>`}
+function pxLPPop(){const m=S.pxp;const its=pxLPItems(m);if(!its.length)return '';
+  const sub=its.length===1?esc(its[0].title)+' · '+esc(PX_SH[its[0].sh].ch):pxPl(its.length,'store item','store items');
+  return `<div class="pop pxpop" role="dialog" aria-label="Link to product" ${pxPos(400)}><div class="pxph"><h3>Link to product</h3><div class="sub">${sub}</div></div><div class="pxps"><div class="pw fw"><span class="ficon">${ico('search')}</span><input class="field search finput" id="pxlps" data-px="lpq2" placeholder="Search product name or SKU" value="${esc(m.q||'')}" autocomplete="off"></div></div><div class="pxpb2" id="pxlpres">${pxLPRes(m)}</div><div class="pxpb3" id="pxlpbody">${pxLPBody(m)}</div><div class="pxpf" id="pxlpfoot">${pxLPFoot(m)}</div></div>`}
+function pxPopHtml(){
+  const m=S.pxp;if(!m)return '';
+  if(S.pop==='pxrm'){const p=findP(m.sku);if(!p)return '';return `<div class="pop menu pxrmenu" role="menu" ${pxPos()}><button data-act="pxOpen" data-sku="${p.sku}">View details</button>${p.deleted?'':`<button data-act="pxxDup" data-sku="${p.sku}">Duplicate</button>`}${p.deleted?`<button data-act="pxRestore" data-sku="${p.sku}">Restore</button>`:`<button class="danger" data-act="pxDelAsk" data-sku="${p.sku}">Delete</button>`}</div>`}
+  if(S.pop==='pxbrm')return `<div class="pop menu pxrmenu" role="menu" ${pxPos()}><button data-act="pxEditBundle" data-k="${esc(m.k)}">Edit bundle</button><button class="danger" data-act="pxUnlinkAsk" data-k="${esc(m.k)}">Unlink bundle</button></div>`;
+  if(S.pop==='pxurm'){const i=pxSIOf(m.id);if(!i)return '';return `<div class="pop menu pxrmenu" role="menu" ${pxPos()}><button data-act="pxCreateProd" data-id="${i.id}" ${i.sku?'':'disabled title="This store item has no SKU to use for the new product"'}>Create product</button><button data-act="pxDigital" data-id="${i.id}">Mark as digital</button><button data-act="pxSIOpen" data-id="${i.id}">Open store item</button></div>`}
+  if(S.pop==='pxlink')return pxLinkPop();
+  if(S.pop==='pxlp')return pxLPPop();
+  return '';
+}
+/* Store item drawer (read-only) */
+function pxSIDrawer(i){
+  const bun=pxIsBun(i);const sold=i.digital?'Digital · No shipping needed':!i.links.length?'Not linked':bun?'Bundle':'This product, ×1';
+  const ships=i.links.length?`<table class="mini"><thead><tr><th>Product</th><th class="right">Available</th><th class="right">Qty</th></tr></thead><tbody>${i.links.map(([s,q])=>{const p=findP(s);return `<tr><td>${esc(pxName(s))}<div class="sub mono">${esc(s)}</div></td><td class="right">${p?pxAvail(p)+' available':'-'}</td><td class="right">×${q}</td></tr>`}).join('')}</tbody></table>`:`<p class="sub" style="margin:0">${i.digital?'Nothing ships when this item sells.':'Nothing is linked yet. Orders can’t be shipped until it is.'}</p>`;
+  const sets=bun&&i.links.length?Math.min(...i.links.map(([s,q])=>{const p=findP(s);return p?Math.floor(Math.max(0,pxAvail(p))/q):0})):null;
+  return `<div class="dr-head"><div style="flex:1"><h2>${esc(i.title)}</h2><div class="sub row2" style="gap:6px;margin-top:4px">${pxLogo(i.sh)}${esc(pxShLabel(i.sh))}</div></div><button class="x" data-act="pxDrClose" aria-label="Close">${ico('close')}</button></div><div class="dr-body"><dl class="kv"><dt>Listed title</dt><dd>${esc(i.title)}</dd><dt>Listed SKU</dt><dd class="mono">${i.sku?esc(i.sku):'No SKU'}</dd><dt>Price</dt><dd>${money(i.price)}</dd><dt>Status</dt><dd><span class="chip ${i.status==='Live'?'ok':''}">${i.status}</span></dd><dt>Sold as</dt><dd>${sold}</dd>${sets!=null?`<dt>Sets available</dt><dd>${sets}</dd>`:''}</dl><div class="sec"><h3 style="margin:0 0 8px;font-size:13px">Ships for each sale</h3>${ships}</div></div><div class="dr-foot"><button class="btn primary" data-act="pxSIFull" data-id="${i.id}">Open store item</button><button class="btn" data-act="pxDrClose">Close</button></div>`}
+/* modals */
+function pxModal(m){
+  const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
+  if(m.type==='pxdel'){const n=m.skus.length;
+    if(n===1){const p=findP(m.skus[0]);return modalShell(`<div class="md-head"><h2>Delete ${esc(p.sku)}?</h2>${X}</div><div class="md-body"><p style="margin:0">${esc(p.name)} moves to Deleted. You can restore it within 30 days.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxDelGo">Delete product</button></div>`,true)}
+    const blocked=m.skus.filter(k=>!pxCanDel(findP(k)));const bad=blocked.length;const ok=n-bad;
+    const list=bad?`<div class="pxbs" style="margin-top:12px"><div class="pxh4">Can’t be deleted <span class="pxcnt2">${bad}</span></div>${blocked.map(k=>`<div class="pxbr pxbr2"><span class="mono pxbn">${esc(k)}</span><span class="sub">${esc(pxxReason(k))}</span></div>`).join('')}</div>`:'';
+    if(!ok)return modalShell(`<div class="md-head"><h2>Can’t delete ${n===2?'these 2 products':'these '+n+' products'}</h2>${X}</div><div class="md-body" style="max-height:62vh;overflow:auto"><p style="margin:0">Each one has committed orders, a linked store item or stock. Clear those first, then delete.</p>${list}</div><div class="md-foot"><button class="btn" data-act="closeModal">Close</button></div>`,false);
+    return modalShell(`<div class="md-head"><h2>Delete ${ok===n?n+' products':pxPl(ok,'product','products')}?</h2>${X}</div><div class="md-body" style="max-height:62vh;overflow:auto"><p style="margin:0">${ok===1?'It moves':'They move'} to Deleted. You can restore ${ok===1?'it':'them'} within 30 days.${bad?` ${pxPl(bad,'product','products')} below ${bad===1?'is':'are'} still in use and will be skipped.`:''}</p>${list}</div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxDelGo">Delete ${pxPl(ok,'product','products')}</button></div>`,false)}
+  if(m.type==='pxdiscard')return modalShell(`<div class="md-head"><h2>You have unsaved changes in ${esc(S.pe?S.pe.sku:'')}.</h2>${X}</div><div class="md-body"><p style="margin:0">If you continue, your edits to this row will be lost.</p></div><div class="md-foot"><button class="btn" data-act="pxKeepEd">Keep editing</button><button class="btn primary" data-act="pxDiscardGo">Discard changes</button></div>`,true);
+  if(m.type==='pxrestore')return modalShell(`<div class="md-head"><h2>Choose a new SKU</h2>${X}</div><div class="md-body"><p style="margin:0 0 10px">Another product now uses ${esc(m.sku)}. Enter a new SKU to restore this one.</p><input class="field" id="pxrsku" data-px="rsku" value="${esc(m.nsku||'')}" placeholder="New SKU" autocomplete="off"><div class="pxerr" id="pxrerr">${esc(m.err||'')}</div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxRestoreGo">Restore product</button></div>`,true);
+  if(m.type==='pxauto'){const n=m.n;return modalShell(`<div class="md-head"><h2>Link ${pxPl(n,'store item','store items')} to products with the same SKU?</h2>${X}</div><div class="md-body"><p style="margin:0">Only store items whose SKU exactly matches a product are linked. Each one sells that product ×1.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxAutoGo">Link ${pxPl(n,'store item','store items')}</button></div>`,true)}
+  if(m.type==='pxunlink'){const b=pxBundles().find(x=>x.key===m.k);const n=b?b.items.length:0;return modalShell(`<div class="md-head"><h2>Unlink this bundle?</h2>${X}</div><div class="md-body"><p style="margin:0">Its ${n} store ${n===1?'item moves':'items move'} to Unlinked store items, and their orders can’t be shipped until they’re linked again.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxUnlinkGo">Unlink</button></div>`,true)}
+  if(m.type==='pximp')return pxImpHtml(m,X);
+  if(String(m.type).indexOf('pxx')===0)return pxxModal(m,X);
+  return pxModal2(m,X);
+}
+const PX_CSV_HEAD=['SKU','Title','Short name','Barcode','Weight (kg)','Length (cm)','Width (cm)','Height (cm)','Category','Brand','Unit cost'];
+const PX_SAMPLE=PX_CSV_HEAD.join(',')+'\nCHR-OAK-01,"Oak dining chair, natural",Oak chair,9351234000221,6.2,45,52,88,Chairs,Oak & Ash,92\nSTL-OAK-45,Oak bar stool 45 cm,Bar stool,,5.4,45,45,65,Furniture,Oak & Ash,70\nLMP-RTN-40,Rattan pendant lamp 40 cm,Rattan lamp,,1.8,40,40,35,Lighting,Lumen,58\nSOF-OSL3,Oslo 3-Seater Sofa,,,,,,,,,\nASH-TBL-180,Ash dining table 180 cm,Ash table,,abc,180,90,76,Tables,Oak & Ash,310\nCND-SOY-300,Soy candle 300 g,Soy candle,,0.45,8,8,10,Candles,Wick & Wax,9';
+function pxCsv(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'&&t[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';if(r.some(x=>x!==''))rows.push(r);r=[]}else c+=ch}
+  r.push(c);if(r.some(x=>x!==''))rows.push(r);return rows}
+function pxImpParse(name,text){
+  if(!/\.csv$/i.test(name))return {err:'Choose a .csv file.'};
+  const rows=pxCsv(String(text).replace(/^﻿/,''));if(!rows.length)return {err:'The file is empty.'};
+  const h=rows[0].map(x=>x.trim().toLowerCase());const ix=n=>h.indexOf(n.toLowerCase());
+  if(ix('sku')<0||ix('title')<0)return {err:'Columns not found. The first row must include SKU and Title.'};
+  if(rows.length-1>5000)return {err:'This file has more than 5,000 rows.'};
+  if(rows.length<2)return {err:'The file is empty.'};
+  const F={sku:'sku',name:'title',short:'short name',bc:'barcode',kg:'weight (kg)',l:'length (cm)',w:'width (cm)',h:'height (cm)',cat:'category',brand:'brand',cost:'unit cost'};
+  const seen=new Set();
+  const out=rows.slice(1).map((r,n)=>{const g=k=>ix(F[k])<0?'':String(r[ix(F[k])]||'').trim();const d={};Object.keys(F).forEach(k=>d[k]=g(k));
+    const ln='Row '+(n+2)+': ';let err='';
+    if(!d.sku)err=ln+'SKU is required';else if(seen.has(d.sku))err=ln+'SKU appears more than once';
+    else if(!d.name&&!pxReal().some(p=>p.sku===d.sku))err=ln+'title is required';
+    ['kg','l','w','h'].forEach(k=>{if(!err&&d[k]!==''&&!(isFinite(+d[k])&&+d[k]>0))err=ln+({kg:'weight',l:'length',w:'width',h:'height'}[k])+' must be a number more than 0'});
+    if(!err&&d.cost!==''&&!(isFinite(+d.cost)&&+d.cost>=0))err=ln+'unit cost must be a number, 0 or more';
+    if(!err&&d.bc&&!/^\d{8,14}$/.test(d.bc))err=ln+'barcode must be 8 to 14 digits';
+    seen.add(d.sku);
+    const ex=pxReal().find(p=>p.sku===d.sku);let st='new';
+    if(err)st='error';else if(ex){const cur={name:ex.name,short:ex.short||'',bc:ex.bc||'',kg:ex.kg>0?ex.kg:'',l:ex.l>0?ex.l:'',w:ex.w>0?ex.w:'',h:ex.h>0?ex.h:'',cat:ex.cat||'',brand:ex.brand||'',cost:ex.cost!=null?ex.cost:''};
+      const ch=Object.keys(F).filter(k=>k!=='sku'&&d[k]!==''&&String(cur[k])!==d[k]);st=ch.length?'update':'same'}
+    return {n:n+2,d,st,err}});
+  return {rows:out};
+}
+function pxImpHtml(m,X){
+  if(m.step!==2)return modalShell(`<div class="md-head"><div><h2>Import products</h2><div class="sub">Step 1 of 2 · Upload</div></div>${X}</div><div class="md-body"><label class="pxdz" id="pxdz"><input type="file" accept=".csv,text/csv" id="pxfile" hidden>${ico('upload')}<b>Drop a CSV file here, or choose a file</b><span class="sub">Up to 5,000 rows</span></label>${m.err?`<div class="pxerr show" role="alert">${esc(m.err)}</div>`:''}<div class="row2" style="gap:12px;margin:10px 0"><button class="linkbtn" data-act="pxTpl">${ico('download')}Download template</button><button class="linkbtn" data-act="pxSample">Try a sample file</button></div><div class="tbl-wrap"><table class="mini pxex"><thead><tr>${PX_CSV_HEAD.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody><tr><td>CHR-OAK-01</td><td>Oak dining chair</td><td>Oak chair</td><td>9351234000221</td><td>6.2</td><td>45</td><td>52</td><td>88</td><td>Chairs</td><td>Oak & Ash</td><td>92</td></tr></tbody></table></div><p class="note" style="margin:10px 0 0">A SKU that already exists is updated. Only the columns you fill in are changed.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button></div>`);
+  const c={new:0,update:0,same:0,error:0};m.rows.forEach(r=>c[r.st]++);const go=c.new+c.update;
+  const lab={new:'New',update:'Update',same:'No change',error:'Error'};
+  return modalShell(`<div class="md-head"><div><h2>Import products</h2><div class="sub">Step 2 of 2 · Review</div></div>${X}</div><div class="md-body"><div class="row2" style="gap:8px"><b>${esc(m.file)}</b><span class="sub">${pxPl(m.rows.length,'row','rows')}</span><button class="linkbtn" data-act="pxSample0" style="margin-left:auto">Choose another file</button></div><div class="pxtiles">${[['new','New'],['update','Update'],['same','No change'],['error','Errors']].map(([k,l])=>`<div class="pxtile ${k}"><b>${c[k]}</b><span>${l}</span></div>`).join('')}</div><div class="tbl-wrap pxrev"><table class="mini"><thead><tr><th>Row</th><th>SKU</th><th>Title</th><th>Status</th></tr></thead><tbody>${m.rows.map(r=>`<tr><td class="mono">${r.n}</td><td class="mono">${esc(r.d.sku)}</td><td>${esc(r.d.name||pxName(r.d.sku))}</td><td><span class="chip ${r.st==='error'?'bad':r.st==='new'?'ok':r.st==='update'?'warn':''}">${lab[r.st]}</span>${r.err?`<div class="pxerr show">${esc(r.err)}</div>`:''}</td></tr>`).join('')}</tbody></table></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxImpGo" ${go?'':'disabled'}>${go?'Import '+pxPl(go,'product','products'):'Import'}</button></div>`);
+}
+
+/* ---- New bundle drawer ---- */
+function pxPrefill(title){
+  const t=title.toLowerCase();let qty=1;
+  const m=/set of (\d+)|(\d+)\s*-?\s*pack|pack of (\d+)|(\d+)\s*pc/.exec(t);if(m)qty=+(m[1]||m[2]||m[3]||m[4]);else if(/\bpair\b/.test(t))qty=2;
+  const stop=['set','pack','pair','the','and','with','for','natural','pcs'];
+  const tok=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.includes(w));
+  const best=pxReal().filter(p=>!p.deleted).map(p=>({p,s:tok.filter(w=>p.name.toLowerCase().includes(w)).length})).sort((a,b)=>b.s-a.s)[0];
+  return best&&best.s>=2?[{sku:best.p.sku,qty}]:[];
+}
+const pxCEvalid=c=>c.length>=2||(c.length===1&&c[0].qty>1);
+function pxCE(st,pre){
+  const q=(st.q2||'').trim().toLowerCase();
+  const sug=q?pxReal().filter(p=>!p.deleted&&!st.comps.some(c=>c.sku===p.sku)&&(p.name+' '+p.sku).toLowerCase().includes(q)).slice(0,6):[];
+  const none=q&&!pre&&!sug.length&&!st.comps.some(c=>(pxName(c.sku)+' '+c.sku).toLowerCase().includes(q));
+  return `<div class="pw fw"><span class="ficon">${ico('search')}</span><input class="field search finput" data-px="ceq" placeholder="Add a product by name or SKU" value="${esc(st.q2||'')}" autocomplete="off" aria-label="Add a product"></div>
+  ${pre?`<p class="sub" style="margin:6px 0 0">Suggested from the store item title. Change it if it’s not right.</p>`:''}
+  ${sug.length?`<div class="pxsug">${sug.map(p=>`<button data-act="pxCEAdd" data-sku="${p.sku}"><b>${esc(p.name)}</b><small class="mono">${esc(p.sku)}</small></button>`).join('')}</div>`:''}${none?`<div class="pxmsg">No products match “${esc(st.q2)}”.</div>`:''}
+  <div class="pxces">${st.comps.length?st.comps.map(x=>`<div class="pxsr"><span class="pxsn2"><b>${esc(pxName(x.sku))}</b><small class="mono">${esc(x.sku)}</small></span><span class="pxstep"><button data-act="pxCEQ" data-sku="${x.sku}" data-d="-1" aria-label="Decrease quantity" ${x.qty<=1?'disabled':''}>−</button><input class="field" data-px="ceqty" data-sku="${x.sku}" value="${x.qty}" inputmode="numeric" aria-label="Quantity"><button data-act="pxCEQ" data-sku="${x.sku}" data-d="1" aria-label="Increase quantity">+</button></span><button class="iconsq sm" data-act="pxCEDel" data-sku="${x.sku}" aria-label="Remove ${esc(x.sku)}">${ico('close')}</button></div>`).join(''):'<div class="pxmsg">No products yet. Search above to add one.</div>'}</div>
+  ${st.comps.length&&!pxCEvalid(st.comps)?`<div class="pxerr show" role="alert">One product × 1 isn’t a bundle. Raise the quantity or add another product.</div>`:''}`}
+function pxNBLock(){const f=[...S.nb.sel].map(pxSIOf)[0];return f?(f.sku||''):null}
+function pxNBMerge(){const lock=pxNBLock();if(lock===null||!pxCEvalid(S.nb.comps))return '';const key=comps=>comps.map(l=>l[0]+'x'+l[1]).sort().join(',');const mine=key(S.nb.comps.map(c=>[c.sku,c.qty]));
+  const b=pxBundles().find(x=>x.sku===lock&&key(x.links)===mine);if(!b)return '';
+  const chs=[...new Set(b.items.map(i=>PX_SH[i.sh].ch))];return 'This will merge with the bundle in '+(chs.length>1?chs.slice(0,-1).join(', ')+' and '+chs[chs.length-1]:chs[0])+'.'}
+function pxNBRes(){const st=S.nb;const q=(st.q||'').trim().toLowerCase();
+  if(!q&&!st.sel.size)return '<div class="pxmsg">Search by SKU or store item title to find unlinked store items.</div>';
+  let L=pxUnl().filter(i=>(q&&((i.sku||'')+' '+i.title).toLowerCase().includes(q))||st.sel.has(i.id));
+  if(!L.length)return `<div class="pxmsg">No unlinked store items match “${esc(st.q)}”.</div>`;
+  const lock=pxNBLock();const g=new Map();L.forEach(i=>{const k=i.sku||'';if(!g.has(k))g.set(k,[]);g.get(k).push(i)});
+  return [...g.entries()].map(([k,items])=>{const dis=lock!==null&&k!==lock;const tk=items.filter(i=>st.sel.has(i.id)).length;
+    return `<div class="pxg ${dis?'dis':''}"><label class="pxgh">${pxChk(tk===items.length&&tk>0,tk>0&&tk<items.length,`data-act="pxNBGrp" data-v="${esc(k)}" ${dis?'disabled':''}`)}<span class="mono">${k?esc(k):'No SKU'}</span><span class="sub">${pxPl(items.length,'store item','store items')}</span></label>${items.map(i=>`<label class="pxit">${pxChk(st.sel.has(i.id),0,`data-act="pxNBTog" data-id="${i.id}" ${dis?'disabled':''}`)}${pxLogo(i.sh)}<span class="pxit2"><b>${esc(i.title)}</b><small>${esc(pxShLabel(i.sh))} · ${esc(i.id)}</small></span></label>`).join('')}</div>`}).join('')}
+function pxNBDrawer(){const st=S.nb;const n=st.sel.size;const merge=pxNBMerge();const ok=n>0&&pxCEvalid(st.comps);
+  return `<div class="scrim" data-act="pxNBScrim"><div class="drawer pxnb" role="dialog" aria-label="New bundle"><div class="dr-head"><div style="flex:1"><h2>New bundle</h2><div class="sub">Start from store items that aren’t linked yet.</div></div><button class="x" data-act="pxNBClose" aria-label="Close">${ico('close')}</button></div>
+  <div class="dr-body"><section class="pxstep1"><h3 class="pxh3"><span class="pxnum">1</span>Store items</h3><p class="pxnote">Select a SKU. All stores selling it are included — untick any you don’t want.</p><div class="pw fw"><span class="ficon">${ico('search')}</span><input class="field search finput" data-px="nbq" placeholder="Search store item title or SKU" value="${esc(st.q||'')}" autocomplete="off"></div><div class="pxnbres">${pxNBRes()}</div><div class="sub" style="margin-top:8px">${n} ticked${n?' · <button class="linkbtn" data-act="pxNBClr">Clear</button>':''}</div></section>
+  <section class="pxstep2 ${n?'':'off'}"><h3 class="pxh3"><span class="pxnum">2</span>Related products</h3>${n?pxCE(st,st.pre):'<div class="pxmsg">Pick store items first.</div>'}</section></div>
+  <div class="dr-foot">${merge?`<span class="pxnote" style="flex:1;margin:0;align-self:center">${esc(merge)}</span>`:'<span style="flex:1"></span>'}<button class="btn" data-act="pxNBClose">Cancel</button><button class="btn primary" data-act="pxNBGo" ${ok?'':'disabled'}>Create bundle</button></div></div></div>`}
+function pxModal2(m,X){
+  if(m.type==='pxnbq')return modalShell(`<div class="md-head"><h2>Discard this bundle?</h2>${X}</div><div class="md-body"><p style="margin:0">The store items you ticked and the products you added haven’t been saved.</p></div><div class="md-foot"><button class="btn" data-act="pxNBKeep">Keep editing</button><button class="btn danger" data-act="pxNBDiscard">Discard</button></div>`,true);
+  return '';
+}
+/* ---- overlay + post-render ---- */
+function pxOverlay(){
+  if(!(S.route==='products'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'))return '';
+  let h=pxPopHtml();
+  if(S.nb)h+=pxNBDrawer();
+  if(S.pxsi){const i=pxSIOf(S.pxsi);if(i)h+=`<div class="scrim" data-act="pxDrScrim"><div class="drawer pxsd" role="dialog" aria-label="Store item">${pxSIDrawer(i)}</div></div>`}
+  return h}
+function pxPost(){
+  document.querySelectorAll('input[data-ind]').forEach(i=>{i.indeterminate=true});
+  if(S.pe&&S.pe.focus){const f=S.pe.focus;S.pe.focus=null;const n=document.querySelector('input[data-px="ef"][data-f="'+f+'"]');if(n){n.focus({preventScroll:true});n.select()}}
+  if(S.pxfocus){const n=document.querySelector(S.pxfocus);S.pxfocus=null;if(n)n.focus({preventScroll:true})}
+}
+function pxKeep(){const a=document.activeElement;if(!a||!a.dataset)return render();const sel='[data-px="'+(a.dataset.px||'')+'"]'+(a.dataset.sku?'[data-sku="'+a.dataset.sku+'"]':'');const key=a.dataset.in?'[data-in="'+a.dataset.in+'"]':(a.dataset.px?sel:'');const pos=a.selectionStart;render();if(key){const n=document.querySelector(key);if(n){n.focus({preventScroll:true});try{n.setSelectionRange(pos,pos)}catch(_){}}}}
+/* ---- actions ---- */
+function pxLinkItem(it,links){
+  const was=it.lid?S.orders.filter(o=>o.items.some(x=>x.sku===it.lid)).map(o=>o.id):[];
+  it.links=links.map(l=>[l[0],l[1]]);it.digital=false;
+  if(it.lid){const single=links.length===1&&links[0][1]===1;
+    if(single){const p=findP(links[0][0]);if(p){p.aliases=p.aliases||[];if(!p.aliases.includes(it.lid))p.aliases.push(it.lid);p.mod=nowMod()}}
+    else{let sku=it.sku||it.lid;if(S.products.some(p=>p.sku===sku))sku=sku+'-'+it.lid.slice(-4);
+      S.products.push({sku,name:it.title,cat:'Bundles',created:DEMO_TODAY,mod:nowMod(),cls:'L',bundle:links.map(l=>[l[0],l[1]]),l:0,w:0,h:0,kg:0,loc:'',onHand:0,bc:null,rp:0,aliases:[it.lid]});try{applyRules()}catch(_){}}
+    try{afterLink(was)}catch(_){}try{reeval()}catch(_){}}
+}
+function pxToastAct(msg,label,act,data){const t=$('#toast');t.innerHTML=esc(msg)+` <button class="linkbtn" style="color:inherit;text-decoration:underline;margin-left:8px" data-act="${act}" data-sku="${esc(data)}">${esc(label)}</button>`;t.style.pointerEvents='auto';t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true;t.style.pointerEvents=''},4200)}
+function pxExportCsv(skus){const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
+  const rows=skus.map(findP).filter(Boolean).map(p=>[p.sku,p.name,p.short||'',p.bc||'',p.kg||'',p.l||'',p.w||'',p.h||'',p.cat||'',p.brand||'',p.cost!=null?p.cost:'']);
+  const csv=[PX_CSV_HEAD].concat(rows).map(r=>r.map(q).join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='products.csv';document.body.appendChild(a);a.click();a.remove()}catch(_){}
+  toast('Exported '+pxPl(rows.length,'product','products'))}
+function pxNav(n){ /* leaving an open row */
+  if(pxDirty()){S.modal={type:'pxdiscard',next:n};render();return}
+  pxApply(n)}
+function pxApply(n){
+  S.pe=null;S.pxKeep=null;
+  if(n.t==='q'){S.pq=n.v;S.pgs.pt.p=1;S.pxsel.clear();S.pxall=false;pxKeep();pxDim();return}
+  if(n.t==='view'){S.pview=n.v;S.pgs.pt.p=1;S.pxsel.clear();S.pxall=false}
+  else if(n.t==='tab'){S.pt=n.v;S.pop=null;S.pxp=null;S.usel.clear();S.pxsel.clear();S.pxall=false}
+  else if(n.t==='page'){const st=S.pgs.pt;st.p+=n.v}
+  else if(n.t==='pb'){S.pt='bundles';S.bq=n.v;S.pgs.pb.p=1}
+  render();pxDim()}
+function pxDim(){const c=document.querySelector('.pxcard');if(c){c.classList.add('pxdim');setTimeout(()=>c.classList.remove('pxdim'),220)}}
+function pxEdLive(){const e=S.pe;if(!e)return;const er=pxErrs(e.d);
+  document.querySelectorAll('tr.pxedit .pxerr').forEach(x=>{const f=x.dataset.e;x.textContent=f==='size'?(er.l||er.w||er.h||''):(er[f]||'')});
+  document.querySelectorAll('tr.pxedit input[data-px="ef"]').forEach(i=>{const f=i.dataset.f;i.classList.toggle('bad',!!er[f])});
+  const b=document.querySelector('tr.pxedit [data-act="pxSave"]');const bad=Object.keys(er).length;if(b){b.disabled=!!bad;if(b.parentNode)b.parentNode.title=bad?'Fix the highlighted fields first':''}}
+function pxClick(a,el,e){
+  if(a.slice(0,3)==='pxx'){pxxClick(a,el,e);return}
+  const id=el.dataset.id,sku=el.dataset.sku,v=el.dataset.v;
+  if((a==='pxNBScrim'||a==='pxDrScrim')&&e.target!==el)return;
+  const keepPop=['pxLinkTog','pxLinkGrp','pxLinkClr','pxLinkGo','pxPopClose','pxLPTog','pxLPQ','pxLPDel','pxLPAlso','pxLPGo'];
+  if(S.pop&&!keepPop.includes(a)){S.pop=null;S.pxp=null}
+  if(a!=='pxEdit'&&a!=='pxCopy')S.pxKeep=null;
+  switch(a){
+  case 'pxTab':pxNav({t:'tab',v:el.dataset.k});return;
+  case 'pxView':S.pop=null;pxNav({t:'view',v});return;
+  case 'pxQClear':pxNav({t:'q',v:''});return;
+  case 'pxBClear':S.bq='';S.pgs.pb.p=1;break;
+  case 'pxUClear':S.uq='';S.pgs.pu.p=1;break;
+  case 'pgGo':{const [pk,d]=v.split('|');if(pk==='pt'){pxNav({t:'page',v:+d});return}const st=S.pgs[pk];if(st)st.p+=+d;break}
+  case 'pxAddManual':pfNew();S.pfFrom='products';break;
+  case 'pxImport':S.modal={type:'pximp',step:1};break;
+  case 'pxTpl':{try{const a2=document.createElement('a');a2.href=URL.createObjectURL(new Blob([PX_CSV_HEAD.join(',')+'\n'],{type:'text/csv'}));a2.download='products-template.csv';document.body.appendChild(a2);a2.click();a2.remove()}catch(_){}toast('Template downloaded');return}
+  case 'pxSample':{const r=pxImpParse('sample-products.csv',PX_SAMPLE);S.modal=r.err?{type:'pximp',step:1,err:r.err}:{type:'pximp',step:2,file:'sample-products.csv',rows:r.rows};break}
+  case 'pxSample0':S.modal={type:'pximp',step:1};break;
+  case 'pxImpGo':{const m=S.modal;let add=0,upd=0,skip=0;
+    m.rows.forEach(r=>{if(r.st==='error'||r.st==='same'){if(r.st==='error')skip++;return}const d=r.d;let p=S.products.find(x=>x.sku===d.sku&&!x.bundle);
+      const num=k=>d[k]!==''?+d[k]:undefined;
+      if(!p){p={sku:d.sku,name:d.name,cat:d.cat||'Imported',created:DEMO_TODAY,mod:nowMod(),cls:'S',l:num('l')||0,w:num('w')||0,h:num('h')||0,kg:num('kg')||0,loc:'',onHand:0,bc:d.bc||null,rp:0,aliases:[],pk:[],img:'',short:d.short,brand:d.brand||'',cost:num('cost')!=null?num('cost'):0,review:true};S.products.push(p);add++}
+      else{if(d.name)p.name=d.name;if(d.short)p.short=d.short;if(d.bc)p.bc=d.bc;['kg','l','w','h'].forEach(k=>{if(d[k]!=='')p[k]=+d[k]});if(d.cat)p.cat=d.cat;if(d.brand)p.brand=d.brand;if(d.cost!=='')p.cost=+d.cost;p.deleted=false;p.mod=nowMod();upd++}});
+    try{applyRules()}catch(_){}S.modal=null;toast(`${pxPl(add,'product','products')} added · ${upd} updated · ${skip} skipped`);break}
+  case 'pxCopy':pxCopy(v);return;
+  case 'pxOpen':S.pe=null;pfEdit(sku);S.pfFrom='products';return render();
+  case 'pxPB':pxNav({t:'pb',v:sku});return;
+  case 'pxSel':{if(S.pxall){S.pxall=false;pxFiltered().forEach(p=>S.pxsel.add(p.sku))}if(S.pxsel.has(sku))S.pxsel.delete(sku);else S.pxsel.add(sku);break}
+  case 'pxSelPage':{const rows=pgOf('pt',pxFiltered()).rows;const all=rows.every(p=>S.pxall||S.pxsel.has(p.sku));S.pxall=false;rows.forEach(p=>{if(all)S.pxsel.delete(p.sku);else S.pxsel.add(p.sku)});break}
+  case 'pxSelEvery':S.pxall=true;break;
+  case 'pxSelClear':S.pxall=false;S.pxsel.clear();break;
+  case 'pxExport':pxExportCsv(pxSelSkus());return;
+  case 'pxEdit':{const p=findP(sku);if(!p||(S.pe&&S.pe.sku!==sku))return;S.pe={sku,d:pxEdD(p),o:pxEdD(p),focus:el.dataset.f||'name'};break}
+  case 'pxCancel':S.pe=null;break;
+  case 'pxSave':{const e=S.pe;if(!e)return;if(Object.keys(pxErrs(e.d)).length)return;const p=findP(e.sku),d=e.d;
+    p.name=d.name.trim();p.short=d.short.trim();p.bc=d.bc.trim()||null;p.cat=d.cat.trim();p.brand=d.brand.trim();const n=k=>d[k].trim()===''?0:+d[k];p.kg=n('kg');p.l=n('l');p.w=n('w');p.h=n('h');p.cost=d.cost.trim()===''?null:+d.cost;p.mod=nowMod();
+    S.pe=null;S.pxHl=p.sku;S.pxKeep=p.sku;setTimeout(()=>{S.pxHl=null},1700);toast('Changes saved');break}
+  case 'pxRowMenu':{window.__popT=Date.now();if(S.pop==='pxrm'&&S.pxp&&S.pxp.sku===sku){S.pop=null;S.pxp=null;break}const pos=pxAnch(el,160);S.pop='pxrm';S.pxp=Object.assign({k:'rm',sku},pos);break}
+  case 'pxBRowMenu':{const pos=pxAnch(el,170);S.pop='pxbrm';S.pxp=Object.assign({k:'brm',k2:1,},pos,{k:el.dataset.k});break}
+  case 'pxURowMenu':{const pos=pxAnch(el,180);S.pop='pxurm';S.pxp=Object.assign({id},pos);break}
+  case 'pxDelAsk':{const p=findP(sku);if(!pxCanDel(p)){S.modal={type:'pxxblock',sku:p.sku};break;toast('Can’t delete '+p.sku+': it still has stock, open orders or a linked store item.');break}S.modal={type:'pxdel',skus:[sku]};break}
+  case 'pxBulkDel':{const sel=pxSelSkus();S.modal={type:'pxdel',skus:sel};break}
+  case 'pxDelGo':{const m=S.modal;const ok=m.skus.filter(k=>pxCanDel(findP(k)));const skip=m.skus.length-ok.length;S.modal=null;
+    if(!ok.length){toast('Nothing was deleted · '+skip+' skipped');break}
+    S.pxFade=ok[0];render();setTimeout(()=>{ok.forEach(k=>{findP(k).deleted=true});S.pxFade=null;S.pxsel.clear();S.pxall=false;render()},260);
+    toast(m.skus.length===1?m.skus[0]+' deleted':`${pxPl(ok.length,'product','products')} deleted · ${skip} skipped`);return}
+  case 'pxRestore':case 'pxBulkRestore':{const list=a==='pxRestore'?[sku]:pxSelSkus();
+    for(const k of list){const p=findP(k);if(S.products.some(x=>x!==p&&x.sku===k&&!x.deleted)){S.modal={type:'pxrestore',sku:k,nsku:''};render();return}}
+    list.forEach(k=>{findP(k).deleted=false});S.pxsel.clear();S.pxall=false;toast(list.length===1?list[0]+' restored':pxPl(list.length,'product','products')+' restored');break}
+  case 'pxRestoreGo':{const m=S.modal;const n=(m.nsku||'').trim();if(!n){m.err='Enter a new SKU';break}if(S.products.some(x=>x.sku===n)){m.err='SKU already exists';break}const p=S.products.find(x=>x.sku===m.sku&&x.deleted);if(p){p.sku=n;p.deleted=false}S.modal=null;toast(n+' restored');break}
+  case 'pxKeepEd':S.modal=null;break;
+  case 'pxDiscardGo':{const n=S.modal.next;S.modal=null;S.pe=null;pxApply(n);return}
+  case 'pxLinkOpen':{window.__popT=Date.now();const pos=pxAnch(el,440);S.pop='pxlink';S.pxp=Object.assign({k:'link',sku,q:'',sel:new Set(),ld:true},pos);setTimeout(()=>{if(S.pxp&&S.pxp.k==='link'){S.pxp.ld=false;render()}},350);break}
+  case 'pxLinkTog':{const m=S.pxp;if(m.sel.has(id))m.sel.delete(id);else m.sel.add(id);break}
+  case 'pxLinkGrp':{const m=S.pxp;const items=pxUnl().filter(i=>(i.sku||'')===v);const all=items.every(i=>m.sel.has(i.id));items.forEach(i=>{if(all)m.sel.delete(i.id);else m.sel.add(i.id)});break}
+  case 'pxLinkClr':S.pxp.sel.clear();break;
+  case 'pxPopClose':S.pop=null;S.pxp=null;break;
+  case 'pxLinkGo':{const m=S.pxp;const ids=[...m.sel];ids.forEach(i=>pxLinkItem(pxSIOf(i),[[m.sku,1]]));S.pop=null;S.pxp=null;toast(pxPl(ids.length,'store item','store items')+' linked to '+m.sku);break}
+  case 'pxLPOpen':{window.__popT=Date.now();const pos=pxAnch(el,400);S.pop='pxlp';S.pxp=Object.assign({k:'lp',ids:[id],q:'',picks:[],also:true},pos);S.pxfocus='#pxlps';break}
+  case 'pxUBulkLink':{window.__popT=Date.now();const pos=pxAnch(el,400);S.pop='pxlp';S.pxp=Object.assign({k:'lp',ids:[...S.usel],q:'',picks:[],also:false},pos);S.pxfocus='#pxlps';break}
+  case 'pxLPTog':{const m=S.pxp;const i=m.picks.findIndex(x=>x.sku===sku);if(i>=0)m.picks.splice(i,1);else m.picks.push({sku,qty:1});break}
+  case 'pxLPQ':{const x=S.pxp.picks.find(y=>y.sku===sku);if(x)x.qty=Math.max(1,x.qty+(+el.dataset.d));break}
+  case 'pxLPDel':S.pxp.picks=S.pxp.picks.filter(x=>x.sku!==sku);break;
+  case 'pxLPAlso':S.pxp.also=!S.pxp.also;break;
+  case 'pxLPGo':{const m=S.pxp;let its=pxLPItems(m);if(m.also)its=its.concat(pxLPOthers(m));const links=m.picks.map(x=>[x.sku,x.qty]);const bun=links.length>1||links[0][1]>1;
+    its.forEach(i=>pxLinkItem(i,links));S.usel.clear();S.pop=null;S.pxp=null;
+    toast(bun?`${pxPl(its.length,'store item','store items')} linked as a bundle of ${links.length} ${links.length===1?'product':'products'}`:`${pxPl(its.length,'store item','store items')} linked to ${links[0][0]}`);break}
+  case 'pxUSel':{if(S.usel.has(id))S.usel.delete(id);else S.usel.add(id);break}
+  case 'pxUSelAll':{const rows=pgOf('pu',pxUnlList()).rows;const all=rows.every(i=>S.usel.has(i.id));rows.forEach(i=>{if(all)S.usel.delete(i.id);else S.usel.add(i.id)});break}
+  case 'pxUSelClear':S.usel.clear();break;
+  case 'pxUBulkDigital':{const n=S.usel.size;[...S.usel].forEach(i=>{const it=pxSIOf(i);it.digital=true;it.links=[]});S.usel.clear();toast(n===1?'Marked as no shipping needed':pxPl(n,'store item','store items')+' marked as no shipping needed');break}
+  case 'pxDigital':{const it=pxSIOf(id);it.digital=true;it.links=[];toast('Marked as no shipping needed');break}
+  case 'pxCreateProd':{const it=pxSIOf(id);if(!it.sku)return;if(S.products.some(p=>p.sku===it.sku&&!p.deleted)){toast('Couldn’t create the product: '+it.sku+' already exists. Use Link to product instead.');break}
+    const p={sku:it.sku,name:it.title,cat:'Imported from '+PX_SH[it.sh].ch,created:DEMO_TODAY,mod:nowMod(),cls:'S',l:0,w:0,h:0,kg:0,loc:'',onHand:0,bc:null,rp:0,aliases:[],pk:[],img:'',short:it.title.split(' ').slice(0,2).join(' '),brand:'',cost:0,review:true};S.products.push(p);
+    S.pxFade=it.id;render();setTimeout(()=>{pxLinkItem(it,[[p.sku,1]]);S.pxFade=null;render()},260);pxToastAct('Product created · '+p.sku,'View product','pxViewNew',p.sku);return}
+  case 'pxViewNew':{S.pt='products';pfEdit(sku);S.pfFrom='products';break}
+  case 'pxAutoAsk':{const n=pxUnl().filter(i=>i.sku&&pxReal().some(p=>p.sku===i.sku&&!p.deleted)).length;if(n)S.modal={type:'pxauto',n};break}
+  case 'pxAutoGo':{const its=pxUnl().filter(i=>i.sku&&pxReal().some(p=>p.sku===i.sku&&!p.deleted));its.forEach(i=>pxLinkItem(i,[[i.sku,1]]));S.modal=null;toast(pxPl(its.length,'store item','store items')+' linked');break}
+  case 'pxSyncGo':{S.pxSyncing=true;render();setTimeout(()=>{S.pxSyncing=false;S.pxSync='Just now';const n=pxUnl().length;S.si.push({id:'3360'+Date.now().toString().slice(-6)+'Z',sh:'eb2',sku:'',title:'Oak Side Table - Walnut',price:149,tax:10,inc:true,status:'Live',links:[],wait:0});toast('Stores synced · 1 new store item');render()},1100);return}
+  case 'pxSIOpen':S.pop=null;S.pxp=null;S.pxsi=id;break;
+  case 'pxDrClose':case 'pxDrScrim':S.pxsi=null;break;
+  case 'pxSIFull':{S.pfFrom=S.route==='products'?'products':S.pfFrom;const b=pxxHere();S.pxsi=null;pxxOpenSI(id,b);break}
+  case 'pxNewBundle':S.nb={q:'',sel:new Set(),q2:'',comps:[],pre:false};break;
+  case 'pxNBClose':case 'pxNBScrim':{if(S.nb.sel.size){S.modal={type:'pxnbq'}}else S.nb=null;break}
+  case 'pxNBKeep':S.modal=null;break;
+  case 'pxNBDiscard':S.modal=null;S.nb=null;break;
+  case 'pxNBClr':S.nb.sel.clear();S.nb.comps=[];S.nb.q2='';S.nb.pre=false;break;
+  case 'pxNBTog':case 'pxNBGrp':{const st=S.nb;const first=!st.sel.size;
+    if(a==='pxNBTog'){if(first){const k0=pxSIOf(id).sku||'';pxUnl().filter(i=>(i.sku||'')===k0).forEach(i=>st.sel.add(i.id))}else if(st.sel.has(id))st.sel.delete(id);else st.sel.add(id)}
+    else{const items=pxUnl().filter(i=>(i.sku||'')===v);const all=items.every(i=>st.sel.has(i.id));items.forEach(i=>{if(all)st.sel.delete(i.id);else st.sel.add(i.id)})}
+    if(first&&st.sel.size){const it=[...st.sel].map(pxSIOf)[0];const pf=pxPrefill(it.title);st.comps=pf;st.q2=it.title;st.pre=true}
+    if(!st.sel.size){st.comps=[];st.q2='';st.pre=false}break}
+  case 'pxCEAdd':{const st=S.nb||S.eb;st.comps.push({sku,qty:1});st.q2='';st.pre=false;break}
+  case 'pxCEQ':{const x=(S.nb||S.eb).comps.find(y=>y.sku===sku);if(x)x.qty=Math.max(1,x.qty+(+el.dataset.d));break}
+  case 'pxCEDel':{const st=S.nb||S.eb;st.comps=st.comps.filter(x=>x.sku!==sku);break}
+  case 'pxNBGo':{const st=S.nb;if(!st.sel.size||!pxCEvalid(st.comps))return;const merge=pxNBMerge();const its=[...st.sel].map(pxSIOf);const links=st.comps.map(c=>[c.sku,c.qty]);
+    const key=its[0].sku+'|'+links.map(l=>l.join('x')).join(',');
+    const ex=pxBundles().find(b=>b.sku===(its[0].sku||'')&&b.links.map(l=>l.join('x')).sort().join(',')===links.map(l=>l.join('x')).sort().join(','));
+    its.forEach(i=>pxLinkItem(i,links));
+    const nk=its[0].sku+'|'+links.map(l=>l.join('x')).join(',');
+    const chs=[...new Set(ex?ex.items.map(i=>PX_SH[i.sh].ch):[])];
+    S.nb=null;S.pt='bundles';S.bq='';S.pxSeen.bundles=1;S.pxHl=nk;
+    const all=pxBundles();const idx=all.findIndex(b=>b.key===nk);S.pgs.pb.p=idx<0?1:Math.floor(idx/S.pgs.pb.n)+1;setTimeout(()=>{S.pxHl=null},1900);
+    toast(merge?'Added to the bundle in '+(chs.length>1?chs.slice(0,-1).join(', ')+' and '+chs[chs.length-1]:chs[0])+' · '+pxPl(its.length,'store item','store items')+' linked':'Bundle created · '+pxPl(its.length,'store item','store items')+' linked');break}
+  case 'pxEditBundle':S.pop=null;S.pfFrom='products';pxxOpenBundle(v||el.dataset.k,{r:'list'});break;
+  case 'pxUnlinkAsk':S.modal={type:'pxunlink',k:el.dataset.k};break;
+  case 'pxUnlinkGo':{const b=pxBundles().find(x=>x.key===S.modal.k);if(b){b.items.forEach(i=>{i.links=[]});S.modal=null;toast('Bundle unlinked · '+pxPl(b.items.length,'store item','store items'))}else S.modal=null;break}
+  }
+  render();
+}
+/* input / change */
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset)return;const k=t.dataset.in,x=t.dataset.px;
+  if(k==='pxq'){pxNav({t:'q',v:t.value});return}
+  if(k==='pxbq'){S.bq=t.value;S.pgs.pb.p=1;pxKeep();return}
+  if(k==='pxuq'){S.uq=t.value;S.pgs.pu.p=1;pxKeep();return}
+  if(x==='ef'&&S.pe){S.pe.d[t.dataset.f]=t.value;pxEdLive();return}
+  if(x==='lq'&&S.pxp){S.pxp.q=t.value;pxKeep();return}
+  if(x==='lpq2'&&S.pxp){S.pxp.q=t.value;pxKeep();return}
+  if(x==='nbq'&&S.nb){S.nb.q=t.value;pxKeep();return}
+  if(x==='ceq'&&(S.nb||S.eb)){const st=S.nb||S.eb;st.q2=t.value;st.pre=false;pxKeep();return}
+  if(x==='rsku'&&S.modal){S.modal.nsku=t.value;return}
+});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset)return;const x=t.dataset.px;
+  if(x==='lpq'&&S.pxp){const q=parseInt(t.value,10);const p=S.pxp.picks.find(y=>y.sku===t.dataset.sku);if(p)p.qty=q>0?Math.min(q,999):1;render();return}
+  if(x==='ceqty'&&(S.nb||S.eb)){const q=parseInt(t.value,10);const p=(S.nb||S.eb).comps.find(y=>y.sku===t.dataset.sku);if(p)p.qty=q>0?Math.min(q,999):1;render();return}
+  if(t.id==='pxfile'&&t.files&&t.files[0]){const f=t.files[0];const rd=new FileReader();rd.onload=()=>{const r=pxImpParse(f.name,rd.result);S.modal=r.err?{type:'pximp',step:1,err:r.err}:{type:'pximp',step:2,file:f.name,rows:r.rows};render()};rd.onerror=()=>{S.modal={type:'pximp',step:1,err:'The file is empty.'};render()};rd.readAsText(f)}
+});
+document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('#pxdz'))e.preventDefault()});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('#pxdz');if(!z)return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const r=pxImpParse(f.name,rd.result);S.modal=r.err?{type:'pximp',step:1,err:r.err}:{type:'pximp',step:2,file:f.name,rows:r.rows};render()};rd.readAsText(f)});
+
+/* ===================== Products batch 2: Product detail, Edit bundle, Import bundles, Store item detail, Map listed item ===================== */
+const PXX_COUNTRIES=['Australia','China','New Zealand','United States','United Kingdom','Vietnam','India','Germany','Indonesia','Italy'];
+const PXX_DG=['2.1 Flammable gas','3 Flammable liquid','4.1 Flammable solid','5.1 Oxidiser','8 Corrosive','9 Miscellaneous'];
+const pxxN=v=>v>0?String(v):'';
+const pxxNum=v=>{const s=String(v==null?'':v).trim();return s===''?null:(isFinite(+s)?+s:NaN)};
+function pxxStamp(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const a=DEMO_TODAY.split('-');return a[2]+'/'+a[1]+'/'+a[0].slice(2)+' '+pad(h)+':'+pad(d.getMinutes())+' '+ap}
+function pxxFmtMod(s){if(!s)return '-';const m=/^(\d{4})-(\d\d)-(\d\d)(?: (\d\d):(\d\d))?/.exec(s);if(!m)return s;let h=+(m[4]||9);const ap=h>=12?'PM':'AM';h=h%12||12;return m[3]+'/'+m[2]+'/'+m[1].slice(2)+' '+pad(h)+':'+(m[5]||'00')+' '+ap}
+function pxxFmtLedger(t){const m=/^(\d\d)\/(\d\d) (\d\d):(\d\d)$/.exec(t||'');if(!m)return t||'-';let h=+m[3];const ap=h>=12?'PM':'AM';h=h%12||12;return m[1]+'/'+m[2]+'/'+DEMO_TODAY.slice(2,4)+' '+pad(h)+':'+m[4]+' '+ap}
+const pxxStores=b=>{const chs=[...new Set(b.items.map(i=>PX_SH[i.sh].ch))];return chs.length>1?chs.slice(0,-1).join(', ')+' and '+chs[chs.length-1]:(chs[0]||'')};
+/* ---------- shared bits ---------- */
+function pxxNotFound(title,sub,label){return `<div class="pfwrap"><div class="card pxdc"><div class="empty pxxnf"><b>${esc(title)}</b>${esc(sub)}<div style="margin-top:12px"><button class="btn" data-act="pxxBack">${ico('left')}${esc(label||'Back to Products')}</button></div></div></div></div>`}
+function pxxField(label,id,f,val,o){o=o||{};const er=o.err;
+  return `<div class="pxxf ${o.cls||''}"><label for="${id}">${label}${o.req?' <span class="req">*</span>':''}</label><input class="field ${er?'bad':''} ${o.ro?'ro':''}" id="${id}" data-pxx="${o.ns||'d'}" data-f="${f}" value="${esc(val)}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.mode?`inputmode="${o.mode}"`:''} ${o.dis?'disabled':''} ${o.list?`list="${o.list}"`:''} autocomplete="off" ${er?`aria-invalid="true" aria-describedby="${id}-e"`:''}>${er?`<div class="pxerr show" id="${id}-e">${esc(er)}</div>`:''}${o.hint&&!er?`<div class="pxxh">${o.hint}</div>`:''}</div>`}
+function pxxSelect(label,id,f,val,opts,o){o=o||{};const er=o.err;
+  return `<div class="pxxf ${o.cls||''}"><label for="${id}">${label}${o.req?' <span class="req">*</span>':''}</label><select class="select ${er?'bad':''}" id="${id}" data-pxx="d" data-f="${f}" ${er?'aria-invalid="true"':''}>${opts.map(x=>{const v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return `<option value="${esc(v)}" ${String(val)===String(v)?'selected':''}>${esc(l)}</option>`}).join('')}</select>${er?`<div class="pxerr show">${esc(er)}</div>`:''}</div>`}
+function pxxPkBlocks(rows,ns,errs,emptyMsg){
+  errs=errs||{};
+  const body=rows.length?rows.map((k,i)=>{const fi=(f,l,cls,mode)=>`<div class="pxxf ${cls||''}"><label for="${ns}-pk${i}-${f}">${l}</label><input class="field ${errs['pk'+i]&&f!=='ref'?'bad':''}" id="${ns}-pk${i}-${f}" data-pxx="pk" data-ns="${ns}" data-i="${i}" data-f="${f}" value="${esc(k[f])}" inputmode="${mode||'decimal'}" autocomplete="off"></div>`;
+    return `<div class="pxpk"><div class="pxpkh"><b>Package ${i+1}</b><button class="btn sm" data-act="pxxPkRm" data-ns="${ns}" data-i="${i}" aria-label="Remove package ${i+1}">Remove</button></div><div class="pxg6">${fi('qty','Qty','','numeric')}${fi('kg','Weight (kg)')}${fi('l','L (cm)')}${fi('w','W (cm)')}${fi('h','H (cm)')}</div><div class="pxxf" style="margin-top:10px"><label for="${ns}-pk${i}-ref">Reference</label><input class="field" id="${ns}-pk${i}-ref" data-pxx="pk" data-ns="${ns}" data-i="${i}" data-f="ref" value="${esc(k.ref)}" placeholder="Optional, e.g. Long strip" autocomplete="off"></div>${errs['pk'+i]?`<div class="pxerr show">${esc(errs['pk'+i])}</div>`:''}</div>`}).join(''):`<div class="pxmsg">${emptyMsg||'No packages. It ships by its own size.'}</div>`;
+  return body+`<div style="margin-top:10px"><button class="btn" data-act="pxxPkAdd" data-ns="${ns}">${ico('plus')}Add package</button></div>`}
+function pxxPkClean(rows){const out=[];let err='';rows.forEach((r,i)=>{const any=[r.kg,r.l,r.w,r.h,r.ref].some(v=>String(v==null?'':v).trim()!=='');if(!any)return;const q=+r.qty,kg=pxxNum(r.kg),l=pxxNum(r.l),w=pxxNum(r.w),h=pxxNum(r.h);
+    if(!(Number.isInteger(q)&&q>0&&kg>0&&l>0&&w>0&&h>0)){if(!err)err='Enter a whole quantity, weight and size for package '+(i+1);return}
+    out.push({qty:q,kg,l,w,h,ref:String(r.ref||'').trim()})});return {out,err,errs:rows.map((r,i)=>{const any=[r.kg,r.l,r.w,r.h,r.ref].some(v=>String(v==null?'':v).trim()!=='');if(!any)return '';const q=+r.qty,kg=pxxNum(r.kg),l=pxxNum(r.l),w=pxxNum(r.w),h=pxxNum(r.h);return Number.isInteger(q)&&q>0&&kg>0&&l>0&&w>0&&h>0?'':'Enter a whole quantity, weight and size'})}}
+const pxxPkRows=pk=>(pk||[]).map(k=>({qty:String(k.qty||1),kg:pxxN(k.kg),l:pxxN(k.l),w:pxxN(k.w),h:pxxN(k.h),ref:k.ref||''}));
+function pxxChips(codes){return codes.length?codes.map((c,i)=>`<span class="pxtag mono">${esc(c)}${i===0&&codes.length>1?'<i>Primary</i>':''}</span>`).join(''):'<span class="sub">No barcodes</span>'}
+/* ---------- guard / navigation ---------- */
+function pxxDirty(){
+  if(S.route==='pxd'&&S.pd&&S.pd.d)return pxxPdSnap(S.pd)!==S.pd.o;
+  if(S.route==='pxb'&&S.eb&&!S.eb.missing)return pxxEbSnap(S.eb)!==S.eb.o;
+  if(S.route==='pxs'&&S.sd&&!S.sd.missing)return JSON.stringify(pxxSdCur(S.sd))!==JSON.stringify(S.sd.o);
+  return false}
+const pxxPdSnap=pd=>JSON.stringify(pd.d)+'|'+(pd.skuIn||'')+'|'+(pd.stock||'');
+function pxxPage(){return S.route==='pxd'?S.pd:S.route==='pxb'?S.eb:S.route==='pxs'?S.sd:null}
+function pxxGuard(a,el){
+  if(!(S.route==='pxd'||S.route==='pxb'||S.route==='pxs'))return false;
+  const nav=(a==='nav'||a==='settingsOpen')||['pxxOpenP','pxxOpenSI','pxxEditB','pxxDup'].includes(a);
+  if(a!=='pxxBack'&&!nav)return false;
+  if(!pxxDirty())return false;
+  S.modal={type:'pxxleave',a,k:el.dataset.k,v:el.dataset.v,sku:el.dataset.sku,id:el.dataset.id};render();return true}
+function pxxLeaveGo(){const m=S.modal;S.modal=null;pxxReplay({a:m.a,k:m.k,v:m.v,sku:m.sku,id:m.id})}
+function pxxReplay(k){
+  /* run the target of the interrupted action directly */
+  const back=S.route==='pxd'?(S.pd&&S.pd.back):S.route==='pxb'?(S.eb&&S.eb.back):(S.sd&&S.sd.back);
+  S.pd=S.eb=S.sd=null;
+  if(k.a==='pxxBack'){pxxToBack(back);return}
+  if(k.a==='nav'){S.route=k.k;S.pop=null;return}
+  if(k.a==='settingsOpen'){S.route='settings';S.setTab=k.v||'account';return}
+  if(k.a==='pxxOpenP'){pxxOpenProd(k.sku,{r:'list'});return}
+  if(k.a==='pxxOpenSI'){pxxOpenSI(k.id,{r:'list'});return}
+  if(k.a==='pxxEditB'){pxxOpenBundle(k.k,{r:'list'});return}
+  if(k.a==='pxxDup'){pxxNewProd(k.sku);return}
+  S.route=S.pfFrom||'products'}
+function pxxToBack(b){b=b||{r:'list'};S.pop=null;S.pxp=null;
+  if(b.r==='pxd')pxxOpenProd(b.sku,b.back||{r:'list'});else if(b.r==='pxb')pxxOpenBundle(b.key,b.back||{r:'list'});else if(b.r==='pxs')pxxOpenSI(b.id,b.back||{r:'list'});
+  else{S.route=S.pfFrom||'products'}}
+const pxxHere=()=>S.route==='pxd'&&S.pd?{r:'pxd',sku:S.pd.sku,back:S.pd.back}:S.route==='pxb'&&S.eb?{r:'pxb',key:S.eb.key,back:S.eb.back}:S.route==='pxs'&&S.sd?{r:'pxs',id:S.sd.id,back:S.sd.back}:{r:'list'};
+/* ---------- Product detail ---------- */
+function pxxDraft(p){const cu=p.cu||{},dg=p.dgd||{};
+  return {name:p.name||'',short:p.short||'',codes:p.sku?codesOf(p).slice():[],cat:p.cat||'',brand:p.brand||'',cost:p.cost!=null?String(p.cost):'',kg:pxxN(p.kg),l:pxxN(p.l),w:pxxN(p.w),h:pxxN(p.h),loc:p.loc||'',over:p.over||'',pk:pxxPkRows(p.pk),cuo:cu.origin||'',cuh:cu.hs||'',cud:cu.desc||'',cuv:cu.value!=null?String(cu.value):'',dg:!!p.dg,dgun:dg.un||'',dgc:dg.cls||''}}
+function pxxOpenProd(sku,back){const p=findP(sku);S.route='pxd';S.pop=null;S.pxp=null;S.drawer=null;S.pdrawer=null;S.pxsi=null;S.pe=null;S.modal=null;S.pf=null;
+  S.pd={mode:'edit',sku,tab:'basic',tried:false,log:{f:'all',p:1},apply:false,back:back||{r:'list'}};
+  if(p&&!p.isParent){S.pd.d=pxxDraft(p);S.pd.oo=JSON.parse(JSON.stringify(S.pd.d));S.pd.o=pxxPdSnap(S.pd)}}
+function pxxNewProd(src){const sp=src?findP(src):null;S.route='pxd';S.pop=null;S.pxp=null;S.drawer=null;S.pdrawer=null;S.pxsi=null;S.pe=null;S.modal=null;S.pf=null;
+  const d=pxxDraft(sp||{});if(sp){d.name='Copy of '+sp.name;d.codes=[];d.loc=''}
+  S.pd={mode:sp?'dup':'new',src:sp?sp.sku:null,sku:'',skuIn:'',stock:'0',tab:'basic',tried:false,log:{f:'all',p:1},back:{r:'list'},d,saveErr:''};S.pd.o=pxxPdSnap(S.pd)}
+function pxxErrs(pd){const d=pd.d,e={},T=pd.tried;
+  if(!d.name.trim()&&T)e.name='Title is required';
+  if(pd.mode!=='edit'){const s=pd.skuIn.trim();if(!s){if(T)e.sku='SKU is required'}else if(skuTaken(s))e.sku=s+' is already used. Enter a different SKU.'}
+  const pos=(k,l)=>{const n=pxxNum(d[k]);if(n!==null&&!(n>0))e[k]=l+' must be a number more than 0'};
+  pos('kg','Weight');pos('l','Length');pos('w','Width');pos('h','Height');
+  const c=pxxNum(d.cost);if(c!==null&&!(c>=0))e.cost='Unit cost must be a number, 0 or more';
+  if(pd.mode!=='edit'){const st=String(pd.stock).trim();if(st!==''&&!/^\d+$/.test(st))e.stock='Starting stock must be a whole number, 0 or more'}
+  pxxPkClean(d.pk).errs.forEach((m,i)=>{if(m)e['pk'+i]=m});
+  if(d.cuh.trim()&&!/^\d{6,10}$/.test(d.cuh.replace(/[. ]/g,'')))e.cuh='HS code must be 6 to 10 digits';
+  const cv=pxxNum(d.cuv);if(cv!==null&&!(cv>=0))e.cuv='Customs value must be a number, 0 or more';
+  if(d.dg){if(!d.dgun.trim()){if(T)e.dgun='Enter a UN number, for example UN1950'}else if(!/^UN\d{4}$/i.test(d.dgun.trim()))e.dgun='Use the format UN1950';if(!d.dgc&&T)e.dgc='Choose a class'}
+  return e}
+function pxxVolume(d){const l=pxxNum(d.l),w=pxxNum(d.w),h=pxxNum(d.h);return l>0&&w>0&&h>0?(l*w*h/1e6).toFixed(3)+' m³':'-'}
+const pxxLogType=w=>/receipt/i.test(w)?'receipts':/ship|dispatch/i.test(w)?'shipped':/return/i.test(w)?'returns':/adjust|count|initial|correct|damag|lost|found/i.test(w)?'adjustments':'other';
+const PXX_LOGF=[['all','All activity'],['receipts','Receipts'],['shipped','Shipped'],['returns','Returns'],['adjustments','Adjustments'],['other','Other']];
+function pxxChanges(p){if(!p.changes)p.changes=[{t:pxxFmtMod((p.created||DEMO_TODAY)+' 09:00'),by:'System',text:'Product created'}];return p.changes}
+function pxxStoreInfo(p){
+  const solo=pxSolo(p.sku),bun=pxBundles().filter(b=>b.links.some(l=>l[0]===p.sku));
+  const soldRows=solo.length?solo.map(i=>`<button class="pxsi" data-act="pxxSIDr" data-id="${i.id}"><span class="pxsi1">${pxLogo(i.sh)}<b>${esc(i.title)}</b></span><small>${esc(pxShLabel(i.sh))}${i.sku?' · <span class="mono">'+esc(i.sku)+'</span>':''}</small></button>`).join(''):`<div class="pxmsg" style="margin:0">Not sold as itself in any store.</div><div style="margin-top:8px"><button class="btn sm" data-act="pxLinkOpen" data-sku="${esc(p.sku)}" data-popbtn aria-haspopup="dialog">Link store items</button></div>`;
+  const bunRows=bun.length?bun.map(b=>{const q=b.links.find(l=>l[0]===p.sku)[1];return `<button class="pxsi" data-act="pxxEditB" data-k="${esc(b.key)}"><span class="pxsi1"><b class="mono">${esc(b.sku||'No SKU')}</b><i class="pxqty">×${q}</i></span><small>${esc(b.title)} · ${pxPl(b.items.length,'store item','store items')}</small></button>`}).join(''):'<div class="pxmsg" style="margin:0">Not used in any bundle.</div>';
+  return `<section class="card pxdc"><h3>Store information</h3><div class="pxh4">Sold as itself</div>${soldRows}<div class="pxh4" style="margin-top:14px">Used in bundles</div>${bunRows}</section>`}
+function pxxInvLog(p,pd){
+  const f=pd.log.f;let mv=S.ledger.filter(x=>x.sku===p.sku).slice().reverse();if(f!=='all')mv=mv.filter(x=>pxxLogType(x.why)===f);
+  const n=10,pages=Math.max(1,Math.ceil(mv.length/n));if(pd.log.p>pages)pd.log.p=pages;const from=(pd.log.p-1)*n,rows=mv.slice(from,from+n);
+  return `<section class="card pxdc"><div class="pxdh"><h3>Inventory log</h3><span style="flex:1"></span><div class="pxxf" style="min-width:170px"><select class="select" id="pxxlogf" data-pxx="logf" aria-label="Filter inventory log">${PXX_LOGF.map(([k,l])=>`<option value="${k}" ${f===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+  ${rows.length?`<div class="tbl-wrap"><table class="mini pxlog"><thead><tr><th>Date</th><th class="right">Change</th><th>Reason</th><th>Reference</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(pxxFmtLedger(x.t))}</td><td class="right mono ${x.d<0?'neg':''}">${x.d>0?'+':''}${x.d}</td><td>${esc(x.why)}</td><td class="mono">${x.ref?esc(x.ref):'<span class="sub">-</span>'}</td></tr>`).join('')}</tbody></table></div><div class="pgr"><span class="sub">Showing ${from+1}–${from+rows.length} of ${mv.length}</span><span style="margin-left:auto"></span><button class="btn" data-act="pxxLogPg" data-v="-1" ${pd.log.p<=1?'disabled':''}>Previous</button><span class="pgl">Page ${pd.log.p} of ${pages}</span><button class="btn" data-act="pxxLogPg" data-v="1" ${pd.log.p>=pages?'disabled':''}>Next</button></div>`:`<div class="pxmsg">${f==='all'?'No stock movements yet.':'No '+PXX_LOGF.find(x=>x[0]===f)[1].toLowerCase()+' for this product.'}</div>`}</section>
+  <section class="card pxdc"><h3>Product changes</h3><ol class="pxtl">${pxxChanges(p).map(c=>`<li><span class="pxdot"></span><div><b>${esc(c.text)}</b><small>${esc(c.t)} · ${esc(c.by)}</small></div></li>`).join('')}</ol></section>`}
+function pxxProdPage(){
+  const pd=S.pd;if(!pd)return '';
+  const edit=pd.mode==='edit';const p=edit?findP(pd.sku):null;
+  if(edit&&(!p||!pd.d))return pxxNotFound('Product not found','This product doesn’t exist, or it was removed.');
+  const d=pd.d,er=pxxErrs(pd),ne=Object.keys(er).length;const dirty=edit?pxxPdSnap(pd)!==pd.o:true;
+  const cats=[...new Set(S.products.concat(S.parents).map(x=>x.cat).filter(c=>c&&!/^Imported from /.test(c)&&c!=='Bundles'))].sort();
+  const tabs=`<div class="tabs pxdt" role="tablist"><button class="tab ${pd.tab==='basic'?'on':''}" data-act="pxxTab" data-k="basic" role="tab" aria-selected="${pd.tab==='basic'}">Basic</button>${edit?`<button class="tab ${pd.tab==='activity'?'on':''}" data-act="pxxTab" data-k="activity" role="tab" aria-selected="${pd.tab==='activity'}">Activity</button>`:''}</div>`;
+  const banners=(p&&p.deleted?`<div class="alertbar" role="alert" style="margin:0 0 12px">${ico('info')}<span>This product is <b>deleted</b>. Restore it to make changes.</span><button class="btn sm" data-act="pxRestore" data-sku="${esc(p.sku)}" style="margin-left:auto">Restore</button></div>`:'')+(pd.mode==='dup'?`<div class="infobar" style="margin:0 0 12px">${ico('info')}<span>Duplicated from <b class="mono">${esc(pd.src)}</b>. Enter a new SKU. Barcodes and stock aren’t copied.</span></div>`:'')+(pd.tried&&ne?`<div class="note warn" role="alert" style="margin:0 0 12px">Couldn’t save. Fix ${pxPl(ne,'field','fields')} below.</div>`:'')+(pd.saveErr?`<div class="note warn" role="alert" style="margin:0 0 12px">${esc(pd.saveErr)}</div>`:'');
+  let main='';
+  if(pd.tab==='activity'&&edit){main=pxxInvLog(p,pd)}
+  else{
+    const dis=p&&p.deleted;
+    const basic=`<section class="card pxdc"><h3>Basic information</h3><div class="pxg2">${pxxField('Title','pxxf-name','name',d.name,{req:1,err:er.name,dis,cls:'pxsp2'})}${pxxField('Short name','pxxf-short','short',d.short,{dis,hint:'Shown on pick lists and labels.'})}${edit?pxxField('SKU','pxxf-sku','sku',pd.sku,{dis:1,ro:1,hint:'A SKU can’t be changed once the product exists.'}):`<div class="pxxf"><label for="pxxf-sku">SKU <span class="req">*</span></label><input class="field ${er.sku?'bad':''}" id="pxxf-sku" data-pxx="sku" value="${esc(pd.skuIn)}" autocomplete="off" ${er.sku?'aria-invalid="true"':''}>${er.sku?`<div class="pxerr show">${esc(er.sku)}</div>`:''}</div>`}<div class="pxxf"><label>Barcodes</label><div class="pxbcrow">${pxxChips(d.codes)}<button class="btn sm" data-act="pxxBc" ${dis?'disabled':''}>Manage barcodes</button></div></div></div></section>`;
+    const dims=`<section class="card pxdc"><h3>Product dimensions</h3><div class="pxg5">${pxxField('Weight (kg)','pxxf-kg','kg',d.kg,{mode:'decimal',err:er.kg,dis})}${pxxField('Length (cm)','pxxf-l','l',d.l,{mode:'decimal',err:er.l,dis})}${pxxField('Width (cm)','pxxf-w','w',d.w,{mode:'decimal',err:er.w,dis})}${pxxField('Height (cm)','pxxf-h','h',d.h,{mode:'decimal',err:er.h,dis})}<div class="pxxf"><label>Volume</label><input class="field ro" value="${esc(pxxVolume(d))}" disabled aria-label="Volume"></div></div><p class="pxxh" style="margin:8px 0 0">The size of the product itself. It sets the size class when no package is added.</p></section>`;
+    const pkgs=`<section class="card pxdc"><div class="pxdh"><h3>Store package</h3></div><p class="pxxh" style="margin:0 0 10px">Add a block for each box this product ships in. Package size and weight set the shipping rate. Leave it empty to ship by the product dimensions.</p>${pxxPkBlocks(d.pk,'pd',er)}</section>`;
+    const inv=edit?(()=>{const r=reservedOf(p.sku),a=p.onHand-r,inc=incomingOf(p.sku).n;return `<section class="card pxdc"><div class="pxdh"><h3>Inventory</h3><span style="flex:1"></span><button class="btn" data-act="adjModal" data-sku="${esc(p.sku)}" ${dis?'disabled':''}>Adjust stock</button></div><div class="pxmet"><div><span>On hand</span><b class="mono">${p.unknown?'Unknown':p.onHand}</b></div><div><span>Committed</span><b class="mono">${r}</b></div><div><span>Available</span><b class="mono ${a<0&&!p.unknown?'neg':''}">${p.unknown?'-':a}</b></div><div><span>Incoming</span><b class="mono">${inc}</b></div></div><div class="pxg2" style="margin-top:12px">${pxxField('Bin location','pxxf-loc','loc',d.loc,{ph:'e.g. A-01-2',dis})}</div><div style="margin-top:8px"><button class="linkbtn" data-act="pxxTab" data-k="activity">View inventory log</button></div></section>`})():`<section class="card pxdc"><h3>Inventory</h3><div class="pxg2">${pxxField('Starting stock','pxxf-stock','stock',pd.stock,{ns:'stock',mode:'numeric',err:er.stock,hint:'New products start with the stock you enter. You can adjust it later.'})}${pxxField('Bin location','pxxf-loc','loc',d.loc,{ph:'e.g. A-01-2'})}</div></section>`;
+    const cu=`<section class="card pxdc"><h3>Customs</h3><div class="pxg2">${pxxSelect('Country of origin','pxxf-cuo','cuo',d.cuo,[['','Select a country']].concat(PXX_COUNTRIES.map(c=>[c,c])))}${pxxField('HS code','pxxf-cuh','cuh',d.cuh,{ph:'e.g. 9403.60',err:er.cuh,mode:'numeric'})}${pxxField('Customs description','pxxf-cud','cud',d.cud,{ph:'e.g. Wooden bar stool',cls:'pxsp2'})}${pxxField('Customs value (AUD)','pxxf-cuv','cuv',d.cuv,{mode:'decimal',err:er.cuv})}</div></section>`;
+    const dg=`<section class="card pxdc"><h3>Dangerous goods</h3><label class="pxck"><input type="checkbox" data-pxx="dg" id="pxxf-dg" ${d.dg?'checked':''} ${dis?'disabled':''}><span>This product is dangerous goods</span></label>${d.dg?`<div class="pxg2" style="margin-top:12px">${pxxField('UN number','pxxf-dgun','dgun',d.dgun,{ph:'UN1950',err:er.dgun,req:1})}${pxxSelect('Class','pxxf-dgc','dgc',d.dgc,[['','Choose a class']].concat(PXX_DG.map(c=>[c,c])),{err:er.dgc,req:1})}</div><p class="pxxh" style="margin:8px 0 0">Only carriers that accept dangerous goods are offered for orders with this product.</p>`:'<p class="pxxh" style="margin:8px 0 0">Tick this if the product needs a dangerous goods declaration.</p>'}</section>`;
+    const org=`<section class="card pxdc"><h3>Product organisation</h3><div class="pxxcol">${pxxField('Category','pxxf-cat','cat',d.cat,{list:'pxx-cats',dis,ph:'Type or pick a category'})}<datalist id="pxx-cats">${cats.map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist>${pxxField('Brand','pxxf-brand','brand',d.brand,{dis})}${pxxField('Unit cost (AUD)','pxxf-cost','cost',d.cost,{mode:'decimal',err:er.cost,dis})}${pxxSelect('Size class','pxxf-over','over',d.over,[['','Automatic'+(p?' ('+clsLabelOf(p.cls)+')':'')]].concat(clsList().map(c=>[c.id,'Always '+c.name])))}</div></section>`;
+    main=`<div class="pxdg"><div class="pxdm">${basic}${dims}${pkgs}${inv}${cu}${dg}</div><div class="pxds">${org}${edit?pxxStoreInfo(p):''}</div></div>`}
+  const foot=(dirty||pd.mode!=='edit')?`<div class="ofoot pff pxsave"><div class="pxsl">${pd.mode==='edit'?`<span class="pxdirty">${ico('alert')}Unsaved changes</span>${pd.tried&&ne?`<span class="pxbw">${ico('alert')}Fix ${pxPl(ne,'field','fields')} before saving</span>`:''}<label class="pfapply"><input type="checkbox" data-pxx="apply" ${pd.apply?'checked':''}><span>Apply changes to open orders</span></label>`:`<span class="sub">${pd.mode==='dup'?'New product from a copy':'New product'}</span>${pd.tried&&ne?`<span class="pxbw">${ico('alert')}Fix ${pxPl(ne,'field','fields')} before saving</span>`:''}`}</div><div class="row2" style="gap:10px"><button class="btn" data-act="${pd.mode==='edit'?'pxxDiscard':'pxxBack'}">${pd.mode==='edit'?'Discard':'Cancel'}</button><button class="btn primary" data-act="pxxSave">${pd.mode==='edit'?'Save product':'Create product'}</button></div></div>`:'';
+  return `<div class="pfwrap">${banners}${tabs}${main}</div>${foot}`}
+function pxxSaveProd(){
+  const pd=S.pd;pd.tried=true;pd.saveErr='';const er=pxxErrs(pd);if(Object.keys(er).length){render();const n=document.querySelector('.field.bad,.select.bad');if(n)n.scrollIntoView({block:'center'});return}
+  const d=pd.d,n=k=>{const v=pxxNum(d[k]);return v>0?v:0};const pk=pxxPkClean(d.pk).out;
+  const cu=(d.cuo||d.cuh.trim()||d.cud.trim()||d.cuv.trim())?{origin:d.cuo,hs:d.cuh.trim(),desc:d.cud.trim(),value:pxxNum(d.cuv)}:null;
+  const dgd=d.dg?{un:d.dgun.trim().toUpperCase(),cls:d.dgc}:null;
+  if(pd.mode!=='edit'){
+    const sku=pd.skuIn.trim();
+    const p={sku,name:d.name.trim(),short:d.short.trim(),cat:d.cat.trim(),brand:d.brand.trim(),cost:pxxNum(d.cost),created:DEMO_TODAY,mod:nowMod(),cls:'S',l:n('l'),w:n('w'),h:n('h'),kg:n('kg'),pk,over:d.over||null,loc:d.loc.trim(),onHand:Math.max(0,parseInt(pd.stock,10)||0),bc:d.codes[0]||null,codes:d.codes.slice(),rp:0,aliases:[],img:'',cu,dg:d.dg,dgd};
+    p.changes=[{t:pxxStamp(),by:AUE(),text:pd.mode==='dup'?'Product created as a copy of '+pd.src:'Product created'}];
+    S.products.push(p);try{applyRules()}catch(_){}
+    if(p.onHand>0)logMove(sku,p.onHand,'Initial stock','New product');
+    S.pd=null;S.route=S.pfFrom||'products';if(S.route==='products'){S.pt='products';S.pxHl=sku;setTimeout(()=>{S.pxHl=null;render()},1900)}
+    pxToastAct('Product created · '+sku,'View product','pxViewNew',sku);render();return}
+  const p=findP(pd.sku);const o=pd.oo;const ch=[];
+  const LBL={name:'Title',short:'Short name',cat:'Category',brand:'Brand',cost:'Unit cost',kg:'Weight (kg)',l:'Length (cm)',w:'Width (cm)',h:'Height (cm)',loc:'Bin location',over:'Size class',cuo:'Country of origin',cuh:'HS code',cud:'Customs description',cuv:'Customs value',dgun:'UN number',dgc:'Dangerous goods class'};
+  Object.keys(LBL).forEach(k=>{if(String(o[k])!==String(d[k]))ch.push(LBL[k]+': '+(String(o[k])||'empty')+' → '+(String(d[k])||'empty'))});
+  if(o.dg!==d.dg)ch.push('Dangerous goods: '+(o.dg?'yes':'no')+' → '+(d.dg?'yes':'no'));
+  if(JSON.stringify(o.codes)!==JSON.stringify(d.codes))ch.push('Barcodes: '+(o.codes.join(', ')||'none')+' → '+(d.codes.join(', ')||'none'));
+  if(JSON.stringify(o.pk)!==JSON.stringify(d.pk))ch.push('Store package: '+pxPl(pk.length,'package','packages'));
+  reclass(()=>{p.name=d.name.trim();p.short=d.short.trim();p.cat=d.cat.trim();p.brand=d.brand.trim();p.cost=pxxNum(d.cost);p.kg=n('kg');p.l=n('l');p.w=n('w');p.h=n('h');p.pk=pk;p.over=d.over||null});
+  p.loc=d.loc.trim();p.codes=d.codes.slice();p.bc=d.codes[0]||null;p.cu=cu;p.dg=d.dg;p.dgd=dgd;p.review=p.review&&pxMissing(p)?p.review:false;p.mod=nowMod();
+  pxxChanges(p);{const st=pxxStamp();ch.slice().reverse().forEach(t=>p.changes.unshift({t:st,by:AUE(),text:t}))}
+  let nAp=0;if(pd.apply){S.orders.forEach(o2=>{if(editable(o2)&&o2.items.some(i=>i.sku===p.sku)){o2.parcels=null;o2.pkg=null;o2.manual=false;refresh(o2);checkClass(o2);hist(o2,'Product '+p.sku+' updated. Packaging rebuilt from the new product details');nAp++}})}
+  pd.d=pxxDraft(p);pd.oo=JSON.parse(JSON.stringify(pd.d));pd.o=pxxPdSnap(pd);pd.tried=false;pd.apply=false;
+  toast('Changes to '+p.sku+' saved'+(nAp?' and applied to '+pxPl(nAp,'open order','open orders'):''))}
+/* ---------- Barcodes dialog ---------- */
+function pxxBcModal(m,X){
+  const used=c=>{const x=S.products.find(p=>p.sku!==S.pd.sku&&codesOf(p).includes(c));return x?x.sku:''};
+  return modalShell(`<div class="md-head"><h2>Barcodes</h2>${X}</div><div class="md-body"><p class="sub" style="margin:0 0 10px">The first barcode is the primary one. Scanning any of them finds this product.</p><div class="pxbcl">${m.list.length?m.list.map((c,i)=>`<div class="pxsr"><span class="mono" style="flex:1">${esc(c)}</span>${i===0?'<span class="pxtag">Primary</span>':`<button class="linkbtn" data-act="pxxBcPrimary" data-i="${i}">Make primary</button>`}<button class="iconsq sm" data-act="pxxBcRm" data-i="${i}" aria-label="Remove barcode ${esc(c)}">${ico('close')}</button></div>`).join(''):'<div class="pxmsg">No barcodes yet.</div>'}</div><div class="pxxf" style="margin-top:12px"><label for="pxxbcin">Add a barcode</label><div class="row2" style="gap:8px"><input class="field ${m.err?'bad':''}" id="pxxbcin" data-pxx="bcin" value="${esc(m.in||'')}" inputmode="numeric" placeholder="8 to 14 digits" autocomplete="off"><button class="btn" data-act="pxxBcAdd">${ico('plus')}Add</button></div>${m.err?`<div class="pxerr show">${esc(m.err)}</div>`:''}</div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxBcSave">Save barcodes</button></div>`,true)}
+function pxxBcAdd(m){const v=String(m.in||'').trim();if(!v){m.err='Enter a barcode';return}if(!/^\d{8,14}$/.test(v)){m.err='Barcode must be 8 to 14 digits';return}if(m.list.includes(v)){m.err='This barcode is already on the list';return}
+  const u=S.products.find(p=>p.sku!==S.pd.sku&&codesOf(p).includes(v));if(u){m.err='Barcode is already used by '+u.sku;return}m.list.push(v);m.in='';m.err=''}
+/* ---------- Edit bundle ---------- */
+const pxxEbSnap=eb=>JSON.stringify([eb.comps,eb.pk,[...eb.applies].sort()]);
+function pxxBPk(b){const p=S.products.find(x=>x.sku===b.sku&&x.bundle);const src=p&&p.pk&&p.pk.length?p.pk:(b.items[0]&&b.items[0].pk)||[];return pxxPkRows(src)}
+function pxxOpenBundle(key,back){const b=pxBundles().find(x=>x.key===key);S.route='pxb';S.pop=null;S.pxp=null;S.drawer=null;S.pdrawer=null;S.pxsi=null;S.pe=null;S.modal=null;S.pf=null;S.nb=null;
+  if(!b){S.eb={key,missing:true,back:back||{r:'list'}};return}
+  S.eb={key,sku:b.sku||'',title:b.title,ids:b.items.map(i=>i.id),comps:b.links.map(l=>({sku:l[0],qty:l[1]})),q2:'',pre:false,pk:pxxBPk(b),applies:new Set(b.items.map(i=>i.id)),tried:false,back:back||{r:'list'}};S.eb.o=pxxEbSnap(S.eb)}
+const pxxLk=l=>l.map(x=>x[0]+'x'+x[1]).sort().join(',');
+function pxxEbInfo(eb){
+  const items=eb.ids.map(pxSIOf).filter(Boolean);const tk=items.filter(i=>eb.applies.has(i.id));const un=items.filter(i=>!eb.applies.has(i.id));
+  const valid=pxCEvalid(eb.comps);const mine=pxxLk(eb.comps.map(c=>[c.sku,c.qty]));
+  const cur=items[0]?pxxLk(items[0].links):'';
+  const other=tk.length&&valid?pxBundles().find(b=>(b.sku||'')===(eb.sku||'')&&pxxLk(b.links)===mine&&!b.items.every(i=>eb.ids.includes(i.id))):null;
+  return {items,tk,un,valid,other,changed:mine!==cur}}
+function pxxBundlePage(){
+  const eb=S.eb;if(!eb)return '';
+  if(eb.missing)return pxxNotFound('Bundle not found','This bundle no longer exists. Its store items may have been unlinked or linked to something else.','Back to Bundled Products');
+  const I=pxxEbInfo(eb);const dirty=pxxEbSnap(eb)!==eb.o;
+  const sets=I.items[0]?Math.min(...I.items[0].links.map(([s,q])=>{const p=findP(s);return p?Math.floor(Math.max(0,pxAvail(p))/q):0})):0;
+  const pkc=pxxPkClean(eb.pk),pkerr={};pkc.errs.forEach((m,i)=>{if(m)pkerr['pk'+i]=m});
+  const bad=!I.valid||!I.tk.length||!!pkc.err;
+  const meta=`<div class="pxmeta"><span><small>Bundle SKU</small><b class="mono">${esc(eb.sku||'No SKU')}</b></span><span><small>Store items</small><b>${I.items.length}</b></span><span><small>Stores</small><b>${esc(pxxStores({items:I.items})||'-')}</b></span><span><small>Sets available</small><b class="mono">${sets}</b></span></div>`;
+  const basic=`<section class="card pxdc"><h3>Basic information</h3><dl class="kv"><dt>Bundle SKU</dt><dd class="mono">${esc(eb.sku||'No SKU')}</dd><dt>Bundle title</dt><dd>${esc(eb.title)}</dd></dl><p class="pxxh" style="margin:8px 0 0">The SKU and title come from the store listing. Change them in the store.</p></section>`;
+  const rel=`<section class="card pxdc"><h3>Related products</h3><p class="pxxh" style="margin:0 0 10px">The products that ship each time this bundle sells.</p>${pxCE(eb,false)}${I.valid&&I.other?`<div class="infobar" style="margin-top:10px">${ico('info')}<span>These contents match the bundle in ${esc(pxxStores(I.other))}. Saving merges them into one bundle.</span></div>`:''}${I.valid&&I.tk.length&&I.un.length&&I.changed?`<div class="infobar" style="margin-top:10px">${ico('info')}<span>${pxPl(I.un.length,'store item','store items')} not ticked will keep the current contents and become a separate bundle.</span></div>`:''}</section>`;
+  const pkg=`<section class="card pxdc"><h3>Packages</h3><p class="pxxh" style="margin:0 0 10px">Add a block for each box this bundle ships in. Leave it empty to build the package from its products.</p>${pxxPkBlocks(eb.pk,'eb',pkerr)}</section>`;
+  const ap=`<section class="card pxdc"><h3>Applies to</h3><p class="pxxh" style="margin:0 0 8px">Tick the store items that should use the contents you set here.</p>${I.items.map(i=>`<label class="pxit">${pxChk(eb.applies.has(i.id),0,`data-act="pxxEbTog" data-id="${i.id}"`)}${pxLogo(i.sh)}<span class="pxit2"><b>${esc(i.title)}</b><small>${esc(pxShLabel(i.sh))} · ${esc(i.id)}</small></span></label>`).join('')}${!I.tk.length?`<div class="pxerr show" role="alert">Tick at least one store item.</div>`:''}</section>`;
+  const foot=`<div class="ofoot pff pxsave"><div class="pxsl">${dirty?`<span class="pxdirty">${ico('alert')}Unsaved changes</span>`:'<span class="sub">No changes yet</span>'}${eb.tried&&bad?`<span class="pxbw">${ico('alert')}${!I.valid?'One product × 1 isn’t a bundle':!I.tk.length?'Tick at least one store item':esc(pkc.err)}</span>`:''}</div><div class="row2" style="gap:10px"><button class="btn" data-act="pxxBack">Cancel</button><button class="btn primary" data-act="pxxEbSave" ${dirty?'':'disabled'}>Save bundle</button></div></div>`;
+  return `<div class="pfwrap">${meta}<div class="pxdg"><div class="pxdm">${basic}${rel}${pkg}</div><div class="pxds">${ap}</div></div></div>${foot}`}
+function pxxEbSave(){
+  const eb=S.eb;const I=pxxEbInfo(eb);eb.tried=true;const pkc=pxxPkClean(eb.pk);
+  if(!I.valid||!I.tk.length||pkc.err){render();return}
+  const links=eb.comps.map(c=>[c.sku,c.qty]);const hadMerge=I.other;const stores=hadMerge?pxxStores(hadMerge):'';const n=I.tk.length;
+  I.tk.forEach(i=>{if(!i.links.length&&i.lid)pxLinkItem(i,links);else{i.links=links.map(l=>[l[0],l[1]])}i.pk=pkc.out.length?pkc.out.map(x=>Object.assign({},x)):null});
+  const p=S.products.find(x=>x.sku===eb.sku&&x.bundle);
+  if(p){p.pk=pkc.out;p.mod=nowMod();if(!I.un.length&&!pxBundles().some(b=>(b.sku||'')===eb.sku&&b.items.some(i=>!eb.ids.includes(i.id))))p.bundle=links.map(l=>[l[0],l[1]]);try{applyRules()}catch(_){}}
+  const nk=(eb.sku||'')+'|'+links.map(l=>l.join('x')).join(',');
+  const back=eb.back;S.eb=null;
+  if(back&&back.r==='pxd'){toast(hadMerge?'Merged with the bundle in '+stores+' · '+pxPl(n,'store item','store items')+' updated':'Bundle updated · '+pxPl(n,'store item','store items'));pxxOpenProd(back.sku,back.back);return}
+  S.route='products';S.pt='bundles';S.bq='';S.pxSeen.bundles=1;S.pxHl=nk;const all=pxBundles();const idx=all.findIndex(b=>b.key===nk);S.pgs.pb.p=idx<0?1:Math.floor(idx/S.pgs.pb.n)+1;setTimeout(()=>{S.pxHl=null;if(S.route==='products')render()},1900);
+  toast(hadMerge?'Merged with the bundle in '+stores+' · '+pxPl(n,'store item','store items')+' updated':I.un.length?'Bundle updated · '+pxPl(n,'store item','store items')+' · '+pxPl(I.un.length,'store item','store items')+' kept the old contents':'Bundle updated · '+pxPl(n,'store item','store items'))}
+/* ---------- Import bundles ---------- */
+const PXX_BHEAD=['Bundle SKU','Product SKU','Quantity'];
+const PXX_BSAMPLE=PXX_BHEAD.join(',')+'\nCSH-LIN45-4PK,CSH-LIN45,4\nCUS-LIN-2PK,CSH-LIN45,2\nKIT-NORDIC,BED-NQ,1\nKIT-NORDIC,RAIL-BED,2\nGIFT-SET-9,ZZZ-404,1\nKIT-PLAY,KBD-BUNK,1';
+function pxxImpBParse(name,text){
+  if(!/\.csv$/i.test(name))return {err:'Choose a .csv file.'};
+  const rows=pxCsv(String(text).replace(/^﻿/,''));if(!rows.length)return {err:'The file is empty.'};
+  const h=rows[0].map(x=>x.trim().toLowerCase());const ix=n=>h.indexOf(n.toLowerCase());
+  if(ix('bundle sku')<0||ix('product sku')<0||ix('quantity')<0)return {err:'Columns not found. The first row must include Bundle SKU, Product SKU and Quantity.'};
+  if(rows.length<2)return {err:'The file is empty.'};
+  if(rows.length-1>5000)return {err:'This file has more than 5,000 rows.'};
+  const g=new Map();
+  rows.slice(1).forEach((r,n)=>{const bs=String(r[ix('bundle sku')]||'').trim(),ps=String(r[ix('product sku')]||'').trim(),qs=String(r[ix('quantity')]||'').trim();const ln='Row '+(n+2)+': ';
+    const k=bs||('(row '+(n+2)+')');if(!g.has(k))g.set(k,{sku:bs,comps:[],errs:[],rows:[]});const G=g.get(k);G.rows.push(n+2);
+    if(!bs){G.errs.push(ln+'Bundle SKU is required');return}
+    const p=pxReal().find(x=>x.sku===ps&&!x.deleted);
+    if(!ps)G.errs.push(ln+'Product SKU is required');else if(!p)G.errs.push(ln+'product '+ps+' not found');
+    else if(G.comps.some(c=>c.sku===ps))G.errs.push(ln+ps+' appears more than once in this bundle');
+    if(!/^\d+$/.test(qs)||+qs<1)G.errs.push(ln+'quantity must be a whole number, 1 or more');
+    else if(p&&!G.errs.length)G.comps.push({sku:ps,qty:+qs})});
+  const out=[...g.values()].map(G=>{let st='new',err=G.errs[0]||'';const items=G.sku?S.si.filter(i=>!i.digital&&(i.sku||'')===G.sku):[];
+    if(!err&&!pxCEvalid(G.comps))err='One product × 1 isn’t a bundle. Raise a quantity or add another product.';
+    if(!err&&!items.length)err='No store item uses the SKU '+G.sku+'.';
+    if(err)st='error';else{const mine=pxxLk(G.comps.map(c=>[c.sku,c.qty]));st=items.every(i=>pxxLk(i.links)===mine)?'same':items.every(i=>!i.links.length)?'new':'update'}
+    return Object.assign(G,{st,err,items})});
+  return {rows:out}}
+function pxxImpBModal(m,X){
+  if(m.step!==2)return modalShell(`<div class="md-head"><div><h2>Import bundles</h2><div class="sub">Step 1 of 2 · Upload</div></div>${X}</div><div class="md-body"><label class="pxdz" id="pxdz"><input type="file" accept=".csv,text/csv" id="pxxbfile" hidden>${ico('upload')}<b>Drop a CSV file here, or choose a file</b><span class="sub">One row for each product in a bundle</span></label>${m.err?`<div class="pxerr show" role="alert">${esc(m.err)}</div>`:''}<div class="row2" style="gap:12px;margin:10px 0"><button class="linkbtn" data-act="pxxBTpl">${ico('download')}Download template</button><button class="linkbtn" data-act="pxxBSample">Try a sample file</button></div><div class="tbl-wrap"><table class="mini pxex"><thead><tr>${PXX_BHEAD.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody><tr><td>CSH-LIN45-4PK</td><td>CSH-LIN45</td><td>4</td></tr><tr><td>KIT-NORDIC</td><td>BED-NQ</td><td>1</td></tr><tr><td>KIT-NORDIC</td><td>RAIL-BED</td><td>1</td></tr></tbody></table></div><p class="note" style="margin:10px 0 0">The Bundle SKU must match the SKU of a store item. Every store item with that SKU gets these products.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button></div>`);
+  const c={new:0,update:0,same:0,error:0};m.rows.forEach(r=>c[r.st]++);const go=c.new+c.update;const lab={new:'New',update:'Update',same:'No change',error:'Error'};
+  return modalShell(`<div class="md-head"><div><h2>Import bundles</h2><div class="sub">Step 2 of 2 · Review</div></div>${X}</div><div class="md-body"><div class="row2" style="gap:8px"><b>${esc(m.file)}</b><span class="sub">${pxPl(m.rows.length,'bundle','bundles')}</span><button class="linkbtn" data-act="pxxBSample0" style="margin-left:auto">Choose another file</button></div><div class="pxtiles">${[['new','New'],['update','Update'],['same','No change'],['error','Errors']].map(([k,l])=>`<div class="pxtile ${k}"><b>${c[k]}</b><span>${l}</span></div>`).join('')}</div><div class="tbl-wrap pxrev"><table class="mini"><thead><tr><th>Bundle SKU</th><th>Contents</th><th class="right">Store items</th><th>Status</th></tr></thead><tbody>${m.rows.map(r=>`<tr><td class="mono">${esc(r.sku||'No SKU')}</td><td>${r.comps.length?r.comps.map(x=>esc(pxName(x.sku))+' ×'+x.qty).join(' + '):'<span class="sub">-</span>'}</td><td class="right mono">${r.items.length}</td><td><span class="chip ${r.st==='error'?'bad':r.st==='new'?'ok':r.st==='update'?'warn':''}">${lab[r.st]}</span>${r.err?`<div class="pxerr show">${esc(r.err)}</div>`:''}</td></tr>`).join('')}</tbody></table></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxBGo" ${go?'':'disabled'}>${go?'Import '+pxPl(go,'bundle','bundles'):'Import'}</button></div>`)}
+function pxxBFile(name,text){const r=pxxImpBParse(name,text);S.modal=r.err?{type:'pxximpb',step:1,err:r.err}:{type:'pxximpb',step:2,file:name,rows:r.rows};render()}
+/* ---------- Store item detail ---------- */
+function pxxSdCur(sd){return {links:sd.links.map(l=>({sku:l.sku,qty:String(l.qty)})),digital:!!sd.digital,pk:sd.pk}}
+function pxxDerivePk(links){return links.map(l=>{const p=findP(l.sku);const q=parseInt(l.qty,10)||1;if(!p)return null;
+  if(hasPk(p))return p.pk.map(k=>({qty:String(k.qty*q),kg:pxxN(k.kg),l:pxxN(k.l),w:pxxN(k.w),h:pxxN(k.h),ref:k.ref||''}));
+  return [{qty:String(q),kg:pxxN(p.kg),l:pxxN(p.l),w:pxxN(p.w),h:pxxN(p.h),ref:''}]}).filter(Boolean).reduce((a,b)=>a.concat(b),[])}
+function pxxOpenSI(id,back){const it=pxSIOf(id);S.route='pxs';S.pop=null;S.pxp=null;S.drawer=null;S.pdrawer=null;S.pxsi=null;S.pe=null;S.modal=null;S.pf=null;S.nb=null;
+  if(!it){S.sd={id,missing:true,back:back||{r:'list'}};return}
+  S.sd={id,links:it.links.map(l=>({sku:l[0],qty:String(l[1])})),digital:!!it.digital,pk:it.pk?pxxPkRows(it.pk):null,tried:false,back:back||{r:'list'}};S.sd.o=pxxSdCur(S.sd)}
+function pxxSdStock(sd){const rows=sd.links.map(l=>{const p=findP(l.sku);const q=parseInt(l.qty,10);const av=p?Math.max(0,pxAvail(p)):0;return {l,p,q,av,sets:q>0?Math.floor(av/q):0}});const min=rows.length?Math.min(...rows.map(r=>r.sets)):0;return {rows,min}}
+function pxxSdErrs(sd){const e={};sd.links.forEach((l,i)=>{if(!/^\d+$/.test(String(l.qty).trim())||+l.qty<1)e['q'+i]='Whole number, 1 or more'});const pk=sd.pk?pxxPkClean(sd.pk):null;if(pk){pk.errs.forEach((m,i)=>{if(m)e['pk'+i]=m})}return e}
+function pxxSIPage(){
+  const sd=S.sd;if(!sd)return '';
+  if(sd.missing)return pxxNotFound('Store item not found','This store item was removed from the store.','Back');
+  const it=pxSIOf(sd.id);if(!it)return pxxNotFound('Store item not found','This store item was removed from the store.','Back');
+  const er=pxxSdErrs(sd);const dirty=JSON.stringify(pxxSdCur(sd))!==JSON.stringify(sd.o);const ne=Object.keys(er).length;
+  const T=pxxSdStock(sd);const sold=sd.digital?'Digital · No shipping needed':!sd.links.length?'Not linked':(sd.links.length>1||+sd.links[0].qty>1)?'Bundle':'This product, ×1';
+  const det=`<section class="card pxdc"><h3>Listed details</h3><dl class="kv pxkv"><dt>Listed title</dt><dd>${esc(it.title)}</dd><dt>Store</dt><dd class="row2" style="gap:6px">${pxLogo(it.sh)}${esc(pxShLabel(it.sh))}</dd><dt>Listed SKU</dt><dd class="mono">${it.sku?esc(it.sku):'<span class="sub">No SKU</span>'}</dd><dt>Store item ID</dt><dd class="mono">${esc(it.id)}</dd><dt>Price (incl. GST)</dt><dd>${money(it.price)}</dd><dt>Status</dt><dd><span class="chip ${it.status==='Live'?'ok':''}">${esc(it.status)}</span></dd><dt>Sold as</dt><dd>${sold}</dd></dl><label class="pxck" style="margin-top:12px"><input type="checkbox" data-act="pxxDigiTog" id="pxxdigi" ${sd.digital?'checked':''}><span>No shipping needed (digital item)</span></label><p class="pxxh" style="margin:4px 0 0 24px">Orders for a digital item skip picking and shipping.</p></section>`;
+  let map;
+  if(sd.digital)map=`<section class="card pxdc"><div class="pxdh"><h3>Mapped products</h3></div><div class="pxmsg">This is a digital item, so nothing ships when it sells. Untick “No shipping needed” above to map products.</div></section>`;
+  else map=`<section class="card pxdc"><div class="pxdh"><h3>Mapped products</h3><span style="flex:1"></span><button class="btn" data-act="pxxMapOpen">${ico('plus')}Map listed item</button></div>${sd.links.length?`<div class="tbl-wrap"><table class="mini pxmap"><thead><tr><th>Product</th><th style="width:110px">Qty</th><th class="right">Available</th><th>Stock</th><th style="width:40px"></th></tr></thead><tbody>${T.rows.map((r,i)=>`<tr><td>${r.p?`<button class="linkbtn" data-act="pxxOpenP" data-sku="${esc(r.p.sku)}">${esc(r.p.name)}</button>`:esc(r.l.sku)}<div class="sub mono">${esc(r.l.sku)}</div></td><td><input class="field pxqin ${er['q'+i]?'bad':''}" id="pxxq-${i}" data-pxx="sdq" data-i="${i}" value="${esc(r.l.qty)}" inputmode="numeric" aria-label="Quantity of ${esc(r.l.sku)}">${er['q'+i]?`<div class="pxerr show">${esc(er['q'+i])}</div>`:''}</td><td class="right mono">${r.av}</td><td>${r.sets===T.min&&T.rows.length>0&&(T.rows.length>1||r.sets===0)?`<span class="pxlim">${ico('alert')}Limits stock</span>`:'<span class="sub">-</span>'}</td><td class="right"><button class="iconsq sm" data-act="pxxSdRm" data-i="${i}" aria-label="Remove ${esc(r.l.sku)}">${ico('close')}</button></td></tr>`).join('')}</tbody></table></div><div class="pxpush"><span>Available to push to ${esc(pxShLabel(it.sh))}</span><b class="mono">${T.min}</b></div>`:`<div class="pxmsg">Not mapped to any product yet. Orders for this item can’t be shipped until you map it.</div>`}</section>`;
+  const pkRows=sd.pk||pxxDerivePk(sd.links);
+  const pkg=sd.digital?'':`<section class="card pxdc"><div class="pxdh"><h3>Package</h3><span style="flex:1"></span>${sd.pk?`<button class="btn" data-act="pxxResetAsk">Reset from products</button>`:''}</div><p class="pxxh" style="margin:0 0 10px">${sd.pk?'Edited for this store item. It no longer follows its products.':'Built from the mapped products. Edit a value to set a package for this store item only.'}</p>${pkRows.length?`<div class="tbl-wrap"><table class="mini pxpkt"><thead><tr><th style="width:70px">Qty</th><th>Weight (kg)</th><th>L (cm)</th><th>W (cm)</th><th>H (cm)</th></tr></thead><tbody>${pkRows.map((k,i)=>`<tr>${['qty','kg','l','w','h'].map(f=>`<td><input class="field ${er['pk'+i]?'bad':''}" id="pxxsp-${i}-${f}" data-pxx="sdpk" data-i="${i}" data-f="${f}" value="${esc(k[f])}" inputmode="${f==='qty'?'numeric':'decimal'}" aria-label="${f} of package ${i+1}"></td>`).join('')}</tr>${er['pk'+i]?`<tr><td colspan="5"><div class="pxerr show">${esc(er['pk'+i])}</div></td></tr>`:''}`).join('')}</tbody></table></div>`:`<div class="pxmsg">No package yet. Map a product with a size and weight first.</div>`}</section>`;
+  const foot=dirty?`<div class="ofoot pff pxsave"><div class="pxsl"><span class="pxdirty">${ico('alert')}Unsaved changes</span>${sd.tried&&ne?`<span class="pxbw">${ico('alert')}Fix ${pxPl(ne,'field','fields')} before saving</span>`:''}</div><div class="row2" style="gap:10px"><button class="btn" data-act="pxxDiscard">Discard</button><button class="btn primary" data-act="pxxSdSave">Save store item</button></div></div>`:'';
+  return `<div class="pfwrap"><div class="pxdm pxone">${det}${map}${pkg}</div></div>${foot}`}
+function pxxSdSave(){const sd=S.sd;sd.tried=true;const er=pxxSdErrs(sd);if(Object.keys(er).length){render();const n=document.querySelector('.field.bad');if(n)n.scrollIntoView({block:'center'});return}
+  const it=pxSIOf(sd.id);const links=sd.links.map(l=>[l.sku,+l.qty]);const was=!it.links.length&&!it.digital;
+  if(sd.digital){it.digital=true;it.links=[]}else if(was&&links.length&&it.lid)pxLinkItem(it,links);else{it.links=links;it.digital=false}
+  if(sd.pk){const c=pxxPkClean(sd.pk);it.pk=c.out.length?c.out:null}else delete it.pk;
+  sd.o=pxxSdCur(sd);sd.tried=false;toast(sd.digital?'Saved · marked as no shipping needed':!links.length?'Saved · store item is now unlinked':'Store item saved')}
+/* Map listed item dialog */
+function pxxMapModal(m,X){
+  const it=pxSIOf(m.id);if(!it)return '';
+  const q=(m.q||'').trim().toLowerCase();
+  const res=q?pxReal().filter(p=>!p.deleted&&!m.picks.some(x=>x.sku===p.sku)&&(p.name+' '+p.sku).toLowerCase().includes(q)).slice(0,6):[];
+  const dig=m.digi;
+  return modalShell(`<div class="md-head"><div><h2>Map listed item</h2><div class="sub">${esc(it.title)}</div></div>${X}</div><div class="md-body">
+  ${dig?`<div class="infobar" style="margin:0 0 10px">${ico('info')}<span>This listed item is marked as digital, so nothing ships. <button class="linkbtn" data-act="pxxMapUndig">Map products instead</button></span></div>`:''}
+  <div class="${dig?'pxoff':''}"><div class="pw fw"><span class="ficon">${ico('search')}</span><input class="field search finput" id="pxxmq" data-pxx="mapq" placeholder="Search product by name or SKU" value="${esc(m.q||'')}" autocomplete="off" aria-label="Search products" ${dig?'disabled':''}></div>
+  ${res.length?`<div class="pxsug">${res.map(p=>`<button data-act="pxxMapAdd" data-sku="${esc(p.sku)}"><b>${esc(p.name)}</b><small class="mono">${esc(p.sku)}</small></button>`).join('')}</div>`:q?`<div class="pxmsg">No products match “${esc(m.q)}”.</div>`:''}
+  <div class="pxh4" style="margin-top:12px">${m.picks.length?'Maps to':'Nothing mapped yet'}</div>
+  <div class="pxces">${m.picks.length?m.picks.map(x=>`<div class="pxsr"><span class="pxsn2"><b>${esc(pxName(x.sku))}</b><small class="mono">${esc(x.sku)}</small></span><span class="pxstep"><button data-act="pxxMapQ" data-sku="${esc(x.sku)}" data-d="-1" aria-label="Decrease quantity" ${x.qty<=1?'disabled':''}>−</button><input class="field" data-pxx="mapqty" data-sku="${esc(x.sku)}" value="${x.qty}" inputmode="numeric" aria-label="Quantity"><button data-act="pxxMapQ" data-sku="${esc(x.sku)}" data-d="1" aria-label="Increase quantity">+</button></span><button class="iconsq sm" data-act="pxxMapRm" data-sku="${esc(x.sku)}" aria-label="Remove ${esc(x.sku)}">${ico('close')}</button></div>`).join(''):'<div class="pxmsg">Search above to add a product. Add more than one, or a quantity above 1, to make a bundle.</div>'}</div>
+  <div class="pxcr"><div class="pxh4">Not in your products yet?</div><div class="row2" style="gap:8px;align-items:flex-start"><div class="pxxf" style="flex:1"><label for="pxxmc" class="sr">New product SKU</label><input class="field ${m.cerr?'bad':''}" id="pxxmc" data-pxx="mapc" value="${esc(m.csku==null?(it.sku||''):m.csku)}" placeholder="New product SKU" autocomplete="off" ${dig?'disabled':''}>${m.cerr?`<div class="pxerr show">${esc(m.cerr)}</div>`:(it.sku&&(m.csku==null||m.csku===it.sku)?`<div class="pxxh">Uses the same SKU as the listed item.</div>`:'')}</div><button class="btn" data-act="pxxMapCreate" ${dig?'disabled':''}>Create product from listed item</button></div></div></div>
+  ${m.err?`<div class="pxerr show" role="alert">${esc(m.err)}</div>`:''}</div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxMapGo" ${dig||m.picks.length?'':'disabled'}>${dig?'Keep as digital':m.picks.length?'Map '+pxPl(m.picks.length,'product','products'):'Map products'}</button></div>`,false)}
+/* ---------- Delete blockers ---------- */
+function pxxBlockers(sku){const p=findP(sku);const orders=committedOrders(sku);const items=S.si.filter(i=>i.links.some(l=>l[0]===sku)).map(i=>({i,bun:pxIsBun(i),q:i.links.find(l=>l[0]===sku)[1]}));return {p,orders,items,hand:p&&p.onHand>0?p.onHand:0,inc:incomingOf(sku).n}}
+function pxxReason(sku){const B=pxxBlockers(sku);const r=[];
+  if(B.orders.length){const nos=B.orders.map(x=>x.o.no);r.push(pxPl(nos.length,'committed order','committed orders')+' ('+nos.slice(0,3).join(', ')+(nos.length>3?' +'+(nos.length-3):'')+')')}
+  if(B.items.length)r.push(pxPl(B.items.length,'store item','store items'));
+  if(B.hand)r.push(B.hand+' on hand');if(B.inc)r.push(B.inc+' incoming');return r.join(' · ')}
+function pxxBlockModal(m,X){const B=pxxBlockers(m.sku);if(!B.p)return '';
+  const ord=B.orders.length?`<div class="pxbs"><div class="pxh4">Committed orders <span class="pxcnt2">${B.orders.length}</span></div>${B.orders.map(({o,q})=>`<div class="pxbr"><span class="mono pxbn">${esc(o.no)}</span><span class="pxtag">${esc(STAT[o.status])}</span><span class="sub" style="margin-left:auto">${q} committed</span></div>`).join('')}<p class="pxxh" style="margin:6px 0 0">Ship the order, or release its stock, to free this product.</p></div>`:'';
+  const si=B.items.length?`<div class="pxbs"><div class="pxh4">Linked store items <span class="pxcnt2">${B.items.length}</span></div>${B.items.map(({i,bun,q})=>`<div class="pxbr">${pxLogo(i.sh)}<span class="pxit2"><b>${esc(i.title)}</b><small>${esc(pxShLabel(i.sh))} · <span class="mono">${esc(i.id)}</span></small></span><span class="pxtag" style="margin-left:auto">${bun?'In a bundle · ×'+q:'Sold as itself'}</span></div>`).join('')}<p class="pxxh" style="margin:6px 0 0">Unlink these store items from Unlinked store items or Bundled Products first.</p></div>`:'';
+  const stk=(B.hand||B.inc)?`<div class="pxbs"><div class="pxh4">Stock</div><div class="pxbr"><span>${B.hand} on hand</span><span class="sub">·</span><span>${B.inc} incoming</span></div><p class="pxxh" style="margin:6px 0 0">Adjust stock to 0 and wait for incoming stock to be received.</p></div>`:'';
+  return modalShell(`<div class="md-head"><h2>Can’t delete ${esc(B.p.sku)}</h2>${X}</div><div class="md-body" style="max-height:62vh;overflow:auto"><p style="margin:0 0 12px">${esc(B.p.name)} is still in use. Clear the items below, then delete it.</p>${ord}${si}${stk}</div><div class="md-foot"><button class="btn" data-act="closeModal">Close</button></div>`,false)}
+/* ---------- other modals ---------- */
+function pxxModal(m,X){
+  const T=m.type;
+  if(T==='pxxleave'){const nm=S.route==='pxd'&&S.pd&&S.pd.mode!=='edit'?'this new product':S.route==='pxd'&&S.pd?S.pd.sku:S.route==='pxb'&&S.eb?(S.eb.sku||'this bundle'):'this store item';
+    return modalShell(`<div class="md-head"><h2>Leave without saving?</h2>${X}</div><div class="md-body"><p style="margin:0">You have unsaved changes to ${esc(nm)}. If you leave now, they’ll be lost.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Keep editing</button><button class="btn primary" data-act="pxxLeaveGo">Discard changes</button></div>`,true)}
+  if(T==='pxxdel'){const p=findP(m.sku);return modalShell(`<div class="md-head"><h2>Delete ${esc(m.sku)}?</h2>${X}</div><div class="md-body"><p style="margin:0">${esc(p?p.name:'')} moves to Deleted. You can restore it within 30 days.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxxDelGo">Delete product</button></div>`,true)}
+  if(T==='pxxdigi')return modalShell(`<div class="md-head"><h2>Mark as no shipping needed?</h2>${X}</div><div class="md-body"><p style="margin:0">The ${pxPl(S.sd?S.sd.links.length:0,'mapped product','mapped products')} will be removed from this store item. Orders for it skip picking and shipping.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxDigiGo">Mark as digital</button></div>`,true);
+  if(T==='pxxreset')return modalShell(`<div class="md-head"><h2>Reset package from products?</h2>${X}</div><div class="md-body"><p style="margin:0">The package you edited for this store item is replaced with the one built from its mapped products.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxResetGo">Reset package</button></div>`,true);
+  if(T==='pxxblock')return pxxBlockModal(m,X);
+  if(T==='pxxbc')return pxxBcModal(m,X);
+  if(T==='pxximpb')return pxxImpBModal(m,X);
+  if(T==='pxxmap')return pxxMapModal(m,X);
+  return ''}
+/* ---------- clicks ---------- */
+function pxxClick(a,el,e){
+  const id=el.dataset.id,sku=el.dataset.sku,v=el.dataset.v,k=el.dataset.k;
+  const keep=['pxxMapAdd','pxxMapQ','pxxMapRm'];if(S.pop&&!keep.includes(a)){S.pop=null;S.pxp=null}
+  const pg=pxxPage();
+  switch(a){
+  case 'pxxBack':{if(S.route==='pxd'&&S.pd){const b=S.pd.back;S.pd=null;pxxToBack(b)}else if(S.route==='pxb'&&S.eb){const b=S.eb.back;S.eb=null;pxxToBack(b)}else if(S.route==='pxs'&&S.sd){const b=S.sd.back;S.sd=null;pxxToBack(b)}break}
+  case 'pxxLeaveGo':pxxLeaveGo();break;
+  case 'pxxTab':if(S.pd){S.pd.tab=k;if(k==='activity')S.pd.log={f:'all',p:1}}break;
+  case 'pxxDiscard':{if(S.route==='pxd'&&S.pd){S.pd.d=pxxDraft(findP(S.pd.sku));S.pd.tried=false;S.pd.apply=false;S.pd.o=pxxPdSnap(S.pd)}else if(S.route==='pxs'&&S.sd){const it=pxSIOf(S.sd.id);const b=S.sd.back;S.sd.links=S.sd.o.links.map(l=>Object.assign({},l));S.sd.digital=S.sd.o.digital;S.sd.pk=S.sd.o.pk?S.sd.o.pk.map(r=>Object.assign({},r)):null;S.sd.tried=false}break}
+  case 'pxxSave':pxxSaveProd();break;
+  case 'pxxDup':{pxxNewProd(sku);break}
+  case 'pxxDel':{const p=findP(S.pd.sku);if(!pxCanDel(p)){S.modal={type:'pxxblock',sku:p.sku};break;toast('Can’t delete '+p.sku+': it still has stock, open orders or a linked store item.');break}S.modal={type:'pxxdel',sku:p.sku};break}
+  case 'pxxDelGo':{const m=S.modal;const p=findP(m.sku);if(p)p.deleted=true;S.modal=null;S.pd=null;S.route=S.pfFrom||'products';toast(m.sku+' deleted');break}
+  case 'pxxLogPg':S.pd.log.p+=+v;break;
+  case 'pxxPkAdd':{const rows=el.dataset.ns==='pd'?S.pd.d.pk:S.eb.pk;rows.push({qty:'1',kg:'',l:'',w:'',h:'',ref:''});break}
+  case 'pxxPkRm':{const rows=el.dataset.ns==='pd'?S.pd.d.pk:S.eb.pk;rows.splice(+el.dataset.i,1);break}
+  case 'pxxBc':S.modal={type:'pxxbc',list:S.pd.d.codes.slice(),in:'',err:''};break;
+  case 'pxxBcAdd':pxxBcAdd(S.modal);break;
+  case 'pxxBcRm':S.modal.list.splice(+el.dataset.i,1);break;
+  case 'pxxBcPrimary':{const l=S.modal.list;const c=l.splice(+el.dataset.i,1)[0];l.unshift(c);break}
+  case 'pxxBcSave':{const m=S.modal;if(String(m.in||'').trim()){pxxBcAdd(m);if(m.err)break}S.pd.d.codes=m.list.slice();S.modal=null;break}
+  case 'pxxSIDr':S.pxsi=id;break;
+  case 'pxxEditB':{pxxOpenBundle(k,pxxHere());break}
+  case 'pxxOpenP':{pxxOpenProd(sku,pxxHere());break}
+  case 'pxxOpenSI':{pxxOpenSI(id,pxxHere());break}
+  case 'pxxEbTog':{const eb=S.eb;if(eb.applies.has(id))eb.applies.delete(id);else eb.applies.add(id);break}
+  case 'pxxEbSave':pxxEbSave();break;
+  case 'pxxBTpl':{try{const a2=document.createElement('a');a2.href=URL.createObjectURL(new Blob([PXX_BHEAD.join(',')+'\n'],{type:'text/csv'}));a2.download='bundles-template.csv';document.body.appendChild(a2);a2.click();a2.remove()}catch(_){}toast('Template downloaded');return}
+  case 'pxxBSample':{pxxBFile('sample-bundles.csv',PXX_BSAMPLE);return}
+  case 'pxxBSample0':S.modal={type:'pxximpb',step:1};break;
+  case 'pxxImpB':S.pop=null;S.modal={type:'pxximpb',step:1};break;
+  case 'pxxBGo':{const m=S.modal;let nb=0,ni=0,sk=0;m.rows.forEach(r=>{if(r.st==='error'){sk++;return}if(r.st==='same')return;const links=r.comps.map(c=>[c.sku,c.qty]);r.items.forEach(i=>{if(!i.links.length&&i.lid)pxLinkItem(i,links);else i.links=links.map(l=>[l[0],l[1]]);ni++});nb++});
+    S.modal=null;S.pt='bundles';S.bq='';S.pxSeen.bundles=1;S.pgs.pb.p=1;toast(`${pxPl(nb,'bundle','bundles')} imported · ${pxPl(ni,'store item','store items')} linked · ${sk} skipped`);break}
+  case 'pxxDigiTog':{const sd=S.sd;if(!sd)break;if(!sd.digital){if(sd.links.length){S.modal={type:'pxxdigi'};break}sd.digital=true;sd.pk=null}else sd.digital=false;break}
+  case 'pxxDigiGo':{const sd=S.sd;sd.digital=true;sd.links=[];sd.pk=null;S.modal=null;break}
+  case 'pxxSdRm':{S.sd.links.splice(+el.dataset.i,1);if(S.sd.pk&&!S.sd.links.length)S.sd.pk=null;break}
+  case 'pxxResetAsk':S.modal={type:'pxxreset'};break;
+  case 'pxxResetGo':S.sd.pk=null;S.modal=null;toast('Package reset from products');break;
+  case 'pxxSdSave':pxxSdSave();break;
+  case 'pxxMapOpen':{const sd=S.sd;S.modal={type:'pxxmap',id:sd.id,picks:sd.links.map(l=>({sku:l.sku,qty:Math.max(1,parseInt(l.qty,10)||1)})),q:'',csku:null,cerr:'',err:'',digi:sd.digital};break}
+  case 'pxxMapUndig':S.modal.digi=false;break;
+  case 'pxxMapAdd':{const m=S.modal;if(!m.picks.some(x=>x.sku===sku))m.picks.push({sku,qty:1});m.q='';m.err='';break}
+  case 'pxxMapQ':{const x=S.modal.picks.find(y=>y.sku===sku);if(x)x.qty=Math.max(1,x.qty+(+el.dataset.d));break}
+  case 'pxxMapRm':S.modal.picks=S.modal.picks.filter(x=>x.sku!==sku);break;
+  case 'pxxMapCreate':{const m=S.modal;const it=pxSIOf(m.id);const s=String(m.csku==null?(it.sku||''):m.csku).trim();
+    if(!s){m.cerr='Enter a SKU for the new product';break}
+    if(skuTaken(s)){m.cerr=s+' is already used. Enter a different SKU, or search for that product above.';break}
+    const p={sku:s,name:it.title,cat:'Imported from '+PX_SH[it.sh].ch,created:DEMO_TODAY,mod:nowMod(),cls:'S',l:0,w:0,h:0,kg:0,loc:'',onHand:0,bc:null,rp:0,aliases:[],pk:[],img:'',short:it.title.split(' ').slice(0,2).join(' '),brand:'',cost:0,review:true};
+    S.products.push(p);m.picks.push({sku:s,qty:1});m.cerr='';m.csku=null;toast('Product created · '+s);break}
+  case 'pxxMapGo':{const m=S.modal,sd=S.sd,it=pxSIOf(m.id);
+    if(m.digi){S.modal=null;break}
+    if(!m.picks.length){m.err='Add at least one product';break}
+    if(m.picks.some(x=>!(x.qty>0))){m.err='Every quantity must be a whole number, 1 or more';break}
+    const links=m.picks.map(x=>[x.sku,x.qty]);const was=!it.links.length&&!it.digital;
+    if(was&&it.lid)pxLinkItem(it,links);else{it.links=links;it.digital=false}
+    sd.links=links.map(l=>({sku:l[0],qty:String(l[1])}));sd.digital=false;sd.o.links=sd.links.map(l=>Object.assign({},l));sd.o.digital=false;
+    S.modal=null;toast('Mapped to '+pxPl(links.length,'product','products'));break}
+  }
+  render()}
+/* ---------- input / change ---------- */
+function pxxIn(t){
+  const x=t.dataset.pxx,f=t.dataset.f;
+  if(x==='d'&&S.pd&&S.pd.d)S.pd.d[f]=t.value;
+  else if(x==='sku'&&S.pd)S.pd.skuIn=t.value;
+  else if(x==='stock'&&S.pd)S.pd.stock=t.value;
+  else if(x==='pk'){const rows=t.dataset.ns==='pd'?(S.pd&&S.pd.d.pk):(S.eb&&S.eb.pk);if(rows&&rows[+t.dataset.i])rows[+t.dataset.i][f]=t.value}
+  else if(x==='dg'&&S.pd){S.pd.d.dg=t.checked}
+  else if(x==='apply'&&S.pd){S.pd.apply=t.checked}
+  else if(x==='logf'&&S.pd){S.pd.log.f=t.value;S.pd.log.p=1}
+  else if(x==='bcin'&&S.modal){S.modal.in=t.value;S.modal.err=''}
+  else if(x==='sdq'&&S.sd){S.sd.links[+t.dataset.i].qty=t.value}
+  else if(x==='sdpk'&&S.sd){if(!S.sd.pk)S.sd.pk=pxxDerivePk(S.sd.links);const r=S.sd.pk[+t.dataset.i];if(r)r[f]=t.value}
+  else if(x==='mapq'&&S.modal){S.modal.q=t.value}
+  else if(x==='mapc'&&S.modal){S.modal.csku=t.value;S.modal.cerr=''}
+  else if(x==='mapqty'&&S.modal){const p=S.modal.picks.find(y=>y.sku===t.dataset.sku);const q=parseInt(t.value,10);if(p&&q>0)p.qty=Math.min(q,999)}}
+function pxxRerender(t){const id=t.id;const pos=t.selectionStart;render();if(id){const n=document.getElementById(id);if(n){n.focus({preventScroll:true});try{n.setSelectionRange(pos,pos)}catch(_){}}}}
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.pxx)return;if(t.tagName==='SELECT'||t.type==='checkbox')return;
+  pxxIn(t);if(t.dataset.pxx==='mapqty')return;
+  if(t.dataset.pxx==='bcin'||t.dataset.pxx==='mapc'||t.dataset.pxx==='mapq'||t.dataset.pxx==='sku'||t.dataset.pxx==='stock'||true)pxxRerender(t)});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.pxx)return;
+  if(t.tagName==='SELECT'||t.type==='checkbox'){pxxIn(t);render();return}
+  if(t.dataset.pxx==='mapqty'){pxxIn(t);render();return}
+  if(t.id==='pxxbfile'&&t.files&&t.files[0]){}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='pxxbfile'&&t.files&&t.files[0]){const f=t.files[0];const rd=new FileReader();rd.onload=()=>pxxBFile(f.name,rd.result);rd.onerror=()=>{S.modal={type:'pxximpb',step:1,err:'The file is empty.'};render()};rd.readAsText(f)}});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t&&t.dataset&&t.dataset.pxx==='bcin'&&S.modal&&S.modal.type==='pxxbc'){e.preventDefault();pxxBcAdd(S.modal);render();const n=document.getElementById('pxxbcin');if(n)n.focus()}});
+/* ---------- top bars ---------- */
+function pxxTopbar(){
+  const g=gbar(S.pfFrom==='inventory'?'Inventory':'Products');const bk=`<button class="btn backbtn" data-act="pxxBack">${ico('left')}Back</button>`;
+  if(S.route==='pxd'&&S.pd){const pd=S.pd;const p=pd.mode==='edit'?findP(pd.sku):null;
+    const title=pd.mode==='edit'?(p?p.name:'Product'):pd.mode==='dup'?'Duplicate product':'New product';
+    return g+subbar(`${bk}<h1>${esc(title)}</h1>${p?`<span class="mono sub">${esc(p.sku)}</span>`:''}${p&&p.deleted?'<span class="pxtag">Deleted</span>':''}${p&&!p.deleted?`<span style="margin-left:auto" class="row2"><button class="btn" data-act="pxxDup" data-sku="${esc(p.sku)}">${ico('copy')}Duplicate</button><button class="btn danger" data-act="pxxDel">${ico('trash')}Delete</button></span>`:''}`)}
+  if(S.route==='pxb'&&S.eb){const eb=S.eb;return g+subbar(`${bk}<h1>${eb.missing?'Bundle':esc(eb.sku||'Edit bundle')}</h1><span class="sub">${eb.back&&eb.back.r==='pxd'?'Products':'Products'} / Bundled Products / Edit bundle</span>`)}
+  if(S.route==='pxs'&&S.sd){const it=pxSIOf(S.sd.id);return g+subbar(`${bk}<h1>${esc(it?it.title:'Store item')}</h1>${it?`<span class="row2 sub" style="gap:6px">${pxLogo(it.sh)}${esc(pxShLabel(it.sh))}</span>`:''}`)}
+  return g}
+function pxxPageHtml(){return S.route==='pxd'?pxxProdPage():S.route==='pxb'?pxxBundlePage():pxxSIPage()}
+/* ---------- route glue ---------- */
+function pfNew(){S.pfFrom=S.pfFrom||'products';pxxNewProd()}
+function pfEdit(sku){const p=findP(sku);if(!p)return;
+  if(p.isParent||S.parents.some(x=>x.sku===sku))return pfEditOld(sku);
+  if(p.bundle){const b=pxBundles().find(x=>x.sku===p.sku);if(b)return pxxOpenBundle(b.key,{r:'list'});return pfEditOld(sku)}
+  pxxOpenProd(sku,{r:'list'})}
+
+function productsPageOld(){
   const sel=S.psel.size;
   return `<div class="toolbar"><div class="filters"><div class="pw fw" style="max-width:300px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="pq" placeholder="Search SKU, name or alias" value="${esc(S.pq)}" autocomplete="off" aria-label="Search products"></div>${sel?`<span class="sub"><b>${sel}</b> selected</span><button class="linkbtn" data-act="pclear">Clear</button>`:''}</div>
    <div class="actions"><div class="pw"><button class="btn" data-act="pop" data-v="pimport" data-popbtn>Import${ico('down')}</button>${S.pop==='pimport'?`<div class="pop menu right"><button data-act="importModal">Import products</button><button data-act="importAliasModal">Import product aliases</button><button data-act="importBundleModal">Import product bundles</button></div>`:''}</div>
@@ -5014,8 +5999,8 @@ function pExport(){
 }
 
 /* ----- product page (new / edit) ----- */
-function pfNew(){S.pfFrom='products';S.pf={mode:'new',name:'',sku:'',img:'',cat:'',bundle:false,comps:[],cSku:'',cQty:'1',loc:'',l:'',w:'',h:'',kg:'',pk:[{qty:'1',l:'',w:'',h:'',kg:'',ref:''}],stock:'0',aliases:[],aNew:'',over:null,err:''};S.route='product';S.pop=null}
-function pfEdit(sku){
+function pfNewOld(){S.pfFrom='products';S.pf={mode:'new',name:'',sku:'',img:'',cat:'',bundle:false,comps:[],cSku:'',cQty:'1',loc:'',l:'',w:'',h:'',kg:'',pk:[{qty:'1',l:'',w:'',h:'',kg:'',ref:''}],stock:'0',aliases:[],aNew:'',over:null,err:''};S.route='product';S.pop=null}
+function pfEditOld(sku){
   const p=findP(sku);if(!p)return;
   const n0=v=>v>0?String(v):'';
   S.pf={mode:'edit',par:!!p.isParent,sku:p.sku,name:p.name,img:p.img||'',cat:p.cat||'',bundle:!!p.bundle,comps:p.bundle?p.bundle.map(([s,q])=>({sku:s,qty:String(q)})):[],cSku:'',cQty:'1',loc:p.loc||'',l:n0(p.l),w:n0(p.w),h:n0(p.h),kg:n0(p.kg),pk:hasPk(p)?p.pk.map(k=>({qty:String(k.qty||1),l:n0(k.l),w:n0(k.w),h:n0(k.h),kg:n0(k.kg),ref:k.ref||''})):(p.bundle?[]:[{qty:'1',l:'',w:'',h:'',kg:'',ref:''}]),aliases:(p.aliases||[]).slice(),aNew:'',over:p.over||null,err:''};
@@ -5234,7 +6219,7 @@ const asnOpen=a=>{const s=asnStatus(a);return s==='expected'||s==='partial'};
 const asnChip=a=>{const [l,c]=ASN_ST[asnStatus(a)];return `<span class="chip ${c}">${l}${a.closed&&asnStatus(a)==='received'&&a.lines.some(x=>x.rec<x.exp)?' (short)':''}</span>`};
 const asnLate=a=>asnOpen(a)&&a.eta&&a.eta<DEMO_TODAY;
 function incomingOf(sku){let n=0,eta=null;const list=[];S.asns.filter(asnOpen).forEach(a=>a.lines.forEach(l=>{if(l.sku===sku&&asnRemain(l)>0){n+=asnRemain(l);list.push({a,q:asnRemain(l)});if(a.eta&&(!eta||a.eta<eta))eta=a.eta}}));return {n,eta,list}}
-const incCell=sku=>{const i=incomingOf(sku);return i.n?`<span title="${i.eta?'Next arrival '+fmtD(i.eta):'No expected date'}">${i.n}</span>${i.eta?` <span class="sub">· ${isoShort(i.eta,1)}</span>`:''}`:'<span class="sub">-</span>'};
+const incCell=sku=>{const i=incomingOf(sku);return i.n?`<span title="${i.eta?'Next arrival '+fmtD(i.eta):'No expected date'}">${i.n}</span>`:'<span class="sub">-</span>'};
 function asnTable(){
   const q=(S.asnq||'').trim().toLowerCase(),f=S.asnf2||'all';
   const rows=S.asns.filter(a=>{const st=asnStatus(a);if(f==='open'&&!asnOpen(a))return false;if(f!=='all'&&f!=='open'&&st!==f)return false;if(q&&!(a.id+' '+a.ref+' '+a.supplier+' '+a.lines.map(l=>l.sku).join(' ')).toLowerCase().includes(q))return false;return true})
@@ -5682,6 +6667,8 @@ document.addEventListener('click',e=>{
   const a=el.dataset.act,id=el.dataset.id,v=el.dataset.v;
   if((a==='scrimDrawer'||a==='scrimModal'||a==='scrimProduct'||a==='scrimTrk')&&e.target!==el)return;
   if(e.target!==el&&e.target.matches('input,select,textarea'))return;
+  if(pxxGuard(a,el))return;
+  if(a.slice(0,2)==='px'||(S.route==='products'&&a==='pgGo')){pxClick(a,el,e);return}
   const o=id?ord(id):null;
   if(S.pop&&!['pop','amCarTog','amCarAll','rowMenu','popOpen','zoomMenu','fchip','fmode','vstar','vdel','vsave','cdPick','cdApply','pfOpen','pfType','pfRad'].includes(a))S.pop=null;
   if(S.modal&&S.modal.type==='holdinfo'&&a!=='closeModal'&&a!=='scrimModal'&&a!=='holdMore')S.modal=null;
@@ -5702,7 +6689,7 @@ document.addEventListener('click',e=>{
     case 'pfClearAll':S.pflt={types:[],created:null,mod:null,img:'',bun:''};S.pop=null;break;
     case 'sort':{const t=el.dataset.t,k=el.dataset.k,st=S.sort[t];if(st.k!==k){st.k=k;st.dir=1}else if(st.dir===1)st.dir=-1;else{st.k=null;st.dir=1}break}
     case 'gsAll':S.q2=S.gq||'';S.colMenu=null;S.route='search';S.pop=null;S.sel.clear();S.drawer=null;S.trkDr=null;S.pdrawer=null;S.modal=null;break;
-    case 'nav':S.colMenu=null;S.route=el.dataset.k;S.pop=null;S.sel.clear();S.drawer=null;S.trkDr=null;S.pdrawer=null;S.modal=null;break;
+    case 'nav':S.pe=null;S.nb=null;S.pxsi=null;S.pxp=null;S.colMenu=null;S.route=el.dataset.k;S.pop=null;S.sel.clear();S.drawer=null;S.trkDr=null;S.pdrawer=null;S.modal=null;break;
     case 'supToggle':S.sup.open=!S.sup.open;S.sup.focus=true;S.pop=null;render();supRender();return;
     case 'supClose':S.sup.open=false;render();supRender();return;
     case 'supTab':S.sup.tab=v;S.sup.hist=false;S.sup.focus=true;supRender();return;
