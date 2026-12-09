@@ -1776,10 +1776,10 @@ tr.pxfade{opacity:0;transition:opacity .25s}
 .main.ordl.inv #content #tblcard.hv2 .ivcr::after{right:auto;left:6px}
 .main.ordl.inv #content #tblcard.hv2 .ivc:hover:not(:focus-within)::after{opacity:1}
 @media (pointer:coarse){.main.ordl.inv #content #tblcard.hv2 .ivc:not(:focus-within)::after{opacity:1}}
-.main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt,.main.ordl.inv #content #tblcard.hv2 .invtbl td.rtt{width:98px;min-width:98px;max-width:98px;box-sizing:border-box;padding-left:4px;padding-right:4px;text-align:left;right:0;border-left:1px solid var(--line)}
+.main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt,.main.ordl.inv #content #tblcard.hv2 .invtbl td.rtt{width:109px;min-width:109px;box-sizing:border-box;padding-left:10px;padding-right:8px;text-align:left;right:0;border-left:1px solid var(--line)}
 .main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt{display:table-cell}
-.main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt>span{float:left;line-height:30px;padding-left:6px}
-.main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt .colbtn{float:right}
+.main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt>span{float:left;line-height:30px}
+.main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt .colbtn{float:right;margin-right:-6px}
 .main.ordl.inv #content #tblcard.hv2 tbody tr.ied td{background:color-mix(in srgb,var(--amber-soft) 40%,var(--h-surface))}
 .main.ordl.inv #content #tblcard.hv2 .ivact{display:inline-flex;gap:4px;align-items:center}
 .main.ordl.inv #content #tblcard.hv2 .ivic{width:26px;height:26px;display:inline-grid;place-items:center;padding:0;border:1px solid var(--h-line);border-radius:4px;background:var(--h-surface);color:var(--h-ink2);cursor:pointer}
@@ -1809,6 +1809,31 @@ tr.pxfade{opacity:0;transition:opacity .25s}
 .main.ordl.inv #content #tblcard.hv2 tbody td:nth-child(2){text-decoration:none;font-weight:400}
 /* once columns are resized the table still fills the card (no blank strip at the right) */
 .main.ordl #content #tblcard.hv2 table[data-rs="1"]{min-width:100%!important}
+#overlay .modal:has(.as-info) .as-info{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+#overlay .modal:has(.as-info) .as-info dt{color:var(--muted)}
+#overlay .modal:has(.as-info) .as-info dd{margin:0;min-width:0;overflow-wrap:anywhere}
+#overlay .modal:has(.as-info) .as-hint{color:var(--muted);font-size:12px}
+#overlay .modal:has(.as-info) #as-q{width:100%}
+#overlay .modal:has(.as-sum) .as-sum{display:flex;flex-direction:column;gap:4px}
+#overlay .modal:has(.as-sum) .as-t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#overlay .modal:has(.as-sum) .as-t b{font-weight:500}
+#overlay .modal:has(.as-sum) .as-meta{color:var(--muted)}
+#overlay .modal:has(.as-sum) .as-nums{display:flex;gap:20px;flex-wrap:wrap;margin-top:4px;color:var(--muted)}
+#overlay .modal:has(.as-sum) .as-nums b{color:var(--fg);font-weight:500;margin-left:4px}
+#overlay .modal:has(.as-sum) .as-nums b.neg{color:var(--danger-text,#B3243A)}
+#overlay .modal:has(.as-sum) #as-q{width:100%}
+#overlay .modal:has(.as-sum) .as-prev{border-radius:6px}
+#overlay .modal.pxdlg .md-head{padding:16px 20px 12px;border-bottom:0;align-items:flex-start;gap:12px}
+#overlay .modal .dbody,#overlay .modal .dnote{margin:0;font-size:12px;line-height:18px;font-weight:400;color:var(--fg)}
+#overlay .modal .dbody+.dnote,#overlay .modal .dnote+.note{margin-top:0}
+#overlay .modal .dnote b{font-weight:400}
+#overlay .modal .md-body:has(.dnote){gap:8px;padding-bottom:16px}
+#overlay .modal.pxdlg .md-body:has(.dnote){padding:0 20px 16px}
+#overlay .modal .dwarn{display:flex;gap:8px;align-items:flex-start;color:var(--muted)}#overlay .modal .dwarn b{color:var(--muted)}#overlay .modal .dwarn .dic{color:var(--muted)}
+#overlay .modal .dwarn .dic{flex:none;display:inline-flex;height:18px;align-items:center}
+#overlay .modal .dwarn .dic svg{width:14px;height:14px}
+.main.ordl.inv #content #tblcard.hv2 td.rtt .btn.sm{padding-left:8px;padding-right:8px}
+.main.ordl.inv #content #tblcard.hv2 td.rtt .btn:not(:disabled):hover{border-color:var(--h-focus);background:var(--h-surface)}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -4290,7 +4315,7 @@ function modalHtml0(m){
   if(m.type==='ocman')return ocManModal(m);
   if(m.type==='adjust')return adjModal();if(m.type==='adjbulk')return adjBulkModal();
   const nm=modalNew(m)||modalProd(m);if(nm)return nm;
-  if(m.type==='confirm')return modalShell(`<div class="md-head"><h2>${esc(m.title)}</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body"><p style="margin:0">${m.body}</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn ${m.danger?'danger':'primary'}" data-act="${m.act}">${esc(m.ok)}</button></div>`,true);
+  if(m.type==='confirm')return modalShell(`<div class="md-head"><h2>${esc(m.title)}</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body"><div class="dbody">${m.body}</div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn ${m.danger?'danger':'primary'}" data-act="${m.act}">${esc(m.ok)}</button></div>`,true);
   if(m.type==='tagname'){
     const ed=m.mode==='edit';
     return modalShell(`<div class="md-head"><h2>${ed?'Edit tag':'Add tag'}</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body stack"><label class="slipfield" style="gap:6px">Tag name<input class="field" id="tg-name" value="${esc(m.val)}" maxlength="60" autocomplete="off"></label>${m.err?`<p class="note" style="margin:0;color:var(--danger)">${m.err}</p>`:''}${ed?'<p class="note" style="margin:0">Renaming a tag updates it on every order that has it.</p>':''}</div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="tagNameSave">${ed?'Save':'Add tag'}</button></div>`,true);
@@ -4805,25 +4830,25 @@ function bsuModal(m){
    ${step(3,'Upload the file',up)}</div>
    <div class="md-foot"><button class="btn ghost" data-act="closeModal">Cancel</button><button class="btn primary" data-act="bsuGo" ${ok?'':'disabled'}>Update</button></div>`,'bsu')}
 function modalShell2(inner,cls){return `<div class="scrim center" style="z-index:50" data-act="scrimModal"><div class="modal ${cls||''}" role="dialog">${inner}</div></div>`}
-const AS_REASONS=['Cycle count','Damaged','Lost','Found','Returned to stock','Other'];
+const AS_REASONS=['Damaged','Lost','Found','Returned to stock','Other'];
+const asQ=v=>/^-?\d+$/.test(String(v))?parseInt(v,10):null;
 function asCalc(m){const p=prod(m.sku)||stockPool().find(x=>x.sku===m.sku)||{onHand:0};const on=p.unknown?0:p.onHand,r=reservedOf(m.sku),a=on-r;
-  const q=m.qty===''?null:parseInt(m.qty,10);let nOn=null,err='';
-  if(q!=null){if(m.mode==='add')nOn=on+q;else if(m.mode==='remove'){if(q>on)err='You cannot remove more than the '+on+' on hand.';else nOn=on-q}else nOn=q}
+  const q=asQ(m.qty);let nOn=null,err='';
+  if(q!=null){nOn=on+q;if(nOn<0){err='On hand cannot go below 0. You can remove up to '+on+'.';nOn=null}}
   return {p,on,r,a,q,nOn,err,nA:nOn==null?null:nOn-r}}
-function asPrev(m){const c=asCalc(m);if(c.nOn==null)return '<span class="sub">Enter a quantity to see the result.</span>';
+function asPrev(m){const c=asCalc(m);if(c.nOn==null)return '';
   return `On hand ${c.on} → <b>${c.nOn}</b> · Available ${c.a} → <b class="${c.nA<0?'neg':''}">${c.nA}</b>`}
 function asWarn(m){const c=asCalc(m);return c.nA!=null&&c.nA<0?`Available stock will be negative (${c.nA}). You can still save.`:''}
-function asOk(m){const c=asCalc(m);return c.q!=null&&!c.err&&!!m.reason}
+function asOk(m){const c=asCalc(m);return c.q!=null&&c.q!==0&&!c.err&&!!m.reason}
 function asModal(m){
   const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
   const c=asCalc(m),p=c.p;
   const box=(l,v,neg)=>`<div class="as-box"><span>${l}</span><b class="${neg?'neg':''}">${v}</b></div>`;
-  const seg=[['add','Add'],['remove','Remove'],['set','Set to']].map(([k,l])=>`<button type="button" class="${m.mode===k?'on':''}" data-act="asMode" data-v="${k}">${l}</button>`).join('');
-  return modalShell2(`<div class="md-head"><div><h2>Adjust stock</h2><div class="sub"><span class="mono">${esc(m.sku)}</span> · ${esc(p.name||'')} · ${esc(p.loc||'No bin location')}</div></div>${X}</div><div class="md-body bsu-body">
-   <div class="as-stats">${box('On hand',p.unknown?'Unknown':c.on,!p.unknown&&c.on<0)}${box('Committed',c.r)}${box('Available',p.unknown?'-':c.a,!p.unknown&&c.a<0)}</div>
-   <div class="as-f"><label>Adjustment</label><div class="seg" role="group" aria-label="Adjustment">${seg}</div></div>
-   <div class="as-f"><label for="as-q">Quantity</label><div class="as-qty"><button type="button" class="btn sm" data-act="asStep" data-v="-1" aria-label="Decrease">&minus;</button><input class="field ${c.err?'bad':''}" id="as-q" type="text" inputmode="numeric" autocomplete="off" data-as="qty" value="${esc(m.qty)}" placeholder="0" aria-label="Quantity"><button type="button" class="btn sm" data-act="asStep" data-v="1" aria-label="Increase">+</button></div><div class="as-err" id="as-err" ${c.err?'':'hidden'}>${esc(c.err)}</div></div>
-   <div class="as-prev" id="as-prev">${asPrev(m)}</div>
+  const kv=(l,v)=>`<dt>${l}</dt><dd>${v}</dd>`;
+  return modalShell2(`<div class="md-head"><h2>Adjust stock</h2>${X}</div><div class="md-body bsu-body">
+   <div class="as-sum"><div class="as-t"><b class="mono">${esc(m.sku)}</b><span>${esc(p.name||'')}</span></div><div class="as-meta">Bin location: ${p.loc?esc(p.loc):'Not set'}</div>
+    <div class="as-nums"><span>On hand <b>${p.unknown?'Unknown':c.on}</b></span><span>Committed <b>${c.r}</b></span><span>Available <b class="${!p.unknown&&c.a<0?'neg':''}">${p.unknown?'-':c.a}</b></span></div></div>
+   <div class="as-f"><label for="as-q">Quantity <span class="req">*</span></label><input class="field ${c.err?'bad':''}" id="as-q" type="text" inputmode="numeric" autocomplete="off" data-as="qty" value="${esc(m.qty)}" placeholder="e.g. 10 or -3" aria-label="Quantity"><div class="as-hint">Enter a negative number to remove stock.</div><div class="as-err" id="as-err" ${c.err?'':'hidden'}>${esc(c.err)}</div></div>
    <p class="note warn" id="as-warn" style="margin:0" ${asWarn(m)?'':'hidden'}>${esc(asWarn(m))}</p>
    <div class="as-f"><label for="as-r">Reason <span class="req">*</span></label><select class="select" id="as-r" data-as="reason"><option value="" ${m.reason?'':'selected'} disabled>Select a reason</option>${AS_REASONS.map(x=>`<option ${m.reason===x?'selected':''}>${x}</option>`).join('')}</select></div>
    ${m.reason==='Other'?`<div class="as-f"><label for="as-n">Note</label><input class="field" id="as-n" data-as="note" value="${esc(m.note)}" placeholder="Add a note" autocomplete="off"></div>`:''}</div>
@@ -4831,11 +4856,11 @@ function asModal(m){
 function asLive(){const m=S.modal;if(!m||m.type!=='adjstock')return;const c=asCalc(m);
   const q=document.getElementById('as-q');if(q)q.classList.toggle('bad',!!c.err);
   const e=document.getElementById('as-err');if(e){e.textContent=c.err;e.hidden=!c.err}
-  const pv=document.getElementById('as-prev');if(pv)pv.innerHTML=asPrev(m);
+  const pv=document.getElementById('as-prev');if(pv){const h=asPrev(m);pv.innerHTML=h;pv.hidden=!h}
   const w=document.getElementById('as-warn');if(w){w.textContent=asWarn(m);w.hidden=!asWarn(m)}
   const sv=document.getElementById('as-save');if(sv)sv.disabled=!asOk(m)}
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.as||!S.modal||S.modal.type!=='adjstock')return;
-  if(t.dataset.as==='qty'){const v=t.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');if(v!==t.value)t.value=v;S.modal.qty=v;asLive()}
+  if(t.dataset.as==='qty'){let v=t.value.replace(/[^\d-]/g,'');v=(v[0]==='-'?'-':'')+v.replace(/-/g,'');v=v.replace(/^(-?)0+(?=\d)/,'$1');if(v!==t.value)t.value=v;S.modal.qty=v;asLive()}
   else if(t.dataset.as==='note')S.modal.note=t.value});
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.as!=='reason'||!S.modal||S.modal.type!=='adjstock')return;S.modal.reason=t.value;render()});
 document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-dz2]');if(!z)return;e.preventDefault();z.classList.add('over')});
@@ -5428,11 +5453,8 @@ function pxSIDrawer(i){
 function pxModal(m){
   const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
   if(m.type==='pxdel'){const n=m.skus.length;
-    if(n===1){const p=findP(m.skus[0]);const u=pxxInUse(p.sku);return modalShell(`<div class="md-head"><h2>Delete selected products?</h2>${X}</div><div class="md-body"><p style="margin:0 0 ${u?12:0}px">${esc(p.name)} will move to Deleted.</p>${pxxUseHtml(p.sku)}</div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxDelGo">${u?'Delete':'Delete product'}</button></div>`,true)}
-    const use=m.skus.filter(pxxInUse);const bad=use.length;
-    const oc=use.reduce((a,k)=>a+pxxBlockers(k).orders.length,0),sc=use.reduce((a,k)=>a+pxxBlockers(k).items.length,0);
-    const warn=bad?`<div class="pxuse" role="alert"><div class="pxuh">${ico('alert')}<span>${pxPl(bad,'product is','products are')} still in use.</span></div><p class="pxxh" style="margin:6px 0 0;font-size:12px;color:var(--fg)">${[oc?pxPl(oc,'committed order','committed orders')+' stay open':'',sc?pxPl(sc,'store item','store items')+' will be unlinked':''].filter(Boolean).join(' · ')}.</p></div>`:'';
-    return modalShell(`<div class="md-head"><h2>Delete selected products?</h2>${X}</div><div class="md-body"><p style="margin:0 0 ${bad?12:0}px">They will move to Deleted.</p>${warn}</div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxDelGo">${bad?'Delete':'Delete '+n+' products'}</button></div>`,true)}
+    if(n===1){const p=findP(m.skus[0]);const u=pxxInUse(p.sku);return modalShell(`<div class="md-head"><h2>Delete selected products?</h2>${X}</div><div class="md-body"><p class="dbody">Deleted products move to Deleted. You can restore them from there.</p><div class="dnote dwarn"><span class="dic">${ico('info')}</span><span><b>Check for committed orders.</b> Linked store items will be unlinked.</span></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxDelGo">Delete</button></div>`,true)}
+    return modalShell(`<div class="md-head"><h2>Delete selected products?</h2>${X}</div><div class="md-body"><p class="dbody">Deleted products move to Deleted. You can restore them from there.</p><div class="dnote dwarn"><span class="dic">${ico('info')}</span><span><b>Check for committed orders.</b> Linked store items will be unlinked.</span></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxDelGo">Delete</button></div>`,true)}
   if(m.type==='pxdiscard')return modalShell(`<div class="md-head"><h2>You have unsaved changes in ${esc(S.pe?S.pe.sku:'')}.</h2>${X}</div><div class="md-body"><p style="margin:0">If you continue, your edits to this row will be lost.</p></div><div class="md-foot"><button class="btn" data-act="pxKeepEd">Keep editing</button><button class="btn primary" data-act="pxDiscardGo">Discard changes</button></div>`,true);
   if(m.type==='pxrestore')return modalShell(`<div class="md-head"><h2>Choose a new SKU</h2>${X}</div><div class="md-body"><p style="margin:0 0 10px">Another product now uses ${esc(m.sku)}. Enter a new SKU to restore this one.</p><input class="field" id="pxrsku" data-px="rsku" value="${esc(m.nsku||'')}" placeholder="New SKU" autocomplete="off"><div class="pxerr" id="pxrerr">${esc(m.err||'')}</div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxRestoreGo">Restore product</button></div>`,true);
   if(m.type==='pxauto'){const n=m.n;return modalShell(`<div class="md-head"><h2>Link ${pxPl(n,'store item','store items')} to products with the same SKU?</h2>${X}</div><div class="md-body"><p style="margin:0">Only store items whose SKU exactly matches a product are linked. Each one sells that product ×1.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxAutoGo">Link ${pxPl(n,'store item','store items')}</button></div>`,true)}
@@ -5960,7 +5982,7 @@ function pxxModal(m,X){
   const T=m.type;
   if(T==='pxxleave'){const nm=S.route==='pxd'&&S.pd&&S.pd.mode!=='edit'?'this new product':S.route==='pxd'&&S.pd?S.pd.sku:S.route==='pxb'&&S.eb?(S.eb.sku||'this bundle'):'this store item';
     return modalShell(`<div class="md-head"><h2>Leave without saving?</h2>${X}</div><div class="md-body"><p style="margin:0">You have unsaved changes to ${esc(nm)}. If you leave now, they’ll be lost.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Keep editing</button><button class="btn primary" data-act="pxxLeaveGo">Discard changes</button></div>`,true)}
-  if(T==='pxxdel'){const p=findP(m.sku);const u=pxxInUse(m.sku);return modalShell(`<div class="md-head"><h2>Delete selected products?</h2>${X}</div><div class="md-body"><p style="margin:0 0 ${u?12:0}px">${esc(p?p.name:'')} will move to Deleted.</p>${pxxUseHtml(m.sku)}</div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxxDelGo">${u?'Delete':'Delete product'}</button></div>`,true)}
+  if(T==='pxxdel'){const p=findP(m.sku);return modalShell(`<div class="md-head"><h2>Delete selected products?</h2>${X}</div><div class="md-body"><p class="dbody">Deleted products move to Deleted. You can restore them from there.</p><div class="dnote dwarn"><span class="dic">${ico('info')}</span><span><b>Check for committed orders.</b> Linked store items will be unlinked.</span></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxxDelGo">Delete</button></div>`,true)}
   if(T==='pxxdigi')return modalShell(`<div class="md-head"><h2>Mark as no shipping needed?</h2>${X}</div><div class="md-body"><p style="margin:0">The ${pxPl(S.sd?S.sd.links.length:0,'mapped product','mapped products')} will be removed from this store item. Orders for it skip picking and shipping.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxDigiGo">Mark as digital</button></div>`,true);
   if(T==='pxxreset')return modalShell(`<div class="md-head"><h2>Reset package from products?</h2>${X}</div><div class="md-body"><p style="margin:0">The package you edited for this store item is replaced with the one built from its mapped products.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxResetGo">Reset package</button></div>`,true);
   if(T==='pxxbc')return pxxBcModal(m,X);
@@ -6994,7 +7016,7 @@ document.addEventListener('click',e=>{
     case 'mergeGo':{const p=mergeOrders(S.modal.ids,S.modal.parent);S.modal=null;S.sel.clear();if(p)toast('Merged into '+p.no+(p.status==='short'?'. Held because a listing is not linked.':'.')+relMsg());break}
     case 'suggestModal':S.modal={type:'suggest'};break;
     case 'mergeGroup':S.modal={type:'merge',ids:v.split(','),parent:null};break;
-    case 'deleteSelAsk':{if(!S.sel.size)return;const ids=selIds();const nl=ids.map(ord).filter(x=>purchased(x)).length;S.modal={type:'confirm',title:'Delete orders',body:'Delete <b>'+ids.length+(ids.length===1?' order':' orders')+'</b>?'+'<div class="note" style="margin:12px 0 0;display:flex;gap:8px;align-items:flex-start"><span>'+ico('info')+'</span><span><b>Deleted orders move to Archived &gt; Deleted.</b> You can restore them from there.</span></div>'+(nl?'<p class="note warn" style="margin:10px 0 0">'+nl+(nl===1?' order has':' orders have')+' a purchased label and will be skipped. Delete the label first.</p>':''),ok:'Delete',danger:true,act:'deleteSelGo',ids};break}
+    case 'deleteSelAsk':{if(!S.sel.size)return;const ids=selIds();const nl=ids.map(ord).filter(x=>purchased(x)).length;S.modal={type:'confirm',title:'Delete selected orders?',body:'<div class="dnote"><b>Deleted orders move to Archived &gt; Deleted.</b> You can restore them from there.</div>'+(nl?'<p class="note warn" style="margin:10px 0 0">'+nl+(nl===1?' order has':' orders have')+' a purchased label and will be skipped. Delete the label first.</p>':''),ok:'Delete',danger:true,act:'deleteSelGo',ids};break}
     case 'deleteSelGo':{const ids=S.modal.ids;let n=0;ids.map(ord).forEach(x=>{if(x&&(((x.status==='new'||x.status==='short')&&!purchased(x))||(x.status==='archived'&&archKind(x)==='unshipped'))){softDelete(x);n++}});S.modal=null;S.sel.clear();toast(n+(n===1?' order':' orders')+' deleted. Find '+(n===1?'it':'them')+' under Archived > Deleted.'+relMsg());break}
     case 'toggle':S.sel.has(id)?S.sel.delete(id):S.sel.add(id);break;
     case 'toggleAll':{const rows=visibleOrders().filter(r=>!isUnl(r));const all=rows.every(r=>S.sel.has(r.id));rows.forEach(r=>all?S.sel.delete(r.id):S.sel.add(r.id));break}
@@ -7046,7 +7068,7 @@ document.addEventListener('click',e=>{
     case 'archiveSel':{const ids=selIds();ids.map(ord).forEach(x=>{x.prev=x.status;x.status='archived';hist(x,'Archived')});S.sel.clear();toast(ids.length+' archived.'+relMsg());break}
     case 'restoreOne':{const pv=o.prev||'new';o.status=pv==='short'?'new':pv;delete o.deleted;hist(o,'Restored');const hh=o.status==='new'?placeOrder(o):false;if(S.route==='order')S.route='orders';toast(o.no+' restored'+(hh?' and held because a listing is not linked':''));break};
     case 'restoreSel':{const ids=selIds();ids.map(ord).forEach(x=>{const pv=x.prev||'new';x.status=pv==='short'?'new':pv;delete x.deleted;hist(x,'Restored');if(x.status==='new')placeOrder(x)});S.sel.clear();toast(ids.length+' restored');break}
-    case 'deleteAsk':S.modal={type:'confirm',title:'Delete order',body:'Delete <b>'+o.no+'</b>?'+'<div class="note" style="margin:12px 0 0;display:flex;gap:8px;align-items:flex-start"><span>'+ico('info')+'</span><span><b>Deleted orders move to Archived &gt; Deleted.</b> You can restore them from there.</span></div>',ok:'Delete order',danger:true,act:'deleteGo',ids:[id]};break;
+    case 'deleteAsk':S.modal={type:'confirm',title:'Delete selected orders?',body:'<div class="dnote"><b>Deleted orders move to Archived &gt; Deleted.</b> You can restore them from there.</div>',ok:'Delete order',danger:true,act:'deleteGo',ids:[id]};break;
     case 'deleteGo':{const x=ord(S.modal.ids[0]);if(x&&purchased(x)){toast('Delete the label first');S.modal=null;break}softDelete(x);S.modal=null;if(S.route==='order')S.route='orders';toast('Order deleted. Find it under Archived > Deleted.'+relMsg());break}
     case 'dropLabelAsk':{S.pop=null;if(!o||!(o.status==='printed'||o.status==='shipped')||!purchased(o))return;if(o.manifest){toast('This order is in a manifest, so its label cannot be deleted.');return}
       S.modal={type:'confirm',title:'Delete label',body:'Delete the label for <b>'+o.no+'</b>?<div class="note" style="margin:12px 0 0;display:flex;gap:8px;align-items:flex-start"><span>'+ico('info')+'</span><span><b>The order moves back to New.</b> You can choose a carrier and print a new label from there.</span></div>',ok:'Delete label',danger:true,act:'dropLabelGo',ids:[id]};break}
@@ -7341,9 +7363,7 @@ document.addEventListener('click',e=>{
     case 'bsuErr':{const m=S.modal;if(m.res)dlCsv('error-report.csv',[['Row','SKU','Error']].concat(m.res.errs.map(x=>[x.line,x.sku,x.msg])));break}
     case 'bsuGo':{const m=S.modal;if(!m.res||!m.res.ok.length)return;const n=bsuApply(m);S.modal=null;toast(n+(n===1?' SKU updated':' SKUs updated'));break}
     case 'invAdj':{S.modal={type:'adjstock',sku:el.dataset.sku,mode:'add',qty:'',reason:'',note:''};break}
-    case 'asMode':{S.modal.mode=v;break}
-    case 'asStep':{const m=S.modal;const q=Math.max(0,(m.qty===''?0:parseInt(m.qty,10))+parseInt(v,10));m.qty=String(q);break}
-    case 'asSave':{const m=S.modal;if(!asOk(m))return;const c=asCalc(m);const p=c.p;const was=c.on;p.onHand=c.nOn;p.unknown=false;if(m.reason==='Cycle count')p.lastCounted=todayISO();if(c.nOn-was)logMove(p.sku,c.nOn-was,'Adjustment: '+m.reason+(m.reason==='Other'&&m.note?' ('+m.note+')':''),'');S.modal=null;toast('Stock updated for '+p.sku);break}
+    case 'asSave':{const m=S.modal;if(!asOk(m))return;const c=asCalc(m);const p=c.p;const was=c.on;p.onHand=c.nOn;p.unknown=false;if(c.nOn-was)logMove(p.sku,c.nOn-was,'Adjustment: '+m.reason+(m.reason==='Other'&&m.note?' ('+m.note+')':''),'');S.modal=null;toast('Stock updated for '+p.sku);break}
     case 'impPick':{const inp=document.createElement('input');inp.type='file';inp.accept='.csv,text/csv';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{impLoad(f.name,String(rd.result));render()};rd.readAsText(f)};inp.click();break}
     case 'impSample':impLoad('sample-'+S.imp.kind+'-import.csv',IMP_SAMPLE[S.imp.kind]);break;
     case 'impTemplate':impTemplate();break;
