@@ -1834,6 +1834,21 @@ tr.pxfade{opacity:0;transition:opacity .25s}
 #overlay .modal .dwarn .dic svg{width:14px;height:14px}
 .main.ordl.inv #content #tblcard.hv2 td.rtt .btn.sm{padding-left:8px;padding-right:8px}
 .main.ordl.inv #content #tblcard.hv2 td.rtt .btn:not(:disabled):hover{border-color:var(--h-focus);background:var(--h-surface)}
+.bsu-card{flex-direction:row!important;align-items:center;gap:8px!important;padding:10px 12px!important}
+.bsu-card .bsu-cb{flex:none;width:16px;height:16px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.bsu-card .bsu-cb .i,.bsu-card .bsu-cb svg{width:12px;height:12px}
+.bsu-card.on .bsu-cb{background:var(--amber);border-color:var(--amber)}
+.bsu-tpl{justify-content:flex-start}
+.invtbl th.lk,.invtbl td.lk{position:sticky;z-index:2}.invtbl thead th.lk{z-index:9}
+.main.ordl.inv #content #tblcard.hv2 .invtbl thead th.lk1,.main.ordl.inv #content #tblcard.hv2 .invtbl tbody td.lk1{left:0;width:60px;min-width:60px;max-width:60px;padding-left:12px;padding-right:8px}
+.main.ordl.inv #content #tblcard.hv2 .invtbl thead th.lk2,.main.ordl.inv #content #tblcard.hv2 .invtbl tbody td.lk2{left:60px;min-width:108px}
+.invtbl th.lk2,.invtbl td.lk2,.invtbl td.lksh{box-shadow:inset -1px 0 0 color-mix(in srgb,var(--fg) 16%,var(--surface))!important}
+.bsu-all{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:0;padding:2px 0;border:0;background:none;color:var(--fg);font:inherit;font-size:12px;line-height:18px;cursor:pointer}
+.bsu-all .bsu-cb{flex:none;width:16px;height:16px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.bsu-all .bsu-cb.on{background:var(--amber);border-color:var(--amber)}
+.bsu-all .bsu-cb svg,.bsu-all .bsu-cb .i{width:12px;height:12px}
+.bsu-dash{display:block;width:8px;height:2px;background:#fff;border-radius:1px}
+.bsu-all:hover .bsu-cb:not(.on){border-color:var(--fg)}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -4752,15 +4767,15 @@ const ivAct=sku=>`<span class="ivact"><button type="button" class="ivic ok" data
 function invRow(p){const r=reservedOf(p.sku);const a=p.onHand-r;const d=(S.ied||{})[p.sku];const low=isLow(p);
   const nm=d?d.name:p.name,lc=d?d.loc:(p.loc||''),rp=d?d.rp:String(lowAt(p));
   const al=low?`<span class="oos-ic" role="img" aria-label="Below safety stock" title="Below safety stock: ${p.onHand} on hand, safety stock ${lowAt(p)}">${ico('alert')}</span>`:'';
-  return `<tr class="${d?'ied':''}" data-sku="${esc(p.sku)}"><td class="ivalert">${al}</td><td class="mono" style="white-space:nowrap"><button class="linkbtn ordno" data-act="invOpen" data-sku="${esc(p.sku)}">${esc(p.sku)}</button></td><td><span class="ivc"><input class="iin ivn" data-iv="name" data-sku="${esc(p.sku)}" value="${esc(nm)}" maxlength="200" aria-label="Product name for ${esc(p.sku)}" autocomplete="off"></span></td><td><span class="ivc"><input class="iin ivl" data-iv="loc" data-sku="${esc(p.sku)}" value="${esc(lc)}" maxlength="40" aria-label="Bin location for ${esc(p.sku)}" autocomplete="off"></span></td><td class="right mono">${p.unknown?'<span class="chip warn">Unknown</span>':p.onHand}</td><td class="right mono">${r}</td><td class="right mono ${a<0&&!p.unknown?'neg':''}">${p.unknown?'-':a}</td><td class="right mono">${incCell(p.sku)}</td><td class="right"><span class="ivc ivcr"><input class="iin ivr" type="number" min="0" step="1" data-iv="rp" data-sku="${esc(p.sku)}" value="${esc(rp)}" aria-label="Safety stock for ${esc(p.sku)}"></span></td><td class="rt rtt">${d?ivAct(p.sku):ivBtn(p.sku)}</td></tr>`}
+  return `<tr class="${d?'ied':''}" data-sku="${esc(p.sku)}"><td class="ivalert lk lk1">${al}</td><td class="mono lk lk2 lksh" style="white-space:nowrap"><button class="linkbtn ordno" data-act="invOpen" data-sku="${esc(p.sku)}">${esc(p.sku)}</button></td><td><span class="ivc"><input class="iin ivn" data-iv="name" data-sku="${esc(p.sku)}" value="${esc(nm)}" maxlength="200" aria-label="Product name for ${esc(p.sku)}" autocomplete="off"></span></td><td><span class="ivc"><input class="iin ivl" data-iv="loc" data-sku="${esc(p.sku)}" value="${esc(lc)}" maxlength="40" aria-label="Bin location for ${esc(p.sku)}" autocomplete="off"></span></td><td class="right mono">${p.unknown?'<span class="chip warn">Unknown</span>':p.onHand}</td><td class="right mono">${r}</td><td class="right mono ${a<0&&!p.unknown?'neg':''}">${p.unknown?'-':a}</td><td class="right mono">${incCell(p.sku)}</td><td class="right"><span class="ivc ivcr"><input class="iin ivr" type="number" min="0" step="1" data-iv="rp" data-sku="${esc(p.sku)}" value="${esc(rp)}" aria-label="Safety stock for ${esc(p.sku)}"></span></td><td class="rt rtt">${d?ivAct(p.sku):ivBtn(p.sku)}</td></tr>`}
 function invTable(){const rows0=invRows();const PGi=pgOf('inventory',rows0);const rows=PGi.rows;
   if(!rows.length)return `<div class="empty"><b>No SKUs match</b>Change or clear the filters to see more of your stock.</div>`;
-  return `<div class="tbl-wrap"><table class="invtbl" data-ct="inventory-v3"><thead><tr>${sth('inventory','alert','Alert')}${sth('inventory','sku','SKU')}${sth('inventory','name','Product name')}${sth('inventory','loc','Bin location')}${sth('inventory','onhand','On hand','right')}${sth('inventory','committed','Committed','right')}${sth('inventory','avail','Available','right')}${sth('inventory','incoming','Incoming','right')}${sth('inventory','rp','Safety stock','right')}<th class="rt rtt" data-keep="1"><span>Actions</span></th></tr></thead><tbody>${rows.map(invRow).join('')}</tbody></table></div>`}
+  return `<div class="tbl-wrap"><table class="invtbl" data-ct="inventory-v4"><thead><tr>${sth('inventory','alert','Alert','lk lk1')}${sth('inventory','sku','SKU','lk lk2')}${sth('inventory','name','Product name')}${sth('inventory','loc','Bin location')}${sth('inventory','onhand','On hand','right')}${sth('inventory','committed','Committed','right')}${sth('inventory','avail','Available','right')}${sth('inventory','incoming','Incoming','right')}${sth('inventory','rp','Safety stock','right')}<th class="rt rtt" data-keep="1"><span>Actions</span></th></tr></thead><tbody>${rows.map(invRow).join('')}</tbody></table></div>`}
 function inventoryPage(){const f=S.invf;const lv=f.level||'all';
   return `<div class="toolbar hvrad"><div class="filters"><div class="pw fw"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="ivq" placeholder="Search SKU or product" value="${esc(f.q)}" aria-label="Search SKU or product" autocomplete="off"></div>
    <div class="pw"><button class="btn" data-act="pop" data-v="ivlv" data-popbtn aria-haspopup="menu" aria-expanded="${S.pop==='ivlv'}">${esc(IVLV.find(x=>x[0]===lv)[1])}${ico('down')}</button>${S.pop==='ivlv'?ivLvMenu():''}</div>
    </div>
-   <div class="actions"><button class="btn" data-act="invExport">Export</button><button class="btn" data-act="bsuOpen">Bulk update</button><button class="btn primary" data-act="nav" data-k="inbound">Inbound</button></div></div>
+   <div class="actions"><button class="btn" data-act="invExport">Export</button><button class="btn" data-act="bsuOpen">Import</button><button class="btn primary" data-act="nav" data-k="inbound">Inbound</button></div></div>
   <div class="card hv2 hvhold" id="tblcard">${invTable()}</div><div id="tblcardpg" class="hvrad">${pagerHtml('inventory')}</div>`}
 /* inline edits: name, bin location, safety stock (save / discard icons in the last column) */
 const ivSame=sku=>{const p=prod(sku),d=S.ied&&S.ied[sku];return !!(p&&d&&d.name===p.name&&d.loc===(p.loc||'')&&d.rp===String(lowAt(p)))};
@@ -4787,34 +4802,42 @@ function ivSave(sku){const p=prod(sku),d=S.ied&&S.ied[sku];if(!p||!d)return;
   p.name=nm;p.loc=lc;p.rp=parseInt(rp,10);delete S.ied[sku];toast('Saved changes to '+sku);setTbl('tblcard',invTable(),'inventory')}
 function ivCancel(sku){if(S.ied)delete S.ied[sku];setTbl('tblcard',invTable(),'inventory')}
 /* ---------- Inventory: Bulk update stock (CSV) and per-row Adjust stock ---------- */
-const BSU=[['bin','Bin location','Move SKUs to new bin locations.','Bin location','New bin location'],['safety','Safety stock','Set a safety stock level for each SKU.','Safety stock','New safety stock'],['stock','Stock quantity','Set the on-hand quantity for each SKU, e.g. after a cycle count.','On hand','New on hand']];
+const BSU=[['bin','Bin location','Bin location'],['safety','Safety stock','Safety stock'],['stock','Stock on hand','Stock on hand']];
 const bsuDef=k=>BSU.find(x=>x[0]===k);
 const csvQ=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
 function dlCsv(name,rows){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(csvQ).join(',')).join('\n')],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(_){}}
 const todayISO=()=>new Date().toISOString().slice(0,10);
 function bsuParse(m,name,text){
-  const d=bsuDef(m.mode);m.file=name;m.res=null;m.err='';
+  const ds=(m.modes||[]).map(bsuDef);m.file=name;m.res=null;m.err='';
   const rows=csvRows(text);if(!rows.length){m.err='The file is empty.';return}
-  const h=rows[0].map(x=>String(x).trim().toLowerCase());const si=h.indexOf('sku'),vi=h.indexOf(d[3].toLowerCase());
-  if(si<0||vi<0){m.err='Missing column: '+(si<0?'SKU':d[3])+'. Download the template to see the format.';return}
+  const h=rows[0].map(x=>String(x).trim().toLowerCase());const si=h.indexOf('sku');
+  const ci=ds.map(d=>{let k=h.indexOf(d[2].toLowerCase());if(k<0&&d[0]==='stock')k=h.indexOf('on hand');return k});
+  const miss=[];if(si<0)miss.push('SKU');ds.forEach((d,k)=>{if(ci[k]<0)miss.push(d[2])});
+  if(miss.length){m.err='Missing column: '+miss.join(', ')+'. Download the template to see the format.';return}
   const pool=stockPool(),seen=new Set(),res={rows:rows.length-1,ok:[],skip:0,errs:[],neg:0};
-  rows.slice(1).forEach((r,n)=>{const sku=String(r[si]||'').trim(),val=String(r[vi]==null?'':r[vi]).trim(),line=n+2;
-    if(!sku&&!val){res.skip++;return}
+  rows.slice(1).forEach((r,n)=>{const sku=String(r[si]||'').trim(),line=n+2;
+    const vals=ds.map((d,k)=>String(r[ci[k]]==null?'':r[ci[k]]).trim());
+    if(!sku&&vals.every(v=>v==='')){res.skip++;return}
     const p=pool.find(x=>x.sku.toLowerCase()===sku.toLowerCase());
     if(!p){res.errs.push({line,sku,msg:'SKU not found'});return}
     if(seen.has(p.sku)){res.errs.push({line,sku,msg:'Duplicate SKU in this file'});return}
     seen.add(p.sku);
-    if(val===''){res.skip++;return}
-    if(m.mode!=='bin'&&!/^\d+$/.test(val)){res.errs.push({line,sku,msg:'Enter a whole number, 0 or more'});return}
-    if(m.mode==='bin'&&val.length>40){res.errs.push({line,sku,msg:'Bin location is longer than 40 characters'});return}
-    res.ok.push({sku:p.sku,val:m.mode==='bin'?val:parseInt(val,10)});
-    if(m.mode==='stock'&&parseInt(val,10)-reservedOf(p.sku)<0)res.neg++});
+    if(vals.every(v=>v==='')){res.skip++;return}
+    const o={};let bad='';
+    ds.forEach((d,k)=>{const val=vals[k];if(val===''||bad)return;
+      if(d[0]!=='bin'&&!/^\d+$/.test(val)){bad=d[2]+': enter a whole number, 0 or more';return}
+      if(d[0]==='bin'&&val.length>40){bad='Bin location is longer than 40 characters';return}
+      o[d[0]]=d[0]==='bin'?val:parseInt(val,10)});
+    if(bad){res.errs.push({line,sku,msg:bad});return}
+    res.ok.push({sku:p.sku,vals:o});
+    if(o.stock!=null&&o.stock-reservedOf(p.sku)<0)res.neg++});
   m.res=res}
 function bsuModal(m){
   const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
-  const d=bsuDef(m.mode),n=stockPool().length;
-  const cards=BSU.map(c=>`<button type="button" class="bsu-card ${m.mode===c[0]?'on':''}" data-act="bsuMode" data-v="${c[0]}" aria-pressed="${m.mode===c[0]}"><b>${c[1]}</b><span>${c[2]}</span></button>`).join('');
-  const how=m.mode==='safety'?`It lists your current stock (${n} rows). Fill in <b>${d[4]}</b>; rows you leave empty are skipped.`:`It lists your current stock (${n} rows). Fill in <b>${d[4]}</b>; rows you leave empty are skipped.`;
+  const sel=m.modes||[];
+  const allOn=BSU.every(c=>sel.includes(c[0])),someOn=sel.length>0&&!allOn;
+  const allRow=`<button type="button" class="bsu-all" data-act="bsuAll" role="checkbox" aria-checked="${allOn?'true':someOn?'mixed':'false'}"><span class="bsu-cb ${allOn||someOn?'on':''}">${allOn?ico('check'):someOn?'<i class="bsu-dash"></i>':''}</span><span>Select all</span></button>`;
+  const cards=BSU.map(c=>{const on=sel.includes(c[0]);return `<button type="button" class="bsu-card ${on?'on':''}" data-act="bsuMode" data-v="${c[0]}" role="checkbox" aria-checked="${on}"><span class="bsu-cb">${on?ico('check'):''}</span><b>${c[1]}</b></button>`}).join('');
   const R=m.res,bad=R?R.errs.length:0,ok=R?R.ok.length:0;
   const plural=(k,a,b)=>k+' '+(k===1?a:b);
   let up;
@@ -4822,13 +4845,13 @@ function bsuModal(m){
   else up=`<div class="bsu-file"><span class="bsu-fi">${ico('csvfile')}</span><div class="bsu-fn"><b>${esc(m.file)}</b>${R?`<span class="sub">${plural(R.rows,'row','rows')}</span>`:''}</div><button type="button" class="btn sm" data-act="bsuPick">Replace</button><button type="button" class="iconbtn" data-act="bsuClear" aria-label="Remove file" title="Remove file">${ico('trash')}</button></div>`
    +(m.err?`<p class="note bsu-bad" style="margin:0">${ico('alert')}<span>${esc(m.err)}</span></p>`:'')
    +(R?`<div class="bsu-sum"><span><b>${plural(ok,'row will','rows will')}</b> be updated · ${R.skip} skipped · <span class="${bad?'bsu-badt':''}">${plural(bad,'error','errors')}</span></span>${bad?`<button type="button" class="linkbtn" data-act="bsuErr">Download error report</button>`:''}</div>`:'')
-   +(R&&m.mode==='stock'&&R.neg?`<p class="note warn" style="margin:0">${plural(R.neg,'SKU will','SKUs will')} have negative available stock</p>`:'');
+   +(R&&R.neg?`<p class="note warn" style="margin:0">${plural(R.neg,'SKU will','SKUs will')} have negative available stock</p>`:'');
   const step=(i,t,b)=>`<section class="bsu-step"><div class="bsu-h"><span class="bsu-n">${i}</span><b>${t}</b></div>${b}</section>`;
-  return modalShell2(`<div class="md-head"><div><h2>Bulk update stock</h2><div class="sub">Update many SKUs at once from a CSV file</div></div>${X}</div><div class="md-body bsu-body">
-   ${step(1,'What to update',`<div class="bsu-cards">${cards}</div>`)}
-   ${step(2,'Download the template',`<div class="bsu-tpl"><p>${how}</p><button type="button" class="btn" data-act="bsuTpl">${ico('download')}Download template</button></div>`)}
+  return modalShell2(`<div class="md-head"><div><h2>Import Inventory</h2><div class="sub">Bulk upload or update inventory</div></div>${X}</div><div class="md-body bsu-body">
+   ${step(1,'What to update',`${allRow}<div class="bsu-cards">${cards}</div>`)}
+   ${step(2,'Download the template',`<div class="bsu-tpl"><button type="button" class="btn" data-act="bsuTpl" ${sel.length?'':'disabled'}>${ico('download')}Download template</button></div>`)}
    ${step(3,'Upload the file',up)}</div>
-   <div class="md-foot"><button class="btn ghost" data-act="closeModal">Cancel</button><button class="btn primary" data-act="bsuGo" ${ok?'':'disabled'}>Update</button></div>`,'bsu')}
+   <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="bsuGo" ${ok?'':'disabled'}>Update</button></div>`,'bsu')}
 function modalShell2(inner,cls){return `<div class="scrim center" style="z-index:50" data-act="scrimModal"><div class="modal ${cls||''}" role="dialog">${inner}</div></div>`}
 const AS_REASONS=['Damaged','Lost','Found','Returned to stock','Other'];
 const asQ=v=>/^-?\d+$/.test(String(v))?parseInt(v,10):null;
@@ -4852,7 +4875,7 @@ function asModal(m){
    <p class="note warn" id="as-warn" style="margin:0" ${asWarn(m)?'':'hidden'}>${esc(asWarn(m))}</p>
    <div class="as-f"><label for="as-r">Reason <span class="req">*</span></label><select class="select" id="as-r" data-as="reason"><option value="" ${m.reason?'':'selected'} disabled>Select a reason</option>${AS_REASONS.map(x=>`<option ${m.reason===x?'selected':''}>${x}</option>`).join('')}</select></div>
    ${m.reason==='Other'?`<div class="as-f"><label for="as-n">Note</label><input class="field" id="as-n" data-as="note" value="${esc(m.note)}" placeholder="Add a note" autocomplete="off"></div>`:''}</div>
-   <div class="md-foot"><button class="btn ghost" data-act="closeModal">Cancel</button><button class="btn primary" id="as-save" data-act="asSave" ${asOk(m)?'':'disabled'}>Save</button></div>`,'narrow')}
+   <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" id="as-save" data-act="asSave" ${asOk(m)?'':'disabled'}>Save</button></div>`,'narrow')}
 function asLive(){const m=S.modal;if(!m||m.type!=='adjstock')return;const c=asCalc(m);
   const q=document.getElementById('as-q');if(q)q.classList.toggle('bad',!!c.err);
   const e=document.getElementById('as-err');if(e){e.textContent=c.err;e.hidden=!c.err}
@@ -4866,11 +4889,11 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dat
 document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-dz2]');if(!z)return;e.preventDefault();z.classList.add('over')});
 document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('[data-dz2]');if(z)z.classList.remove('over')});
 document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-dz2]');if(!z)return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f||!S.modal||S.modal.type!=='bulkstock')return;const rd=new FileReader();rd.onload=()=>{bsuParse(S.modal,f.name,String(rd.result));render()};rd.readAsText(f)});
-function bsuApply(m){const d=bsuDef(m.mode);let n=0;const pool=stockPool();
+function bsuApply(m){let n=0;const pool=stockPool();
   m.res.ok.forEach(x=>{const p=pool.find(q=>q.sku===x.sku);if(!p)return;
-    if(m.mode==='bin')p.loc=x.val;
-    else if(m.mode==='safety')p.rp=x.val;
-    else{const was=p.unknown?0:p.onHand;p.onHand=x.val;p.unknown=false;p.lastCounted=todayISO();if(x.val-was)logMove(p.sku,x.val-was,'Bulk update','')}
+    if(x.vals.bin!=null)p.loc=x.vals.bin;
+    if(x.vals.safety!=null)p.rp=x.vals.safety;
+    if(x.vals.stock!=null){const was=p.unknown?0:p.onHand;p.onHand=x.vals.stock;p.unknown=false;p.lastCounted=todayISO();if(x.vals.stock-was)logMove(p.sku,x.vals.stock-was,'Bulk update','')}
     n++});
   return n}
 function productDrawer(p){
@@ -7355,9 +7378,10 @@ document.addEventListener('click',e=>{
     case 'addCode':{const p=prod(el.dataset.sku);const c=($('#newcode').value||'').trim();if(!c){toast('Enter a barcode');return}codesOf(p).push(c);toast('Barcode added to '+p.sku);break}
     case 'skuLabel':toast('SKU label sent to the printer');return;
     case 'invImport':S.imp=impInit('inv');S.modal={type:'impflow'};S.pop=null;break;
-    case 'bsuOpen':S.modal={type:'bulkstock',mode:'bin',file:'',res:null,err:''};S.pop=null;break;
-    case 'bsuMode':{const m=S.modal;if(m.mode!==v){m.mode=v;m.file='';m.res=null;m.err=''}break}
-    case 'bsuTpl':{const m=S.modal,d=bsuDef(m.mode);dlCsv('stock-'+m.mode+'-template.csv',[['SKU',d[3]]].concat(stockPool().map(p=>[p.sku,''])));toast('Template downloaded');break}
+    case 'bsuOpen':S.modal={type:'bulkstock',modes:['bin'],file:'',res:null,err:''};S.pop=null;break;
+    case 'bsuAll':{const m=S.modal;const a=m.modes||[];m.modes=BSU.every(x=>a.includes(x[0]))?[]:BSU.map(x=>x[0]);m.file='';m.res=null;m.err='';break}
+    case 'bsuMode':{const m=S.modal;const a=m.modes||[];m.modes=a.includes(v)?a.filter(x=>x!==v):BSU.map(c=>c[0]).filter(x=>a.includes(x)||x===v);m.file='';m.res=null;m.err='';break}
+    case 'bsuTpl':{const m=S.modal,ds=(m.modes||[]).map(bsuDef);if(!ds.length)return;dlCsv('inventory-import-template.csv',[['SKU'].concat(ds.map(d=>d[2]))].concat(stockPool().map(p=>[p.sku].concat(ds.map(()=>'')))));toast('Template downloaded');break}
     case 'bsuPick':{const inp=document.createElement('input');inp.type='file';inp.accept='.csv,text/csv';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{if(S.modal&&S.modal.type==='bulkstock'){bsuParse(S.modal,f.name,String(rd.result));render()}};rd.readAsText(f)};inp.click();return}
     case 'bsuClear':{const m=S.modal;m.file='';m.res=null;m.err='';break}
     case 'bsuErr':{const m=S.modal;if(m.res)dlCsv('error-report.csv',[['Row','SKU','Error']].concat(m.res.errs.map(x=>[x.line,x.sku,x.msg])));break}
