@@ -2119,6 +2119,17 @@ th.lk1 .ivhd{margin-right:8px}
 .main.ordl.inv #content #tblcard.hv2 tbody tr.ied td{background:var(--h-surface)}
 
 
+.pxxlr{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.pxxlr label{margin-bottom:4px}.pxxlr .linkbtn{font-size:12px;margin-bottom:4px}
+#overlay .modal.bsu .md-head>.row2:last-child{margin-left:auto;flex:none}
+.impr-w{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.impr th,.impr td{font-size:12px;padding:8px 12px;vertical-align:top;text-align:left}.impr th.right,.impr td.right{text-align:right}
+.impr thead th{position:sticky;top:0;background:var(--surface-2);z-index:1}
+.impr .linkbtn{font-size:12px;margin-top:2px}
+body:has(:is(.main.ordp,.main.ordl)) #overlay .modal.bsu{width:min(680px,calc(100vw - 32px))}
+.impr td:nth-child(-n+3),.impr th:nth-child(-n+3){white-space:nowrap}.impr .linkbtn{display:block;text-align:left;padding:0}.impr td:last-child{width:100%}
+#overlay .modal.rulesw,body:has(:is(.main.ordp,.main.ordl)) #overlay .modal.rulesw{width:min(640px,calc(100vw - 32px))!important;max-width:none!important}
+#overlay .modal.rulesw .md-head{padding:16px 20px 8px!important;height:46px;box-sizing:border-box;align-items:center}#overlay .modal.rulesw .md-head h2{font-size:15px;line-height:22px;margin:0}#overlay .modal.rulesw .md-body{padding:0 20px 16px!important}
+#overlay .modal.rulesw .btn,#overlay .modal.rulesw .btn.sm{height:32px!important;min-height:32px!important;box-sizing:border-box}
 .szbdg{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 5px;margin-left:6px;border-radius:8px;background:var(--amber-soft);color:var(--amber-text);font-size:11px;font-weight:600;line-height:1}
 .selbar .select.szbulk{width:176px;height:28px;min-height:28px;font-size:12px}
 .rsum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);font-size:12px}
@@ -4262,13 +4273,12 @@ function modalNew(m){
       ${open?'':`<div class="clsview">${esc(c.list.length?sumOf(c):'No conditions')}${w?` <span class="bad">· ${w}</span>`:''} <span class="sub">· ${cnt[c.id]||0} ${(cnt[c.id]||0)===1?'product':'products'}</span></div>`}
       ${open?`${c.list.length>1?`<div class="row2"><span>This class applies when</span><select class="select" data-in="ruleMode" data-ci="${ci}" style="width:90px"><option value="any" ${c.mode==='any'?'selected':''}>any</option><option value="all" ${c.mode==='all'?'selected':''}>all</option></select><span>of these conditions match.</span></div>`:''}
       <div class="stack">${c.list.length?c.list.map((r,i)=>row(r,ci,i)).join(''):'<div class="note" style="margin:0">No conditions. Set this class manually on each product, or add a condition.</div>'}${c.list.some(r=>!RLIST(r.f)&&isNaN(parseFloat(r.v)))?'<div class="note warn" style="margin:0">A condition without a number is ignored until you fill it in.</div>':''}</div>`:''}</div>`};
-    return modalShell2(`<div class="md-head"><h2>Product size rules</h2>${X}</div><div class="md-body">
+    return modalShell2(`<div class="md-head"><h2>Edit size rules</h2>${X}</div><div class="md-body">
      <ul class="rhow"><li><b>1</b><span>Rules are checked from top to bottom. A product gets the first class it matches. Use the arrows to change the order.</span></li><li><b>2</b><span>A product that matches no class has no size class.</span></li><li><b>3</b><span>You can also set a class by hand on any product. Manual choices are kept when the rules change.</span></li></ul>
-     <div class="rsum" role="status"><span><b>${real.length}</b> products</span>${L.map(c=>`<span class="rsi"><span class="chip ${c.color}">${esc(c.name||'Unnamed class')}</span><b>${cnt[c.id]||0}</b></span>`).join('')}${cnt.U?`<span class="rsi"><span class="chip unknown">Unclassified</span><b>${cnt.U}</b></span>`:''}${cnt.none?`<span class="rsi"><span class="chip">No class</span><b>${cnt.none}</b></span>`:''}${nMan?`<span style="margin-left:auto"><b>${nMan}</b> set manually, not changed by rules · <button type="button" class="linkbtn" data-act="rulesShowManual">Show</button></span>`:''}</div>
      <div class="stack" style="gap:12px">${d.classes.map(card).join('')}<div><button class="btn sm" data-act="clsAdd">${ico('plus')}Add size class</button></div>
 </div>
      </div>
-     <div class="md-foot"><span class="sub" style="margin-right:auto">${chg?`<b>${chg}</b> ${chg===1?'product':'products'} will change size class`:'No products will change size class'}</span><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="rulesSave">Save and apply</button></div>`,'rulesw');
+     <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="rulesSave">Save and apply</button></div>`,'rulesw');
   }
   if(m.type==='customer'){
     const o=ord(m.id);const a=addrOf(o);const ed=o.status==='new'||o.status==='short'||o.status==='printed';const d=ed?'disabled':'';const dd=ed?'':'disabled';const pk=o.delivery==='pickup';
@@ -5231,6 +5241,14 @@ function pbuApply(m){let add=0,upd=0;
     if(x.neu){S.products.push({sku:x.sku,name:v.name,cat:v.cat||'',img:v.img||'',cls:'S',l:v.l||0,w:v.w||0,h:v.h||0,kg:v.kg||0,loc:'',onHand:0,bc:v.bc||null,rp:0,created:DEMO_TODAY,mod:nowMod(),aliases:[],pk:[],brand:v.brand||'',review:true});add++}
     else{const p=S.products.find(q=>q.sku===x.sku&&!q.bundle);if(!p)return;Object.keys(v).forEach(k=>{p[k]=v[k]});p.mod=nowMod();upd++}})});
   return {updated:upd,created:add,skip:m.res.skip,errs:m.res.errs}}
+const IMPLOG=(()=>{const e=(n)=>Array.from({length:n},(_,i)=>({line:i+2,sku:'',msg:'Row could not be imported'}));
+  return {inv:[{t:'2026-11-23 16:28:52',total:528,ok:527,errs:[{line:12,sku:'LMP-ARC',msg:'Quantity is not a whole number'}]},{t:'2026-10-28 09:14:07',total:86,ok:86,errs:[]}],
+          prod:[{t:'2026-12-10 12:38:49',total:1,ok:0,errs:[{line:2,sku:'BED-NQ',msg:'Weight must be a number more than 0'}]},{t:'2026-11-23 16:28:52',total:528,ok:527,errs:[{line:12,sku:'LMP-ARC',msg:'Barcode must be 8 to 14 digits'}]}]}})();
+const impNow=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+function impRecords(m){const PR=m.kind==='prod';const L=IMPLOG[PR?'prod':'inv'];
+  const rows=L.map((r,i)=>{const bad=r.errs.length;const [d,t]=r.t.split(' ');
+    return `<tr><td>${'demo@example.com'}</td><td class="right mono">${r.total}</td><td class="mono">${d}<br>${t}</td><td><div>${PR?'Importing product data':'Importing inventory data'} completed, with <b>${r.ok}</b> ${r.ok===1?'success':'successes'} and <b class="${bad?'neg':''}">${bad}</b> ${bad===1?'failure':'failures'}</div>${bad?`<button type="button" class="linkbtn" data-act="impIssue" data-i="${i}">Download issue data</button>`:''}</td></tr>`}).join('');
+  return `<div class="impr-w">${L.length?`<table class="mini impr"><thead><tr><th>User</th><th class="right">${PR?'Total of products':'Total of SKUs'}</th><th>Datetime</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="sub dmempty">No imports yet.</div>`}</div>`}
 function bsuModal(m){
   const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
   const sel=m.modes||[];const BSU=bsuCols(m),PR=m.kind==='prod';
@@ -5246,7 +5264,9 @@ function bsuModal(m){
   else up=`<div class="bsu-file"><span class="bsu-fi">${ico('csvfile')}</span><div class="bsu-fn"><b>${esc(m.file)}</b></div><button type="button" class="btn sm" data-act="bsuPick">Replace</button><button type="button" class="iconbtn" data-act="bsuClear" aria-label="Remove file" title="Remove file">${ico('trash')}</button></div>`
    ;
   const step=(i,t,b)=>`<section class="bsu-step"><div class="bsu-h"><span class="bsu-n">${i}</span><b>${t}</b></div>${b}</section>`;
-  const head=`<div class="md-head"><div><h2>${PR?'Import Products':'Import Inventory'}</h2><div class="sub">${PR?'Bulk update products':'Bulk update inventory'}</div></div>${X}</div>`;
+  const head=`<div class="md-head"><div><h2>${PR?'Import Products':'Import Inventory'}</h2><div class="sub">${PR?'Bulk update products':'Bulk update inventory'}</div></div><div class="row2" style="gap:8px">${m.phase?'':`<button type="button" class="btn sm" data-act="bsuTab" data-v="records">${ico('history')}Import records</button>`}${X}</div></div>`;
+  const rhead=`<div class="md-head"><div class="row2" style="gap:8px"><button type="button" class="iconbtn" data-act="bsuTab" data-v="import" aria-label="Back to import" title="Back">${ico('left')}</button><div><h2>Import records</h2><div class="sub">${PR?'Products':'Inventory'}</div></div></div>${X}</div>`;
+  if(m.tab==='records'&&!m.phase)return modalShell2(rhead+`<div class="md-body bsu-body">${impRecords(m)}</div><div class="md-foot"><button class="btn primary" data-act="closeModal">Close</button></div>`,'bsu');
   if(m.phase==='busy')return modalShell2(head+`<div class="md-body bsu-body"><div class="bsu-busy" role="status" aria-live="polite"><span class="bsu-spin" aria-hidden="true"></span><div><b>${PR?'Updating products…':'Updating inventory…'}</b><div class="sub">${esc(m.file)}</div></div></div></div>
    <div class="md-foot"><button class="btn" disabled>Cancel</button><button class="btn primary" disabled><span class="bsu-spin on" aria-hidden="true"></span>Updating…</button></div>`,'bsu');
   if(m.phase==='done'){const o=m.out,n=o.updated;
@@ -5764,7 +5784,7 @@ function pxProducts(){
   const all=pxFiltered();const PG=pgOf('pt',all);const rows=PG.rows;const c=pxCounts();
   const bar=`<div class="toolbar hvrad"><div class="filters"><div class="pw fw"><label class="fbox ivfbox"><span class="ficon2">${ico('search')}</span>${pxfChips()}<input class="fin" data-in="pxq" placeholder="${pxfActive()?'':'Search by product name, SKU or barcode'}" value="${esc(S.pq)}" aria-label="Search products" autocomplete="off"></label></div>
    ${pxfActive()?'<button class="linkbtn" data-act="pxfClrAll">Clear filters</button>':''}</div>
-   <div class="actions"><button class="btn" data-act="rulesOpen">Size rules${(()=>{const n=pxReal().filter(p=>!p.deleted&&(p.cls==='U'||!p.cls)).length;return n?` <span class="szbdg" title="${n} without a size class">${n}</span>`:''})()}</button><button class="btn" data-act="pxPrintBCOpen">Print barcode</button><button class="btn" data-act="pxExportAll">Export</button><button class="btn" data-act="pxImport">Import</button><button class="btn primary" data-act="pxAddManual">${ico('plus')}Add product</button></div></div>`;
+   <div class="actions"><button class="btn" data-act="rulesOpen">Edit size rules</button><button class="btn" data-act="pxExportAll">Export</button><button class="btn" data-act="pxImport">Import</button><button class="btn primary" data-act="pxAddManual">${ico('plus')}Add product</button></div></div>`;
   let body;
   if(S.pxLoading==='products')body=pxSkel(8,8);
   else if(!all.length){const nodata=!pxReal().length;
@@ -5779,7 +5799,7 @@ function pxProducts(){
 }
 function pxBulkBar(all,rows){const sel=pxSelSkus(all);if(!sel.length)return '';
   const del=pxDel();
-  return `<div class="selbar" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b>${del?`<button class="btn sm" data-act="pxBulkRestore">Restore</button>`:`<button class="btn sm" data-act="pxPrintBC">Print barcode</button><select class="select sm szbulk" data-px="bulkcls" aria-label="Set size class for selected products"><option value="" disabled selected>Set size class</option><option value="auto">Automatic (follow rules)</option>${clsList().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><button class="btn sm danger" data-act="pxBulkDel">Delete</button>`}<button class="linkbtn" data-act="pxSelClear" style="margin-left:auto">Clear</button></div>`}
+  return `<div class="selbar" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b>${del?`<button class="btn sm" data-act="pxBulkRestore">Restore</button>`:`<select class="select sm szbulk" data-px="bulkcls" aria-label="Set size class for selected products"><option value="" disabled selected>Set size class</option><option value="auto">Automatic (follow rules)</option>${clsList().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><button class="btn sm danger" data-act="pxBulkDel">Delete</button>`}<button class="linkbtn" data-act="pxSelClear" style="margin-left:auto">Clear</button></div>`}
 function pxSelSkus(all){all=all||pxFiltered();return S.pxall?all.map(p=>p.sku):[...S.pxsel].filter(k=>all.some(p=>p.sku===k))}
 function pxStoreCell(p){const s=pxSolo(p.sku);
   if(!s.length&&p.deleted)return '<td class="pxst"><span class="sub">-</span></td>';
@@ -5896,7 +5916,7 @@ function pxLPPop(){const m=S.pxp;const its=pxLPItems(m);if(!its.length)return ''
   return `<div class="pop pxpop" role="dialog" aria-label="Link to product" ${pxPos(400)}><div class="pxph"><h3>Link to product</h3><div class="sub">${sub}</div></div><div class="pxps"><div class="pw fw"><span class="ficon">${ico('search')}</span><input class="field search finput" id="pxlps" data-px="lpq2" placeholder="Search product name or SKU" value="${esc(m.q||'')}" autocomplete="off"></div></div><div class="pxpb2" id="pxlpres">${pxLPRes(m)}</div><div class="pxpb3" id="pxlpbody">${pxLPBody(m)}</div><div class="pxpf" id="pxlpfoot">${pxLPFoot(m)}</div></div>`}
 function pxPopHtml(){
   const m=S.pxp;if(!m)return '';
-  if(S.pop==='pxrm'){const p=findP(m.sku);if(!p)return '';return `<div class="pop menu pxrmenu" role="menu" ${pxPos()}><button data-act="pxOpen" data-sku="${p.sku}">View details</button>${p.deleted?`<button data-act="pxRestore" data-sku="${p.sku}">Restore</button>`:`<button data-act="pxPrintBC" data-sku="${p.sku}">Print barcode</button><button class="danger" data-act="pxDelAsk" data-sku="${p.sku}">Delete</button>`}</div>`}
+  if(S.pop==='pxrm'){const p=findP(m.sku);if(!p)return '';return `<div class="pop menu pxrmenu" role="menu" ${pxPos()}><button data-act="pxOpen" data-sku="${p.sku}">View details</button>${p.deleted?`<button data-act="pxRestore" data-sku="${p.sku}">Restore</button>`:`<button class="danger" data-act="pxDelAsk" data-sku="${p.sku}">Delete</button>`}</div>`}
   if(S.pop==='pxbrm')return `<div class="pop menu pxrmenu" role="menu" ${pxPos()}><button data-act="pxEditBundle" data-k="${esc(m.k)}">Edit bundle</button><button class="danger" data-act="pxUnlinkAsk" data-k="${esc(m.k)}">Unlink bundle</button></div>`;
   if(S.pop==='pxurm'){const i=pxSIOf(m.id);if(!i)return '';return `<div class="pop menu pxrmenu" role="menu" ${pxPos()}><button data-act="pxCreateProd" data-id="${i.id}" ${i.sku?'':'disabled title="This store item has no SKU to use for the new product"'}>Create product</button><button data-act="pxDigital" data-id="${i.id}">Mark as digital</button><button data-act="pxSIOpen" data-id="${i.id}">Open store item</button></div>`}
   if(S.pop==='pxlink')return pxLinkPop();
@@ -6262,7 +6282,7 @@ function pxxField(label,id,f,val,o){o=o||{};const er=o.err;
 const szValid=v=>!!(v&&clsDef(v));
 const szAuto=p=>classOf(Object.assign({},p,{over:null}),RULES);
 const szAutoName=p=>{const a=szAuto(p);return a==='U'?'Unclassified':a?clsLabelOf(a):'No class'};
-const szOptions=(p,short)=>[['',(short?'Auto':'Automatic')+' ('+szAutoName(p||{})+')']].concat(clsList().map(c=>[c.id,c.name]));
+const szOptions=(p,short)=>[['','Auto ('+szAutoName(p||{})+')']].concat(clsList().map(c=>[c.id,c.name]));
 const szOver=(p,v)=>szValid(v)?v:null;
 const SZU={long:' cm',short:' cm',kg:' kg'},SZL={long:'Longest side',short:'Shortest side',kg:'Weight',cat:'Category',brand:'Brand'};
 function szWhy(pp){const a=szAuto(pp);
@@ -6277,9 +6297,9 @@ function szWhy(pp){const a=szAuto(pp);
 function szDraftP(d){const n=k=>{const v=pxxNum(d[k]);return v>0?v:0};return {l:n('l'),w:n('w'),h:n('h'),kg:n('kg'),cat:(d.cat||'').trim(),brand:(d.brand||'').trim(),pk:pxxPkClean(d.pk||[]).out,over:null}}
 function pxxSzHelp(d,dis){const pp=szDraftP(d);const nm=szAutoName(pp);
   if(szValid(d.over))return 'Set manually. The size rules would give <b>'+esc(nm)+'</b>.'+(dis?'':' <button type="button" class="linkbtn" data-act="pxxSzReset">Reset to rules</button>');
-  return 'Set by the size rules: '+esc(szWhy(pp))+'.'+(dis?'':' <button type="button" class="linkbtn" data-act="rulesOpen">Edit size rules</button>')}
+  return ''}
 function pxxSelect(label,id,f,val,opts,o){o=o||{};const er=o.err;
-  return `<div class="pxxf ${o.cls||''}"><label for="${id}">${label}${o.req?' <span class="req">*</span>':''}</label><select class="select ${er?'bad':''}" id="${id}" data-pxx="d" data-f="${f}" ${o.dis?'disabled':''} ${er?'aria-invalid="true"':''}>${opts.map(x=>{const v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return `<option value="${esc(v)}" ${String(val)===String(v)?'selected':''}>${esc(l)}</option>`}).join('')}</select>${er?`<div class="pxerr show">${esc(er)}</div>`:''}${o.hint?`<div class="pxxh">${o.hint}</div>`:''}</div>`}
+  return `<div class="pxxf ${o.cls||''}"><div class="pxxlr"><label for="${id}">${label}${o.req?' <span class="req">*</span>':''}</label>${o.link||''}</div><select class="select ${er?'bad':''}" id="${id}" data-pxx="d" data-f="${f}" ${o.dis?'disabled':''} ${er?'aria-invalid="true"':''}>${opts.map(x=>{const v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return `<option value="${esc(v)}" ${String(val)===String(v)?'selected':''}>${esc(l)}</option>`}).join('')}</select>${er?`<div class="pxerr show">${esc(er)}</div>`:''}${o.hint?`<div class="pxxh">${o.hint}</div>`:''}</div>`}
 function pxxPkBlocks(rows,ns,errs,emptyMsg){
   errs=errs||{};
   const body=rows.length?rows.map((k,i)=>{const fi=(f,l,cls,mode)=>`<div class="pxxf ${cls||''}"><label for="${ns}-pk${i}-${f}">${l}</label><input class="field ${errs['pk'+i]&&f!=='ref'?'bad':''}" id="${ns}-pk${i}-${f}" data-pxx="pk" data-ns="${ns}" data-i="${i}" data-f="${f}" value="${esc(k[f])}" inputmode="${mode||'decimal'}" autocomplete="off"></div>`;
@@ -6402,10 +6422,10 @@ function pxxProdPage(){
       <div class="pxco"><div class="pxcoh2">Committed orders<span class="pxcn">${co.length}</span></div><div class="pxcoscr"><table class="mini"><thead><tr><th>Order number</th><th>Order status</th><th class="right">Quantity committed</th></tr></thead><tbody>${co.length?co.map(({o,q})=>`<tr><td><button class="linkbtn" data-act="open" data-id="${o.id}">${o.no}</button></td><td><span class="ost ${o.status==='shipped'?'ok':(o.status==='printed'||o.status==='short')?'warn':''}">${STAT[o.status]}</span></td><td class="right mono">${q}</td></tr>`).join(''):'<tr class="pxco0"><td colspan="3" class="sub"><i>No open orders are using this stock</i></td></tr>'}</tbody></table></div></div>`}
     else invBody=`<div class="pxg2">${pxxField('Starting stock','pxxf-stock','stock',pd.stock,{ns:'stock',mode:'numeric',err:er.stock,hint:'New products start with the stock you enter. You can adjust it later.'})}</div>`;
     const mods={details:mod('details','Product details',details),dims:mod('dims','Dimensions and weight',dimTable,dimAct),inv:mod('inv','Inventory',invBody,invAct)};
-    const org=`<div class="pxxcol">${pxxField('Category','pxxf-cat','cat',d.cat,{dis,ph:'e.g. Sofas'})}${pxxField('Brand','pxxf-brand','brand',d.brand,{dis})}${pxxField('Unit cost (AUD)','pxxf-cost','cost',d.cost,{mode:'decimal',err:er.cost,dis})}${pxxSelect('Size class <span class="qh" tabindex="0" role="button" aria-label="About size class">?<span class="qhp" role="tooltip"><span class="qhb">Your size rules set this automatically from the product size. Pick a class here to set it manually for this product only.</span></span></span>','pxxf-over','over',(szValid(d.over)?d.over:''),szOptions(szDraftP(d)),{dis,hint:pxxSzHelp(d,dis)})}</div>`;
+    const org=`<div class="pxxcol">${pxxField('Category','pxxf-cat','cat',d.cat,{dis,ph:'e.g. Sofas'})}${pxxField('Brand','pxxf-brand','brand',d.brand,{dis})}${pxxSelect('Size class <span class="qh" tabindex="0" role="button" aria-label="About size class">?<span class="qhp" role="tooltip"><span class="qhb">Your size rules set this automatically from the product size. Pick a class here to set it manually for this product only.</span></span></span>','pxxf-over','over',(szValid(d.over)?d.over:''),szOptions(szDraftP(d)),{dis,hint:pxxSzHelp(d,dis),link:dis?'':'<button type="button" class="linkbtn" data-act="rulesOpen">Edit size rules</button>'})}</div>`;
     const rmods={org:mod('org','Product attributes',org)};if(edit)rmods.store=mod('store','Store information',pxxStoreBody(p));
     main=`<div class="pxdg"><div class="pxdm">${pxdOrder().map(k=>mods[k]).join('')}</div><div class="pxds">${pxdROrder().filter(k=>rmods[k]).map(k=>rmods[k]).join('')}</div></div>`}
-  const foot=`<div class="ofoot pff pxsave"><div class="pxsl">${pd.mode==='edit'?`<label class="pfapply"><input type="checkbox" data-pxx="apply" ${pd.apply?'checked':''}><span>Apply changes to open orders</span></label>`:`<span></span>`}${pd.tried&&ne?`<span class="pxbw">${ico('alert')}Fix ${pxPl(ne,'field','fields')} before saving</span>`:''}</div><div class="row2" style="gap:10px"><button class="btn" data-act="pxxBack">Cancel</button><button class="btn primary" data-act="pxxSave" ${pd.mode==='edit'&&!dirty?'disabled':''}>${pd.mode==='edit'?'Save':'Create product'}</button></div></div>`;
+  const foot=`<div class="ofoot pff pxsave"><div class="pxsl"><span></span>${pd.tried&&ne?`<span class="pxbw">${ico('alert')}Fix ${pxPl(ne,'field','fields')} before saving</span>`:''}</div><div class="row2" style="gap:10px"><button class="btn" data-act="pxxBack">Cancel</button><button class="btn primary" data-act="pxxSave" ${pd.mode==='edit'&&!dirty?'disabled':''}>${pd.mode==='edit'?'Save':'Create product'}</button></div></div>`;
   return `<div class="pfwrap">${banners}${tabs}${main}</div>${p&&p.deleted?'':foot}`}
 document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='pximgf'||!S.pd||!S.pd.d)return;const f=t.files&&t.files[0];if(!f)return;
   if(!/^image\/(png|jpe?g)$/.test(f.type)){S.pd.imgErr='Choose a PNG or JPG image. WebP is not supported.';render();return}
@@ -7203,7 +7223,7 @@ const IMP_TPL={inv:['inventory-import-sample.csv','SKU,Bin location,On hand,Safe
  prod:['product-import-sample.csv','SKU,Product name,Category,Item length (cm),Item width (cm),Item height (cm),Item weight (kg),Bin location,Starting stock\nDSK-OAK120,Oak Desk 120cm,Desks,120,60,15,22,A-05-1,11\nMIR-FLR,Floor Mirror,Decor,160,45,8,14,B-05-3,9\n']};
 const impInit=(kind)=>({kind:kind||'inv',step:1,file:'',rows:null,mode:'set',ow:true,map:{},pv:0,res:null,err:''});
 const impF=()=>IMP_F[S.imp.kind];
-function dlCsv(name,csv){try{const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));el.download=name;document.body.appendChild(el);el.click();el.remove()}catch(_){}}
+function dlCsv(name,csv){try{if(Array.isArray(csv))csv=csv.map(r=>r.map(csvQ).join(',')).join('\n');const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));el.download=name;document.body.appendChild(el);el.click();el.remove()}catch(_){}}
 function impLoad(name,text){
   const rows=csvRows(text),I=S.imp;
   if(rows.length<2){I.err=rows.length?'There are no rows below the header.':'The file is empty.';I.file='';I.rows=null;return}
@@ -8026,6 +8046,8 @@ document.addEventListener('click',e=>{
     case 'invImport':S.imp=impInit('inv');S.modal={type:'impflow'};S.pop=null;break;
     case 'pbuOpen':S.modal={type:'bulkstock',kind:'prod',modes:['name'],file:'',res:null,err:''};S.pop=null;break;
     case 'bsuOpen':S.modal={type:'bulkstock',modes:['bin'],file:'',res:null,err:''};S.pop=null;break;
+    case 'bsuTab':{const m=S.modal;m.tab=v==='records'?'records':'import';m.dd=false;break}
+    case 'impIssue':{const m=S.modal;const r=IMPLOG[m.kind==='prod'?'prod':'inv'][+el.dataset.i];if(r)dlCsv('issue-data.csv',[['Row','SKU','Error']].concat(r.errs.map(x=>[x.line,x.sku,x.msg])));break}
     case 'bsuDD':{const m=S.modal;m.dd=!m.dd;break}
     case 'bsuAll':{const m=S.modal;const a=m.modes||[];const BSU=bsuCols(m);m.modes=BSU.every(x=>a.includes(x[0]))?[]:BSU.map(x=>x[0]);m.file='';m.res=null;m.err='';break}
     case 'bsuMode':{const m=S.modal;const a=m.modes||[];const BSU=bsuCols(m);m.modes=a.includes(v)?a.filter(x=>x!==v):BSU.map(c=>c[0]).filter(x=>a.includes(x)||x===v);m.file='';m.res=null;m.err='';break}
@@ -8033,7 +8055,7 @@ document.addEventListener('click',e=>{
     case 'bsuPick':{const inp=document.createElement('input');inp.type='file';inp.accept='.csv,text/csv';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{if(S.modal&&S.modal.type==='bulkstock'){bsuParse(S.modal,f.name,String(rd.result));render()}};rd.readAsText(f)};inp.click();return}
     case 'bsuClear':{const m=S.modal;m.file='';m.res=null;m.err='';break}
     case 'bsuErr':{const m=S.modal;if(m.res)dlCsv('error-report.csv',[['Row','SKU','Error']].concat(m.res.errs.map(x=>[x.line,x.sku,x.msg])));break}
-    case 'bsuGo':{const m=S.modal;if(!m||m.phase||!m.file||!(m.modes||[]).length)return;m.phase='busy';m.dd=false;render();setTimeout(()=>{if(S.modal!==m)return;const R=m.res;m.out=R?(m.kind==='prod'?pbuApply(m):{updated:bsuApply(m),skip:R.skip,errs:R.errs,neg:R.neg}):{updated:0,skip:0,errs:[],neg:0,fatal:m.err||'The file could not be read.'};m.phase='done';render()},1400);return}
+    case 'bsuGo':{const m=S.modal;if(!m||m.phase||!m.file||!(m.modes||[]).length)return;m.phase='busy';m.dd=false;render();setTimeout(()=>{if(S.modal!==m)return;const R=m.res;m.out=R?(m.kind==='prod'?pbuApply(m):{updated:bsuApply(m),skip:R.skip,errs:R.errs,neg:R.neg}):{updated:0,skip:0,errs:[],neg:0,fatal:m.err||'The file could not be read.'};m.phase='done';if(!m.out.fatal){const o=m.out;const okN=o.updated+(o.created||0)+(o.skip||0);IMPLOG[m.kind==='prod'?'prod':'inv'].unshift({t:impNow(),total:okN+o.errs.length,ok:okN,errs:o.errs})}render()},1400);return}
     case 'ivRowMenu':{window.__popT=Date.now();const sku=el.dataset.sku;if(S.pop==='ivrm'&&S.ivrm&&S.ivrm.sku===sku){S.pop=null;S.ivrm=null;break}S.ivrm=Object.assign({sku},pxAnch(el,180));S.pop='ivrm';break}
     case 'shdOpen':S.shd=el.dataset.sku;S.pop=null;S.shf={acts:[],tm:'all',from:'',to:'',pg:1,wide:false,menu:null};break;
     case 'shdMenu':{const f=S.shf;f.menu=f.menu===el.dataset.v?null:el.dataset.v;break}
