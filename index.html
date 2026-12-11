@@ -2106,7 +2106,7 @@ th.lk1 .ivhd{margin-right:8px}
 .ost.warn{background:#fff4bf;color:#8a5a00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ost.ok{color:#7fd1a0}:root:not([data-theme="light"]) .ost.warn{background:#3a2f10;color:#f5c453}}
 :root[data-theme="dark"] .ost.ok{color:#7fd1a0}:root[data-theme="dark"] .ost.warn{background:#3a2f10;color:#f5c453}
-.pxcoscr{height:151px;overflow-y:auto;border:1px solid var(--line);border-radius:6px}.pxcoscr table{margin:0;width:100%;border-collapse:separate;border-spacing:0}.pxcoscr thead th{position:sticky;top:0;z-index:1;background:var(--surface-2);height:36px}.pxcoscr tbody td{height:37px}.pxcoscr tr:last-child td{border-bottom:0}.pxcoscr .pxco0 td{text-align:center;vertical-align:middle}
+.pxcoscr{max-height:149px;overflow-y:auto}.pxcoscr table{margin:0;width:100%;border-collapse:separate;border-spacing:0}.pxcoscr thead th{position:sticky;top:0;z-index:1;background:var(--surface);height:38px}.pxcoscr tbody td{height:37px}.pxcoscr .pxco0 td{text-align:center;vertical-align:middle;border-bottom:0}
 .pxtbl th.pxst{min-width:168px}
 
 /* edit boxes: white with a grey border by default, orange border when focused (Products + Inventory) */
@@ -2117,6 +2117,20 @@ th.lk1 .ivhd{margin-right:8px}
 .main.ordl.inv #content #tblcard.hv2 .iin{padding:0 8px;height:28px;font-size:12px}.main.ordl.inv #content #tblcard.hv2 .iin.ivr{padding:0 8px}
 .pxtbl tr.pxedit td,.pxtbl tr.pxedit td.lk,.pxtbl tr.pxedit td.rt{background:var(--surface)}
 .main.ordl.inv #content #tblcard.hv2 tbody tr.ied td{background:var(--h-surface)}
+
+
+.szbdg{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 5px;margin-left:6px;border-radius:8px;background:var(--amber-soft);color:var(--amber-text);font-size:11px;font-weight:600;line-height:1}
+.selbar .select.szbulk{width:176px;height:28px;min-height:28px;font-size:12px}
+.rsum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);font-size:12px}
+.rsum b{font-weight:600}.rsum .rsi{display:inline-flex;flex-direction:row;align-items:center;gap:6px}
+.rhow{display:grid;gap:4px;margin:0;padding:0;list-style:none;font-size:12px;color:var(--muted)}
+.rhow li{display:flex;gap:8px}.rhow li b{color:var(--fg);font-weight:600;min-width:14px}
+.selmenu{position:fixed;z-index:300;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);padding:4px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;font-size:12px;color:var(--fg)}
+.selmenu button{display:flex;align-items:center;gap:8px;width:100%;flex:none;height:32px;padding:0 12px;border:0;border-radius:4px;background:none;color:var(--fg);font:inherit;font-weight:400;text-align:left;cursor:pointer}
+.selmenu button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.selmenu button .i{width:14px;height:14px;flex:none;stroke-width:2}
+.selmenu button:hover,.selmenu button.act{background:var(--surface-2)}.selmenu button.on{font-weight:500}.selmenu button:disabled{opacity:.45;cursor:not-allowed;background:none}
+.selmenu .selgrp{flex:none;padding:6px 12px 2px;color:var(--muted);font-size:11px;font-weight:600}
+select.selopen{border-color:var(--brand,#FF5000)}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -2404,7 +2418,7 @@ function whyClass(p){
   return RULES.classes.map(c=>c.name+': '+(c.list.length?c.list.map(r=>{const e=ruleEval(r,b);return (e===true?'matches ':e===false?'no match ':'no data ')+'('+ruleName(r)+')'}).join(', '):'no rules')).join('. ')+'. Otherwise it has no size class.'}
 const clsLabelOf=id=>id==='U'?'Unclassified':id==='pickup'?'Pickup':(clsDef(id)||{name:'No class'}).name;
 const schip=id=>!id?'<span class="sub">-</span>':id==='U'||id==='unknown'?'<span class="chip unknown">Unclassified</span>':id==='pickup'?'<span class="chip pickup">Pickup</span>':`<span class="chip ${(clsDef(id)||{color:'small'}).color}">${esc(clsLabelOf(id))}</span>`;
-const pchip=p=>schip(p.cls)+(p.over&&p.cls?' <span class="sub">manual</span>':'');
+const pchip=p=>schip(p.cls)+(szValid(p.over)&&p.cls?' <span class="sub">Manual</span>':'');
 function checkClass(o){const T='Unclassified item';const bad=o.delivery!=='pickup'&&classUnits(o).some(u=>u.p.cls==='U');const has=o.tags.includes(T);
   if(bad&&!has)o.tags.push(T);if(!bad&&has)o.tags=o.tags.filter(t=>t!==T)}
 function reclass(fn){const before={};S.orders.forEach(o=>before[o.id]={t:cls(o),c:ocid(o),l:olabel(o)});fn();applyRules();let n=0;
@@ -2789,6 +2803,37 @@ const dispatchable=ids=>S.orders.filter(o=>o.status==='printed'&&(!ids||ids.incl
 const shippedManifestable=ids=>eligibleManifest().filter(o=>o.delivery!=='pickup'&&(!ids||ids.includes(o.id)));
 const printedManifestable=ids=>S.orders.filter(o=>o.status==='printed'&&o.label&&o.label.kind==='purchased'&&!o.manifest&&(!ids||ids.includes(o.id)));
 function eligibleManifest(){return S.orders.filter(o=>o.status==='shipped'&&o.label&&o.label.kind==='purchased'&&!o.manifest)}
+
+/* one dropdown for every <select>: the browser's own list can't follow the Menu spec (4px radius, 32px rows, width of the trigger) */
+let SELM=null;
+function selClose(){if(SELM){try{SELM.el.remove()}catch(_){}SELM.sel.classList.remove('selopen');SELM=null}}
+function selOpen(sel){
+  selClose();const ov=document.getElementById('overlay');if(!ov)return;
+  const z=(S.zoom||100)/100,r=sel.getBoundingClientRect(),all=[...sel.options];
+  const items=[];[...sel.children].forEach(ch=>{if(ch.tagName==='OPTGROUP'){items.push({g:ch.label});[...ch.children].forEach(o=>items.push({o}))}else items.push({o:ch})});
+  const vis=items.filter(x=>x.g||!(x.o.hidden||(x.o.disabled&&x.o.value==='')));
+  const el=document.createElement('div');el.className='selmenu';el.setAttribute('role','listbox');
+  el.innerHTML=vis.map(x=>{if(x.g)return `<div class="selgrp">${esc(x.g)}</div>`;const i=all.indexOf(x.o),on=sel.selectedIndex===i;return `<button type="button" role="option" data-i="${i}" aria-selected="${on}" class="${on?'on':''}" ${x.o.disabled?'disabled':''}><span>${esc(x.o.textContent)}</span>${on?ico('check'):''}</button>`}).join('');
+  el.style.width=Math.round(r.width/z)+'px';el.style.left=Math.round(r.left/z)+'px';el.style.visibility='hidden';ov.appendChild(el);
+  const vh=window.innerHeight/z,h=Math.min(el.scrollHeight,260),below=vh-r.bottom/z-12,above=r.top/z-12;
+  let top,mh=260;if(h<=below||below>=above){top=Math.round(r.bottom/z+4);mh=Math.min(260,below)}else{mh=Math.min(260,above);top=Math.round(r.top/z-4-Math.min(h,mh))}
+  el.style.maxHeight=mh+'px';el.style.top=top+'px';el.style.visibility='';
+  sel.classList.add('selopen');SELM={el,sel,act:-1};
+  const on=el.querySelector('button.on');if(on)on.scrollIntoView({block:'nearest'})}
+function selPick(i){const m=SELM;if(!m)return;const sel=m.sel;selClose();if(sel.selectedIndex!==i){sel.selectedIndex=i;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}try{sel.focus({preventScroll:true})}catch(_){}}
+document.addEventListener('mousedown',e=>{const t=e.target;if(!t||!t.closest)return;const s=t.closest('select');
+  if(s&&!s.disabled&&!s.multiple&&!(s.size>1)){e.preventDefault();try{s.focus({preventScroll:true})}catch(_){}if(SELM&&SELM.sel===s)selClose();else selOpen(s);return}
+  if(SELM&&!t.closest('.selmenu'))selClose()},true);
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.selmenu button');if(!b)return;e.stopPropagation();e.preventDefault();if(!b.disabled)selPick(+b.dataset.i)},true);
+document.addEventListener('keydown',e=>{
+  if(SELM){const bs=[...SELM.el.querySelectorAll('button:not(:disabled)')];
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const s=SELM.sel;selClose();try{s.focus({preventScroll:true})}catch(_){}return}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();SELM.act=Math.max(0,Math.min(bs.length-1,(SELM.act<0?bs.findIndex(b=>b.classList.contains('on')):SELM.act)+(e.key==='ArrowDown'?1:-1)));bs.forEach((b,i)=>b.classList.toggle('act',i===SELM.act));if(bs[SELM.act])bs[SELM.act].scrollIntoView({block:'nearest'});return}
+    if((e.key==='Enter'||e.key===' ')&&SELM.act>=0&&bs[SELM.act]){e.preventDefault();e.stopPropagation();selPick(+bs[SELM.act].dataset.i);return}
+    if(e.key==='Tab'){selClose();return}}
+  const t=e.target;if(t&&t.tagName==='SELECT'&&!t.disabled&&(e.key===' '||(e.altKey&&e.key==='ArrowDown')||e.key==='F4')){e.preventDefault();selOpen(t)}},true);
+window.addEventListener('scroll',e=>{if(SELM&&!(e.target&&e.target.closest&&e.target.closest('.selmenu')))selClose()},true);
+window.addEventListener('resize',selClose);
 function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
 const statusOf=t=>S.orders.filter(o=>o.status===t);
 /* Unshipped = archived from New (never had a label); Shipped = archived from any other status */
@@ -4205,6 +4250,8 @@ function modalNew(m){
     const row=(r,ci,i)=>{const lst=RLIST(r.f),opts=r.f==='brand'?brands:cats,what=r.f==='brand'?'brands':'categories';const ops=['gt','eq','lt'].concat(r.op==='gte'||r.op==='lte'?[r.op]:[]);
       return `<div class="rrow"><select class="select" data-in="ruleF" data-ci="${ci}" data-i="${i}" style="width:170px;min-width:170px">${Object.entries(RFIELD).map(([k,l])=>`<option value="${k}" ${r.f===k?'selected':''}>${l}</option>`).join('')}</select>${lst?`<select class="select" style="width:130px;min-width:130px" aria-label="Operator"><option>is any of</option></select><span class="catw"><button class="catbtn" data-act="catTog" data-ci="${ci}" data-i="${i}" aria-expanded="${catOpen===ci+'-'+i}"><span>${(r.v||[]).length?esc(r.v.join(', ')):'<i style="color:var(--muted);font-style:normal">Choose '+what+'</i>'}</span>${ico('down')}</button>${catOpen===ci+'-'+i?`<div class="catpop" role="listbox">${opts.length?opts.map(c=>`<label><input type="checkbox" data-act="ruleCat" data-ci="${ci}" data-i="${i}" data-v="${esc(c)}" ${(r.v||[]).includes(c)?'checked':''}> ${esc(c)}</label>`).join(''):'<div class="sub" style="padding:8px">No product has a '+(r.f==='brand'?'brand':'category')+' yet. Add one on the product page.</div>'}</div>`:''}</span><span class="grow"></span>`:`<select class="select" data-in="ruleOp" data-ci="${ci}" data-i="${i}" style="width:130px;min-width:130px">${ops.map(k=>`<option value="${k}" ${r.op===k?'selected':''}>${ROPS[k]}</option>`).join('')}</select><input class="field" type="number" min="0" step="any" data-in="ruleV" data-ci="${ci}" data-i="${i}" value="${esc(r.v)}" style="width:100px" placeholder="Number"><span class="grow"></span>`}<button class="iconbtn" data-act="ruleRm" data-ci="${ci}" data-i="${i}" aria-label="Remove condition">${ico('trash')}</button></div>`};
     const n=d.classes.length;
+    const real=S.products.filter(p=>!p.bundle&&!p.deleted);const nMan=real.filter(p=>L.some(c=>c.id===p.over)).length;
+    const chg=real.filter(p=>(classOf(p,d)||null)!==(p.cls||null)).length;
     const sumOf=c=>{const act=c.list;return act.length?act.map(rname).join(c.mode==='all'?' and ':' or '):'No conditions, products are added by hand'};
     const warnOf=c=>c.list.some(r=>RLIST(r.f)?!(r.v||[]).length:isNaN(parseFloat(r.v)))?'A condition is incomplete':'';
     const rview=r=>RLIST(r.f)?RFIELD[r.f]+' is any of '+((r.v||[]).join(', ')||'(none chosen)'):RFIELD[r.f]+' '+(ROPS[r.op]||'is more than')+' '+(String(r.v).trim()===''?'?':r.v);
@@ -4212,15 +4259,16 @@ function modalNew(m){
       const nm=open?`<input class="field" data-in="clsName" data-ci="${ci}" value="${esc(c.name)}" placeholder="Class name, e.g. Extra large" aria-label="Class name" style="flex:1;min-width:140px"><button class="btn sm" data-act="ruleAdd" data-ci="${ci}">${ico('plus')}Add condition</button>`:`<b class="clsnm">${esc(c.name||'Unnamed class')}</b>`;
       const ed=`<button class="iconbtn" data-act="clsTog" data-id="${c.id}" aria-label="${open?'Done editing':'Edit'} ${esc(c.name||'class')}" title="${open?'Done':'Edit'}">${ico(open?'check':'edit')}</button>`;
       return `<div class="clscard ${open?'':'shut'}"><div class="clshead">${chipOf(c)}${nm}${ed}<button class="iconbtn" data-act="clsUp" data-ci="${ci}" ${ci===0?'disabled':''} aria-label="Move up">${ico('up')}</button><button class="iconbtn" data-act="clsDown" data-ci="${ci}" ${ci===n-1?'disabled':''} aria-label="Move down">${ico('down')}</button><button class="iconbtn" data-act="clsRm" data-ci="${ci}" aria-label="Delete class">${ico('trash')}</button></div>
-      ${open?'':`<div class="clsview">${esc(c.list.length?sumOf(c):'No conditions')}${w?` <span class="bad">· ${w}</span>`:''}</div>`}
+      ${open?'':`<div class="clsview">${esc(c.list.length?sumOf(c):'No conditions')}${w?` <span class="bad">· ${w}</span>`:''} <span class="sub">· ${cnt[c.id]||0} ${(cnt[c.id]||0)===1?'product':'products'}</span></div>`}
       ${open?`${c.list.length>1?`<div class="row2"><span>This class applies when</span><select class="select" data-in="ruleMode" data-ci="${ci}" style="width:90px"><option value="any" ${c.mode==='any'?'selected':''}>any</option><option value="all" ${c.mode==='all'?'selected':''}>all</option></select><span>of these conditions match.</span></div>`:''}
       <div class="stack">${c.list.length?c.list.map((r,i)=>row(r,ci,i)).join(''):'<div class="note" style="margin:0">No conditions. Set this class manually on each product, or add a condition.</div>'}${c.list.some(r=>!RLIST(r.f)&&isNaN(parseFloat(r.v)))?'<div class="note warn" style="margin:0">A condition without a number is ignored until you fill it in.</div>':''}</div>`:''}</div>`};
     return modalShell2(`<div class="md-head"><h2>Product size rules</h2>${X}</div><div class="md-body">
-     <p class="note" style="margin:0">Add size classes and set size rules here. You can also change a product’s size class manually. Size classes help you handle orders differently based on product size.</p>
+     <ul class="rhow"><li><b>1</b><span>Rules are checked from top to bottom. A product gets the first class it matches. Use the arrows to change the order.</span></li><li><b>2</b><span>A product that matches no class has no size class.</span></li><li><b>3</b><span>You can also set a class by hand on any product. Manual choices are kept when the rules change.</span></li></ul>
+     <div class="rsum" role="status"><span><b>${real.length}</b> products</span>${L.map(c=>`<span class="rsi"><span class="chip ${c.color}">${esc(c.name||'Unnamed class')}</span><b>${cnt[c.id]||0}</b></span>`).join('')}${cnt.U?`<span class="rsi"><span class="chip unknown">Unclassified</span><b>${cnt.U}</b></span>`:''}${cnt.none?`<span class="rsi"><span class="chip">No class</span><b>${cnt.none}</b></span>`:''}${nMan?`<span style="margin-left:auto"><b>${nMan}</b> set manually, not changed by rules · <button type="button" class="linkbtn" data-act="rulesShowManual">Show</button></span>`:''}</div>
      <div class="stack" style="gap:12px">${d.classes.map(card).join('')}<div><button class="btn sm" data-act="clsAdd">${ico('plus')}Add size class</button></div>
 </div>
      </div>
-     <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="rulesSave">Save rules</button></div>`,'rulesw');
+     <div class="md-foot"><span class="sub" style="margin-right:auto">${chg?`<b>${chg}</b> ${chg===1?'product':'products'} will change size class`:'No products will change size class'}</span><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="rulesSave">Save and apply</button></div>`,'rulesw');
   }
   if(m.type==='customer'){
     const o=ord(m.id);const a=addrOf(o);const ed=o.status==='new'||o.status==='short'||o.status==='printed';const d=ed?'disabled':'';const dd=ed?'':'disabled';const pk=o.delivery==='pickup';
@@ -5078,7 +5126,7 @@ function shdHtml(sku){const p=stockPool().find(x=>x.sku===sku)||prod(sku);if(!p)
   const body=rows.length?`<div class="shd-tw"><table class="mini shd-t"><thead><tr><th>Time</th><th>Action</th><th>Location</th><th>Qty type</th><th class="right">Change</th><th class="right">Before → After</th><th>Reference</th><th>Operator</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(pxxFmtLedger(x.t))}</td><td>${esc(x.a)}</td><td class="mono">${x.loc?esc(x.loc):'<span class="sub">-</span>'}</td><td>${x.q}</td><td class="right mono ${x.d<0?'neg':''}">${sgn(x.d)}</td><td class="right mono">${x.before} → ${x.after}</td><td class="mono">${x.ref?esc(x.ref):'<span class="sub">-</span>'}</td><td>${esc(x.op)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="sub" style="margin:12px 8px">${all.length?'No movements match these filters.':'No inventory movements yet.'}</p>`;
   const pg=pages>1?`<div class="shd-pg"><button class="btn sm" data-act="shdPg" data-v="-1" ${f.pg<=1?'disabled':''}>Previous</button><span class="sub">Page ${f.pg} of ${pages}</span><button class="btn sm" data-act="shdPg" data-v="1" ${f.pg>=pages?'disabled':''}>Next</button></div>`:'';
   return `<div class="scrim" data-act="scrimShd"><div class="drawer pxsd shd ${f.wide?'shdw':''}" role="dialog" aria-label="Stock history"><div class="dr-head"><div style="flex:1;min-width:0"><h2>Stock history</h2><div class="sub" style="margin-top:4px"><span class="mono">${esc(sku)}</span> · ${esc(p.name||'')}</div></div><button class="x" data-act="shdClose" aria-label="Close">${ico('close')}</button></div>
-  <div class="dr-body"><div class="shd-main"><div class="shd-tb"><div class="shdmw"><button type="button" class="btn sm shdb" data-act="shdMenu" data-v="act" aria-haspopup="menu" aria-expanded="${f.menu==='act'}">${actL}${ico(f.menu==='act'?'up':'down')}</button>${actM}</div><div class="shdmw"><button type="button" class="btn sm shdb" data-act="shdMenu" data-v="tm" aria-haspopup="menu" aria-expanded="${f.menu==='tm'}">${tmL}${ico(f.menu==='tm'?'up':'down')}</button>${tmM}</div><span style="flex:1"></span><button type="button" class="iconsq sm" data-act="shdWide" aria-label="${f.wide?'Collapse':'Expand'}" title="${f.wide?'Collapse':'Expand'}">${ico(f.wide?'shrink':'expand')}</button></div>${body}${pg}</div></div>
+  <div class="dr-body"><div class="shd-main"><div class="shd-tb"><div class="shdmw"><button type="button" class="btn sm shdb" data-act="shdMenu" data-v="act" aria-haspopup="menu" aria-expanded="${f.menu==='act'}">${actL}${ico(f.menu==='act'?'up':'down')}</button>${actM}</div><div class="shdmw"><button type="button" class="btn sm shdb" data-act="shdMenu" data-v="tm" aria-haspopup="menu" aria-expanded="${f.menu==='tm'}">${tmL}${ico(f.menu==='tm'?'up':'down')}</button>${tmM}</div><span style="flex:1"></span>${f.wide?'':`<button type="button" class="iconsq sm" data-act="shdWide" aria-label="Expand" title="Expand">${ico('expand')}</button>`}</div>${body}${pg}</div></div>
   <div class="dr-foot"><button class="btn" data-act="shdClose">Close</button></div></div></div>`}
 const ivAct=sku=>`<span class="ivact"><button type="button" class="ivic ok" data-act="ivSaveRow" data-sku="${esc(sku)}" aria-label="Save changes for ${esc(sku)}" title="Save changes">${ico('check')}</button><button type="button" class="ivic" data-act="ivCancelRow" data-sku="${esc(sku)}" aria-label="Discard changes for ${esc(sku)}" title="Discard changes">${ico('close')}</button></span>`;
 function invRow(p){const r=reservedOf(p.sku);const a=p.onHand-r;const d=(S.ied||{})[p.sku];const low=isLow(p);
@@ -5273,7 +5321,7 @@ function productDrawer(p){
   const sz=p.bundle?`<div class="sec"><h3>Size class</h3><div class="sec-b"><span class="sub">A bundle has no size class of its own. Only its components are classified, so orders and filters use the size class of each component.</span></div></div>`:`<div class="sec"><h3>Size class</h3><div class="sec-b stack">
    <div class="fgrid"><label>Category<input class="field" data-in="pCat" data-sku="${p.sku}" value="${esc(p.cat||'')}" placeholder="e.g. Sofas"></label><label>Weight (kg)<input class="field" type="number" min="0" step="0.1" data-in="pDim" data-f="kg" data-sku="${p.sku}" value="${p.kg||''}" placeholder="missing"></label>
    <label>L (cm)<input class="field" type="number" min="0" data-in="pDim" data-f="l" data-sku="${p.sku}" value="${p.l||''}" placeholder="missing"></label><label>W (cm)<input class="field" type="number" min="0" data-in="pDim" data-f="w" data-sku="${p.sku}" value="${p.w||''}" placeholder="missing"></label><label>H (cm)<input class="field" type="number" min="0" data-in="pDim" data-f="h" data-sku="${p.sku}" value="${p.h||''}" placeholder="missing"></label>
-   <label>Size class<select class="select" data-in="pOver" data-sku="${p.sku}">${szOptions(p).map(([v,l])=>`<option value="${v}" ${(p.over&&clsDef(p.over)?p.over:clsDef(p.cls)?p.cls:'')===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
+   <label>Size class<select class="select" data-in="pOver" data-sku="${p.sku}">${szOptions(p).map(([v,l])=>`<option value="${v}" ${(szValid(p.over)?p.over:'')===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
    <span class="sub">${whyClass(p)}</span><div><button class="btn sm" data-act="rulesOpen">Edit size rules</button></div></div></div>`;
   return `<div class="dr-head"><div><h2>${esc(p.name)}</h2><div class="row2" style="margin-top:6px"><span class="mono">${p.sku}</span>${S.pmode==='inv'?(p.unknown?'<span class="chip warn">Unknown stock</span>':'')+(isLow(p)?'<span class="chip warn">Below safety stock</span>':''):pchip(p)+(p.bundle?'<span class="chip mixed">Bundle</span>':'')}</div></div><button class="x" data-act="closeProduct" aria-label="Close">${ico('close')}</button></div>
   <div class="dr-body">${S.pmode==='inv'?`<div class="sec"><h3>Stock</h3><div class="sec-b">${stock}</div></div>${adj}`:`${sz}${comps}${codes}`}
@@ -5664,7 +5712,7 @@ const PXF={
  part:{name:'Part of bundle',opts:[['yes','Yes'],['no','No']],test:(p,v)=>(pxInBundle(p.sku)?'yes':'no')===v},
  kg:{name:'Item weight',opts:PXE,test:(p,v)=>v==='empty'?!(p.kg>0):p.kg>0},
  dims:{name:'Item L × W × H',opts:PXE,test:(p,v)=>{const ok=p.l>0&&p.w>0&&p.h>0;return v==='empty'?!ok:ok}},
- size:{name:'Size class',opts:()=>clsList().filter(c=>c.id!=='U'&&c.id!=='unknown').map(c=>[c.id,c.name]).concat([['empty','Empty (Unclassified)']]),test:(p,v)=>v==='empty'?(!p.cls||p.cls==='U'||p.cls==='unknown'):p.cls===v},
+ size:{name:'Size class',opts:()=>clsList().filter(c=>c.id!=='U'&&c.id!=='unknown').map(c=>[c.id,c.name]).concat([['manual','Set manually'],['empty','Empty (Unclassified)']]),test:(p,v)=>v==='manual'?szValid(p.over):v==='empty'?(!p.cls||p.cls==='U'||p.cls==='unknown'):p.cls===v},
  store:{name:'Store',opts:[['has','Has store'],['none','No store']],test:(p,v)=>(pxSolo(p.sku).length>0)===(v==='has')},
  bc:{name:'Barcode',opts:[['has','Has barcode'],['none','No barcode']],test:(p,v)=>!!(p.bc||codesOf(p).length)===(v==='has')}};
 const pxfOpts=k=>{const o=PXF[k].opts;return typeof o==='function'?o():o};
@@ -5698,7 +5746,7 @@ const PEM=()=>S.pem||(S.pem={});
 const pxDirty=()=>Object.values(PEM()).some(e=>JSON.stringify(e.d)!==JSON.stringify(e.o));
 const pxDirtyRow=sku=>{const e=PEM()[sku];return !!e&&JSON.stringify(e.d)!==JSON.stringify(e.o)};
 const pxPk1=p=>{const a=(p.pk||[]).filter(Boolean);return a.length<=1?(a[0]||{}):null};
-const pxEdD=p=>({name:p.name||'',bc:p.bc||'',cat:p.cat||'',brand:p.brand||'',kg:p.kg>0?String(p.kg):'',l:p.l>0?String(p.l):'',w:p.w>0?String(p.w):'',h:p.h>0?String(p.h):'',cls:p.over||p.cls||''});
+const pxEdD=p=>({name:p.name||'',bc:p.bc||'',cat:p.cat||'',brand:p.brand||'',kg:p.kg>0?String(p.kg):'',l:p.l>0?String(p.l):'',w:p.w>0?String(p.w):'',h:p.h>0?String(p.h):'',cls:szValid(p.over)?p.over:''});
 function pxErrs(d){const e={};
   if(String(d.bc).trim()&&!/^\d{8,14}$/.test(String(d.bc).trim()))e.bc='Barcode must be 8 to 14 digits';
   const pos=(k,l)=>{const v=String(d[k]).trim();if(v!==''&&!(isFinite(+v)&&+v>0))e[k]=l+' must be a number more than 0'};
@@ -5716,7 +5764,7 @@ function pxProducts(){
   const all=pxFiltered();const PG=pgOf('pt',all);const rows=PG.rows;const c=pxCounts();
   const bar=`<div class="toolbar hvrad"><div class="filters"><div class="pw fw"><label class="fbox ivfbox"><span class="ficon2">${ico('search')}</span>${pxfChips()}<input class="fin" data-in="pxq" placeholder="${pxfActive()?'':'Search by product name, SKU or barcode'}" value="${esc(S.pq)}" aria-label="Search products" autocomplete="off"></label></div>
    ${pxfActive()?'<button class="linkbtn" data-act="pxfClrAll">Clear filters</button>':''}</div>
-   <div class="actions"><button class="btn" data-act="pxPrintBCOpen">Print barcode</button><button class="btn" data-act="pxExportAll">Export</button><button class="btn" data-act="pxImport">Import</button><button class="btn primary" data-act="pxAddManual">${ico('plus')}Add product</button></div></div>`;
+   <div class="actions"><button class="btn" data-act="rulesOpen">Size rules${(()=>{const n=pxReal().filter(p=>!p.deleted&&(p.cls==='U'||!p.cls)).length;return n?` <span class="szbdg" title="${n} without a size class">${n}</span>`:''})()}</button><button class="btn" data-act="pxPrintBCOpen">Print barcode</button><button class="btn" data-act="pxExportAll">Export</button><button class="btn" data-act="pxImport">Import</button><button class="btn primary" data-act="pxAddManual">${ico('plus')}Add product</button></div></div>`;
   let body;
   if(S.pxLoading==='products')body=pxSkel(8,8);
   else if(!all.length){const nodata=!pxReal().length;
@@ -5731,7 +5779,7 @@ function pxProducts(){
 }
 function pxBulkBar(all,rows){const sel=pxSelSkus(all);if(!sel.length)return '';
   const del=pxDel();
-  return `<div class="selbar" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b>${del?`<button class="btn sm" data-act="pxBulkRestore">Restore</button>`:`<button class="btn sm" data-act="pxPrintBC">Print barcode</button><button class="btn sm danger" data-act="pxBulkDel">Delete</button>`}<button class="linkbtn" data-act="pxSelClear" style="margin-left:auto">Clear</button></div>`}
+  return `<div class="selbar" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b>${del?`<button class="btn sm" data-act="pxBulkRestore">Restore</button>`:`<button class="btn sm" data-act="pxPrintBC">Print barcode</button><select class="select sm szbulk" data-px="bulkcls" aria-label="Set size class for selected products"><option value="" disabled selected>Set size class</option><option value="auto">Automatic (follow rules)</option>${clsList().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><button class="btn sm danger" data-act="pxBulkDel">Delete</button>`}<button class="linkbtn" data-act="pxSelClear" style="margin-left:auto">Clear</button></div>`}
 function pxSelSkus(all){all=all||pxFiltered();return S.pxall?all.map(p=>p.sku):[...S.pxsel].filter(k=>all.some(p=>p.sku===k))}
 function pxStoreCell(p){const s=pxSolo(p.sku);
   if(!s.length&&p.deleted)return '<td class="pxst"><span class="sub">-</span></td>';
@@ -5757,7 +5805,7 @@ function pxRow(p){
   const kgC=ed?`<td>${inp('kg','kg','pxn','decimal')}${E('kg',er.kg)}</td>`:`<td class="mono">${p.kg>0?p.kg:''}</td>`;
   const dimV=x=>x>0?x:'-';
   const dimC=ed?`<td><span class="pxsz">${inp('l','L','pxd','decimal',1)}<i>×</i>${inp('w','W','pxd','decimal',1)}<i>×</i>${inp('h','H','pxd','decimal',1)}</span>${E('size',er.l||er.w||er.h||'')}</td>`:`<td class="mono" style="white-space:nowrap">${p.l>0||p.w>0||p.h>0?dimV(p.l)+' × '+dimV(p.w)+' × '+dimV(p.h):''}</td>`;
-  const sizeC=ed?`<td><span class="ivc"><select class="iin pxi pxsel" data-px="ef" data-f="cls" aria-label="Size class for ${esc(p.sku)}">${szOptions(p).map(([v,l])=>`<option value="${esc(v)}" ${String(d.cls)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select></span></td>`:`<td>${schip(p.cls)}</td>`;
+  const sizeC=ed?`<td><span class="ivc"><select class="iin pxi pxsel" data-px="ef" data-f="cls" aria-label="Size class for ${esc(p.sku)}">${szOptions(p,1).map(([v,l])=>`<option value="${esc(v)}" ${String(d.cls)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select></span></td>`:`<td>${pchip(p)}</td>`;
   const bcC=ed?`<td>${inp('bc','Barcode','','numeric')}${E('bc',er.bc)}</td>`:`<td class="mono">${p.bc?esc(p.bc):''}</td>`;
   const catC=ed?`<td>${inp('cat','Category')}</td>`:`<td>${p.cat?esc(p.cat):''}</td>`;
   const brC=ed?`<td>${inp('brand','Brand')}</td>`:`<td>${p.brand?esc(p.brand):''}</td>`;
@@ -6186,6 +6234,9 @@ document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset)return;
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||!t||!t.dataset||t.dataset.px!=='bcq'||!S.modal||S.modal.type!=='pxbc')return;e.preventDefault();const m=S.modal;const q=(m.q||'').trim().toLowerCase();
   const ex=pxReal().find(p=>!p.deleted&&(p.sku.toLowerCase()===q||p.bc===m.q.trim()));const c=ex||pxbcMatches(m.q).filter(p=>!m.rows.some(r=>r.sku===p.sku))[0];if(c){pxbcAdd(m,[c.sku]);m.q='';S.pxfocus='[data-px="bcq"]';render()}});
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset)return;const x=t.dataset.px;
+  if(x==='bulkcls'){const v=t.value;const sel=pxSelSkus();if(!sel.length||!v)return;const cls=v==='auto'?null:v;
+    const n=reclass(()=>{sel.forEach(k=>{const p=findP(k);if(p&&!p.bundle)p.over=cls&&szValid(cls)?cls:null})});
+    toast(sel.length+(sel.length===1?' product':' products')+(cls?' set to '+clsLabelOf(cls):' now follow the size rules')+(n?'. '+n+' open '+(n===1?'order':'orders')+' reclassified':'')+'.');render();return}
   if(x==='bcn'&&S.modal&&S.modal.type==='pxbc'){const r=S.modal.rows.find(y=>y.sku===t.dataset.sku);if(r){const q=parseInt(t.value,10);r.n=q>0?Math.min(q,999):1}render();return}
   if(x==='bcper'&&S.modal){const q=parseInt(t.value,10);S.modal.per=String(q>0?Math.min(q,999):1);render();return}
   if(x==='lpq'&&S.pxp){const q=parseInt(t.value,10);const p=S.pxp.picks.find(y=>y.sku===t.dataset.sku);if(p)p.qty=q>0?Math.min(q,999):1;render();return}
@@ -6208,10 +6259,27 @@ const pxxStores=b=>{const chs=[...new Set(b.items.map(i=>PX_SH[i.sh].ch))];retur
 function pxxNotFound(title,sub,label){return `<div class="pfwrap"><div class="card pxdc"><div class="empty pxxnf"><b>${esc(title)}</b>${esc(sub)}<div style="margin-top:12px"><button class="btn" data-act="pxxBack">${ico('left')}${esc(label||'Back to Products')}</button></div></div></div></div>`}
 function pxxField(label,id,f,val,o){o=o||{};const er=o.err;
   return `<div class="pxxf ${o.cls||''}"><label for="${id}">${label}${o.req?' <span class="req">*</span>':''}</label><input class="field ${er?'bad':''} ${o.ro?'ro':''}" id="${id}" data-pxx="${o.ns||'d'}" data-f="${f}" value="${esc(val)}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.mode?`inputmode="${o.mode}"`:''} ${o.dis?'disabled':''} ${o.list?`list="${o.list}"`:''} autocomplete="off" ${er?`aria-invalid="true" aria-describedby="${id}-e"`:''}>${er?`<div class="pxerr show" id="${id}-e">${esc(er)}</div>`:''}${o.hint&&!er?`<div class="pxxh">${o.hint}</div>`:''}</div>`}
-const szOptions=p=>(p&&clsDef(p.cls)?[]:[['',p?'Unclassified':'Set by size rules']]).concat(clsList().map(c=>[c.id,c.name]));
-const szOver=(p,v)=>{if(!v||!clsDef(v))return null;const a=classOf(Object.assign({},p,{over:null}),RULES);return a===v?null:v};
+const szValid=v=>!!(v&&clsDef(v));
+const szAuto=p=>classOf(Object.assign({},p,{over:null}),RULES);
+const szAutoName=p=>{const a=szAuto(p);return a==='U'?'Unclassified':a?clsLabelOf(a):'No class'};
+const szOptions=(p,short)=>[['',(short?'Auto':'Automatic')+' ('+szAutoName(p||{})+')']].concat(clsList().map(c=>[c.id,c.name]));
+const szOver=(p,v)=>szValid(v)?v:null;
+const SZU={long:' cm',short:' cm',kg:' kg'},SZL={long:'Longest side',short:'Shortest side',kg:'Weight',cat:'Category',brand:'Brand'};
+function szWhy(pp){const a=szAuto(pp);
+  if(hasPk(pp))return a==='U'?'A package has no size or weight yet':a?'Largest class among its packages':'No size rule matches its packages';
+  if(a==='U')return 'Add the weight and size so the rules can be checked';
+  if(!a)return 'No size rule matches';
+  const c=clsDef(a),b=basisOf(pp),ds=[b.l||0,b.w||0,b.h||0];
+  const val=r=>r.f==='long'?Math.max(...ds):r.f==='short'?Math.min(...ds):(b.kg||0);
+  const one=r=>RLIST(r.f)?SZL[r.f]+' is '+(r.f==='cat'?b.cat:b.brand):SZL[r.f]+' '+val(r)+SZU[r.f]+' ('+OPSYM[r.op]+' '+r.v+')';
+  const hit=c.list.filter(r=>ruleEval(r,b)===true);
+  return (c.mode==='all'?hit:hit.slice(0,1)).map(one).join(', ')}
+function szDraftP(d){const n=k=>{const v=pxxNum(d[k]);return v>0?v:0};return {l:n('l'),w:n('w'),h:n('h'),kg:n('kg'),cat:(d.cat||'').trim(),brand:(d.brand||'').trim(),pk:pxxPkClean(d.pk||[]).out,over:null}}
+function pxxSzHelp(d,dis){const pp=szDraftP(d);const nm=szAutoName(pp);
+  if(szValid(d.over))return 'Set manually. The size rules would give <b>'+esc(nm)+'</b>.'+(dis?'':' <button type="button" class="linkbtn" data-act="pxxSzReset">Reset to rules</button>');
+  return 'Set by the size rules: '+esc(szWhy(pp))+'.'+(dis?'':' <button type="button" class="linkbtn" data-act="rulesOpen">Edit size rules</button>')}
 function pxxSelect(label,id,f,val,opts,o){o=o||{};const er=o.err;
-  return `<div class="pxxf ${o.cls||''}"><label for="${id}">${label}${o.req?' <span class="req">*</span>':''}</label><select class="select ${er?'bad':''}" id="${id}" data-pxx="d" data-f="${f}" ${o.dis?'disabled':''} ${er?'aria-invalid="true"':''}>${opts.map(x=>{const v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return `<option value="${esc(v)}" ${String(val)===String(v)?'selected':''}>${esc(l)}</option>`}).join('')}</select>${er?`<div class="pxerr show">${esc(er)}</div>`:''}</div>`}
+  return `<div class="pxxf ${o.cls||''}"><label for="${id}">${label}${o.req?' <span class="req">*</span>':''}</label><select class="select ${er?'bad':''}" id="${id}" data-pxx="d" data-f="${f}" ${o.dis?'disabled':''} ${er?'aria-invalid="true"':''}>${opts.map(x=>{const v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return `<option value="${esc(v)}" ${String(val)===String(v)?'selected':''}>${esc(l)}</option>`}).join('')}</select>${er?`<div class="pxerr show">${esc(er)}</div>`:''}${o.hint?`<div class="pxxh">${o.hint}</div>`:''}</div>`}
 function pxxPkBlocks(rows,ns,errs,emptyMsg){
   errs=errs||{};
   const body=rows.length?rows.map((k,i)=>{const fi=(f,l,cls,mode)=>`<div class="pxxf ${cls||''}"><label for="${ns}-pk${i}-${f}">${l}</label><input class="field ${errs['pk'+i]&&f!=='ref'?'bad':''}" id="${ns}-pk${i}-${f}" data-pxx="pk" data-ns="${ns}" data-i="${i}" data-f="${f}" value="${esc(k[f])}" inputmode="${mode||'decimal'}" autocomplete="off"></div>`;
@@ -6334,7 +6402,7 @@ function pxxProdPage(){
       <div class="pxco"><div class="pxcoh2">Committed orders<span class="pxcn">${co.length}</span></div><div class="pxcoscr"><table class="mini"><thead><tr><th>Order number</th><th>Order status</th><th class="right">Quantity committed</th></tr></thead><tbody>${co.length?co.map(({o,q})=>`<tr><td><button class="linkbtn" data-act="open" data-id="${o.id}">${o.no}</button></td><td><span class="ost ${o.status==='shipped'?'ok':(o.status==='printed'||o.status==='short')?'warn':''}">${STAT[o.status]}</span></td><td class="right mono">${q}</td></tr>`).join(''):'<tr class="pxco0"><td colspan="3" class="sub"><i>No open orders are using this stock</i></td></tr>'}</tbody></table></div></div>`}
     else invBody=`<div class="pxg2">${pxxField('Starting stock','pxxf-stock','stock',pd.stock,{ns:'stock',mode:'numeric',err:er.stock,hint:'New products start with the stock you enter. You can adjust it later.'})}</div>`;
     const mods={details:mod('details','Product details',details),dims:mod('dims','Dimensions and weight',dimTable,dimAct),inv:mod('inv','Inventory',invBody,invAct)};
-    const org=`<div class="pxxcol">${pxxField('Category','pxxf-cat','cat',d.cat,{dis,ph:'e.g. Sofas'})}${pxxField('Brand','pxxf-brand','brand',d.brand,{dis})}${pxxField('Unit cost (AUD)','pxxf-cost','cost',d.cost,{mode:'decimal',err:er.cost,dis})}${pxxSelect('Size class <span class="qh" tabindex="0" role="button" aria-label="About size class">?<span class="qhp" role="tooltip"><span class="qhb">A product gets its size class automatically when it matches your size rules. You can also pick a class manually here. <button type="button" class="linkbtn" data-act="rulesOpen">Edit size rules</button></span></span></span>','pxxf-over','over',(d.over&&clsDef(d.over)?d.over:(p&&clsDef(p.cls)?p.cls:'')),szOptions(p),{dis})}</div>`;
+    const org=`<div class="pxxcol">${pxxField('Category','pxxf-cat','cat',d.cat,{dis,ph:'e.g. Sofas'})}${pxxField('Brand','pxxf-brand','brand',d.brand,{dis})}${pxxField('Unit cost (AUD)','pxxf-cost','cost',d.cost,{mode:'decimal',err:er.cost,dis})}${pxxSelect('Size class <span class="qh" tabindex="0" role="button" aria-label="About size class">?<span class="qhp" role="tooltip"><span class="qhb">Your size rules set this automatically from the product size. Pick a class here to set it manually for this product only.</span></span></span>','pxxf-over','over',(szValid(d.over)?d.over:''),szOptions(szDraftP(d)),{dis,hint:pxxSzHelp(d,dis)})}</div>`;
     const rmods={org:mod('org','Product attributes',org)};if(edit)rmods.store=mod('store','Store information',pxxStoreBody(p));
     main=`<div class="pxdg"><div class="pxdm">${pxdOrder().map(k=>mods[k]).join('')}</div><div class="pxds">${pxdROrder().filter(k=>rmods[k]).map(k=>rmods[k]).join('')}</div></div>`}
   const foot=`<div class="ofoot pff pxsave"><div class="pxsl">${pd.mode==='edit'?`<label class="pfapply"><input type="checkbox" data-pxx="apply" ${pd.apply?'checked':''}><span>Apply changes to open orders</span></label>`:`<span></span>`}${pd.tried&&ne?`<span class="pxbw">${ico('alert')}Fix ${pxPl(ne,'field','fields')} before saving</span>`:''}</div><div class="row2" style="gap:10px"><button class="btn" data-act="pxxBack">Cancel</button><button class="btn primary" data-act="pxxSave" ${pd.mode==='edit'&&!dirty?'disabled':''}>${pd.mode==='edit'?'Save':'Create product'}</button></div></div>`;
@@ -6519,6 +6587,7 @@ function pxxClick(a,el,e){
   case 'pxxLogPg':S.pd.log.p+=+v;break;
   case 'pxxCo':S.pd.coX=!S.pd.coX;break;
   case 'pxxImgRm':S.pd.d.img='';S.pd.imgErr='';break;
+  case 'pxxSzReset':{if(S.pd&&S.pd.d)S.pd.d.over='';break}
   case 'pxxPkAdd':{const rows=el.dataset.ns==='pd'?S.pd.d.pk:S.eb.pk;rows.push({qty:'1',kg:'',l:'',w:'',h:'',ref:'',pre:''});break}
   case 'pxxPkRm':{const rows=el.dataset.ns==='pd'?S.pd.d.pk:S.eb.pk;rows.splice(+el.dataset.i,1);break}
   case 'pxxSIDr':S.pxsi=id;break;
@@ -6667,7 +6736,7 @@ function productFormPage(){
   const sw=isPar?'':`<div class="sw-row"><label class="switch"><input type="checkbox" role="switch" data-act="pfBundle" ${f.bundle?'checked':''} ${isNew||!p.bundle?'':'disabled'} aria-label="Bundle"><span class="track"></span></label><b>Bundle</b></div>`;
   // size, dimensions and location live in Details (bundles keep size and dimensions, but have no bin location)
   const tip=t=>`<span class="tip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}">i</span>`;
-  const rowBL=f.bundle?'':`<div class="fgrid" style="grid-template-columns:1fr 1fr;margin-top:14px">${fl('Bin location','pfLoc',f.loc,'placeholder="e.g. A-01-2"')}<label><span>Size class</span><select class="select" data-in="pfOver">${szOptions(p).map(([v,l])=>`<option value="${v}" ${(f.over&&clsDef(f.over)?f.over:p&&clsDef(p.cls)?p.cls:'')===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>`;
+  const rowBL=f.bundle?'':`<div class="fgrid" style="grid-template-columns:1fr 1fr;margin-top:14px">${fl('Bin location','pfLoc',f.loc,'placeholder="e.g. A-01-2"')}<label><span>Size class</span><select class="select" data-in="pfOver">${szOptions(p).map(([v,l])=>`<option value="${v}" ${(szValid(f.over)?f.over:'')===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>`;
   const pkTable=`<div class="dims"><div class="pf-h"><h4 class="dim-t">Packages${tip(f.bundle?'Add a row for each box this bundle ships in. Package size and weight set the shipping rate. In Reference, describe the package shape (for example Long strip or Flat round). It is printed on the label so the package can be matched.':'Add a row for each box this product ships in. Package size and weight set the size class and the shipping rate. Leave it empty to ship by the item size. In Reference, describe the package shape (for example Long strip or Flat round). It is printed on the label so the package can be matched.')}</h4><button class="btn" data-act="pfPkAdd">${ico('plus')}Add package</button></div>
     ${f.pk.length?`<table class="mini pkgtbl"><thead><tr><th style="width:80px">Qty</th><th style="width:120px">WGT (kg)</th><th style="width:100px">L (cm)</th><th style="width:100px">W (cm)</th><th style="width:100px">H (cm)</th><th>Reference</th><th style="width:40px"></th></tr></thead><tbody>${f.pk.map((k,i)=>{const c=(fld,ty,ex)=>`<td><input class="field" ${ty==='n'?'type="number" min="0" step="any"':''} data-in="pfPkF" data-i="${i}" data-f="${fld}" value="${esc(k[fld])}" aria-label="${fld} of package ${i+1}" ${ex||''}></td>`;return `<tr>${c('qty','n','min="1" step="1"')}${c('kg','n')}${c('l','n')}${c('w','n')}${c('h','n')}${c('ref','t',f.pk.length>1?'placeholder="Shape, e.g. Long strip"':'placeholder="Optional"')}<td class="right"><button class="iconsq sm" data-act="pfPkRm" data-i="${i}" aria-label="Remove package ${i+1}">${ico('close')}</button></td></tr>`}).join('')}</tbody></table>`:'<div class="sub" style="padding:6px 0">No packages. The components ship on their own.</div>'}</div>`;
   const itemRow=f.bundle?'':`<div class="dims"><h4 class="dim-t">Item${tip('The size of the product itself. It is not used for shipping rates.')}</h4><div class="fgrid" style="grid-template-columns:repeat(4,1fr)">${num('WGT (kg)','pfKg',f.kg)}${num('L (cm)','pfL',f.l)}${num('W (cm)','pfW',f.w)}${num('H (cm)','pfH',f.h)}</div></div>`;
@@ -7876,6 +7945,7 @@ document.addEventListener('click',e=>{
     case 'invEdit':S.invEdit=clone(S.inv);break;
     case 'invCancel':S.invEdit=null;break;
     case 'invSave':{S.inv=clone(S.invEdit);S.invEdit=null;const r=reeval();const bits=[];if(r.held)bits.push(r.held+(r.held===1?' order moved':' orders moved')+' to Hold');if(r.rel)bits.push(r.rel+(r.rel===1?' order':' orders')+' released to New');toast('Inventory settings saved'+(bits.length?'. '+bits.join(', ')+'.':'.'));break}
+    case 'rulesShowManual':{S.modal=null;S.route='products';S.pt='products';S.pxf=S.pxf||{};S.pxf.size=['manual'];S.pgs.pt.p=1;break}
     case 'rulesOpen':S.modal={type:'rules',draft:clone(RULES)};break;
     case 'clsTog':{const m=S.modal;m.exp=m.exp||{};m.exp[id]=!m.exp[id];m.catOpen=null;break}
     case 'catTog':{const m=S.modal,k=el.dataset.ci+'-'+el.dataset.i;m.catOpen=m.catOpen===k?null:k;break}
