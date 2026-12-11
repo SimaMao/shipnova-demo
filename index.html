@@ -1010,6 +1010,12 @@ body:has(#tblcard.hvhold) .gbar .tab{border-radius:4px}body:has(#tblcard.hvhold)
 .main.ordl #content #tblcard.hv2 input[type=checkbox]:hover,body:has(#tblcard.hv2) :is(.pop,.colmenu,#overlay .modal) input[type=checkbox]:hover{border-color:var(--amber);background-color:var(--amber-soft)}
 .main.ordl #content #tblcard.hv2 input[type=checkbox]:checked,body:has(#tblcard.hv2) :is(.pop,.colmenu,#overlay .modal) input[type=checkbox]:checked{background-color:var(--amber);border-color:var(--amber);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5.2' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .main.ordl #content #tblcard.hv2 input[type=checkbox]:disabled,body:has(#tblcard.hv2) :is(.pop,.colmenu,#overlay .modal) input[type=checkbox]:disabled{opacity:.45;cursor:default}
+/* global checkbox: brand orange everywhere (zero specificity, local rules still win) */
+:where(input[type=checkbox]:not([role=switch])){-webkit-appearance:none;appearance:none;flex:none;min-width:16px;min-height:16px;margin:0;border:1px solid var(--chk-line);border-radius:2px;background-color:var(--surface);background-position:center;background-repeat:no-repeat;background-size:12px 12px;cursor:pointer;vertical-align:middle;transition:background-color .12s,border-color .12s}
+:where(input[type=checkbox]:not([role=switch])):hover{border-color:var(--amber);background-color:var(--amber-soft)}
+:where(input[type=checkbox]:not([role=switch])):checked{background-color:var(--amber);border-color:var(--amber);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5.2' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:where(input[type=checkbox]:not([role=switch])):indeterminate{background-color:var(--amber);border-color:var(--amber);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6h6.4' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+:where(input[type=checkbox]:not([role=switch])):disabled{opacity:.45;cursor:default}
 .main.ordl #content #tblcard.hv2{--h-selbg:color-mix(in srgb,var(--amber-soft) 55%,var(--h-surface))}
 .main.ordl #content #tblcard.hv2 .selbar+.tbl-wrap thead th,.main.ordl #content #tblcard.hv2:has(>.selbar) .otbl thead th:first-child{background:var(--h-selbg)!important;color:transparent;border-bottom-color:var(--h-line)!important}
 .main.ordl #content #tblcard.hv2>.selbar{background:var(--h-selbg);border-bottom-color:var(--h-line)!important}
@@ -1791,7 +1797,7 @@ body:has(.main.prd) .pxpop{border-radius:6px}body:has(.main.prd) .pxpop .pxph h3
 .shd .shdopt{display:flex;align-items:center;gap:10px;width:100%;min-height:32px;padding:4px 8px;border:0;background:none;border-radius:4px;font:inherit;font-size:13px;color:var(--fg);text-align:left;cursor:pointer;justify-content:flex-start;white-space:nowrap}
 .shd .shdopt:hover{background:var(--surface-2)}.shd button.shdopt{justify-content:space-between}.shd button.shdopt svg{width:14px;height:14px;color:var(--amber)}.shd button.shdopt.on{font-weight:600}
 .shd .shdrg{display:flex;flex-direction:column;gap:8px;padding:8px 8px 4px;border-top:1px solid var(--line);margin-top:6px}.shd .shdrg label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-.shd .shd-tw{overflow-x:auto}.shd .shd-t th{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;padding:6px 8px}.shd .shd-t td{font-size:12px;padding:7px 8px}.shd .shd-t th.right{text-align:right}
+.shd .shd-tw{overflow-x:auto}.shd .shd-t th{font-size:12px;font-weight:500;color:var(--fg);white-space:nowrap;padding:0 10px;height:38px;box-sizing:border-box}.shd .shd-t td{font-size:12px;font-weight:400;color:var(--fg);padding:0 10px;height:38px;box-sizing:border-box}.shd .shd-t tbody tr:hover td{background:var(--surface-2)}.shd .shd-t th.right{text-align:right}
 .shd .shd-pg{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:10px 0 0}
 
 .drawer.pxsd{width:min(560px,100%)}
@@ -2031,7 +2037,7 @@ body:has(.main.prd) #overlay .card,body:has(.main.prd) #overlay .pxshl{border-ra
 .ordcp{opacity:0;margin-left:2px}tr:hover .ordcp,.ordcp:focus-visible{opacity:.7}tr .ordcp:hover{opacity:1}
 /* Product page: draggable modules */
 .pxdc.pfmod .pf-mh h3{font-size:15px}
-.main.prd #content .pxdc .pf-mh h3{font-size:14px!important;font-weight:600!important}
+.main.prd #content .pxdc .pf-mh h3{font-size:12px!important;font-weight:600!important;color:var(--fg)!important}
 .pximgrow{display:flex;align-items:center;gap:14px}.pximgp .pimg{width:64px;height:64px;border-radius:8px;font-size:22px;overflow:hidden}.pimgu img{width:100%;height:100%;object-fit:cover;display:block}
 .pximgc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.pximgc .pxxh{flex-basis:100%;margin:0}.pximgc label.btn{cursor:pointer}.pximgc label.btn input[type=file]{display:none}.pximgc label.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
 /* Print barcodes dialog */
@@ -2121,7 +2127,16 @@ th.lk1 .ivhd{margin-right:8px}
 
 .pxxlr{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.pxxlr label{margin-bottom:4px}.pxxlr .linkbtn{font-size:12px;margin-bottom:4px}
 #overlay .modal.bsu .md-head>.row2:last-child{margin-left:auto;flex:none}
-.impr-w{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.impr-w{flex:1;min-height:0;overflow:auto}
+.impr2{width:100%;min-width:0;border-collapse:separate;border-spacing:0}
+.impr2 th{background:none;border:0;border-bottom:1px solid var(--line);padding:0 10px;height:38px;box-sizing:border-box;font-size:12px;font-weight:500;color:var(--fg);text-align:left;white-space:nowrap}
+.impr2 td{border:0;border-bottom:1px solid var(--line);padding:10px;font-size:12px;font-weight:400;color:var(--fg);line-height:17.4px;vertical-align:top;text-align:left}
+.impr2 tbody tr:last-child td{border-bottom:0}
+.impr2 th.right,.impr2 td.right{text-align:right}.impr2 td:nth-child(-n+3),.impr2 th:nth-child(-n+3){white-space:nowrap}.impr2 td:last-child{width:100%}
+.impr2 .linkbtn{display:block;text-align:left;padding:0;font-size:12px}
+.impi-m{flex:1;min-width:0}.impi-t{font-size:12px;line-height:18px}.impi-s{font-size:12px;line-height:18px;color:var(--muted)}.impi .linkbtn{flex:none;font-size:12px}
+#overlay .modal.bsufix{height:min(430px,calc(100vh - 32px))}#overlay .modal.bsufix .md-body{flex:1;min-height:0;overflow:auto}
+.impr-pg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.impr-pb{display:inline-flex;align-items:center;gap:10px}
 .impr th,.impr td{font-size:12px;padding:8px 12px;vertical-align:top;text-align:left}.impr th.right,.impr td.right{text-align:right}
 .impr thead th{position:sticky;top:0;background:var(--surface-2);z-index:1}
 .impr .linkbtn{font-size:12px;margin-top:2px}
@@ -2142,6 +2157,43 @@ body:has(:is(.main.ordp,.main.ordl)) #overlay .modal.bsu{width:min(680px,calc(10
 .selmenu button:hover,.selmenu button.act{background:var(--surface-2)}.selmenu button.on{font-weight:500}.selmenu button:disabled{opacity:.45;cursor:not-allowed;background:none}
 .selmenu .selgrp{flex:none;padding:6px 12px 2px;color:var(--muted);font-size:11px;font-weight:600}
 select.selopen{border-color:var(--brand,#FF5000)}
+
+/* V711 audit fixes: Products / Inventory vs design system */
+.pxlogo{font-weight:600!important;border-radius:4px!important}
+.main .topbar .iconsq,.main .topbar .user{border-radius:4px}
+.colbtn{border-radius:4px}
+.main.prd .btn.sm,body:has(.main.prd) #overlay .btn.sm,.main.ordl #content #tblcard.hv2 td .btn.sm{height:30px;min-height:30px}
+.selbar .btn.sm,.selbar .select.szbulk{height:30px;min-height:30px;box-sizing:border-box}.selbar .select.szbulk{border-radius:5px}
+.main.prd #content .pfcard>h3,.main.prd #content .pf-mh h3,.main.prd #content .pfcard .pf-h>h3{font-size:12px!important;font-weight:600!important;color:var(--fg)!important}
+.main.prd .dim-t,.main.prd .dmsec .dim-t{font-size:12px;font-weight:600;color:var(--fg)}
+.pxxh,.main.prd .pxxh{font-size:12px}
+.main.prd .pximgp .pimg,.main.prd .pimg{border-radius:4px}
+.shd .shdrg input{height:32px;box-sizing:border-box}
+
+.main.prd .tip{background:none;border:1px solid var(--muted);color:var(--muted);font-style:normal;font-weight:600;box-sizing:border-box;margin-left:4px}
+.tip::after,.main.prd .qhb{background:var(--fg);color:var(--bg);border-radius:4px;font-size:12px;font-weight:400;line-height:1.5}
+.main.prd .qhb .linkbtn{color:var(--bg)}
+.toast{border-radius:6px;font-size:12px;font-weight:500}
+
+.main.prd #content .dmsec .dim-t,.main.prd #content .dims .dim-t{font-size:12px!important;font-weight:600!important;color:var(--fg)!important}
+.selbar b{font-weight:600}
+.shd .iconsq.sm,.shd .iconsq{border-radius:4px}
+
+.pxu td .pxact{display:inline-flex;align-items:center;vertical-align:middle}
+
+.main #content #tblcard.hv2 tbody td.rtp,.main #content table.pxtbl tbody td.rtp{padding-top:3px!important;padding-bottom:3px!important}
+
+.bsu-cb{border-radius:2px!important;border-color:var(--chk-line)}.bsu-cb.on,.bsu-card.on .bsu-cb,.bsu-all .bsu-cb.on{border-color:var(--amber)}
+
+.pxpop{border-radius:6px}.pxpop .pxph h3{font-size:12px;font-weight:600}.pxpop .pxps .pw,.pxpop .pxps input,.pxpop .btn{height:32px;min-height:32px;box-sizing:border-box}.pxpop .pxps input{border-radius:4px}.pxnote{font-size:12px}
+.drawer .field.search.finput{height:32px;box-sizing:border-box}.drawer .ficon,.pxpop .ficon{top:50%;transform:translateY(-50%)}
+.pxwait{font-weight:600}
+.colmenu{border-radius:6px}
+
+.pop.pxrmenu{padding:4px;border-color:var(--line);border-radius:4px;display:flex;flex-direction:column;gap:0}.pop.pxrmenu>button,.pxrmenu button{display:flex;align-items:center;height:32px;min-height:32px;padding:0 12px;box-sizing:border-box;font-weight:400;white-space:nowrap}
+.shd .shdmenu{border-radius:4px;padding:4px}.shd .shdopt{padding:0 12px;min-height:32px}
+
+.main.pxdp #content .pf-mh{min-height:48px;box-sizing:border-box;padding-top:8px;padding-bottom:8px}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -2891,7 +2943,7 @@ function renderApp(){
     ${S.route==='settings'?settingsNav():`<nav class="nav">${NAVG.map(([g,ks])=>(g?`<div class="nav-label">${g}</div>`:'')+ks.map(k=>{const [,l,i]=NAV.find(x=>x[0]===k);return `<button class="${active===k?'on':''}" data-act="nav" data-k="${k}">${ico(i)}<span>${l}</span></button>`}).join('')).join('')}</nav>`}
  <div class="side-foot">${S.route==='settings'?'':`<nav class="nav foot-nav"><button class="${active==='billing'?'on':''}" data-act="nav" data-k="billing">${ico('card')}<span>Billing</span></button><button data-act="settingsOpen" data-v="account">${ico('gear')}<span>Settings</span></button></nav>`}</div>
   </aside>
-  <section class="main ${S.route==='settings'?'set':''} ${S.route==='order'||(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find')?'ordp':''} ${S.route==='orders'?'ordl':''} ${S.route==='inventory'?'ordl inv':''} ${S.route==='manifests'||S.route==='tracking'?'ordl mnf':''} ${S.route==='quotes'?'quo':''} ${S.route==='analytics'?'ana':''} ${S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?'prd':''} ${S.route==='products'?'lst ordl prl':S.route==='address'?'lst':''}">${topbar()}<div class="content" id="content">${page()}</div></section>`;
+  <section class="main ${S.route==='settings'?'set':''} ${S.route==='order'||(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find')?'ordp':''} ${S.route==='orders'?'ordl':''} ${S.route==='inventory'?'ordl inv':''} ${S.route==='manifests'||S.route==='tracking'?'ordl mnf':''} ${S.route==='quotes'?'quo':''} ${S.route==='analytics'?'ana':''} ${S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?'prd':''} ${S.route==='pxd'?'pxdp':''} ${S.route==='products'?'lst ordl prl':S.route==='address'?'lst':''}">${topbar()}<div class="content" id="content">${page()}</div></section>`;
 }
 function gbar(name,mid){return `<div class="topbar gbar"><h1>${name}</h1>${mid||''}<div class="top-right">${topTools()}</div></div>`}
 function subbar(inner){return `<div class="topbar subbar">${inner}</div>`}
@@ -3980,6 +4032,7 @@ function hvCarrierCell(o){
   const btn=fcell(o,'courierOpen',esc(c.svc)+' · change carrier',`<span class="hv-l1"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}${sub?`<span class="hv-sub hv-ink">${sub}</span>`:''}${pr}</span>`);
   return `<td>${btn}</td>`}
 function hvWarns(o){return stockWarn(o).map(([l,t])=>`<span class="hv-l1 warning hv-warn" title="${esc(t)}"><span class="hv-ic warning" aria-hidden="true">${ico('alert')}</span><span class="hv-t">${esc(l)}</span></span>`).join('')}
+const pxStatus=t=>t==='Live'?`<span class="asst ok">${ico('start')}${esc(t)}</span>`:esc(t);
 const hvOk=t=>`<span class="hv-l1"><span class="hv-ic hv-addr ok" aria-hidden="true">${ico('addrok')}</span>${t}</span>`;
 const hvBad=(t,why)=>`<span class="hv-l1" title="${esc(why||'')}"><span class="hv-ic hv-addr bad" aria-hidden="true">${ico('addrbad')}</span>${t}</span>`;
 function hvManCell(o){return o.manifest?`<td><span class="hv-l1 hv-man">Manifested</span></td>`:'<td></td>'}
@@ -4255,7 +4308,7 @@ function modalNew(m){
   if(m.type==='rules'){
     const d=m.draft;const cats=[...new Set(S.products.filter(p=>!p.bundle&&p.cat).map(p=>p.cat))].sort();const brands=[...new Set(S.products.filter(p=>!p.bundle&&p.brand).map(p=>p.brand))].sort();
     const L=clsListR(d);const cnt={};L.forEach(c=>cnt[c.id]=0);cnt.U=0;cnt.none=0;S.products.filter(p=>!p.bundle).forEach(p=>{const k=classOf(p,d)||'none';cnt[k]=(cnt[k]||0)+1});
-    const chipOf=c=>`<span class="chip cdot ${c.color}" title="Colour of this class"></span>`;
+    const chipOf=c=>'';
     const catOpen=m.catOpen||'';const exp=m.exp||{};
     const rname=r=>RLIST(r.f)?RFIELD[r.f]+' is '+((r.v||[]).join(', ')||'(none chosen)'):RFIELD[r.f]+' '+(OPSYM[r.op]||'>')+' '+(String(r.v).trim()===''?'?':r.v);
     const row=(r,ci,i)=>{const lst=RLIST(r.f),opts=r.f==='brand'?brands:cats,what=r.f==='brand'?'brands':'categories';const ops=['gt','eq','lt'].concat(r.op==='gte'||r.op==='lte'?[r.op]:[]);
@@ -5133,7 +5186,7 @@ function shdHtml(sku){const p=stockPool().find(x=>x.sku===sku)||prod(sku);if(!p)
   const actM=f.menu==='act'?`<div class="shdmenu" role="menu">${SHD_ACTS.map(x=>`<label class="shdopt"><input type="checkbox" data-act="shdAct" data-v="${x}" ${f.acts.includes(x)?'checked':''}><span>${x}</span></label>`).join('')}</div>`:'';
   const tmM=f.menu==='tm'?`<div class="shdmenu" role="menu">${SHD_TM.map(([k,l])=>`<button type="button" class="shdopt ${f.tm===k?'on':''}" data-act="shdTm" data-v="${k}"><span>${l}</span>${f.tm===k?ico('check'):''}</button>`).join('')}${f.tm==='custom'?`<div class="shdrg"><label>From<input type="date" class="field" data-shd="from" value="${esc(f.from)}"></label><label>To<input type="date" class="field" data-shd="to" value="${esc(f.to)}"></label></div>`:''}</div>`:'';
   const sgn=d=>(d>0?'+':'')+d;
-  const body=rows.length?`<div class="shd-tw"><table class="mini shd-t"><thead><tr><th>Time</th><th>Action</th><th>Location</th><th>Qty type</th><th class="right">Change</th><th class="right">Before → After</th><th>Reference</th><th>Operator</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(pxxFmtLedger(x.t))}</td><td>${esc(x.a)}</td><td class="mono">${x.loc?esc(x.loc):'<span class="sub">-</span>'}</td><td>${x.q}</td><td class="right mono ${x.d<0?'neg':''}">${sgn(x.d)}</td><td class="right mono">${x.before} → ${x.after}</td><td class="mono">${x.ref?esc(x.ref):'<span class="sub">-</span>'}</td><td>${esc(x.op)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="sub" style="margin:12px 8px">${all.length?'No movements match these filters.':'No inventory movements yet.'}</p>`;
+  const body=rows.length?`<div class="shd-tw"><table class="mini shd-t"><thead><tr><th>Datetime</th><th>Action</th><th>Location</th><th>Qty type</th><th class="right">Change</th><th class="right">Before → After</th><th>Reference</th><th>Operator</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(pxxFmtLedger(x.t))}</td><td>${esc(x.a)}</td><td class="mono">${x.loc?esc(x.loc):'<span class="sub">-</span>'}</td><td>${x.q}</td><td class="right mono ${x.d<0?'neg':''}">${sgn(x.d)}</td><td class="right mono">${x.before} → ${x.after}</td><td class="mono">${x.ref?esc(x.ref):'<span class="sub">-</span>'}</td><td>${esc(x.op)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="sub" style="margin:12px 8px">${all.length?'No movements match these filters.':'No inventory movements yet.'}</p>`;
   const pg=pages>1?`<div class="shd-pg"><button class="btn sm" data-act="shdPg" data-v="-1" ${f.pg<=1?'disabled':''}>Previous</button><span class="sub">Page ${f.pg} of ${pages}</span><button class="btn sm" data-act="shdPg" data-v="1" ${f.pg>=pages?'disabled':''}>Next</button></div>`:'';
   return `<div class="scrim" data-act="scrimShd"><div class="drawer pxsd shd ${f.wide?'shdw':''}" role="dialog" aria-label="Stock history"><div class="dr-head"><div style="flex:1;min-width:0"><h2>Stock history</h2><div class="sub" style="margin-top:4px"><span class="mono">${esc(sku)}</span> · ${esc(p.name||'')}</div></div><button class="x" data-act="shdClose" aria-label="Close">${ico('close')}</button></div>
   <div class="dr-body"><div class="shd-main"><div class="shd-tb"><div class="shdmw"><button type="button" class="btn sm shdb" data-act="shdMenu" data-v="act" aria-haspopup="menu" aria-expanded="${f.menu==='act'}">${actL}${ico(f.menu==='act'?'up':'down')}</button>${actM}</div><div class="shdmw"><button type="button" class="btn sm shdb" data-act="shdMenu" data-v="tm" aria-haspopup="menu" aria-expanded="${f.menu==='tm'}">${tmL}${ico(f.menu==='tm'?'up':'down')}</button>${tmM}</div><span style="flex:1"></span>${f.wide?'':`<button type="button" class="iconsq sm" data-act="shdWide" aria-label="Expand" title="Expand">${ico('expand')}</button>`}</div>${body}${pg}</div></div>
@@ -5147,7 +5200,7 @@ function invTable(){const rows0=invRows();const PGi=pgOf('inventory',rows0);cons
   if(!rows.length)return `<div class="empty"><b>No SKUs match</b>Change or clear the filters to see more of your stock.</div>`;
   return `<div class="tbl-wrap"><table class="invtbl" data-ct="inventory-v4"><thead><tr>${ivth('alert','Alert','lk lk1','alert')}${sth('inventory','sku','SKU','lk lk2')}${sth('inventory','name','Product name')}${sth('inventory','loc','Bin location')}${ivth('onhand','On hand','right','onhand')}${sth('inventory','committed','Committed','right')}${ivth('avail','Available','right','avail')}${ivth('incoming','Incoming','right','inc')}${ivth('rp','Safety stock','right','rp')}<th class="rt rtt" data-keep="1"><span>Actions</span></th></tr></thead><tbody>${rows.map(invRow).join('')}</tbody></table></div>`}
 function inventoryPage(){const f=S.invf;const lv=f.level||'all';
-  return `<div class="toolbar hvrad"><div class="filters"><div class="pw fw"><label class="fbox ivfbox"><span class="ficon2">${ico('search')}</span>${ivChips()}<input class="fin" data-in="ivq" placeholder="${ivfActive()?'':'Search SKU or product'}" value="${esc(f.q)}" aria-label="Search SKU or product" autocomplete="off"></label></div>
+  return `<div class="toolbar hvrad"><div class="filters"><div class="pw fw"><label class="fbox ivfbox"><span class="ficon2">${ico('search')}</span>${ivChips()}<input class="fin" data-in="ivq" placeholder="${ivfActive()?'':'Search by product name, SKU'}" value="${esc(f.q)}" aria-label="Search SKU or product" autocomplete="off"></label></div>
    ${ivfActive()?'<button class="linkbtn" data-act="ivfClrAll">Clear filters</button>':''}
    </div>
    <div class="actions"><button class="btn" data-act="invExport">Export</button><button class="btn" data-act="bsuOpen">Import</button><button class="btn primary" data-act="asnNew">${ico('plus')}Create ASN</button></div></div>
@@ -5241,14 +5294,17 @@ function pbuApply(m){let add=0,upd=0;
     if(x.neu){S.products.push({sku:x.sku,name:v.name,cat:v.cat||'',img:v.img||'',cls:'S',l:v.l||0,w:v.w||0,h:v.h||0,kg:v.kg||0,loc:'',onHand:0,bc:v.bc||null,rp:0,created:DEMO_TODAY,mod:nowMod(),aliases:[],pk:[],brand:v.brand||'',review:true});add++}
     else{const p=S.products.find(q=>q.sku===x.sku&&!q.bundle);if(!p)return;Object.keys(v).forEach(k=>{p[k]=v[k]});p.mod=nowMod();upd++}})});
   return {updated:upd,created:add,skip:m.res.skip,errs:m.res.errs}}
-const IMPLOG=(()=>{const e=(n)=>Array.from({length:n},(_,i)=>({line:i+2,sku:'',msg:'Row could not be imported'}));
-  return {inv:[{t:'2026-11-23 16:28:52',total:528,ok:527,errs:[{line:12,sku:'LMP-ARC',msg:'Quantity is not a whole number'}]},{t:'2026-10-28 09:14:07',total:86,ok:86,errs:[]}],
-          prod:[{t:'2026-12-10 12:38:49',total:1,ok:0,errs:[{line:2,sku:'BED-NQ',msg:'Weight must be a number more than 0'}]},{t:'2026-11-23 16:28:52',total:528,ok:527,errs:[{line:12,sku:'LMP-ARC',msg:'Barcode must be 8 to 14 digits'}]}]}})();
+const IMPLOG=(()=>{const mk=(t,total,bad,msg,sku)=>({t,total,ok:total-bad,errs:Array.from({length:bad},(_,i)=>({line:i+2,sku:sku,msg}))});
+  return {inv:[mk('2026-11-23 16:28:52',528,1,'Quantity is not a whole number','LMP-ARC'),mk('2026-11-02 11:05:40',86,0),mk('2026-10-28 09:14:07',86,0),mk('2026-10-21 15:42:19',12,2,'SKU not found','ZZZ-001'),mk('2026-10-14 10:20:03',240,0),mk('2026-10-07 08:55:31',240,3,'Bin location is too long','BKS-ROW5'),mk('2026-09-30 17:12:48',35,0)],
+          prod:[mk('2026-12-10 12:38:49',1,1,'Weight must be a number more than 0','BED-NQ'),mk('2026-11-23 16:28:52',528,1,'Barcode must be 8 to 14 digits','LMP-ARC'),mk('2026-11-12 09:30:11',64,0),mk('2026-11-05 14:08:57',18,4,'Product name is required for a new SKU','NEW-0042'),mk('2026-10-29 10:44:26',300,0),mk('2026-10-22 16:03:35',300,2,'Duplicate SKU in the file','TRD-T200'),mk('2026-10-15 13:27:09',9,0)]}})();
 const impNow=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+const IMP_PG=3;
 function impRecords(m){const PR=m.kind==='prod';const L=IMPLOG[PR?'prod':'inv'];
-  const rows=L.map((r,i)=>{const bad=r.errs.length;const [d,t]=r.t.split(' ');
-    return `<tr><td>${'demo@example.com'}</td><td class="right mono">${r.total}</td><td class="mono">${d}<br>${t}</td><td><div>${PR?'Importing product data':'Importing inventory data'} completed, with <b>${r.ok}</b> ${r.ok===1?'success':'successes'} and <b class="${bad?'neg':''}">${bad}</b> ${bad===1?'failure':'failures'}</div>${bad?`<button type="button" class="linkbtn" data-act="impIssue" data-i="${i}">Download issue data</button>`:''}</td></tr>`}).join('');
-  return `<div class="impr-w">${L.length?`<table class="mini impr"><thead><tr><th>User</th><th class="right">${PR?'Total of products':'Total of SKUs'}</th><th>Datetime</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="sub dmempty">No imports yet.</div>`}</div>`}
+  const pages=Math.max(1,Math.ceil(L.length/IMP_PG));const pg=Math.min(Math.max(1,m.rp||1),pages);m.rp=pg;const from=(pg-1)*IMP_PG;
+  const rows=L.slice(from,from+IMP_PG).map((r,j)=>{const i=from+j;const bad=r.errs.length;
+    return `<tr><td>${pxxFmtMod(r.t)}</td><td class="right">${r.total}</td><td>demo@example.com</td><td><div>${PR?'Importing product data':'Importing inventory data'} completed, with <b>${r.ok}</b> ${r.ok===1?'success':'successes'} and <b class="${bad?'neg':''}">${bad}</b> ${bad===1?'failure':'failures'}</div>${bad?`<button type="button" class="linkbtn" data-act="impIssue" data-i="${i}">Download issue data</button>`:''}</td></tr>`}).join('');
+  const pager=L.length?`<div class="impr-pg"><span class="sub">Showing ${from+1}-${Math.min(from+IMP_PG,L.length)} of ${L.length}</span><span class="impr-pb"><button class="btn sm" data-act="impPg" data-v="-1" ${pg<=1?'disabled':''}>Previous</button><span class="sub">Page ${pg} of ${pages}</span><button class="btn sm" data-act="impPg" data-v="1" ${pg>=pages?'disabled':''}>Next</button></span></div>`:'';
+  return `<div class="impr-w">${L.length?`<table class="impr2"><thead><tr><th>Datetime</th><th class="right">${PR?'# of products':'# of SKUs'}</th><th>Operator</th><th>Results</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="sub dmempty">No imports yet.</div>`}</div>${pager}`}
 function bsuModal(m){
   const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
   const sel=m.modes||[];const BSU=bsuCols(m),PR=m.kind==='prod';
@@ -5266,7 +5322,7 @@ function bsuModal(m){
   const step=(i,t,b)=>`<section class="bsu-step"><div class="bsu-h"><span class="bsu-n">${i}</span><b>${t}</b></div>${b}</section>`;
   const head=`<div class="md-head"><div><h2>${PR?'Import Products':'Import Inventory'}</h2><div class="sub">${PR?'Bulk update products':'Bulk update inventory'}</div></div><div class="row2" style="gap:8px">${m.phase?'':`<button type="button" class="btn sm" data-act="bsuTab" data-v="records">${ico('history')}Import records</button>`}${X}</div></div>`;
   const rhead=`<div class="md-head"><div class="row2" style="gap:8px"><button type="button" class="iconbtn" data-act="bsuTab" data-v="import" aria-label="Back to import" title="Back">${ico('left')}</button><div><h2>Import records</h2><div class="sub">${PR?'Products':'Inventory'}</div></div></div>${X}</div>`;
-  if(m.tab==='records'&&!m.phase)return modalShell2(rhead+`<div class="md-body bsu-body">${impRecords(m)}</div><div class="md-foot"><button class="btn primary" data-act="closeModal">Close</button></div>`,'bsu');
+  if(m.tab==='records'&&!m.phase)return modalShell2(rhead+`<div class="md-body bsu-body">${impRecords(m)}</div><div class="md-foot"><button class="btn primary" data-act="closeModal">Close</button></div>`,'bsu bsufix');
   if(m.phase==='busy')return modalShell2(head+`<div class="md-body bsu-body"><div class="bsu-busy" role="status" aria-live="polite"><span class="bsu-spin" aria-hidden="true"></span><div><b>${PR?'Updating products…':'Updating inventory…'}</b><div class="sub">${esc(m.file)}</div></div></div></div>
    <div class="md-foot"><button class="btn" disabled>Cancel</button><button class="btn primary" disabled><span class="bsu-spin on" aria-hidden="true"></span>Updating…</button></div>`,'bsu');
   if(m.phase==='done'){const o=m.out,n=o.updated;
@@ -5281,7 +5337,7 @@ function bsuModal(m){
    ${step(1,'What to update',cards)}
    ${step(2,'Download the template',`<div class="bsu-tpl"><button type="button" class="btn" data-act="bsuTpl" ${sel.length?'':'disabled'}>${ico('download')}Download template</button></div>`)}
    ${step(3,'Upload the file',up)}</div>
-   <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="bsuGo" ${m.file&&sel.length?'':'disabled'}>Update</button></div>`,'bsu')}
+   <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="bsuGo" ${m.file&&sel.length?'':'disabled'}>Update</button></div>`,'bsu bsufix')}
 function modalShell2(inner,cls){return `<div class="scrim center" style="z-index:50" data-act="scrimModal"><div class="modal ${cls||''}" role="dialog">${inner}</div></div>`}
 const AS_REASONS=['Damaged','Lost','Found','Returned to stock','Other'];
 const asQ=v=>/^-?\d+$/.test(String(v))?parseInt(v,10):null;
@@ -5641,7 +5697,7 @@ function prow(p,child){
    <td><span class="chip ${par?'mixed':p.parent?'large':'small'}">${ptypeOf(p)}</span></td>
    <td>${bun?'Yes':''}</td>
    <td class="right mono">${par?ks.length:'<span class="sub">-</span>'}</td>
-   <td style="white-space:nowrap" title="${fmtDT(p.mod)}">${isoShort(p.mod)}</td>
+   <td style="white-space:nowrap" >${pxxFmtMod(p.mod)}</td>
    <td class="right mono">${stk&&p.unknown?'<span class="chip warn">Unknown</span>':oh}</td>
    <td class="right mono">${co==null?'<span class="sub">-</span>':co}</td>
    <td class="right mono ${av!=null&&av<0&&!p.unknown?'neg':''}">${av==null||p.unknown?'<span class="sub">-</span>':av}</td>
@@ -5782,9 +5838,9 @@ function pxViewMenu(){const c=pxCounts();const cnt={all:c.all,unm:c.unm,mis:c.mi
   return `<div class="pop menu pxmenu" role="menu">${PX_VIEWS.map(([k,l])=>{const n=cnt[k];const warn=(k==='unm'||k==='mis')&&n>0;return `<button role="menuitemradio" aria-checked="${S.pview===k}" data-act="pxView" data-v="${k}" class="${S.pview===k?'on':''}"><span>${l}</span><span class="pxcnt ${warn?'warn':''}">${warn?ico('alert'):''}${n}</span></button>`}).join('')}</div>`}
 function pxProducts(){
   const all=pxFiltered();const PG=pgOf('pt',all);const rows=PG.rows;const c=pxCounts();
-  const bar=`<div class="toolbar hvrad"><div class="filters"><div class="pw fw"><label class="fbox ivfbox"><span class="ficon2">${ico('search')}</span>${pxfChips()}<input class="fin" data-in="pxq" placeholder="${pxfActive()?'':'Search by product name, SKU or barcode'}" value="${esc(S.pq)}" aria-label="Search products" autocomplete="off"></label></div>
+  const bar=`<div class="toolbar hvrad"><div class="filters"><div class="pw fw"><label class="fbox ivfbox"><span class="ficon2">${ico('search')}</span>${pxfChips()}<input class="fin" data-in="pxq" placeholder="${pxfActive()?'':'Search by product name, SKU'}" value="${esc(S.pq)}" aria-label="Search products" autocomplete="off"></label></div>
    ${pxfActive()?'<button class="linkbtn" data-act="pxfClrAll">Clear filters</button>':''}</div>
-   <div class="actions"><button class="btn" data-act="rulesOpen">Edit size rules</button><button class="btn" data-act="pxExportAll">Export</button><button class="btn" data-act="pxImport">Import</button><button class="btn primary" data-act="pxAddManual">${ico('plus')}Add product</button></div></div>`;
+   <div class="actions">${pxDel()?'<button class="btn" data-act="pxExportAll">Export</button>':`<button class="btn" data-act="rulesOpen">Edit size rules</button><button class="btn" data-act="pxExportAll">Export</button><button class="btn" data-act="pxImport">Import</button><button class="btn primary" data-act="pxAddManual">${ico('plus')}Add product</button>`}</div></div>`;
   let body;
   if(S.pxLoading==='products')body=pxSkel(8,8);
   else if(!all.length){const nodata=!pxReal().length;
@@ -5799,7 +5855,7 @@ function pxProducts(){
 }
 function pxBulkBar(all,rows){const sel=pxSelSkus(all);if(!sel.length)return '';
   const del=pxDel();
-  return `<div class="selbar" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b>${del?`<button class="btn sm" data-act="pxBulkRestore">Restore</button>`:`<select class="select sm szbulk" data-px="bulkcls" aria-label="Set size class for selected products"><option value="" disabled selected>Set size class</option><option value="auto">Automatic (follow rules)</option>${clsList().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><button class="btn sm danger" data-act="pxBulkDel">Delete</button>`}<button class="linkbtn" data-act="pxSelClear" style="margin-left:auto">Clear</button></div>`}
+  return `<div class="selbar" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b>${del?`<button class="btn sm" data-act="pxBulkRestore">Restore</button>`:`<button class="btn sm danger" data-act="pxBulkDel">Delete</button>`}<button class="linkbtn" data-act="pxSelClear" style="margin-left:auto">Clear</button></div>`}
 function pxSelSkus(all){all=all||pxFiltered();return S.pxall?all.map(p=>p.sku):[...S.pxsel].filter(k=>all.some(p=>p.sku===k))}
 function pxStoreCell(p){const s=pxSolo(p.sku);
   if(!s.length&&p.deleted)return '<td class="pxst"><span class="sub">-</span></td>';
@@ -5927,7 +5983,7 @@ function pxPopHtml(){
 function pxSIDrawer(i){
   const sh=PX_SH[i.sh];
   const ships=i.links.length?`<table class="mini pxsht"><thead><tr><th>Product name</th><th>SKU</th><th class="right">Available</th><th class="right">Qty</th></tr></thead><tbody>${i.links.map(([sk,q])=>{const p=findP(sk);const a=p?pxAvail(p):null;return `<tr><td>${esc(pxName(sk))}</td><td class="mono">${esc(sk)}</td><td class="right mono ${a!=null&&a<0?'neg':''}">${a==null?'-':a}</td><td class="right mono">\u00d7${q}</td></tr>`}).join('')}</tbody></table>`:`<p class="sub" style="margin:0">${i.digital?'Nothing ships when this item sells.':'Nothing is linked yet. Orders can\u2019t be shipped until it is.'}</p>`;
-  return `<div class="dr-head" style="align-items:center">${pxLogo(i.sh)}<h2 style="flex:1;min-width:0">${esc(sh.name)}<span class="pxdsk">${i.sku?esc(i.sku):'No SKU'}</span></h2><button class="x" data-act="pxDrClose" aria-label="Close">${ico('close')}</button></div><div class="dr-body"><dl class="kv"><dt>Listed title</dt><dd>${esc(i.title)}</dd><dt>Listed SKU</dt><dd class="mono">${i.sku?esc(i.sku):'No SKU'}</dd><dt>Price</dt><dd>${money(i.price)}</dd><dt>Status</dt><dd><span class="chip ${i.status==='Live'?'ok':''}">${i.status}</span></dd></dl><div><h3 class="pxsh3">Products shipped per sale</h3>${ships}</div></div><div class="dr-foot" style="justify-content:flex-end"><button class="btn" data-act="pxDrClose">Close</button></div>`}
+  return `<div class="dr-head" style="align-items:center">${pxLogo(i.sh)}<h2 style="flex:1;min-width:0">${esc(sh.name)}<span class="pxdsk">${i.sku?esc(i.sku):'No SKU'}</span></h2><button class="x" data-act="pxDrClose" aria-label="Close">${ico('close')}</button></div><div class="dr-body"><dl class="kv"><dt>Listed title</dt><dd>${esc(i.title)}</dd><dt>Listed SKU</dt><dd class="mono">${i.sku?esc(i.sku):'No SKU'}</dd><dt>Price</dt><dd>${money(i.price)}</dd><dt>Status</dt><dd>${pxStatus(i.status)}</dd></dl><div><h3 class="pxsh3">Products shipped per sale</h3>${ships}</div></div><div class="dr-foot" style="justify-content:flex-end"><button class="btn" data-act="pxDrClose">Close</button></div>`}
 /* modals */
 function pxModal(m){
   const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
@@ -6397,7 +6453,7 @@ function pxxProdPage(){
   let main='';
   {
     const dis=p&&p.deleted;
-    const tip=t=>`<span class="tip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}">i</span>`;
+    const tip=t=>`<span class="tip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}">?</span>`;
     const mod=(key,title,body,act)=>`<section class="card pxdc pfmod" data-mod="${key}"><div class="pf-mh"><h3>${title}</h3>${act||''}</div>${body}</section>`;
     const nBc=d.codes.filter(c=>String(c).trim()).length;
     const imgOk=d.img&&/^data:image\//.test(d.img);
@@ -6544,7 +6600,7 @@ function pxxSIPage(){
   const it=pxSIOf(sd.id);if(!it)return pxxNotFound('Store item not found','This store item was removed from the store.','Back');
   const er=pxxSdErrs(sd);const dirty=JSON.stringify(pxxSdCur(sd))!==JSON.stringify(sd.o);const ne=Object.keys(er).length;
   const T=pxxSdStock(sd);const sold=sd.digital?'Digital · No shipping needed':!sd.links.length?'Not linked':(sd.links.length>1||+sd.links[0].qty>1)?'Bundle':'This product, ×1';
-  const det=`<section class="card pxdc"><h3>Listed details</h3><dl class="kv pxkv"><dt>Listed title</dt><dd>${esc(it.title)}</dd><dt>Store</dt><dd class="row2" style="gap:6px">${pxLogo(it.sh)}${esc(pxShLabel(it.sh))}</dd><dt>Listed SKU</dt><dd class="mono">${it.sku?esc(it.sku):'<span class="sub">No SKU</span>'}</dd><dt>Store item ID</dt><dd class="mono">${esc(it.id)}</dd><dt>Price (incl. GST)</dt><dd>${money(it.price)}</dd><dt>Status</dt><dd><span class="chip ${it.status==='Live'?'ok':''}">${esc(it.status)}</span></dd><dt>Sold as</dt><dd>${sold}</dd></dl><label class="pxck" style="margin-top:12px"><input type="checkbox" data-act="pxxDigiTog" id="pxxdigi" ${sd.digital?'checked':''}><span>No shipping needed (digital item)</span></label><p class="pxxh" style="margin:4px 0 0 24px">Orders for a digital item skip picking and shipping.</p></section>`;
+  const det=`<section class="card pxdc"><h3>Listed details</h3><dl class="kv pxkv"><dt>Listed title</dt><dd>${esc(it.title)}</dd><dt>Store</dt><dd class="row2" style="gap:6px">${pxLogo(it.sh)}${esc(pxShLabel(it.sh))}</dd><dt>Listed SKU</dt><dd class="mono">${it.sku?esc(it.sku):'<span class="sub">No SKU</span>'}</dd><dt>Store item ID</dt><dd class="mono">${esc(it.id)}</dd><dt>Price (incl. GST)</dt><dd>${money(it.price)}</dd><dt>Status</dt><dd>${pxStatus(it.status)}</dd><dt>Sold as</dt><dd>${sold}</dd></dl><label class="pxck" style="margin-top:12px"><input type="checkbox" data-act="pxxDigiTog" id="pxxdigi" ${sd.digital?'checked':''}><span>No shipping needed (digital item)</span></label><p class="pxxh" style="margin:4px 0 0 24px">Orders for a digital item skip picking and shipping.</p></section>`;
   let map;
   if(sd.digital)map=`<section class="card pxdc"><div class="pxdh"><h3>Mapped products</h3></div><div class="pxmsg">This is a digital item, so nothing ships when it sells. Untick “No shipping needed” above to map products.</div></section>`;
   else map=`<section class="card pxdc"><div class="pxdh"><h3>Mapped products</h3><span style="flex:1"></span><button class="btn" data-act="pxxMapOpen">${ico('plus')}Map listed item</button></div>${sd.links.length?`<div class="tbl-wrap"><table class="mini pxmap"><thead><tr><th>Product</th><th style="width:110px">Qty</th><th class="right">Available</th><th>Stock</th><th style="width:40px"></th></tr></thead><tbody>${T.rows.map((r,i)=>`<tr><td>${r.p?`<button class="linkbtn" data-act="pxxOpenP" data-sku="${esc(r.p.sku)}">${esc(r.p.name)}</button>`:esc(r.l.sku)}<div class="sub mono">${esc(r.l.sku)}</div></td><td><input class="field pxqin ${er['q'+i]?'bad':''}" id="pxxq-${i}" data-pxx="sdq" data-i="${i}" value="${esc(r.l.qty)}" inputmode="numeric" aria-label="Quantity of ${esc(r.l.sku)}">${er['q'+i]?`<div class="pxerr show">${esc(er['q'+i])}</div>`:''}</td><td class="right mono">${r.av}</td><td>${r.sets===T.min&&T.rows.length>0&&(T.rows.length>1||r.sets===0)?`<span class="pxlim">${ico('alert')}Limits stock</span>`:'<span class="sub">-</span>'}</td><td class="right"><button class="iconsq sm" data-act="pxxSdRm" data-i="${i}" aria-label="Remove ${esc(r.l.sku)}">${ico('close')}</button></td></tr>`).join('')}</tbody></table></div><div class="pxpush"><span>Available to push to ${esc(pxShLabel(it.sh))}</span><b class="mono">${T.min}</b></div>`:`<div class="pxmsg">Not mapped to any product yet. Orders for this item can’t be shipped until you map it.</div>`}</section>`;
@@ -6755,7 +6811,7 @@ function productFormPage(){
   // details
   const sw=isPar?'':`<div class="sw-row"><label class="switch"><input type="checkbox" role="switch" data-act="pfBundle" ${f.bundle?'checked':''} ${isNew||!p.bundle?'':'disabled'} aria-label="Bundle"><span class="track"></span></label><b>Bundle</b></div>`;
   // size, dimensions and location live in Details (bundles keep size and dimensions, but have no bin location)
-  const tip=t=>`<span class="tip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}">i</span>`;
+  const tip=t=>`<span class="tip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}">?</span>`;
   const rowBL=f.bundle?'':`<div class="fgrid" style="grid-template-columns:1fr 1fr;margin-top:14px">${fl('Bin location','pfLoc',f.loc,'placeholder="e.g. A-01-2"')}<label><span>Size class</span><select class="select" data-in="pfOver">${szOptions(p).map(([v,l])=>`<option value="${v}" ${(szValid(f.over)?f.over:'')===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>`;
   const pkTable=`<div class="dims"><div class="pf-h"><h4 class="dim-t">Packages${tip(f.bundle?'Add a row for each box this bundle ships in. Package size and weight set the shipping rate. In Reference, describe the package shape (for example Long strip or Flat round). It is printed on the label so the package can be matched.':'Add a row for each box this product ships in. Package size and weight set the size class and the shipping rate. Leave it empty to ship by the item size. In Reference, describe the package shape (for example Long strip or Flat round). It is printed on the label so the package can be matched.')}</h4><button class="btn" data-act="pfPkAdd">${ico('plus')}Add package</button></div>
     ${f.pk.length?`<table class="mini pkgtbl"><thead><tr><th style="width:80px">Qty</th><th style="width:120px">WGT (kg)</th><th style="width:100px">L (cm)</th><th style="width:100px">W (cm)</th><th style="width:100px">H (cm)</th><th>Reference</th><th style="width:40px"></th></tr></thead><tbody>${f.pk.map((k,i)=>{const c=(fld,ty,ex)=>`<td><input class="field" ${ty==='n'?'type="number" min="0" step="any"':''} data-in="pfPkF" data-i="${i}" data-f="${fld}" value="${esc(k[fld])}" aria-label="${fld} of package ${i+1}" ${ex||''}></td>`;return `<tr>${c('qty','n','min="1" step="1"')}${c('kg','n')}${c('l','n')}${c('w','n')}${c('h','n')}${c('ref','t',f.pk.length>1?'placeholder="Shape, e.g. Long strip"':'placeholder="Optional"')}<td class="right"><button class="iconsq sm" data-act="pfPkRm" data-i="${i}" aria-label="Remove package ${i+1}">${ico('close')}</button></td></tr>`}).join('')}</tbody></table>`:'<div class="sub" style="padding:6px 0">No packages. The components ship on their own.</div>'}</div>`;
@@ -8046,7 +8102,8 @@ document.addEventListener('click',e=>{
     case 'invImport':S.imp=impInit('inv');S.modal={type:'impflow'};S.pop=null;break;
     case 'pbuOpen':S.modal={type:'bulkstock',kind:'prod',modes:['name'],file:'',res:null,err:''};S.pop=null;break;
     case 'bsuOpen':S.modal={type:'bulkstock',modes:['bin'],file:'',res:null,err:''};S.pop=null;break;
-    case 'bsuTab':{const m=S.modal;m.tab=v==='records'?'records':'import';m.dd=false;break}
+    case 'bsuTab':{const m=S.modal;m.tab=v==='records'?'records':'import';m.rp=1;m.dd=false;break}
+    case 'impPg':{const m=S.modal;m.rp=(m.rp||1)+(+v);break}
     case 'impIssue':{const m=S.modal;const r=IMPLOG[m.kind==='prod'?'prod':'inv'][+el.dataset.i];if(r)dlCsv('issue-data.csv',[['Row','SKU','Error']].concat(r.errs.map(x=>[x.line,x.sku,x.msg])));break}
     case 'bsuDD':{const m=S.modal;m.dd=!m.dd;break}
     case 'bsuAll':{const m=S.modal;const a=m.modes||[];const BSU=bsuCols(m);m.modes=BSU.every(x=>a.includes(x[0]))?[]:BSU.map(x=>x[0]);m.file='';m.res=null;m.err='';break}
@@ -8598,7 +8655,7 @@ syncClassViews();render();authRender();
     for(var c=n.firstChild;c;c=c.nextSibling)walk(c)
   }
   var busy=false;
-  function run(){if(busy)return;busy=true;try{['app','overlay'].forEach(function(id){var e=document.getElementById(id);if(e)walk(e)})}finally{busy=false}}
+  function run(){if(busy)return;if(typeof S!=='undefined'&&/^(products|inventory|pxd|pxb|pxs|product)$/.test(S.route))return;busy=true;try{['app','overlay'].forEach(function(id){var e=document.getElementById(id);if(e)walk(e)})}finally{busy=false}}
   var mo=new MutationObserver(function(){run()});
   ['app','overlay'].forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})});
   run();
