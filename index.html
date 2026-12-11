@@ -439,7 +439,7 @@ th.sortable[aria-sort=descending]::after{opacity:1;border-bottom-width:0;border-
 .tip{position:relative;display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:var(--blue-text);color:#fff;font-weight:600;font-size:10px;line-height:1;font-style:italic;cursor:help;flex:none}
 .tip::after{content:attr(data-tip);position:absolute;left:-8px;bottom:calc(100% + 10px);width:260px;padding:10px 12px;border-radius:8px;background:#222b36;color:#fff;font-family:inherit;font-weight:500;font-size:13px;line-height:1.45;font-style:normal;text-align:left;opacity:0;pointer-events:none;transition:opacity .12s;z-index:70}
 .tip:hover::after,.tip:focus::after{opacity:1}
-.dmw{display:flex;flex-direction:column;gap:20px;padding:8px 0 12px;margin:0 -8px}.dmsec>.dim-t,.dmsec>.pf-h{padding:0 8px;margin:0 0 8px}.dmsec>.pf-h .dim-t{margin:0}.dmsec .dim-t{font-size:12px;font-weight:600;color:var(--fg)}.main.prd #content .dmtbl :is(th,td){border:0!important}.main.prd #content .dmtbl th{padding:0 8px 4px;height:auto;line-height:17px}.main.prd #content .dmtbl td{padding:0 8px 8px}.main.prd #content .dmtbl .field{height:32px;min-height:32px;box-sizing:border-box}.main.prd #content .dmsec .dim-t{font-size:13px}.dmtbl{width:100%;table-layout:fixed;min-width:0}.dmtbl th{font-size:12px;font-weight:600;color:var(--muted);padding:6px 8px;text-align:left;white-space:nowrap}.dmtbl td{font-size:12px;padding:4px 8px;vertical-align:middle}.dmtbl .field{width:100%;min-width:0}.dmtbl td.sub{padding:8px}.dmempty{padding:0 8px;font-size:12px}.dmpk th:nth-child(1){width:72px}.dmpk th:nth-child(2),.dmpk th:nth-child(3),.dmpk th:nth-child(4),.dmpk th:nth-child(5){width:14%}.dmpk th:nth-child(7){width:44px}.dmit th{width:25%}
+.dmw{display:flex;flex-direction:column;gap:20px;padding:8px 0 12px;margin:0 -8px}.dmsec>.dim-t,.dmsec>.pf-h{padding:0 8px;margin:0 0 8px}.dmsec>.pf-h .dim-t{margin:0}.dmsec .dim-t{font-size:12px;font-weight:600;color:var(--fg)}.main.prd #content .dmtbl :is(th,td){border:0!important}.main.prd #content .dmtbl th{padding:0 8px 4px;height:auto;line-height:17px}.main.prd #content .dmtbl td{padding:0 8px 8px}.main.prd #content .dmtbl .field{height:32px;min-height:32px;box-sizing:border-box}.main.prd #content .dmsec .dim-t{font-size:13px}.dmtbl{width:100%;table-layout:fixed;min-width:0}.dmtbl th{font-size:12px;font-weight:600;color:var(--muted);padding:6px 8px;text-align:left;white-space:nowrap}.dmtbl td{font-size:12px;padding:4px 8px;vertical-align:middle}.dmtbl .field{width:100%;min-width:0}.dmtbl td.sub{padding:8px}.dmempty{padding:0 8px;font-size:12px}.dmpk th:nth-child(1){width:200px}.dmpk th:nth-child(2){width:64px}.dmpk th:nth-child(3),.dmpk th:nth-child(4),.dmpk th:nth-child(5),.dmpk th:nth-child(6){width:12%}.dmpk th:nth-child(8){width:44px}.dmtbl .select{width:100%;min-width:0;height:32px;min-height:32px;box-sizing:border-box}.dmit th{width:25%}
 .pkgtbl input.field{height:34px;width:100%}.pkgtbl td{padding:4px 8px 4px 0}.pkgtbl th{padding-left:0}
 .adj-name{margin-top:14px;font-size:15px}.adj-stats{display:grid;grid-template-columns:1fr 1fr 1fr 2fr;gap:12px;margin-top:8px}@media(max-width:700px){.adj-stats{grid-template-columns:1fr 1fr}}
 .adj-blk{margin-top:18px}.adj-blk h4{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600}
@@ -1643,6 +1643,10 @@ body .btn.primary:not(#_):not(#_):not(#_){font-weight:600}
 .bsu-dz.over{border-color:var(--fg)}.bsu-dzi .i{width:22px;height:22px}
 .bsu-file{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
 .bsu-fi .i{width:22px;height:22px;color:var(--muted)}.bsu-fn{display:flex;flex-direction:column;flex:1;min-width:0}.bsu-fn b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.as-stats.st4{grid-template-columns:repeat(4,1fr)}
+.bsu-busy{display:flex;align-items:center;gap:12px;padding:24px 0}.bsu-busy b{font-weight:600}.bsu-spin{width:20px;height:20px;border:2px solid var(--line-strong);border-top-color:var(--fg);border-radius:50%;animation:rspin .8s linear infinite;flex:none}.bsu-spin.on{width:14px;height:14px;border-color:color-mix(in srgb,var(--brand-ink,#fff) 40%,transparent);border-top-color:var(--brand-ink,#fff);margin-right:8px;vertical-align:-2px;display:inline-block}
+.bsu-done{display:flex;align-items:center;gap:8px;font-size:14px}.bsu-done b{font-weight:600}.bsu-di .i{width:18px;height:18px}.bsu-done.ok .bsu-di{color:var(--addr-ok,var(--ok))}.bsu-done.warn .bsu-di{color:var(--amber-text)}
+.bsu-errs{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.bsu-eh{display:flex;align-items:center;justify-content:space-between;gap:12px}.bsu-errs ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
 .bsu-sum{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}.bsu-badt{color:var(--danger-text,#B3243A);font-weight:600}
 .note.bsu-bad{background:var(--danger-soft,#FFE4E8);color:var(--danger-text,#B3243A);border:1px solid var(--danger,#D32F45);padding:8px 10px;border-radius:6px;display:flex;gap:8px;align-items:center}.note.bsu-bad .i{width:14px;height:14px;flex:none}
 .btn.ghost{border-color:transparent;background:transparent}.btn.ghost:hover{background:var(--surface-2)}
@@ -1843,7 +1847,7 @@ body:has(.main.prd) #overlay .card,body:has(.main.prd) #overlay .pxshl{border-ra
 .main.ordl.inv #content #tblcard.hv2 .ivcr::after{right:auto;left:6px}
 .main.ordl.inv #content #tblcard.hv2 .ivc:hover:not(:focus-within)::after{opacity:1}
 @media (pointer:coarse){.main.ordl.inv #content #tblcard.hv2 .ivc:not(:focus-within)::after{opacity:1}}
-.main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt,.main.ordl.inv #content #tblcard.hv2 .invtbl td.rtt{width:109px;min-width:109px;box-sizing:border-box;padding-left:10px;padding-right:8px;text-align:left;right:0;border-left:1px solid var(--line)}
+.main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt,.main.ordl.inv #content #tblcard.hv2 .invtbl td.rtt{width:98px;min-width:98px;box-sizing:border-box;padding-left:10px;padding-right:8px;text-align:left;right:0;border-left:1px solid var(--line)}
 .main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt{display:table-cell}
 .main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt>span{float:left;line-height:30px}
 .main.ordl.inv #content #tblcard.hv2 .invtbl th.rtt .colbtn{float:right;margin-right:-6px}
@@ -1927,7 +1931,7 @@ body:has(.main.prd) #overlay .card,body:has(.main.prd) #overlay .pxshl{border-ra
 #overlay .modal .bsu-x:hover{background:var(--line);color:var(--fg)}#overlay .modal .bsu-x svg{width:12px;height:12px}
 #overlay .modal .bsu-ph{color:var(--muted);padding:0 4px}
 #overlay .modal .bsu-caret{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-flex;color:var(--muted);pointer-events:none}#overlay .modal .bsu-caret svg{width:16px;height:16px}
-#overlay .modal .bsu-menu{left:0;right:0;top:calc(100% + 4px);min-width:0;padding:4px;border-radius:6px;gap:0;z-index:40}
+#overlay .modal .bsu-menu{left:0;right:0;top:calc(100% + 4px);min-width:0;padding:4px;border-radius:6px;gap:0;z-index:40;max-height:216px;overflow-y:auto}
 #overlay .modal .bsu-menu button{display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:400;color:var(--fg)}
 #overlay .modal .bsu-menu button:hover{background:var(--surface-2)}
 #overlay .modal .bsu-sep{height:1px;margin:4px 0;background:var(--line)}
@@ -1978,13 +1982,13 @@ body:has(.main.prd) #overlay .card,body:has(.main.prd) #overlay .pxshl{border-ra
 .main.prl .pxtbl .pxcp{opacity:0}
 .main.prl .pxtbl tbody tr:hover .pxcp,.main.prl .pxtbl .pxcp:focus-visible{opacity:.7}
 .main.prl .pxtbl .pxcp:hover{opacity:1}
-.main.ordl.prl #content #tblcard.hv2 .pxtbl th.rtt,.main.ordl.prl #content #tblcard.hv2 .pxtbl td.rtt{width:44px;min-width:44px;box-sizing:border-box;padding-left:4px;padding-right:8px;right:0}
+.main.ordl.prl #content #tblcard.hv2 .pxtbl th.rtt,.main.ordl.prl #content #tblcard.hv2 .pxtbl td.rtt{width:98px;min-width:98px;box-sizing:border-box;padding-left:10px;padding-right:8px;right:0}
 .main.ordl.prl #content #tblcard.hv2 .pxtbl th.rtt{display:table-cell}
 .main.ordl.prl #content #tblcard.hv2 .pxtbl th.rtt>span{float:left;line-height:30px}
-.main.ordl.prl #content #tblcard.hv2 .pxtbl th.rtt .colbtn{float:none;display:block;margin:0 auto;position:relative;left:-4px;top:2px}
-.main.ordl.prl #content #tblcard.hv2 .pxtbl td.rtt{text-align:center}
+.main.ordl.prl #content #tblcard.hv2 .pxtbl th.rtt .colbtn{float:right;display:block;margin:0;position:relative;left:0;top:2px}
+.main.ordl.prl #content #tblcard.hv2 .pxtbl td.rtt{text-align:left}
 .pxtbl[data-ct="products-v6"] td:not(.lk2):not(.pxav){color:var(--fg)}
-.pxtbl[data-ct="products-v6"] td:not(.lk2):not(.pxav) :is(.chip,.sub,.linkbtn,.pxmore,.pxsn,.pxt2,.neg){color:var(--fg)!important;font-weight:400;font-size:inherit}
+.pxtbl[data-ct="products-v6"] td:not(.lk2):not(.pxav) :is(.chip,.sub,.linkbtn,.pxsn,.pxt2,.neg){color:var(--fg)!important;font-weight:400;font-size:inherit}
 .pxtbl[data-ct="products-v6"] td:not(.lk2):not(.pxav) .chip{background:none!important;border:0!important;padding:0;border-radius:0}
 .pxtbl[data-ct="products-v6"] td:not(.lk2):not(.pxav) .linkbtn:hover{text-decoration:underline}
 .pxtbl td.pxst{min-width:108px!important}
@@ -2074,6 +2078,45 @@ body:has(:is(.main.ordp,.main.ordl)) #overlay .modal.pbcm,#overlay .modal.pbcm{w
 .ivf-f{display:flex;justify-content:flex-end;gap:8px;padding:8px 10px;border-top:1px solid var(--line);margin-top:6px}
 th.lk1 .ivhd{margin-right:8px}
 .toolbar .filters .linkbtn{font-size:12px;font-weight:500;white-space:nowrap}
+
+.asst{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:400}.asst .i{width:14px;height:14px;flex:none}.asst.ok{color:var(--ok)}.asst.warn{color:var(--amber-text)}.asst.mute{color:var(--muted)}
+.asnkv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:0}.asnkv div{min-width:0}.asnkv dt{color:var(--muted);font-size:12px;margin:0 0 2px}.asnkv dd{margin:0;font-size:12px;overflow-wrap:anywhere}
+.asnvtabs{display:flex;gap:4px;margin:0 0 12px}.asnvtabs .tab{padding:5px 10px;border-radius:6px;font-weight:500;font-size:12px;height:28px}.asnvtabs .tab.on{background:var(--surface-2);color:var(--fg)}.asnvtabs .tab .count{min-width:0;padding:1px 6px;font-size:10px;font-weight:500}
+.asnvt{width:100%}.asnvt th,.asnvt td{white-space:nowrap}.asnvt td.nm{white-space:normal;min-width:180px}.asnvt .nmc{display:flex;align-items:center;gap:8px}
+.asnvt .asn-n{width:76px;height:30px;text-align:right;border-color:transparent;background:transparent;padding:0 8px;-moz-appearance:textfield;appearance:textfield}.asnvt .asn-n::-webkit-inner-spin-button,.asnvt .asn-n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.asnvt tr:hover .asn-n,.asnvt .asn-n:hover{border-color:var(--line);background:var(--surface)}.asnvt .asn-n:focus{border-color:var(--focus,var(--fg));background:var(--surface)}.asnvt .asn-n.bad{border-color:var(--danger)}
+.asnvtabs .tab.on .count{background:var(--amber);color:#fff}
+.asnvt td.rtt,.asnvt th.rtt{width:110px;text-align:right}
+.asnprog{display:inline-flex;align-items:center;gap:8px}.asnprog i{display:block;width:56px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.asnprog i b{display:block;height:100%;background:var(--ok)}
+.asnvbar{display:flex;align-items:center;gap:8px;margin-left:auto}
+.asnrmenu{position:fixed;z-index:62;min-width:180px;padding:6px}.asnrmenu button{display:block;width:100%}
+.asnover{color:var(--amber-text)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.pxact2{display:inline-flex;align-items:center;gap:4px}
+.main.ordl.prl #content #tblcard.hv2 .pxtbl tr.pxedit .iin{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.main.ordl.prl #content #tblcard.hv2 .pxtbl tr.pxedit .iin:focus{box-shadow:inset 0 0 0 1px var(--h-focus,var(--fg))!important}
+.main.ordl.prl #content #tblcard.hv2 .pxtbl tr.pxedit .ivc::after{display:none}
+.main.ordl.prl #content #tblcard.hv2 .pxtbl .iin.pxw{min-width:200px}
+.main.ordl.prl #content #tblcard.hv2 .pxtbl tr.pxedit .iin.bad{box-shadow:inset 0 0 0 1px var(--danger)!important}
+.pxtbl .pxmore{color:color-mix(in srgb,var(--muted) 72%,var(--surface));font-size:12px;font-weight:400;white-space:nowrap}
+
+.pxcoh2{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;margin:0 0 8px}
+.ost{display:inline-flex;align-items:center;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:500;line-height:16px;white-space:nowrap;background:var(--line);color:var(--fg)}
+.ost.ok{background:color-mix(in srgb,#1F8A4C 16%,transparent);color:#1F8A4C}
+.ost.warn{background:#fff4bf;color:#8a5a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ost.ok{color:#7fd1a0}:root:not([data-theme="light"]) .ost.warn{background:#3a2f10;color:#f5c453}}
+:root[data-theme="dark"] .ost.ok{color:#7fd1a0}:root[data-theme="dark"] .ost.warn{background:#3a2f10;color:#f5c453}
+.pxcoscr{height:151px;overflow-y:auto;border:1px solid var(--line);border-radius:6px}.pxcoscr table{margin:0;width:100%;border-collapse:separate;border-spacing:0}.pxcoscr thead th{position:sticky;top:0;z-index:1;background:var(--surface-2);height:36px}.pxcoscr tbody td{height:37px}.pxcoscr tr:last-child td{border-bottom:0}.pxcoscr .pxco0 td{text-align:center;vertical-align:middle}
+.pxtbl th.pxst{min-width:168px}
+
+/* edit boxes: white with a grey border by default, orange border when focused (Products + Inventory) */
+.main.ordl #content #tblcard.hv2 tbody tr .iin,.main.ordl #content #tblcard.hv2 tbody tr:hover .iin,.main.ordl #content #tblcard.hv2 .pxtbl tr.pxedit .iin,.main.ordl.inv #content #tblcard.hv2 tbody tr:hover .iin,.main.ordl.prl #content #tblcard.hv2 .pxtbl tbody tr:hover .iin{background:var(--h-surface);box-shadow:inset 0 0 0 1px var(--line-strong,#cfcabf);border-radius:4px}
+.main.ordl #content #tblcard.hv2 tbody tr:hover .iin:focus,.main.ordl.inv #content #tblcard.hv2 tbody tr:hover .iin:focus,.main.ordl.prl #content #tblcard.hv2 .pxtbl tbody tr:hover .iin:focus,.main.ordl #content #tblcard.hv2 tbody tr .iin:focus,.main.ordl #content #tblcard.hv2 tbody tr .iin:focus-visible,.main.ordl #content #tblcard.hv2 .pxtbl tr.pxedit .iin:focus,.main.ordl.inv #content #tblcard.hv2 .iin:focus,.main.ordl.prl #content #tblcard.hv2 .pxtbl .iin:focus{background:var(--h-surface);box-shadow:inset 0 0 0 1px var(--h-focus)!important}
+.main.ordl #content #tblcard.hv2 tbody tr .iin.bad{box-shadow:inset 0 0 0 1px var(--danger)!important}
+.main.ordl.inv #content #tblcard.hv2 .ivc::after{display:none}
+.main.ordl.inv #content #tblcard.hv2 .iin{padding:0 8px;height:28px;font-size:12px}.main.ordl.inv #content #tblcard.hv2 .iin.ivr{padding:0 8px}
+.pxtbl tr.pxedit td,.pxtbl tr.pxedit td.lk,.pxtbl tr.pxedit td.rt{background:var(--surface)}
+.main.ordl.inv #content #tblcard.hv2 tbody tr.ied td{background:var(--h-surface)}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -2085,6 +2128,7 @@ th.lk1 .ivhd{margin-right:8px}
 "use strict";
 /* ---------- icons ---------- */
 const IC={
+ pausec:'<circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7M14 8.5v7"/>',
  upload:'<path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19.5h14"/>',csvfile:'<path d="M6 2.8h8l5 5V20a1.2 1.2 0 01-1.2 1.2H6A1.2 1.2 0 014.8 20V4A1.2 1.2 0 016 2.8zM14 2.8v5h5"/>',
  start:'<path d="M5 12.5l4.5 4.5L19 7.5"/><circle cx="12" cy="12" r="9.5"/>',
  orders:'<path d="M12 2.8l8 4.2v10L12 21.2 4 17V7z"/><path d="M4.4 7.2L12 11.4l7.6-4.2M12 11.4v9.6"/>',
@@ -2389,7 +2433,7 @@ const priceFor=(o,cid)=>CARR[cid].kind==='pickup'?0:gstInc(priceEx(o,cid));
 /* Allied Express surcharge schedule (excl. fuel and GST). Chargeable weight X = max(dead weight, cubic weight) */
 const AE={hd:[5.70,11.40,39.90,85.50],dhs:16.07,mhf:7.95,ws1:8.17,ws2:11.44,cubic:250};
 /* Cubic weight (kg) = L x W x H (cm) / 4000, the same as 250 kg per cubic metre */
-const cubKg=(l,w,h)=>Math.round((+l||0)*(+w||0)*(+h||0)/1e6*AE.cubic*10)/10;
+const cubKg=(l,w,h)=>Math.round((+l||0)*(+w||0)*(+h||0)/1e6*AE.cubic*100)/100;
 function aeCalc(items,type){
   const it=[];(items||[]).forEach(p=>{const n=Math.max(1,+p.qty||1);for(let i=0;i<n;i++)it.push({kg:+p.kg||0,l:+p.l||0,w:+p.w||0,h:+p.h||0})});
   const cw=x=>x.l*x.w*x.h/1e6*AE.cubic,xw=x=>Math.max(x.kg,cw(x)),sd=x=>Math.max(x.l,x.w,x.h);
@@ -2417,9 +2461,9 @@ function aeCalc(items,type){
 const aeRemote=st=>st==='NT';
 const stateFromPc=pc=>/^08/.test(String(pc||''))?'NT':'';
 function cheapest(o){const ids=S.carriers.filter(c=>c.on&&CARR[c.id]&&c.id!=='pickup').map(c=>c.id);const ok=ids.filter(id=>!carrOk(o,id));let best=null;(ok.length?ok:ids).forEach(id=>{const p=priceFor(o,id);if(!best||p<best.p)best={id,p}});return best||{id:'allied',p:0}}
-const PM_R1=x=>Math.round(x*10)/10;
+const PM_R1=x=>Math.round(x*100)/100;
 const boxLbl=b=>b.n+' · '+b.l+'×'+b.w+'×'+b.h+' cm · '+(b.max>=999?'no weight limit':'max '+b.max+' kg');
-const boxKg=(b,fb)=>{const w=Math.round(((b.kg||0)+(b.pw||0))*10)/10;return w>0?w:fb};
+const boxKg=(b,fb)=>{const w=Math.round(((b.kg||0)+(b.pw||0))*100)/100;return w>0?w:fb};
 function syncBoxes(){BOXES.length=0;S.pm.boxes.forEach(b=>BOXES.push({n:b.name,l:b.l,w:b.w,h:b.h,kg:b.kg||0,pw:b.pw||0,max:b.max==null?999:b.max}))}
 const pmDef=()=>S.pm.boxes.find(b=>b.def)||S.pm.boxes[0];
 const pmOf=o=>(o&&o.pmethod)||S.pm.method;
@@ -2808,8 +2852,8 @@ function topbar(){
   const bk=(act,k)=>`<button class="btn backbtn" data-act="${act}"${k?` data-k="${k}"`:''}>${ico('left')}Back</button>`;
   if(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find'){const o=ord(S.wf.id);return gbar('Scan')+`<div class="topbar ohead"><button class="btn" data-act="wfBack">${ico('left')}Back</button>${S.wf.step==='pack'?`<span style="color:var(--blue-text)">${ico('orders')}</span><h1>Packing validation</h1>`:`<h1>${o?o.no:''}</h1>`}</div>`}
   const back='';
-  if(S.route==='inbound')return gbar('ASN');
-  if(S.route==='asn')return gbar('ASN')+subbar(`${bk('nav','inbound')}<h1>${S.asnd&&S.asnd.id?S.asnd.id:'New ASN'}</h1>`);
+  if(S.route==='inbound')return gbar('ASN',`<div class="tabs">${ASN_TABS.map(([k,l])=>`<button class="tab ${(S.asnTab||'all')===k?'on':''}" data-act="asnTab" data-k="${k}">${l}<span class="count">${asnTabN(k)}</span></button>`).join('')}</div>`);
+  if(S.route==='asn'){const d=S.asnd,a=d&&d.id?asnById(d.id):null,vw=d&&d.mode==='view'&&a;return gbar('ASN')+subbar(`${bk(vw||!d||!d.id||d.mode==='new'?'nav':'asnBack',vw||!d||!d.id||d.mode==='new'?'inbound':'')}<h1>${d&&d.id?(d.mode==='edit'?'Edit '+d.id:d.id):'New ASN'}</h1>${vw?asnChip(a)+asnVBar(a):''}`)}
   if(S.route==='pxd'||S.route==='pxb'||S.route==='pxs')return pxxTopbar();
   if(S.route==='product')return gbar(S.pfFrom==='inventory'?'Inventory':'Products')+subbar(`${bk('pfBack')}<h1>${esc(pfTitle())}</h1>${S.pf&&S.pf.mode==='edit'?`<button class="btn danger" data-act="pfDelete" style="margin-left:auto">${ico('trash')}Delete</button>`:''}`);
   return gbar(TITLES[S.route]||'',back);
@@ -3792,7 +3836,7 @@ function defaultParcels(o){
   if(o.flow==='small'||cls(o)==='small'){const p=o.pkg||suggestBox(o);return [{l:p.l,w:p.w,h:p.h,kg:p.kg}]}
   const out=[];let sk=0,hs=false;
   shipUnits(o).forEach(({p,qty})=>{if(tierP(p)!=='S'){for(let n=0;n<qty;n++)shipPk(p).forEach(k=>{for(let j=0;j<(k.qty||1);j++)out.push({l:k.l,w:k.w,h:k.h,kg:k.kg,sku:p.sku,ref:k.ref||''})})}else{hs=true;sk+=pkKg(p)*qty}});
-  if(hs)out.push({l:30,w:25,h:12,kg:Math.round(sk*10)/10});
+  if(hs)out.push({l:30,w:25,h:12,kg:Math.round(sk*100)/100});
   return out.length?out:[{l:30,w:25,h:12,kg:1}];
 }
 function pkgList(o){
@@ -3810,9 +3854,9 @@ function pkgSummary(o){
   if(o.delivery==='pickup')return {a:'No package',b:'Pickup order'};
   if(!pmRecO(o)&&!o.pkg&&!o.parcels){const pl=pmPlan(o),n=pl.length,kg=PM_R1(pl.reduce((a,x)=>a+x.kg,0));return {a:n===1?(pl[0].box&&pl[0].box!=='Custom'?pl[0].box+' · ':'1 package · ')+kg+' kg':n+' packages · '+kg+' kg',b:(n===1?pl[0].l+' × '+pl[0].w+' × '+pl[0].h+' cm · ':'')+PM_LBL[pmOf(o)]}}
   if(o.flow==='small'||(!o.flow&&cls(o)==='small')){const p=o.pkg||suggestBox(o);return {a:(p.box==='Custom'?'Custom package':p.box+' box')+' · '+p.kg+' kg',b:p.l+' × '+p.w+' × '+p.h+' cm'+(o.pkg?'':' · suggested')}}
-  if(o.parcels){const n=o.parcels.length,kg=Math.round(o.parcels.reduce((a,x)=>a+x.kg,0)*10)/10;return {a:n+(n===1?' package':' packages')+' · '+kg+' kg',b:'edited by you'}}
+  if(o.parcels){const n=o.parcels.length,kg=Math.round(o.parcels.reduce((a,x)=>a+x.kg,0)*100)/100;return {a:n+(n===1?' package':' packages')+' · '+kg+' kg',b:'edited by you'}}
   if(!pmRecO(o)){const pl=pmPlan(o),n=pl.length,kg=PM_R1(pl.reduce((a,x)=>a+x.kg,0));return {a:n===1?(pl[0].box&&pl[0].box!=='Custom'?pl[0].box+' · ':'1 package · ')+kg+' kg':n+' packages · '+kg+' kg',b:(n===1?pl[0].l+' × '+pl[0].w+' × '+pl[0].h+' cm · ':'')+PM_LBL[pmOf(o)]}}
-  const n=parcelsOf(o);return {a:n+(n===1?' package':' packages')+' · '+Math.round(kgOf(o)*10)/10+' kg',b:'from product data'};
+  const n=parcelsOf(o);return {a:n+(n===1?' package':' packages')+' · '+Math.round(kgOf(o)*100)/100+' kg',b:'from product data'};
 }
 const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function isoShort(i,noTime){const m=/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/.exec(String(i||''));if(!m)return '-';return +m[3]+' '+MON3[+m[2]-1]+(m[1]==='2026'?'':' '+m[1])+(m[4]&&!noTime?', '+m[4]:'')}
@@ -4019,7 +4063,7 @@ function itemsCard(o,ed){
   const menu=S.pop==='itcols'?`<div class="pop menu right itx-m" role="menu"><button data-act="itColAll"><span class="itx-ic"></span>All</button><div class="hr"></div>${['Image','SKU'].map(l=>`<button disabled><span class="itx-ic">${ico('lock')}</span>${l}</button>`).join('')}${ITC.map(c=>`<button data-act="itCol" data-v="${c[0]}" ${c[2]===0?'disabled':''}><span class="itx-ic">${c[2]===0?ico('lock'):on[c[0]]?ico('check'):''}</span>${c[1]}</button>`).join('')}</div>`:'';
   return `<div class="oc itx"><table class="itx-t${ITC.filter(c=>c[2]===0||on[c[0]]).length>6?' many':''}"><thead><tr><th class="itx-c1"><button class="itx-tog" data-act="sec" data-v="items" aria-expanded="${open}">${ico(open?'up':'down')}<span>Items</span></button></th><th class="itx-sku">SKU</th>${cols.map(c=>`<th${c[0]==='size'?' class="itx-sz"':''}>${c[1]}</th>`).join('')}<th class="itx-a"><span class="pw"><button class="iconbtn" data-act="pop" data-v="itcols" data-popbtn aria-haspopup="menu" aria-label="Choose item columns">${ico('gear')}</button>${menu}</span></th></tr></thead>${open?`<tbody>${body}</tbody><tfoot><tr class="itx-tot"><td class="itx-c1">Total</td><td class="itx-sku"></td>${tot}<td class="itx-a"></td></tr></tfoot>`:''}</table>${open?`${itemNotes(o).trim()?`<div class="itx-notes">${itemNotes(o)}</div>`:''}${ed?`<div class="itx-foot"><button class="btn" data-act="itemsEdit" data-id="${o.id}">${ico('plus')}Add item</button></div>`:''}`:''}</div>`}
 function pkRows(o){const out=[];defaultParcels(o).forEach(p=>{const l=out[out.length-1];if(l&&l.l===p.l&&l.w===p.w&&l.h===p.h&&l.kg===p.kg)l.qty++;else out.push({l:p.l,w:p.w,h:p.h,kg:p.kg,qty:1})});return out}
-function pkApply(x,rows,msg){const d=rows.flatMap(r=>Array.from({length:Math.floor(r.qty||1)},()=>({l:r.l,w:r.w,h:r.h,kg:r.kg})));x.parcels=clone(d);if(x.flow==='small'||(!x.flow&&cls(x)==='small')){const b=BOXES.find(b=>b.l===d[0].l&&b.w===d[0].w&&b.h===d[0].h);x.pkg={box:b?b.n:'Custom',l:d[0].l,w:d[0].w,h:d[0].h,kg:Math.round(d.reduce((a,r)=>a+r.kg,0)*10)/10}}refresh(x);hist(x,msg)}
+function pkApply(x,rows,msg){const d=rows.flatMap(r=>Array.from({length:Math.floor(r.qty||1)},()=>({l:r.l,w:r.w,h:r.h,kg:r.kg})));x.parcels=clone(d);if(x.flow==='small'||(!x.flow&&cls(x)==='small')){const b=BOXES.find(b=>b.l===d[0].l&&b.w===d[0].w&&b.h===d[0].h);x.pkg={box:b?b.n:'Custom',l:d[0].l,w:d[0].w,h:d[0].h,kg:Math.round(d.reduce((a,r)=>a+r.kg,0)*100)/100}}refresh(x);hist(x,msg)}
 function packCard(o,ed){
   const open=!!S.sec.pack,rows=pkRows(o);
   const preOf=r=>{const b=BOXES.find(b=>b.l===r.l&&b.w===r.w&&b.h===r.h);return b?b.n:''};
@@ -4227,7 +4271,7 @@ function modalNew(m){
     const preOf=r=>{const b=BOXES.find(b=>b.l===r.l&&b.w===r.w&&b.h===r.h);return b?b.n:''};
     const rows=m.draft.map((r,i)=>`<tr><td><select class="select" style="height:34px;min-width:260px" data-in="pkgPre" data-i="${i}"><option value="">Custom</option>${BOXES.map(b=>`<option value="${esc(b.n)}" ${preOf(r)===b.n?'selected':''}>${esc(boxLbl(b))}</option>`).join('')}</select></td><td><input class="field" style="width:64px" type="number" min="1" step="1" value="${r.qty||1}" data-in="pkgD" data-i="${i}" data-f="qty" aria-label="Quantity of package ${i+1}"></td>${['l','w','h','kg'].map(f=>`<td><input class="field" type="number" min="0" step="any" value="${r[f]}" data-in="pkgD" data-i="${i}" data-f="${f}"></td>`).join('')}<td class="mono" data-cubw>${cubKg(r.l,r.w,r.h)}</td><td>${m.draft.length>1?`<button class="btn sm" data-act="pkgRm" data-i="${i}">Remove</button>`:''}</td></tr>`).join('');
     const over=m.draft.map((r,i)=>{const b=BOXES.find(x=>x.n===preOf(r));return b&&b.max<999&&r.kg>b.max?'Package '+(i+1)+' ('+b.n+') weighs '+r.kg+' kg, above the '+b.max+' kg limit of this package.':''}).filter(Boolean);
-    const pn=m.draft.reduce((a,r)=>a+(r.qty||1),0);const tot=Math.round(m.draft.reduce((a,r)=>a+r.kg*(r.qty||1),0)*10)/10;const totCub=Math.round(m.draft.reduce((a,r)=>a+cubKg(r.l,r.w,r.h)*(r.qty||1),0)*10)/10;
+    const pn=m.draft.reduce((a,r)=>a+(r.qty||1),0);const tot=Math.round(m.draft.reduce((a,r)=>a+r.kg*(r.qty||1),0)*100)/100;const totCub=Math.round(m.draft.reduce((a,r)=>a+cubKg(r.l,r.w,r.h)*(r.qty||1),0)*100)/100;
     return modalShell(`<div class="md-head"><div><h2>${bulk?'Update packaging':'Edit packaging'}</h2><div class="sub">${bulk?os.length+' orders will get the same packages':os[0].no}</div></div>${X}</div><div class="md-body">
      <div class="tbl-wrap"><table class="pkl" style="min-width:0"><thead><tr><th>Packaging</th><th>Qty</th><th>L (cm)</th><th>W (cm)</th><th>H (cm)</th><th>WGT (kg)</th><th>Cubic wt (kg)</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
      <div class="row2" style="justify-content:space-between"><button class="btn sm" data-act="pkgAdd">${ico('plus')}Add package</button><span>Total <b class="mono">${pn} ${pn===1?'package':'packages'} · ${tot} kg · cubic ${totCub} kg</b></span></div>
@@ -4255,7 +4299,7 @@ function modalNew(m){
   if(m.type==='merge'){
     const os=m.ids.map(ord).filter(Boolean).sort(byDate);const bad=os.filter(o=>!editable(o));const ok=os.length>=2&&!bad.length;const par=os.find(o=>o.id===m.parent)||os[0];
     const comb={};os.forEach(o=>o.items.forEach(i=>comb[i.sku]=(comb[i.sku]||0)+i.qty));
-    const pks=ok?os.flatMap(o=>o.delivery==='pickup'?[]:defaultParcels(o)):[];const pkg=Math.round(pks.reduce((a,x)=>a+(+x.kg||0),0)*10)/10;
+    const pks=ok?os.flatMap(o=>o.delivery==='pickup'?[]:defaultParcels(o)):[];const pkg=Math.round(pks.reduce((a,x)=>a+(+x.kg||0),0)*100)/100;
     return modalShell(`<div class="md-head"><div><h2>Merge orders</h2><div class="sub">Merge selected orders into one order.</div></div>${X}</div><div class="md-body">
      ${ok?`<div class="slipfield"><label for="mg-parent">Parent order</label><select class="select" id="mg-parent" data-in="mergeParentSel">${os.map(o=>`<option value="${o.id}" ${par.id===o.id?'selected':''}>${o.no} · ${esc(o.customer)}, ${esc(o.place)}</option>`).join('')}</select><div class="sub">The parent order determines the receiver address and order number. Items and packaging from all selected orders are combined into it.</div></div>
      <div class="card" style="padding:12px 14px"><div class="sub" style="font-weight:600">After merging: ${par.no}</div><div>${esc(Object.entries(comb).map(([k,q])=>prod(k).name+' x'+q).join(', '))}</div><div class="sub">${pks.length?pks.length+(pks.length===1?' package':' packages')+' · '+pkg+' kg':'No package'}</div></div>`:`<p class="note warn" style="margin:0">${os.length<2?'Select at least two orders.':'Orders with a label, or already shipped, cannot be merged. Delete the label first.'}</p>`}</div>
@@ -4307,7 +4351,7 @@ function drawerHtml(o){
   if(o.delivery==='pickup')pkg=`<p class="note" style="margin:0">Customer collects from the warehouse. Committed stock is released when you mark it shipped.</p>`;
   else if((o.flow==='small'||(c==='small'))&&(pmRecO(o)||o.pkg)){const p=o.pkg||suggestBox(o);pkg=`<dl class="kv"><dt>Box</dt><dd><b>${p.box}</b> · ${p.l} × ${p.w} × ${p.h} cm · ${p.kg} kg ${o.pkg?'':'<span class="chip warn">Suggested</span>'}</dd></dl><p class="note" style="margin:8px 0 0">Confirm or change the package during dispatch.</p>`}
   else if(!pmRecO(o)){const pl=defaultParcels(o);pkg=`<dl class="kv"><dt>Packages</dt><dd><b>${pl.length}</b> · ${PM_R1(pl.reduce((a,x)=>a+x.kg,0))} kg total</dd><dt>Sizes</dt><dd>${pl.map(k=>`${k.l} × ${k.w} × ${k.h} cm`).join(', ')} <span class="sub">${PM_LBL[pmOf(o)]}</span></dd></dl>`}
-  else pkg=`<dl class="kv"><dt>Packages</dt><dd><b>${parcelsOf(o)}</b> · ${Math.round(kgOf(o)*10)/10} kg total</dd><dt>Sizes</dt><dd>${shipUnits(o).flatMap(u=>shipPk(u.p).map(k=>`${k.l} × ${k.w} × ${k.h} cm`)).join(', ')} <span class="sub">from product data</span></dd></dl>`;
+  else pkg=`<dl class="kv"><dt>Packages</dt><dd><b>${parcelsOf(o)}</b> · ${Math.round(kgOf(o)*100)/100} kg total</dd><dt>Sizes</dt><dd>${shipUnits(o).flatMap(u=>shipPk(u.p).map(k=>`${k.l} × ${k.w} × ${k.h} cm`)).join(', ')} <span class="sub">from product data</span></dd></dl>`;
   return `<div class="dr-head"><div><h2>${o.no}</h2><div class="row2" style="margin-top:6px">${ochip(o)}<span class="chip ${o.status==='shipped'?'ok':o.status==='printed'||o.status==='short'?'warn':'small'}">${STAT[o.status]}</span><span class="sub">${esc(o.channel)}</span></div></div><button class="x" data-act="closeDrawer" aria-label="Close">${ico('close')}</button></div>
   <div class="dr-body">
    <div class="sec"><h3>Customer</h3><div class="sec-b"><dl class="kv"><dt>Name</dt><dd>${esc(o.customer)}</dd><dt>${o.delivery==='pickup'?'Handover':'Ship to'}</dt><dd>${esc(o.place)}${o.delivery==='pickup'?'':', Australia'}</dd><dt>Placed</dt><dd class="mono">${o.date}</dd></dl></div></div>
@@ -4646,7 +4690,6 @@ function modalHtml0(m){
      <div class="fgrid"><label>Product<select class="select" id="r-sku">${S.products.map(p=>`<option value="${p.sku}" ${m.sku===p.sku?'selected':''}>${esc(p.name)} (${p.sku})</option>`).join('')}</select></label><label>Quantity<input class="field" id="r-qty" type="number" min="1" value="1"></label><label>Location (optional)<input class="field" id="r-loc" placeholder="e.g. A-01-2"></label><label>Reason<select class="select" id="r-why"><option>Inbound</option><option>Return</option></select></label></div></div>
      <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="receiveGo">Add stock</button></div>`);
   }
-  if(m.type==='receive')return receiveModalHtml(m);
   if(m.type==='impflow')return impFlowHtml();
   if(m.type==='bulkstock')return bsuModal(m);
   if(m.type==='adjstock')return asModal(m);
@@ -4722,7 +4765,7 @@ function renderOverlay(){
   if(S.modal)h+=modalHtml(S.modal);
   if(S.pvw)h+=pvwHtml();
   if(S.shd)h+=shdHtml(S.shd);
-  h+=colMenuHtml();h+=pfPopHtml();h+=ivfPopHtml();h+=pxfPopHtml();h+=ivRmHtml();h+=rowMenuHtml();h+=pxOverlay();
+  h+=colMenuHtml();h+=pfPopHtml();h+=ivfPopHtml();h+=pxfPopHtml();h+=ivRmHtml();h+=asnRmHtml();h+=rowMenuHtml();h+=pxOverlay();
   $('#overlay').innerHTML=h;pxPost();
 }
 
@@ -5007,8 +5050,8 @@ function ivChips(){const o=[];Object.keys(IVF).forEach(k=>{const d=IVF[k];(S.ivf
 function ivLvMenu(){const pool=stockPool();const lv=S.invf.level||'all';
   return `<div class="pop menu pxmenu" role="menu">${IVLV.map(([k,l])=>`<button role="menuitemradio" aria-checked="${lv===k}" data-act="ivLevel" data-v="${k}" class="${lv===k?'on':''}"><span>${l}</span><span class="pxcnt">${pool.filter(p=>ivMatch(p,k)).length}</span></button>`).join('')}</div>`}
 function invRows(){return sortBy('inventory',stockPool().filter(p=>ivBase(p)))}
-const ivBtn=sku=>`<span class="ivact2"><button class="btn sm" data-act="invAdj" data-sku="${esc(sku)}">Adjust</button><button type="button" class="iconsq sm" data-act="ivRowMenu" data-sku="${esc(sku)}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${esc(sku)}" title="More actions">${ico('dots')}</button></span>`;
-function ivRmHtml(){const m=S.ivrm;if(S.pop!=='ivrm'||!m||S.route!=='inventory')return '';return `<div class="pop menu pxrmenu" role="menu" style="top:${m.top}px;left:${m.left}px;width:180px"><button data-act="shdOpen" data-sku="${esc(m.sku)}">View stock history</button></div>`}
+const ivBtn=sku=>`<span class="pxact2"><button type="button" class="iconsq sm" data-act="ivEdit" data-sku="${esc(sku)}" aria-label="Edit ${esc(sku)} in the list" title="Edit in the list">${ico('edit')}</button><button type="button" class="iconsq sm" data-act="ivRowMenu" data-sku="${esc(sku)}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${esc(sku)}" title="More actions">${ico('dots')}</button></span>`;
+function ivRmHtml(){const m=S.ivrm;if(S.pop!=='ivrm'||!m||S.route!=='inventory')return '';return `<div class="pop menu pxrmenu" role="menu" style="top:${m.top}px;left:${m.left}px;width:180px"><button data-act="invAdj" data-sku="${esc(m.sku)}">Adjust stock</button><button data-act="shdOpen" data-sku="${esc(m.sku)}">View stock history</button></div>`}
 const SHD_ACTS=['Manual Add','Manual Deduct','Stocktake','ASN Receive','Allocate','Allocation Release','Dispatch','Move Out','Move In'];
 const SHD_TM=[['all','All time'],['today','Today'],['7','Last 7 days'],['30','Last 30 days'],['custom','Custom range']];
 function shdRows(p){const sku=p.sku;const rows=[];
@@ -5032,16 +5075,16 @@ function shdHtml(sku){const p=stockPool().find(x=>x.sku===sku)||prod(sku);if(!p)
   const actM=f.menu==='act'?`<div class="shdmenu" role="menu">${SHD_ACTS.map(x=>`<label class="shdopt"><input type="checkbox" data-act="shdAct" data-v="${x}" ${f.acts.includes(x)?'checked':''}><span>${x}</span></label>`).join('')}</div>`:'';
   const tmM=f.menu==='tm'?`<div class="shdmenu" role="menu">${SHD_TM.map(([k,l])=>`<button type="button" class="shdopt ${f.tm===k?'on':''}" data-act="shdTm" data-v="${k}"><span>${l}</span>${f.tm===k?ico('check'):''}</button>`).join('')}${f.tm==='custom'?`<div class="shdrg"><label>From<input type="date" class="field" data-shd="from" value="${esc(f.from)}"></label><label>To<input type="date" class="field" data-shd="to" value="${esc(f.to)}"></label></div>`:''}</div>`:'';
   const sgn=d=>(d>0?'+':'')+d;
-  const body=rows.length?`<div class="shd-tw"><table class="mini shd-t"><thead><tr><th>Time</th><th>Action</th><th>Location</th><th>Qty type</th><th class="right">Change</th><th class="right">Before → After <span class="tip" tabindex="0" role="img" aria-label="The quantity of this type before and after the movement." data-tip="The quantity of this type before and after the movement.">i</span></th><th>Reference</th><th>Operator</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(pxxFmtLedger(x.t))}</td><td>${esc(x.a)}</td><td class="mono">${x.loc?esc(x.loc):'<span class="sub">-</span>'}</td><td>${x.q}</td><td class="right mono ${x.d<0?'neg':''}">${sgn(x.d)}</td><td class="right mono">${x.before} → ${x.after}</td><td class="mono">${x.ref?esc(x.ref):'<span class="sub">-</span>'}</td><td>${esc(x.op)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="sub" style="margin:12px 8px">${all.length?'No movements match these filters.':'No inventory movements yet.'}</p>`;
+  const body=rows.length?`<div class="shd-tw"><table class="mini shd-t"><thead><tr><th>Time</th><th>Action</th><th>Location</th><th>Qty type</th><th class="right">Change</th><th class="right">Before → After</th><th>Reference</th><th>Operator</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(pxxFmtLedger(x.t))}</td><td>${esc(x.a)}</td><td class="mono">${x.loc?esc(x.loc):'<span class="sub">-</span>'}</td><td>${x.q}</td><td class="right mono ${x.d<0?'neg':''}">${sgn(x.d)}</td><td class="right mono">${x.before} → ${x.after}</td><td class="mono">${x.ref?esc(x.ref):'<span class="sub">-</span>'}</td><td>${esc(x.op)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="sub" style="margin:12px 8px">${all.length?'No movements match these filters.':'No inventory movements yet.'}</p>`;
   const pg=pages>1?`<div class="shd-pg"><button class="btn sm" data-act="shdPg" data-v="-1" ${f.pg<=1?'disabled':''}>Previous</button><span class="sub">Page ${f.pg} of ${pages}</span><button class="btn sm" data-act="shdPg" data-v="1" ${f.pg>=pages?'disabled':''}>Next</button></div>`:'';
   return `<div class="scrim" data-act="scrimShd"><div class="drawer pxsd shd ${f.wide?'shdw':''}" role="dialog" aria-label="Stock history"><div class="dr-head"><div style="flex:1;min-width:0"><h2>Stock history</h2><div class="sub" style="margin-top:4px"><span class="mono">${esc(sku)}</span> · ${esc(p.name||'')}</div></div><button class="x" data-act="shdClose" aria-label="Close">${ico('close')}</button></div>
   <div class="dr-body"><div class="shd-main"><div class="shd-tb"><div class="shdmw"><button type="button" class="btn sm shdb" data-act="shdMenu" data-v="act" aria-haspopup="menu" aria-expanded="${f.menu==='act'}">${actL}${ico(f.menu==='act'?'up':'down')}</button>${actM}</div><div class="shdmw"><button type="button" class="btn sm shdb" data-act="shdMenu" data-v="tm" aria-haspopup="menu" aria-expanded="${f.menu==='tm'}">${tmL}${ico(f.menu==='tm'?'up':'down')}</button>${tmM}</div><span style="flex:1"></span><button type="button" class="iconsq sm" data-act="shdWide" aria-label="${f.wide?'Collapse':'Expand'}" title="${f.wide?'Collapse':'Expand'}">${ico(f.wide?'shrink':'expand')}</button></div>${body}${pg}</div></div>
   <div class="dr-foot"><button class="btn" data-act="shdClose">Close</button></div></div></div>`}
 const ivAct=sku=>`<span class="ivact"><button type="button" class="ivic ok" data-act="ivSaveRow" data-sku="${esc(sku)}" aria-label="Save changes for ${esc(sku)}" title="Save changes">${ico('check')}</button><button type="button" class="ivic" data-act="ivCancelRow" data-sku="${esc(sku)}" aria-label="Discard changes for ${esc(sku)}" title="Discard changes">${ico('close')}</button></span>`;
 function invRow(p){const r=reservedOf(p.sku);const a=p.onHand-r;const d=(S.ied||{})[p.sku];const low=isLow(p);
-  const nm=d?d.name:p.name,lc=d?d.loc:(p.loc||''),rp=d?d.rp:String(lowAt(p));
+  const lc=d?d.loc:(p.loc||''),rp=d?d.rp:String(lowAt(p));
   const al=low?`<span class="oos-ic" role="img" aria-label="Below safety stock" title="Below safety stock: ${p.onHand} on hand, safety stock ${lowAt(p)}">${ico('alert')}</span>`:'';
-  return `<tr class="${d?'ied':''}" data-sku="${esc(p.sku)}"><td class="ivalert lk lk1">${al}</td><td class="mono lk lk2 lksh" style="white-space:nowrap"><button class="linkbtn ordno" data-act="invOpen" data-sku="${esc(p.sku)}">${esc(p.sku)}</button></td><td><span class="ivc"><input class="iin ivn" data-iv="name" data-sku="${esc(p.sku)}" value="${esc(nm)}" maxlength="200" aria-label="Product name for ${esc(p.sku)}" autocomplete="off"></span></td><td><span class="ivc"><input class="iin ivl" data-iv="loc" data-sku="${esc(p.sku)}" value="${esc(lc)}" maxlength="40" aria-label="Bin location for ${esc(p.sku)}" autocomplete="off"></span></td><td class="right mono">${p.unknown?'<span class="chip warn">Unknown</span>':p.onHand}</td><td class="right mono">${r}</td><td class="right mono ${a<0&&!p.unknown?'neg':''}">${p.unknown?'-':a}</td><td class="right mono">${incCell(p.sku)}</td><td class="right"><span class="ivc ivcr"><input class="iin ivr" type="number" min="0" step="1" data-iv="rp" data-sku="${esc(p.sku)}" value="${esc(rp)}" aria-label="Safety stock for ${esc(p.sku)}"></span></td><td class="rt rtt">${d?ivAct(p.sku):ivBtn(p.sku)}</td></tr>`}
+  return `<tr class="${d?'ied':''}" data-sku="${esc(p.sku)}"><td class="ivalert lk lk1">${al}</td><td class="mono lk lk2 lksh" style="white-space:nowrap"><button class="linkbtn ordno" data-act="invOpen" data-sku="${esc(p.sku)}">${esc(p.sku)}</button></td><td>${esc(p.name)}</td><td>${d?`<span class="ivc"><input class="iin ivl" data-iv="loc" data-sku="${esc(p.sku)}" value="${esc(lc)}" maxlength="40" aria-label="Bin location for ${esc(p.sku)}" autocomplete="off"></span>`:esc(lc)}</td><td class="right mono">${p.unknown?'<span class="chip warn">Unknown</span>':p.onHand}</td><td class="right mono">${r}</td><td class="right mono ${a<0&&!p.unknown?'neg':''}">${p.unknown?'-':a}</td><td class="right mono">${incCell(p.sku)}</td><td class="right mono">${d?`<span class="ivc ivcr"><input class="iin ivr" type="number" min="0" step="1" data-iv="rp" data-sku="${esc(p.sku)}" value="${esc(rp)}" aria-label="Safety stock for ${esc(p.sku)}"></span>`:esc(rp)}</td><td class="rt rtt">${d?ivAct(p.sku):ivBtn(p.sku)}</td></tr>`}
 function invTable(){const rows0=invRows();const PGi=pgOf('inventory',rows0);const rows=PGi.rows;
   if(!rows.length)return `<div class="empty"><b>No SKUs match</b>Change or clear the filters to see more of your stock.</div>`;
   return `<div class="tbl-wrap"><table class="invtbl" data-ct="inventory-v4"><thead><tr>${ivth('alert','Alert','lk lk1','alert')}${sth('inventory','sku','SKU','lk lk2')}${sth('inventory','name','Product name')}${sth('inventory','loc','Bin location')}${ivth('onhand','On hand','right','onhand')}${sth('inventory','committed','Committed','right')}${ivth('avail','Available','right','avail')}${ivth('incoming','Incoming','right','inc')}${ivth('rp','Safety stock','right','rp')}<th class="rt rtt" data-keep="1"><span>Actions</span></th></tr></thead><tbody>${rows.map(invRow).join('')}</tbody></table></div>`}
@@ -5052,37 +5095,36 @@ function inventoryPage(){const f=S.invf;const lv=f.level||'all';
    <div class="actions"><button class="btn" data-act="invExport">Export</button><button class="btn" data-act="bsuOpen">Import</button><button class="btn primary" data-act="asnNew">${ico('plus')}Create ASN</button></div></div>
   <div class="card hv2 hvhold" id="tblcard">${invTable()}</div><div id="tblcardpg" class="hvrad">${pagerHtml('inventory')}</div>`}
 /* inline edits: name, bin location, safety stock (save / discard icons in the last column) */
-const ivSame=sku=>{const p=prod(sku),d=S.ied&&S.ied[sku];return !!(p&&d&&d.name===p.name&&d.loc===(p.loc||'')&&d.rp===String(lowAt(p)))};
+const ivSame=sku=>{const p=prod(sku),d=S.ied&&S.ied[sku];return !!(p&&d&&d.loc===(p.loc||'')&&d.rp===String(lowAt(p)))};
 function ivMark(sku){
   const dd=S.ied&&S.ied[sku];const tr=document.querySelector('#tblcard tr[data-sku="'+CSS.escape(sku)+'"]');if(!tr)return;
   tr.classList.toggle('ied',!!dd);const c=tr.querySelector('td.rtt');if(c)c.innerHTML=dd?ivAct(sku):ivBtn(sku)}
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.iv||S.route!=='inventory')return;
   const sku=t.dataset.sku,p=prod(sku);if(!p)return;S.ied=S.ied||{};
-  const d=S.ied[sku]||(S.ied[sku]={name:p.name,loc:p.loc||'',rp:String(lowAt(p))});d[t.dataset.iv]=t.value;ivMark(sku)});
-document.addEventListener('focusin',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.iv||S.route!=='inventory')return;
-  const sku=t.dataset.sku,p=prod(sku);if(!p)return;S.ied=S.ied||{};
-  if(!S.ied[sku])S.ied[sku]={name:p.name,loc:p.loc||'',rp:String(lowAt(p))};ivMark(sku)});
-document.addEventListener('focusout',e=>{const t=e.target,n=e.relatedTarget;if(!t||!t.dataset||!t.dataset.iv||S.route!=='inventory')return;
-  const sku=t.dataset.sku;if(n&&n.dataset&&n.dataset.iv&&n.dataset.sku!==sku&&ivSame(sku)){delete S.ied[sku];ivMark(sku)}});
+  const d=S.ied[sku]||(S.ied[sku]={loc:p.loc||'',rp:String(lowAt(p))});d[t.dataset.iv]=t.value;ivMark(sku)});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.in!=='asnRx'||S.route!=='asn'||!S.asnd)return;const b=document.querySelector('tr[data-sku="'+CSS.escape(t.dataset.sku)+'"] [data-act="asnRxSave"]');
+  if(e.key==='Enter'){e.preventDefault();if(b&&!b.disabled)b.click()}else if(e.key==='Escape'){const c=document.querySelector('tr[data-sku="'+CSS.escape(t.dataset.sku)+'"] [data-act="asnRxCancel"]');if(c){e.preventDefault();c.click()}}});
 document.addEventListener('keydown',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.iv||S.route!=='inventory')return;
   if(e.key==='Enter'){e.preventDefault();if(S.ied&&S.ied[t.dataset.sku])ivSave(t.dataset.sku)}
   else if(e.key==='Escape'){if(S.ied&&S.ied[t.dataset.sku]){e.preventDefault();ivCancel(t.dataset.sku)}}});
 function ivSave(sku){const p=prod(sku),d=S.ied&&S.ied[sku];if(!p||!d)return;
   if(ivSame(sku)){delete S.ied[sku];setTbl('tblcard',invTable(),'inventory');return}
-  const nm=d.name.trim(),lc=d.loc.trim(),rp=String(d.rp).trim();
-  if(!nm){toast('Product name is required');return}
+  const lc=d.loc.trim(),rp=String(d.rp).trim();
   if(lc.length>40){toast('Bin location can be up to 40 characters');return}
   if(!/^\d+$/.test(rp)){toast('Safety stock must be a whole number, 0 or more');return}
-  p.name=nm;p.loc=lc;p.rp=parseInt(rp,10);delete S.ied[sku];toast('Saved changes to '+sku);setTbl('tblcard',invTable(),'inventory')}
+  p.loc=lc;p.rp=parseInt(rp,10);delete S.ied[sku];toast('Saved changes to '+sku);setTbl('tblcard',invTable(),'inventory')}
 function ivCancel(sku){if(S.ied)delete S.ied[sku];setTbl('tblcard',invTable(),'inventory')}
 /* ---------- Inventory: Bulk update stock (CSV) and per-row Adjust stock ---------- */
 const BSU=[['bin','Bin location','Bin location'],['safety','Safety stock','Safety stock'],['stock','Stock on hand','Stock on hand']];
-const bsuDef=k=>BSU.find(x=>x[0]===k);
+const PBU=[['name','Product name','Product name',['title']],['bc','Barcode','Barcode'],['kg','Item weight','Item weight (kg)',['item weight','weight (kg)','weight']],['l','Item length','Item length (cm)',['item length','length (cm)','length']],['w','Item width','Item width (cm)',['item width','width (cm)','width']],['h','Item height','Item height (cm)',['item height','height (cm)','height']],['img','Image','Image URL',['image']],['cat','Category','Category'],['brand','Brand','Brand']];
+const bsuCols=m=>m&&m.kind==='prod'?PBU:BSU;
+const bsuDef=(m,k)=>bsuCols(m).find(x=>x[0]===k);
 const csvQ=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
 function dlCsv(name,rows){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(csvQ).join(',')).join('\n')],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(_){}}
 const todayISO=()=>new Date().toISOString().slice(0,10);
 function bsuParse(m,name,text){
-  const ds=(m.modes||[]).map(bsuDef);m.file=name;m.res=null;m.err='';
+  if(m.kind==='prod')return pbuParse(m,name,text);
+  const ds=(m.modes||[]).map(k=>bsuDef(m,k));m.file=name;m.res=null;m.err='';
   const rows=csvRows(text);if(!rows.length){m.err='The file is empty.';return}
   const h=rows[0].map(x=>String(x).trim().toLowerCase());const si=h.indexOf('sku');
   const ci=ds.map(d=>{let k=h.indexOf(d[2].toLowerCase());if(k<0&&d[0]==='stock')k=h.indexOf('on hand');return k});
@@ -5106,9 +5148,44 @@ function bsuParse(m,name,text){
     res.ok.push({sku:p.sku,vals:o});
     if(o.stock!=null&&o.stock-reservedOf(p.sku)<0)res.neg++});
   m.res=res}
+const PBU_IMG=/\.(png|jpe?g)(\?.*)?$/i;
+function pbuParse(m,name,text){
+  const ds=(m.modes||[]).map(k=>bsuDef(m,k));m.file=name;m.res=null;m.err='';
+  const rows=csvRows(text);if(!rows.length){m.err='The file is empty.';return}
+  const h=rows[0].map(x=>String(x).trim().toLowerCase());const si=h.indexOf('sku');
+  const ci=ds.map(d=>{let k=h.indexOf(d[2].toLowerCase());(d[3]||[]).forEach(a=>{if(k<0)k=h.indexOf(a)});return k});
+  const miss=[];if(si<0)miss.push('SKU');ds.forEach((d,k)=>{if(ci[k]<0)miss.push(d[2])});
+  if(miss.length){m.err='Missing column: '+miss.join(', ')+'. Download the template to see the format.';return}
+  if(rows.length-1>5000){m.err='This file has more than 5,000 rows.';return}
+  const pool=pxReal(),seen=new Set(),res={rows:rows.length-1,ok:[],skip:0,errs:[],created:0};
+  rows.slice(1).forEach((r,n)=>{const sku=String(r[si]||'').trim(),line=n+2;
+    const vals=ds.map((d,k)=>String(r[ci[k]]==null?'':r[ci[k]]).trim());
+    if(!sku&&vals.every(v=>v==='')){res.skip++;return}
+    if(!sku){res.errs.push({line,sku,msg:'SKU is required'});return}
+    if(seen.has(sku.toLowerCase())){res.errs.push({line,sku,msg:'Duplicate SKU in this file'});return}
+    seen.add(sku.toLowerCase());
+    const ex=pool.find(x=>x.sku.toLowerCase()===sku.toLowerCase());
+    const o={};let bad='';
+    ds.forEach((d,k)=>{const val=vals[k];if(val===''||bad)return;const key=d[0];
+      if(['kg','l','w','h'].includes(key)){if(!(isFinite(+val)&&+val>0)){bad=d[2].replace(/ \(.*/,'')+' must be a number more than 0';return}o[key]=Math.round(+val*100)/100;return}
+      if(key==='bc'&&!/^\d{8,14}$/.test(val)){bad='Barcode must be 8 to 14 digits';return}
+      if(key==='img'&&!PBU_IMG.test(val)){bad='Image must be a PNG or JPG file link';return}
+      if(key==='name'&&val.length>200){bad='Product name is longer than 200 characters';return}
+      o[key]=val});
+    if(bad){res.errs.push({line,sku,msg:bad});return}
+    if(!ex){if(!o.name){res.errs.push({line,sku,msg:'SKU not found. Add a Product name to create it'});return}res.ok.push({sku,vals:o,neu:true});return}
+    const cur={name:ex.name,bc:ex.bc||'',kg:ex.kg,l:ex.l,w:ex.w,h:ex.h,img:ex.img||'',cat:ex.cat||'',brand:ex.brand||''};
+    if(!Object.keys(o).some(k=>String(cur[k])!==String(o[k]))){res.skip++;return}
+    res.ok.push({sku:ex.sku,vals:o,neu:false})});
+  m.res=res}
+function pbuApply(m){let add=0,upd=0;
+  reclass(()=>{m.res.ok.forEach(x=>{const v=x.vals;
+    if(x.neu){S.products.push({sku:x.sku,name:v.name,cat:v.cat||'',img:v.img||'',cls:'S',l:v.l||0,w:v.w||0,h:v.h||0,kg:v.kg||0,loc:'',onHand:0,bc:v.bc||null,rp:0,created:DEMO_TODAY,mod:nowMod(),aliases:[],pk:[],brand:v.brand||'',review:true});add++}
+    else{const p=S.products.find(q=>q.sku===x.sku&&!q.bundle);if(!p)return;Object.keys(v).forEach(k=>{p[k]=v[k]});p.mod=nowMod();upd++}})});
+  return {updated:upd,created:add,skip:m.res.skip,errs:m.res.errs}}
 function bsuModal(m){
   const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
-  const sel=m.modes||[];
+  const sel=m.modes||[];const BSU=bsuCols(m),PR=m.kind==='prod';
   const allOn=BSU.every(c=>sel.includes(c[0])),someOn=sel.length>0&&!allOn;
   const cb=on=>`<span class="bsu-cb ${on?'on':''}">${on===true?ico('check'):on==='mix'?'<i class="bsu-dash"></i>':''}</span>`;
   const tags=BSU.filter(c=>sel.includes(c[0])).map(c=>`<span class="bsu-tag">${c[1]}<button type="button" class="bsu-x" data-act="bsuMode" data-v="${c[0]}" aria-label="Remove ${c[1]}">${ico('close')}</button></span>`).join('');
@@ -5118,16 +5195,25 @@ function bsuModal(m){
   const plural=(k,a,b)=>k+' '+(k===1?a:b);
   let up;
   if(!m.file)up=`<div class="bsu-dz" data-dz2="1"><span class="bsu-dzi">${ico('upload')}</span><span>Drop a CSV file here or <button type="button" class="linkbtn" data-act="bsuPick">choose a file</button></span></div>`;
-  else up=`<div class="bsu-file"><span class="bsu-fi">${ico('csvfile')}</span><div class="bsu-fn"><b>${esc(m.file)}</b>${R?`<span class="sub">${plural(R.rows,'row','rows')}</span>`:''}</div><button type="button" class="btn sm" data-act="bsuPick">Replace</button><button type="button" class="iconbtn" data-act="bsuClear" aria-label="Remove file" title="Remove file">${ico('trash')}</button></div>`
-   +(m.err?`<p class="note bsu-bad" style="margin:0">${ico('alert')}<span>${esc(m.err)}</span></p>`:'')
-   +(R?`<div class="bsu-sum"><span><b>${plural(ok,'row will','rows will')}</b> be updated · ${R.skip} skipped · <span class="${bad?'bsu-badt':''}">${plural(bad,'error','errors')}</span></span>${bad?`<button type="button" class="linkbtn" data-act="bsuErr">Download error report</button>`:''}</div>`:'')
-   +(R&&R.neg?`<p class="note warn" style="margin:0">${plural(R.neg,'SKU will','SKUs will')} have negative available stock</p>`:'');
+  else up=`<div class="bsu-file"><span class="bsu-fi">${ico('csvfile')}</span><div class="bsu-fn"><b>${esc(m.file)}</b></div><button type="button" class="btn sm" data-act="bsuPick">Replace</button><button type="button" class="iconbtn" data-act="bsuClear" aria-label="Remove file" title="Remove file">${ico('trash')}</button></div>`
+   ;
   const step=(i,t,b)=>`<section class="bsu-step"><div class="bsu-h"><span class="bsu-n">${i}</span><b>${t}</b></div>${b}</section>`;
-  return modalShell2(`<div class="md-head"><div><h2>Import Inventory</h2><div class="sub">Bulk upload or update inventory</div></div>${X}</div><div class="md-body bsu-body">
+  const head=`<div class="md-head"><div><h2>${PR?'Import Products':'Import Inventory'}</h2><div class="sub">${PR?'Bulk update products':'Bulk update inventory'}</div></div>${X}</div>`;
+  if(m.phase==='busy')return modalShell2(head+`<div class="md-body bsu-body"><div class="bsu-busy" role="status" aria-live="polite"><span class="bsu-spin" aria-hidden="true"></span><div><b>${PR?'Updating products…':'Updating inventory…'}</b><div class="sub">${esc(m.file)}</div></div></div></div>
+   <div class="md-foot"><button class="btn" disabled>Cancel</button><button class="btn primary" disabled><span class="bsu-spin on" aria-hidden="true"></span>Updating…</button></div>`,'bsu');
+  if(m.phase==='done'){const o=m.out,n=o.updated;
+    const cr=o.created||0;const tot=n+cr;
+    const top=o.fatal?`<p class="note bsu-bad" style="margin:0">${ico('alert')}<span>${esc(o.fatal)}</span></p>`
+      :`<div class="bsu-done ${tot?'ok':'warn'}"><span class="bsu-di">${ico(tot?'addrok':'alert')}</span><b>${PR?(tot?[cr?plural(cr,'product','products')+' created':'',n?plural(n,'product','products')+' updated':''].filter(Boolean).join(', '):'No products were changed'):(n?plural(n,'SKU','SKUs')+' updated':'No SKUs were updated')}</b></div>
+      <div class="as-stats ${PR?'st4':''}">${PR?`<div class="as-box"><span>Created</span><b>${cr}</b></div>`:''}<div class="as-box"><span>Updated</span><b>${n}</b></div><div class="as-box"><span>Skipped</span><b>${o.skip}</b></div><div class="as-box"><span>Errors</span><b class="${o.errs.length?'neg':''}">${o.errs.length}</b></div></div>`;
+    const neg=!o.fatal&&o.neg?`<p class="note warn" style="margin:0">${plural(o.neg,'SKU has','SKUs have')} negative available stock now.</p>`:'';
+    const errs=!o.fatal&&o.errs.length?`<div class="bsu-errs"><div class="bsu-eh"><b>${plural(o.errs.length,'row was','rows were')} not imported</b><button type="button" class="linkbtn" data-act="bsuErr">Download error report</button></div><ul>${o.errs.slice(0,4).map(x=>`<li><span class="sub">Row ${x.line}</span> <span class="mono">${esc(x.sku||'-')}</span> ${esc(x.msg)}</li>`).join('')}${o.errs.length>4?`<li class="sub">and ${o.errs.length-4} more in the report</li>`:''}</ul></div>`:'';
+    return modalShell2(head+`<div class="md-body bsu-body">${top}${neg}${errs}</div><div class="md-foot"><button class="btn primary" data-act="closeModal">Done</button></div>`,'bsu')}
+  return modalShell2(head+`<div class="md-body bsu-body">
    ${step(1,'What to update',cards)}
    ${step(2,'Download the template',`<div class="bsu-tpl"><button type="button" class="btn" data-act="bsuTpl" ${sel.length?'':'disabled'}>${ico('download')}Download template</button></div>`)}
    ${step(3,'Upload the file',up)}</div>
-   <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="bsuGo" ${ok?'':'disabled'}>Update</button></div>`,'bsu')}
+   <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="bsuGo" ${m.file&&sel.length?'':'disabled'}>Update</button></div>`,'bsu')}
 function modalShell2(inner,cls){return `<div class="scrim center" style="z-index:50" data-act="scrimModal"><div class="modal ${cls||''}" role="dialog">${inner}</div></div>`}
 const AS_REASONS=['Damaged','Lost','Found','Returned to stock','Other'];
 const asQ=v=>/^-?\d+$/.test(String(v))?parseInt(v,10):null;
@@ -5331,7 +5417,7 @@ function applyCols(t){
     if(r.parentNode.tagName==='THEAD'||cells.length===n){
       const isHead=r.parentNode.tagName==='THEAD';
       idx.forEach(i=>{const c=cells[i];r.appendChild(c);c.style.display=(!isHead&&false)||hide.has(labels[i])?'none':''});
-      const gearH=`<button class="colbtn" data-act="colMenu" data-t="${id}" aria-label="Choose columns" title="Choose and arrange columns">${ico('gear')}</button>`;
+      const gearH=`<button class="colbtn" data-act="colMenu" data-t="${id}" aria-label="Choose columns" title="Choose columns">${ico('gear')}</button>`;
       if(hasRT){if(isHead){const g=r.querySelector('th.rtt');if(g.hasAttribute('data-keep'))g.insertAdjacentHTML('beforeend',gearH);else{g.classList.add('colset');g.innerHTML=gearH}}}
       else{const x=document.createElement(isHead?'th':'td');
       if(isHead){x.className='colset';x.innerHTML=gearH}
@@ -5382,22 +5468,11 @@ function colMenuHtml(){
   const m=S.colMenu;if(!m)return '';
   const st=colState(m.id);if(!st.order.length)return '';
   const hid=new Set(st.hidden);const all=!hid.size;
-  const row=(l,i)=>`<div class="cm-row" draggable="true" data-cmrow="${esc(l)}"><span class="cm-grip" aria-hidden="true">${ico('grip')}</span><span class="cm-chk" data-act="colTog" data-k="${esc(l)}">${hid.has(l)?'':ico('check')}</span><button class="cm-lbl" data-act="colTog" data-k="${esc(l)}" role="menuitemcheckbox" aria-checked="${!hid.has(l)}">${esc(l)}</button><button class="cm-mv" data-act="colMv" data-k="${esc(l)}" data-d="-1" aria-label="Move ${esc(l)} up" ${i===0?'disabled':''}>${ico('up')}</button><button class="cm-mv" data-act="colMv" data-k="${esc(l)}" data-d="1" aria-label="Move ${esc(l)} down" ${i===st.order.length-1?'disabled':''}>${ico('down')}</button></div>`;
-  return `<div class="colmenu" role="menu" aria-label="Columns" style="top:${m.top}px;right:${m.right}px;max-height:${m.maxH}px"><div class="cm-row cm-all" data-act="colAll"><span class="cm-grip"></span><span class="cm-chk">${all?ico('check'):''}</span><span class="cm-lbl" style="padding:9px 4px">All</span></div><div class="cm-list">${st.order.map(row).join('')}</div>${m.id==='products-v4'?'<div class="cm-fixed"><div><span>SKU</span><em>Always shown</em></div></div>':''}<div class="cm-foot"><button data-act="colReset">Reset to default</button></div></div>`;
+  const row=(l,i)=>`<div class="cm-row"><span class="cm-chk" data-act="colTog" data-k="${esc(l)}">${hid.has(l)?'':ico('check')}</span><button class="cm-lbl" data-act="colTog" data-k="${esc(l)}" role="menuitemcheckbox" aria-checked="${!hid.has(l)}">${esc(l)}</button><button class="cm-mv" data-act="colMv" data-k="${esc(l)}" data-d="-1" aria-label="Move ${esc(l)} up" ${i===0?'disabled':''}>${ico('up')}</button><button class="cm-mv" data-act="colMv" data-k="${esc(l)}" data-d="1" aria-label="Move ${esc(l)} down" ${i===st.order.length-1?'disabled':''}>${ico('down')}</button></div>`;
+  return `<div class="colmenu" role="menu" aria-label="Columns" style="top:${m.top}px;right:${m.right}px;max-height:${m.maxH}px"><div class="cm-row cm-all" data-act="colAll"><span class="cm-chk">${all?ico('check'):''}</span><span class="cm-lbl" style="padding:9px 4px">All</span></div><div class="cm-list">${st.order.map(row).join('')}</div>${m.id==='products-v4'?'<div class="cm-fixed"><div><span>SKU</span><em>Always shown</em></div></div>':''}<div class="cm-foot"><button data-act="colReset">Reset to default</button></div></div>`;
 }
 function colMutate(id,fn){const st=colState(id);const c={order:st.order.slice(),hidden:st.hidden.slice()};fn(c);S.colCfg[id]=c;saveCols();render()}
-document.addEventListener('mousedown',e=>{const h=e.target.closest&&e.target.closest('.pf-drag');if(h){const c=h.closest('.pfmod');if(c)c.draggable=true}},true);
-document.addEventListener('mouseup',()=>{document.querySelectorAll('.pfmod[draggable]').forEach(c=>c.removeAttribute('draggable'))});
 document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('.chipfield');if(f&&e.target===f){const i=document.getElementById(f.dataset.focus);if(i)i.focus()}});
-document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.pfmod');if(!c||!c.draggable)return;S.modDrag=c.dataset.mod;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',S.modDrag)}catch(x){}setTimeout(()=>c.classList.add('dragging'),0)});
-document.addEventListener('dragover',e=>{if(!S.modDrag)return;const c=e.target.closest&&e.target.closest('.pfmod');if(!c)return;e.preventDefault();const r=c.getBoundingClientRect(),aft=e.clientY>r.top+r.height/2;document.querySelectorAll('.pfmod.dropb,.pfmod.dropa').forEach(x=>x.classList.remove('dropb','dropa'));if(c.dataset.mod!==S.modDrag)c.classList.add(aft?'dropa':'dropb')});
-document.addEventListener('drop',e=>{if(!S.modDrag)return;const c=e.target.closest&&e.target.closest('.pfmod');if(!c)return;e.preventDefault();const r=c.getBoundingClientRect(),aft=e.clientY>r.top+r.height/2;const from=S.modDrag;S.modDrag=null;if(c.dataset.mod!==from){pfMove(from,c.dataset.mod,aft);render()}});
-document.addEventListener('dragend',()=>{S.modDrag=null;document.querySelectorAll('.pfmod').forEach(x=>{x.classList.remove('dragging','dropb','dropa');x.removeAttribute('draggable')})});
-document.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('[data-cmrow]');if(!r)return;S.colDrag=r.dataset.cmrow;try{e.dataTransfer.setData('text/plain',S.colDrag);e.dataTransfer.effectAllowed='move'}catch(_){}r.classList.add('drag')});
-document.addEventListener('dragover',e=>{const r=e.target.closest&&e.target.closest('[data-cmrow]');if(!r||S.colDrag==null)return;e.preventDefault();document.querySelectorAll('.cm-row.over').forEach(x=>x.classList.remove('over'));if(r.dataset.cmrow!==S.colDrag)r.classList.add('over')});
-document.addEventListener('drop',e=>{const r=e.target.closest&&e.target.closest('[data-cmrow]');if(!r||S.colDrag==null||!S.colMenu)return;e.preventDefault();const from=S.colDrag,to=r.dataset.cmrow;S.colDrag=null;if(from===to){render();return}
-  colMutate(S.colMenu.id,c=>{const a=c.order.indexOf(from),b=c.order.indexOf(to);c.order.splice(a,1);c.order.splice(c.order.indexOf(to)+(a<b?1:0),0,from)})});
-document.addEventListener('dragend',()=>{if(S.colDrag!=null){S.colDrag=null;document.querySelectorAll('.cm-row.drag,.cm-row.over').forEach(x=>x.classList.remove('drag','over'))}});
 document.addEventListener('click',e=>{if(S.modal&&S.modal.catOpen&&!(e.target.closest&&e.target.closest('.catpop,.catbtn'))){S.modal.catOpen=null;render()}});
 document.addEventListener('scroll',e=>{if(Date.now()-(window.__popT||0)<600)return;if(S.pop==='pfm'&&!(e.target.closest&&e.target.closest('.pop'))){S.pop=null;render();return}if(S.colMenu&&!(e.target.closest&&e.target.closest('.colmenu'))){S.colMenu=null;render()}},true);
 
@@ -5589,11 +5664,8 @@ const PXF={
  part:{name:'Part of bundle',opts:[['yes','Yes'],['no','No']],test:(p,v)=>(pxInBundle(p.sku)?'yes':'no')===v},
  kg:{name:'Item weight',opts:PXE,test:(p,v)=>v==='empty'?!(p.kg>0):p.kg>0},
  dims:{name:'Item L × W × H',opts:PXE,test:(p,v)=>{const ok=p.l>0&&p.w>0&&p.h>0;return v==='empty'?!ok:ok}},
- pkg:{name:'Package weight',opts:PXE,test:(p,v)=>{const ok=pxPkL(p).some(k=>+k.kg>0);return v==='empty'?!ok:ok}},
- pdims:{name:'Package L × W × H',opts:PXE,test:(p,v)=>{const ok=pxPkL(p).some(k=>+k.l>0&&+k.w>0&&+k.h>0);return v==='empty'?!ok:ok}},
  size:{name:'Size class',opts:()=>clsList().filter(c=>c.id!=='U'&&c.id!=='unknown').map(c=>[c.id,c.name]).concat([['empty','Empty (Unclassified)']]),test:(p,v)=>v==='empty'?(!p.cls||p.cls==='U'||p.cls==='unknown'):p.cls===v},
  store:{name:'Store',opts:[['has','Has store'],['none','No store']],test:(p,v)=>(pxSolo(p.sku).length>0)===(v==='has')},
- img:{name:'Image',opts:[['has','Has image'],['none','No image']],test:(p,v)=>hasImg(p)===(v==='has')},
  bc:{name:'Barcode',opts:[['has','Has barcode'],['none','No barcode']],test:(p,v)=>!!(p.bc||codesOf(p).length)===(v==='has')}};
 const pxfOpts=k=>{const o=PXF[k].opts;return typeof o==='function'?o():o};
 const pxfRg=k=>S.pxfr[k]||{from:'',to:''};
@@ -5622,17 +5694,16 @@ function pxFiltered(){
   if(S.pxKeep&&!L.some(p=>p.sku===S.pxKeep)){const k=findP(S.pxKeep);if(k)L.unshift(k)}
   return L;
 }
-const PX_INLINE=false; /* Products list is read-only; edit in the product page (name and bin location also in Inventory) */
 const PEM=()=>S.pem||(S.pem={});
 const pxDirty=()=>Object.values(PEM()).some(e=>JSON.stringify(e.d)!==JSON.stringify(e.o));
 const pxDirtyRow=sku=>{const e=PEM()[sku];return !!e&&JSON.stringify(e.d)!==JSON.stringify(e.o)};
 const pxPk1=p=>{const a=(p.pk||[]).filter(Boolean);return a.length<=1?(a[0]||{}):null};
-const pxEdD=p=>{const k=pxPk1(p)||{};return {loc:p.loc||'',over:p.over||'',pkg:+k.kg>0?String(k.kg):'',pl:+k.l>0?String(k.l):'',pw:+k.w>0?String(k.w):'',ph:+k.h>0?String(k.h):'',name:p.name||'',short:p.short||'',bc:p.bc||'',cat:p.cat||'',brand:p.brand||'',kg:p.kg>0?String(p.kg):'',l:p.l>0?String(p.l):'',w:p.w>0?String(p.w):'',h:p.h>0?String(p.h):'',cost:p.cost!=null?String(p.cost):''}};
+const pxEdD=p=>({name:p.name||'',bc:p.bc||'',cat:p.cat||'',brand:p.brand||'',kg:p.kg>0?String(p.kg):'',l:p.l>0?String(p.l):'',w:p.w>0?String(p.w):'',h:p.h>0?String(p.h):'',cls:p.over||p.cls||''});
 function pxErrs(d){const e={};
   if(String(d.bc).trim()&&!/^\d{8,14}$/.test(String(d.bc).trim()))e.bc='Barcode must be 8 to 14 digits';
   const pos=(k,l)=>{const v=String(d[k]).trim();if(v!==''&&!(isFinite(+v)&&+v>0))e[k]=l+' must be a number more than 0'};
-  pos('kg','Weight');pos('l','Length');pos('w','Width');pos('h','Height');pos('pkg','Package weight');pos('pl','Package length');pos('pw','Package width');pos('ph','Package height');
-  const c=String(d.cost).trim();if(c!==''&&!(isFinite(+c)&&+c>=0))e.cost='Unit cost must be a number, 0 or more';
+  pos('kg','Weight');pos('l','Length');pos('w','Width');pos('h','Height');
+  if(!String(d.name).trim())e.name='Enter a product name';
   return e}
 const pxCopy=t=>{try{navigator.clipboard.writeText(t).catch(()=>{})}catch(_){}toast('Copied '+t)};
 
@@ -5654,7 +5725,7 @@ function pxProducts(){
     const allSel=rows.length&&rows.every(p=>S.pxall||S.pxsel.has(p.sku));
     const banner='';
     const th=(k,l)=>sth('pt',k,l);
-    body=`${banner}<div class="tbl-wrap"><table class="pxtbl" data-ct="products-v6" data-defhide="Image,Barcode,Package weight (kg),Package L × W × H (cm),Category,Brand,Unit cost"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" id="pxhdr" data-act="pxSelPage" ${allSel?'checked':''} ${!allSel&&rows.some(p=>S.pxall||S.pxsel.has(p.sku))?'data-ind="1"':''} aria-label="Select this page"></th>${sth('pt','sku','SKU','lk lk2')}${sth('pt','name','Product name')}${pxthf('part','Part of bundle','part')}${sth('pt','avail','Available','right')}${pxthf('kg','Item weight (kg)','kg')}${pxthf('dims','Item L × W × H (cm)','dims')}${pxthf('size','Size class')}${pxthf('store','Store')}${pxthf('img','Image','','pximh')}${pxthf('bc','Barcode','bc')}${pxthf('pkg','Package weight (kg)','pkg')}${pxthf('pdims','Package L × W × H (cm)','pdims')}${th('cat','Category')}${th('brand','Brand')}${th('cost','Unit cost')}<th class="rt rtt"></th></tr></thead><tbody class="pxb">${rows.map(pxRow).join('')}</tbody></table></div>`;
+    body=`${banner}<div class="tbl-wrap"><table class="pxtbl" data-ct="products-v6" data-defhide="Barcode,Category,Brand"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" id="pxhdr" data-act="pxSelPage" ${allSel?'checked':''} ${!allSel&&rows.some(p=>S.pxall||S.pxsel.has(p.sku))?'data-ind="1"':''} aria-label="Select this page"></th>${sth('pt','sku','SKU','lk lk2')}${sth('pt','name','Product name')}${pxthf('part','Part of bundle','part')}${sth('pt','avail','Available','right')}${pxthf('kg','Item weight (kg)','kg')}${pxthf('dims','Item L × W × H (cm)','dims')}${pxthf('size','Size class')}${pxthf('store','Store','','pxst')}${pxthf('bc','Barcode','bc')}${th('cat','Category')}${th('brand','Brand')}<th class="rt rtt" data-keep><span>Actions</span></th></tr></thead><tbody class="pxb">${rows.map(pxRow).join('')}</tbody></table></div>`;
   }
   return `${bar}<div class="card pxcard hv2 hvhold" id="tblcard">${S.pxLoading==='products'||!all.length?'':pxBulkBar(all,rows)}${body}</div><div id="pxpg" class="hvrad">${S.pxLoading==='products'||!all.length?'':pagerHtml('pt')}</div>`;
 }
@@ -5667,63 +5738,31 @@ function pxStoreCell(p){const s=pxSolo(p.sku);
   if(!s.length)return '<td class="pxst"></td>';
   const uniq=[...new Set(s.map(i=>i.sh))];
   return `<td class="pxst"><div class="pxsl2" title="${esc(uniq.map(pxShLabel).join(', '))}"><span class="pxsl2l">${uniq.map((h,i)=>`<span class="pxs1">${pxLogo(h)}<span class="pxsn">${esc(pxShName(h))}</span>${i<uniq.length-1?'<span class="pxcm">,</span>':''}</span>`).join('')}</span><span class="pxmore pxsl2r" hidden></span></div></td>`}
-function pxFitStores(){document.querySelectorAll('.pxsl2').forEach(w=>{const l=w.querySelector('.pxsl2l'),r=w.querySelector('.pxsl2r');const it=[...l.children];it.forEach(x=>x.style.display='');r.hidden=true;
-  if(l.scrollWidth<=l.clientWidth+1)return;let hide=0;r.hidden=false;r.textContent='+1';
-  while(hide<it.length-1){hide++;it.forEach((x,i)=>x.style.display=i>=it.length-hide?'none':'');r.textContent='+'+hide;if(l.scrollWidth<=l.clientWidth+1)break}
-  const vis=it.filter(x=>x.style.display!=='none');vis.forEach((x,i)=>{const c=x.querySelector('.pxcm');if(c)c.style.display=i===vis.length-1?'none':''})})}
-function pxPkCells(p,dash){const pk=(p.pk||[]).filter(k=>k&&(+k.kg>0||(+k.l>0&&+k.w>0&&+k.h>0)));
-  if(!pk.length)return `<td class="mono">${dash}</td><td class="mono">${dash}</td>`;
-  const tw=pk.reduce((a,k)=>a+(+k.kg>0?(+k.qty||1)*(+k.kg):0),0);const r2=x=>Math.round(x*100)/100;
-  const dm=k=>+k.l>0&&+k.w>0&&+k.h>0?r2(+k.l)+' × '+r2(+k.w)+' × '+r2(+k.h):'-';
-  const tip=pk.map((k,i)=>'Package '+(i+1)+(+k.qty>1?' (×'+k.qty+')':'')+': '+(+k.kg>0?r2(+k.kg)+' kg, ':'')+dm(k)+' cm').join('\n');
-  return `<td class="mono" title="${esc(tip)}">${tw>0?r2(tw):dash}</td><td class="mono" style="white-space:nowrap" title="${esc(tip)}">${dm(pk[0])}${pk.length>1?` <span class="sub">+${pk.length-1}</span>`:''}</td>`}
-function pxActInner(p,ed,bad){return ed?`<span class="ivact"><span class="pxsv" title="${bad?'Fix the highlighted fields first':''}"><button type="button" class="ivic ok" data-act="pxSave" data-sku="${esc(p.sku)}" aria-label="Save changes for ${esc(p.sku)}" title="Save changes" ${bad?'disabled':''}>${ico('check')}</button></span><button type="button" class="ivic" data-act="pxCancel" data-sku="${esc(p.sku)}" aria-label="Discard changes for ${esc(p.sku)}" title="Discard changes">${ico('close')}</button></span>`:`<button class="iconsq sm" data-act="pxRowMenu" data-sku="${p.sku}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${esc(p.sku)}" title="More actions">${ico('dots')}</button>`}
+function pxFitStores(){document.querySelectorAll('.pxsl2').forEach(w=>{const l=w.querySelector('.pxsl2l'),r=w.querySelector('.pxsl2r');const it=[...l.children];it.forEach((x,i)=>{x.style.display='';const c=x.querySelector('.pxcm');if(c){c.textContent=',';c.style.display=i===it.length-1?'none':''}});r.hidden=true;
+  if(l.scrollWidth<=l.clientWidth+1)return;let hide=0;r.hidden=false;r.textContent='+1 more';
+  while(hide<it.length-1){hide++;it.forEach((x,i)=>x.style.display=i>=it.length-hide?'none':'');r.textContent='+'+hide+' more';if(l.scrollWidth<=l.clientWidth+1)break}
+  const vis=it.filter(x=>x.style.display!=='none');vis.forEach((x,i)=>{const c=x.querySelector('.pxcm');if(c){const last=i===vis.length-1;c.style.display=last&&!hide?'none':'';c.textContent=last&&hide?'…':',';if(last&&hide){const n=x.querySelector('.pxsn');if(n&&n.scrollWidth>n.clientWidth+1)c.style.display='none'}}})})}
+function pxActInner(p,ed,bad){return ed?`<span class="ivact"><span class="pxsv" title="${bad?'Fix the highlighted fields first':''}"><button type="button" class="ivic ok" data-act="pxSave" data-sku="${esc(p.sku)}" aria-label="Save changes for ${esc(p.sku)}" title="Save changes" ${bad?'disabled':''}>${ico('check')}</button></span><button type="button" class="ivic" data-act="pxCancel" data-sku="${esc(p.sku)}" aria-label="Discard changes for ${esc(p.sku)}" title="Discard changes">${ico('close')}</button></span>`:`<span class="pxact2">${p.deleted?'':`<button class="iconsq sm" data-act="pxEdit" data-sku="${esc(p.sku)}" aria-label="Edit ${esc(p.sku)} in the list" title="Edit in the list">${ico('edit')}</button>`}<button class="iconsq sm" data-act="pxRowMenu" data-sku="${p.sku}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${esc(p.sku)}" title="More actions">${ico('dots')}</button></span>`}
 function pxMark(sku){const p=findP(sku);const tr=document.querySelector('table[data-ct="products-v6"] tr.row[data-sku="'+CSS.escape(sku)+'"]');if(!p||!tr)return;const e=PEM()[sku];tr.classList.toggle('pxedit',!!e);const c=tr.querySelector('td.rtt');if(c)c.innerHTML=pxActInner(p,!!e,e?Object.keys(pxErrs(e.d)).length:0)}
 function pxRow(p){
-  const ed=!!PEM()[p.sku],ce=PX_INLINE&&!p.deleted,d=ed?PEM()[p.sku].d:pxEdD(p),er=ed?pxErrs(d):{};const sel=S.pxall||S.pxsel.has(p.sku);
+  const ed=!!PEM()[p.sku]&&!p.deleted,d=ed?PEM()[p.sku].d:pxEdD(p),er=ed?pxErrs(d):{};const sel=S.pxall||S.pxsel.has(p.sku);
   const inp=(f,ph,cls,mode,nowrap)=>{const i=`<input class="iin pxi ${er[f]?'bad':''} ${cls||''}" data-px="ef" data-f="${f}" value="${esc(d[f])}" ${ph?`placeholder="${ph}"`:''} ${mode?`inputmode="${mode}"`:''} autocomplete="off" aria-label="${f} for ${esc(p.sku)}" ${er[f]?'aria-invalid="true"':''}>`;return nowrap?i:`<span class="ivc">${i}</span>`};
   const E=(f,t)=>`<div class="pxerr" data-e="${f}">${t||''}</div>`;
   const a=pxAvail(p),crit=a<=0;
-  const add=(f)=>'<span class="sub">-</span>';
   const dash='<span class="sub">-</span>';
   const sk=`<td class="lk lk2"><span class="pxsku"><button class="linkbtn mono" data-act="pxOpen" data-sku="${p.sku}">${esc(p.sku)}</button><button class="pxcp" data-act="pxCopy" data-v="${esc(p.sku)}" aria-label="Copy SKU ${esc(p.sku)}" title="Copy SKU">${ico('copy')}</button></span></td>`;
-  const im=`<td class="pxim">${hasImg(p)?thumb(p):'<span class="pimg none" title="No image URL" aria-label="No image"></span>'}</td>`;
-  const nm=ce?`<td class="pxnm"><span class="pxnmw">${inp('name','Product name','pxw')}${p.dg?'<span class="chip bad">DG</span>':''}</span>${E('name',er.name)}</td>`:`<td class="pxnm"><span class="pxt2">${esc(p.name)}${p.dg?' <span class="chip bad">DG</span>':''}</span></td>`;
+  const nm=ed?`<td class="pxnm"><span class="pxnmw">${inp('name','Product name','pxw')}${p.dg?'<span class="chip bad">DG</span>':''}</span>${E('name',er.name)}</td>`:`<td class="pxnm"><span class="pxt2">${esc(p.name)}${p.dg?' <span class="chip bad">DG</span>':''}</span></td>`;
   const part=`<td>${pxInBundle(p.sku)?`<button class="linkbtn" data-act="pxPB" data-sku="${p.sku}" title="Show the bundles that use this product">Yes</button>`:''}</td>`;
-  const stock=[
-   `<td class="right mono">${p.onHand}</td>`,
-   `<td class="right mono">${reservedOf(p.sku)}</td>`,
-   `<td class="right mono pxav ${crit?'neg':''}">${a}</td>`];
-  const meta=[
-   `<td style="white-space:nowrap">${esc(p.mod||p.created||'')||dash}</td>`];
-  const tail=[
-   `<td style="white-space:nowrap">${p.created?esc(p.created):dash}</td>`,
-   `<td class="mono">${p.loc?esc(p.loc):dash}</td>`];
-  const cells=ce?[
-   `<td>${inp('short','Short name')}${E('short',er.short)}</td>`,
-   `<td class="mono">${p.bc?esc(p.bc):dash}</td>`,
-   `<td>${inp('kg','kg','pxn','decimal')}${E('kg',er.kg)}</td>`,
-   `<td><span class="pxsz">${inp('l','L','pxd','decimal',1)}<i>×</i>${inp('w','W','pxd','decimal',1)}<i>×</i>${inp('h','H','pxd','decimal',1)}</span>${E('size',er.l||er.w||er.h||'')}</td>`,
-   pxPkCells(p,dash),
-   `<td>${inp('cat','Category')}${E('cat',er.cat)}</td>`,
-   `<td>${inp('brand','Brand')}${E('brand',er.brand)}</td>`,
-   `<td><span class="pxcost"><i>$</i>${inp('cost','0.00','pxn','decimal',1)}</span>${E('cost',er.cost)}</td>`
-  ]:[
-   `<td>${p.short?esc(p.short):dash}</td>`,
-   `<td class="mono">${p.bc?esc(p.bc):dash}</td>`,
-   `<td class="mono">${p.kg>0?p.kg:(p.deleted?dash:add('kg'))}</td>`,
-   `<td class="mono" style="white-space:nowrap">${p.l>0&&p.w>0&&p.h>0?`${p.l} × ${p.w} × ${p.h}`:(p.deleted?dash:add('l'))}</td>`,
-   pxPkCells(p,dash),
-   `<td>${p.cat?esc(p.cat):dash}</td>`,
-   `<td>${p.brand?esc(p.brand):dash}</td>`,
-   `<td class="mono">${p.cost!=null?'$'+Number(p.cost).toFixed(2):dash}</td>`
-  ];
-  const locC=ce?`<td>${inp('loc','e.g. A-01-2','mono')}${E('loc',er.loc)}</td>`:tail[1];
-  const sizeC=ce?`<td><span class="ivc"><select class="iin pxi pxsel" data-px="ef" data-f="over" aria-label="Size class for ${esc(p.sku)}">${[['','Automatic ('+clsLabelOf(p.cls)+')']].concat(clsList().map(c=>[c.id,'Always '+c.name])).map(([v,l])=>`<option value="${esc(v)}" ${String(d.over)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select></span></td>`:`<td>${schip(p.cls)}</td>`;
-  const pkC=ce&&pxPk1(p)?`<td>${inp('pkg','kg','pxn','decimal')}${E('pkg',er.pkg)}</td><td><span class="pxsz">${inp('pl','L','pxd','decimal',1)}<i>×</i>${inp('pw','W','pxd','decimal',1)}<i>×</i>${inp('ph','H','pxd','decimal',1)}</span>${E('psize',er.pl||er.pw||er.ph||'')}</td>`:cells[4];
-  const bad=Object.keys(er).length;
-  const act=`<td class="rt rtt">${pxActInner(p,ed,bad)}</td>`;
-   return `<tr class="row ${sel?'sel':''} ${S.pxHl===p.sku?'pxhl':''} ${S.pxFade===p.sku?'pxfade':''} ${ed?'pxedit':''}" data-sku="${p.sku}"><td class="lk lk1"><input type="checkbox" data-act="pxSel" data-sku="${p.sku}" ${sel?'checked':''} aria-label="Select ${esc(p.sku)}"></td>${sk}${nm}${part}${stock[2]}${cells[2]}${cells[3]}${sizeC}${pxStoreCell(p)}${im}${cells[1]}${pkC}${cells[5]}${cells[6]}${cells[7]}${act}</tr>`;
+  const avail=`<td class="right mono pxav ${crit?'neg':''}">${a}</td>`;
+  const kgC=ed?`<td>${inp('kg','kg','pxn','decimal')}${E('kg',er.kg)}</td>`:`<td class="mono">${p.kg>0?p.kg:''}</td>`;
+  const dimV=x=>x>0?x:'-';
+  const dimC=ed?`<td><span class="pxsz">${inp('l','L','pxd','decimal',1)}<i>×</i>${inp('w','W','pxd','decimal',1)}<i>×</i>${inp('h','H','pxd','decimal',1)}</span>${E('size',er.l||er.w||er.h||'')}</td>`:`<td class="mono" style="white-space:nowrap">${p.l>0||p.w>0||p.h>0?dimV(p.l)+' × '+dimV(p.w)+' × '+dimV(p.h):''}</td>`;
+  const sizeC=ed?`<td><span class="ivc"><select class="iin pxi pxsel" data-px="ef" data-f="cls" aria-label="Size class for ${esc(p.sku)}">${szOptions(p).map(([v,l])=>`<option value="${esc(v)}" ${String(d.cls)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select></span></td>`:`<td>${schip(p.cls)}</td>`;
+  const bcC=ed?`<td>${inp('bc','Barcode','','numeric')}${E('bc',er.bc)}</td>`:`<td class="mono">${p.bc?esc(p.bc):''}</td>`;
+  const catC=ed?`<td>${inp('cat','Category')}</td>`:`<td>${p.cat?esc(p.cat):''}</td>`;
+  const brC=ed?`<td>${inp('brand','Brand')}</td>`:`<td>${p.brand?esc(p.brand):''}</td>`;
+  const act=`<td class="rt rtt">${pxActInner(p,ed,Object.keys(er).length)}</td>`;
+  return `<tr class="row ${sel?'sel':''} ${S.pxHl===p.sku?'pxhl':''} ${S.pxFade===p.sku?'pxfade':''} ${ed?'pxedit':''}" data-sku="${p.sku}"><td class="lk lk1"><input type="checkbox" data-act="pxSel" data-sku="${p.sku}" ${sel?'checked':''} aria-label="Select ${esc(p.sku)}"></td>${sk}${nm}${part}${avail}${kgC}${dimC}${sizeC}${pxStoreCell(p)}${bcC}${catC}${brC}${act}</tr>`;
 }
 
 /* ---- Bundled Products tab ---- */
@@ -5992,17 +6031,14 @@ function pxEdLive(sku){const e=PEM()[sku];if(!e)return;const er=pxErrs(e.d);cons
   tr.querySelectorAll('.pxerr').forEach(x=>{const f=x.dataset.e;x.textContent=f==='size'?(er.l||er.w||er.h||''):f==='psize'?(er.pl||er.pw||er.ph||''):(er[f]||'')});
   tr.querySelectorAll('input[data-px="ef"]').forEach(i=>{const f=i.dataset.f;i.classList.toggle('bad',!!er[f])});
   const b=tr.querySelector('[data-act="pxSave"]');const bad=Object.keys(er).length;if(b){b.disabled=!!bad;if(b.parentNode)b.parentNode.title=bad?'Fix the highlighted fields first':''}}
-function pxStartEdit(sku){const p=findP(sku);if(!p||p.deleted)return false;if(!PEM()[sku]){PEM()[sku]={sku,d:pxEdD(p),o:pxEdD(p)};pxMark(sku)}return true}
-document.addEventListener('focusin',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.px!=='ef'||S.route!=='products')return;const tr=t.closest('tr.row');if(!tr)return;pxStartEdit(tr.dataset.sku)});
-document.addEventListener('focusout',e=>{const t=e.target,n=e.relatedTarget;if(!t||!t.dataset||t.dataset.px!=='ef'||S.route!=='products')return;const tr=t.closest('tr.row');if(!tr)return;const sku=tr.dataset.sku;
-  if(n&&n.dataset&&n.dataset.px==='ef'){const tr2=n.closest('tr.row');if(tr2&&tr2.dataset.sku!==sku&&PEM()[sku]&&!pxDirtyRow(sku)){delete PEM()[sku];pxMark(sku)}}});
+function pxStartEdit(sku){const p=findP(sku);if(!p||p.deleted)return false;if(!PEM()[sku]){PEM()[sku]={sku,d:pxEdD(p),o:pxEdD(p)}}return true}
 document.addEventListener('keydown',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.px!=='ef'||S.route!=='products')return;const tr=t.closest('tr.row');if(!tr)return;const sku=tr.dataset.sku;
   if(e.key==='Enter'){e.preventDefault();pxSaveRow(sku)}
   else if(e.key==='Escape'&&PEM()[sku]){e.preventDefault();delete PEM()[sku];render()}});
 function pxSaveRow(sku){const e=PEM()[sku];if(!e)return;if(Object.keys(pxErrs(e.d)).length){toast('Fix the highlighted fields first');return}
   if(JSON.stringify(e.d)===JSON.stringify(e.o)){delete PEM()[sku];render();return}
   const p=findP(sku),d=e.d;const n=k=>d[k].trim()===''?0:+d[k];
-  reclass(()=>{p.name=d.name.trim()||p.sku;p.cat=d.cat.trim();p.brand=d.brand.trim();p.loc=d.loc.trim();p.kg=n('kg');p.l=n('l');p.w=n('w');p.h=n('h');p.over=d.over||null;p.cost=d.cost.trim()===''?null:+d.cost;if(pxPk1(p)){const o=pxPk1(p),any=['pkg','pl','pw','ph'].some(k=>d[k].trim()!=='');p.pk=any?[{qty:+o.qty>0?+o.qty:1,kg:n('pkg'),l:n('pl'),w:n('pw'),h:n('ph'),ref:o.ref||''}]:[]}});p.mod=nowMod();
+  reclass(()=>{p.name=d.name.trim()||p.sku;p.cat=d.cat.trim();p.brand=d.brand.trim();p.bc=d.bc.trim()||null;p.kg=n('kg');p.l=n('l');p.w=n('w');p.h=n('h');if(d.cls!==e.o.cls)p.over=szOver(p,d.cls)});p.mod=nowMod();
   delete PEM()[sku];S.pxHl=p.sku;S.pxKeep=p.sku;setTimeout(()=>{S.pxHl=null},1700);toast('Saved changes to '+p.sku);render()}
 function pxClick(a,el,e){
   if(a.slice(0,3)==='pxx'){pxxClick(a,el,e);return}
@@ -6019,7 +6055,7 @@ function pxClick(a,el,e){
   case 'pxUClear':S.uq='';S.pgs.pu.p=1;break;
   case 'pgGo':{const [pk,d]=v.split('|');if(pk==='pt'){pxNav({t:'page',v:+d});return}const st=S.pgs[pk];if(st)st.p+=+d;break}
   case 'pxAddManual':pfNew();S.pfFrom='products';break;
-  case 'pxImport':S.modal={type:'pximp',step:1};break;
+  case 'pxImport':S.modal={type:'bulkstock',kind:'prod',modes:['name'],file:'',res:null,err:''};break;
   case 'pxTpl':{try{const a2=document.createElement('a');a2.href=URL.createObjectURL(new Blob([PX_CSV_HEAD.join(',')+'\n'],{type:'text/csv'}));a2.download='products-template.csv';document.body.appendChild(a2);a2.click();a2.remove()}catch(_){}toast('Template downloaded');return}
   case 'pxSample':{const r=pxImpParse('sample-products.csv',PX_SAMPLE);S.modal=r.err?{type:'pximp',step:1,err:r.err}:{type:'pximp',step:2,file:'sample-products.csv',rows:r.rows};break}
   case 'pxSample0':S.modal={type:'pximp',step:1};break;
@@ -6054,7 +6090,7 @@ function pxClick(a,el,e){
   case 'pxbcAdd':{pxbcAdd(S.modal,[sku]);S.modal.q='';S.pxfocus='[data-px="bcq"]';break}
   case 'pxbcRm':S.modal.rows=S.modal.rows.filter(r=>r.sku!==sku);break;
   case 'pxbcGo':{const t=pxbcTotal(S.modal);S.modal=null;toast('Sent '+t+(t===1?' label':' labels')+' to the printer');break}
-  case 'pxEdit':break;
+  case 'pxEdit':{if(pxStartEdit(sku)){S.pop=null;render();setTimeout(()=>{const i=document.querySelector('table[data-ct="products-v6"] tr.row[data-sku="'+CSS.escape(sku)+'"] input[data-px="ef"]');if(i){i.focus();i.select&&i.select()}},0)}return}
   case 'pxCancel':delete PEM()[sku];break;
   case 'pxSave':pxSaveRow(sku);return;
   case 'pxRowMenu':{window.__popT=Date.now();if(S.pop==='pxrm'&&S.pxp&&S.pxp.sku===sku){S.pop=null;S.pxp=null;break}const pos=pxAnch(el,160);S.pop='pxrm';S.pxp=Object.assign({k:'rm',sku},pos);break}
@@ -6136,7 +6172,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset)return;
   if(k==='pxbq'){S.bq=t.value;S.pgs.pb.p=1;pxKeep();return}
   if(k==='pxuq'){S.uq=t.value;S.pgs.pu.p=1;pxKeep();return}
   if(x==='pxfd'&&S.pxfm){S.pxfm[t.dataset.w]=t.value;return}
-  if(x==='ef'){const tr=t.closest('tr.row');const sku=tr&&tr.dataset.sku;if(sku){if(!PEM()[sku])pxStartEdit(sku);const e=PEM()[sku];if(e){e.d[t.dataset.f]=t.value;pxEdLive(sku)}}return}
+  if(x==='ef'){const tr=t.closest('tr.row');const sku=tr&&tr.dataset.sku;if(sku){const e=PEM()[sku];if(e){e.d[t.dataset.f]=t.value;pxEdLive(sku)}}return}
   if(x==='lq'&&S.pxp){S.pxp.q=t.value;pxKeep();return}
   if(x==='lpq2'&&S.pxp){S.pxp.q=t.value;pxKeep();return}
   if(x==='nbq'&&S.nb){S.nb.q=t.value;pxKeep();return}
@@ -6181,10 +6217,17 @@ function pxxPkBlocks(rows,ns,errs,emptyMsg){
   const body=rows.length?rows.map((k,i)=>{const fi=(f,l,cls,mode)=>`<div class="pxxf ${cls||''}"><label for="${ns}-pk${i}-${f}">${l}</label><input class="field ${errs['pk'+i]&&f!=='ref'?'bad':''}" id="${ns}-pk${i}-${f}" data-pxx="pk" data-ns="${ns}" data-i="${i}" data-f="${f}" value="${esc(k[f])}" inputmode="${mode||'decimal'}" autocomplete="off"></div>`;
     return `<div class="pxpk"><div class="pxpkh"><b>Package ${i+1}</b><button class="btn sm" data-act="pxxPkRm" data-ns="${ns}" data-i="${i}" aria-label="Remove package ${i+1}">Remove</button></div><div class="pxg6">${fi('qty','Qty','','numeric')}${fi('kg','Weight (kg)')}${fi('l','L (cm)')}${fi('w','W (cm)')}${fi('h','H (cm)')}</div><div class="pxxf" style="margin-top:10px"><label for="${ns}-pk${i}-ref">Reference</label><input class="field" id="${ns}-pk${i}-ref" data-pxx="pk" data-ns="${ns}" data-i="${i}" data-f="ref" value="${esc(k.ref)}" placeholder="Optional, e.g. Long strip" autocomplete="off"></div>${errs['pk'+i]?`<div class="pxerr show">${esc(errs['pk'+i])}</div>`:''}</div>`}).join(''):`<div class="pxmsg">${emptyMsg||'No packages. It ships by its own size.'}</div>`;
   return body+`<div style="margin-top:10px"><button class="btn" data-act="pxxPkAdd" data-ns="${ns}">${ico('plus')}Add package</button></div>`}
-function pxxPkClean(rows){const out=[];let err='';rows.forEach((r,i)=>{const any=[r.kg,r.l,r.w,r.h,r.ref].some(v=>String(v==null?'':v).trim()!=='');if(!any)return;const q=+r.qty,kg=pxxNum(r.kg),l=pxxNum(r.l),w=pxxNum(r.w),h=pxxNum(r.h);
-    if(!(Number.isInteger(q)&&q>0&&kg>0&&l>0&&w>0&&h>0)){if(!err)err='Enter a whole quantity, weight and size for package '+(i+1);return}
-    out.push({qty:q,kg,l,w,h,ref:String(r.ref||'').trim()})});return {out,err,errs:rows.map((r,i)=>{const any=[r.kg,r.l,r.w,r.h,r.ref].some(v=>String(v==null?'':v).trim()!=='');if(!any)return '';const q=+r.qty,kg=pxxNum(r.kg),l=pxxNum(r.l),w=pxxNum(r.w),h=pxxNum(r.h);return Number.isInteger(q)&&q>0&&kg>0&&l>0&&w>0&&h>0?'':'Enter a whole quantity, weight and size'})}}
-const pxxPkRows=pk=>(pk||[]).map(k=>({qty:String(k.qty||1),kg:pxxN(k.kg),l:pxxN(k.l),w:pxxN(k.w),h:pxxN(k.h),ref:k.ref||''}));
+const pxxDec2=v=>{const t=String(v==null?'':v).trim();return t===''||/^\d+(\.\d{1,2})?$/.test(t)};
+const pxxPreOf=k=>{const B=(S.pm&&S.pm.boxes)||[];const same=b=>+b.l===+k.l&&+b.w===+k.w&&+b.h===+k.h;return B.find(b=>b.id===k.pre&&same(b))||B.find(same)||null};
+function pxxPkClean(rows){const out=[];let err='';
+  const chk=r=>{const q=+r.qty,kg=pxxNum(r.kg),l=pxxNum(r.l),w=pxxNum(r.w),h=pxxNum(r.h);
+    if(!(Number.isInteger(q)&&q>0&&kg>0&&l>0&&w>0&&h>0))return 'Enter a whole quantity, weight and size';
+    if(!['kg','l','w','h'].every(f=>pxxDec2(r[f])))return 'Use up to 2 decimal places';return ''};
+  const any=r=>[r.kg,r.l,r.w,r.h,r.ref].some(v=>String(v==null?'':v).trim()!=='');
+  rows.forEach((r,i)=>{if(!any(r))return;const e=chk(r);if(e){if(!err)err=e+' for package '+(i+1);return}
+    const b=pxxPreOf(r);out.push({qty:+r.qty,kg:pxxNum(r.kg),l:pxxNum(r.l),w:pxxNum(r.w),h:pxxNum(r.h),ref:String(r.ref||'').trim(),pre:b?b.id:''})});
+  return {out,err,errs:rows.map(r=>any(r)?chk(r):'')}}
+const pxxPkRows=pk=>(pk||[]).map(k=>({qty:String(k.qty||1),kg:pxxN(k.kg),l:pxxN(k.l),w:pxxN(k.w),h:pxxN(k.h),ref:k.ref||'',pre:k.pre||''}));
 function pxxChips(codes){return codes.length?codes.map((c,i)=>`<span class="pxtag mono">${esc(c)}${i===0&&codes.length>1?'<i>Primary</i>':''}</span>`).join(''):'<span class="sub">No barcodes</span>'}
 /* ---------- guard / navigation ---------- */
 function pxxDirty(){
@@ -6267,36 +6310,37 @@ function pxxProdPage(){
   {
     const dis=p&&p.deleted;
     const tip=t=>`<span class="tip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}">i</span>`;
-    const mod=(key,title,body,act)=>`<section class="card pxdc pfmod" data-mod="${key}"><div class="pf-mh"><h3>${title}</h3>${act||''}<span class="pf-drag" role="button" tabindex="0" data-tip="Click and drag to reorder" aria-label="${title}, drag to reorder">${ico('grip')}</span></div>${body}</section>`;
+    const mod=(key,title,body,act)=>`<section class="card pxdc pfmod" data-mod="${key}"><div class="pf-mh"><h3>${title}</h3>${act||''}</div>${body}</section>`;
     const nBc=d.codes.filter(c=>String(c).trim()).length;
     const imgOk=d.img&&/^data:image\//.test(d.img);
-    const imgPrev=imgOk?thumb({img:d.img}):(d.img?thumb({name:d.name||'?',cat:d.cat}):'<span class="pimg none" aria-label="No image"></span>');
-    const imgBlock=`<div class="pxxf" style="margin-top:12px"><label>Image</label><div class="pximgrow"><span class="pximgp">${imgPrev}</span><div class="pximgc"><label class="btn" ${dis?'aria-disabled="true"':''}><input type="file" id="pximgf" accept="image/png,image/jpeg,image/webp" ${dis?'disabled':''}>${ico('upload')}Upload image</label><div class="pxxh">PNG, JPG or WebP, up to 2 MB.</div>${pd.imgErr?`<div class="pxerr show">${esc(pd.imgErr)}</div>`:''}</div></div></div>`;
+    const imgPrev=imgOk?thumb({img:d.img}):(d.img?thumb({name:d.name||'?',cat:d.cat}):'');
+    const imgBlock=`<div class="pxxf" style="margin-top:12px"><label>Image</label><div class="pximgrow">${imgPrev?`<span class="pximgp">${imgPrev}</span>`:''}<div class="pximgc"><label class="btn" ${dis?'aria-disabled="true"':''}><input type="file" id="pximgf" accept="image/png,image/jpeg" ${dis?'disabled':''}>${ico('upload')}Upload image</label><div class="pxxh">PNG or JPG, up to 2 MB.</div>${pd.imgErr?`<div class="pxerr show">${esc(pd.imgErr)}</div>`:''}</div></div></div>`;
     const skuF=edit?pxxField('SKU','pxxf-sku','sku',pd.sku,{req:1,dis:1,ro:1}):`<div class="pxxf"><label for="pxxf-sku">SKU <span class="req">*</span></label><input class="field ${er.sku?'bad':''}" id="pxxf-sku" data-pxx="sku" value="${esc(pd.skuIn)}" autocomplete="off" ${er.sku?'aria-invalid="true"':''}>${er.sku?`<div class="pxerr show">${esc(er.sku)}</div>`:''}</div>`;
-    const details=`${pxxField('Product name','pxxf-name','name',d.name,{err:er.name,dis})}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px">${skuF}${pxxField('Bin location','pxxf-loc','loc',d.loc,{ph:'e.g. A-01-2',dis})}<div class="pxxf"><label for="pxxf-bc">Barcode</label><div class="bcrow"><input class="field mono ${er.bc0?'bad':''}" id="pxxf-bc" data-pxx="bc0" value="${esc(d.codes[0]||'')}" placeholder="Scan or enter barcode" inputmode="numeric" autocomplete="off" ${dis?'disabled':''} ${er.bc0?'aria-invalid="true"':''}>${nBc>1?`<button type="button" class="linkbtn" data-act="pxxBc" ${dis?'disabled':''}>+${nBc-1} more</button>`:''}<button type="button" class="iconsq sm" data-act="pxxBcNew" ${dis?'disabled':''} aria-label="Add a barcode" title="Add a barcode">${ico('plus')}</button></div>${er.bc0?`<div class="pxerr show">${esc(er.bc0)}</div>`:''}</div></div>${imgBlock}`;
+    const details=`${pxxField('Product name','pxxf-name','name',d.name,{err:er.name,dis})}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px">${skuF}${pxxField('Bin location','pxxf-loc','loc',d.loc,{ph:'e.g. A-01-2',dis})}<div class="pxxf"><label for="pxxf-bc">Barcode</label><div class="bcrow"><input class="field mono ${er.bc0?'bad':''}" id="pxxf-bc" data-pxx="bc0" value="${esc(d.codes[0]||'')}" placeholder="Scan or enter barcode" inputmode="numeric" autocomplete="off" ${dis?'disabled':''} ${er.bc0?'aria-invalid="true"':''}>${nBc>1?`<span class="pxmore" title="${esc(d.codes.slice(1).filter(c=>String(c).trim()).join(', '))}">+${nBc-1} more</span>`:''}</div>${er.bc0?`<div class="pxerr show">${esc(er.bc0)}</div>`:''}</div></div>${imgBlock}`;
+    const pkpre=(k,i)=>{const b=pxxPreOf(k);return `<td><select class="select" data-pxx="pk" data-ns="pd" data-i="${i}" data-f="pre" aria-label="Packaging of package ${i+1}" ${dis?'disabled':''}><option value="" ${b?'':'selected'}>Custom</option>${((S.pm&&S.pm.boxes)||[]).map(x=>`<option value="${esc(x.id)}" ${b&&b.id===x.id?'selected':''}>${esc(x.name)} (${x.l}×${x.w}×${x.h})</option>`).join('')}</select></td>`};
     const pkc=(k,i,f)=>`<td><input class="field ${er['pk'+i]&&f!=='ref'?'bad':''}" data-pxx="pk" data-ns="pd" data-i="${i}" data-f="${f}" value="${esc(k[f])}" inputmode="${f==='ref'?'text':f==='qty'?'numeric':'decimal'}" ${f==='ref'?`placeholder="${d.pk.length>1?'Shape, e.g. Long strip':'Optional'}"`:''} aria-label="${f} of package ${i+1}" autocomplete="off" ${dis?'disabled':''}></td>`;
     const PKTIP='Add a row for each box this product ships in. Package size and weight set the size class and the shipping rate. Leave it empty to ship by the item size. In Reference, describe the package shape (for example Long strip or Flat round). It is printed on the label so the package can be matched.';
     const itemIn=(id,f,l)=>`<td><input class="field ${er[f]?'bad':''}" id="${id}" data-pxx="d" data-f="${f}" value="${esc(d[f])}" inputmode="decimal" aria-label="Item ${l}" autocomplete="off" ${dis?'disabled':''} ${er[f]?'aria-invalid="true"':''}></td>`;
     const itemErr=['kg','l','w','h'].map(f=>er[f]).filter(Boolean)[0];
-    const pkRows=d.pk.length?d.pk.map((k,i)=>`<tr>${pkc(k,i,'qty')}${pkc(k,i,'kg')}${pkc(k,i,'l')}${pkc(k,i,'w')}${pkc(k,i,'h')}${pkc(k,i,'ref')}<td class="right"><button class="iconsq sm" data-act="pxxPkRm" data-ns="pd" data-i="${i}" aria-label="Remove package ${i+1}" ${dis?'disabled':''}>${ico('close')}</button></td></tr>${er['pk'+i]?`<tr><td colspan="7" style="padding:0 8px 6px"><div class="pxerr show" style="margin:0">${esc(er['pk'+i])}</div></td></tr>`:''}`).join(''):`<tr><td colspan="7" class="sub">No packages. It ships by the item size.</td></tr>`;
-    const pkTbl=!d.pk.length?`<div class="sub dmempty">No packages. It ships by the item size.</div>`:`<table class="mini dmtbl dmpk"><thead><tr><th>Qty</th><th>WGT (kg)</th><th>L (cm)</th><th>W (cm)</th><th>H (cm)</th><th>Reference</th><th></th></tr></thead><tbody>${pkRows}</tbody></table>`;
+    const pkRows=d.pk.length?d.pk.map((k,i)=>`<tr>${pkpre(k,i)}${pkc(k,i,'qty')}${pkc(k,i,'kg')}${pkc(k,i,'l')}${pkc(k,i,'w')}${pkc(k,i,'h')}${pkc(k,i,'ref')}<td class="right"><button class="iconsq sm" data-act="pxxPkRm" data-ns="pd" data-i="${i}" aria-label="Remove package ${i+1}" ${dis?'disabled':''}>${ico('close')}</button></td></tr>${er['pk'+i]?`<tr><td colspan="8" style="padding:0 8px 6px"><div class="pxerr show" style="margin:0">${esc(er['pk'+i])}</div></td></tr>`:''}`).join(''):`<tr><td colspan="8" class="sub">No packages. It ships by the item size.</td></tr>`;
+    const pkTbl=!d.pk.length?`<div class="sub dmempty">No packages. It ships by the item size.</div>`:`<table class="mini dmtbl dmpk"><thead><tr><th>Packaging</th><th>Qty</th><th>WGT (kg)</th><th>L (cm)</th><th>W (cm)</th><th>H (cm)</th><th>Reference</th><th></th></tr></thead><tbody>${pkRows}</tbody></table>`;
     const itTbl=`<table class="mini dmtbl dmit"><thead><tr><th>WGT (kg)</th><th>L (cm)</th><th>W (cm)</th><th>H (cm)</th></tr></thead><tbody><tr>${itemIn('pxxf-kg','kg','weight (kg)')}${itemIn('pxxf-l','l','length (cm)')}${itemIn('pxxf-w','w','width (cm)')}${itemIn('pxxf-h','h','height (cm)')}</tr>${itemErr?`<tr><td colspan="4" style="padding:0 8px 6px"><div class="pxerr show" style="margin:0">${esc(itemErr)}</div></td></tr>`:''}</tbody></table>`;
-    const dimTable=`<div class="dmw"><div class="dmsec"><h4 class="dim-t">Item${tip('The size of the product itself. It is not used for shipping rates.')}</h4>${itTbl}</div><div class="dmsec"><div class="pf-h"><h4 class="dim-t">Packages${tip(PKTIP)}</h4><button class="btn" data-act="pxxPkAdd" data-ns="pd" ${dis?'disabled':''}>${ico('plus')}Add package</button></div>${pkTbl}</div></div>`;
+    const dimTable=`<div class="dmw"><div class="dmsec"><h4 class="dim-t">Item${tip('The size of the product itself. It is not used for shipping rates.')}</h4>${itTbl}</div>${!edit?'':`<div class="dmsec"><div class="pf-h"><h4 class="dim-t">Packages${tip(PKTIP)}</h4><button class="btn" data-act="pxxPkAdd" data-ns="pd" ${dis?'disabled':''}>${ico('plus')}Add package</button></div>${pkTbl}</div>`}</div>`;
     const dimAct='';
     let invBody,invAct='';
     if(edit){const r=reservedOf(p.sku),a=p.onHand-r;const mv=S.ledger.filter(x=>x.sku===p.sku).slice().reverse();const co=committedOrders(p.sku);
       invBody=`<table class="mini inv1"><thead><tr><th>Location</th><th class="right">On hand</th><th class="right">Committed</th><th class="right">Available</th><th class="right">Incoming</th><th class="right">Actions</th></tr></thead><tbody><tr><td class="mono">${p.loc?esc(p.loc):'<span class="sub">-</span>'}</td><td class="right mono">${p.unknown?'<span class="chip warn">Unknown</span>':p.onHand}</td><td class="right mono">${r}</td><td class="right mono ${a<0&&!p.unknown?'neg':''}">${p.unknown?'-':a}</td><td class="right mono">${incCell(p.sku)}</td><td class="right"><button class="btn sm" data-act="invAdj" data-sku="${esc(p.sku)}" ${dis?'disabled':''}>Adjust</button></td></tr></tbody></table>
       <div style="margin-top:12px"><button class="linkbtn shdlk" data-act="shdOpen" data-sku="${esc(p.sku)}">View stock history</button></div>
-      <div class="pxco"><button type="button" class="pxcoh" data-act="pxxCo" aria-expanded="${!pd.coX}">Committed orders<span class="pxcn">${co.length}</span>${ico('down')}</button>${pd.coX?'':`<table class="mini"><thead><tr><th>Order number</th><th>Order status</th><th class="right">Quantity committed</th></tr></thead><tbody>${co.length?co.map(({o,q})=>`<tr><td><button class="linkbtn" data-act="open" data-id="${o.id}">${o.no}</button></td><td><span class="chip small">${STAT[o.status]}</span></td><td class="right mono">${q}</td></tr>`).join(''):'<tr><td colspan="3" class="sub" style="text-align:center;padding:14px"><i>No open orders are using this stock</i></td></tr>'}</tbody></table>`}</div>`}
+      <div class="pxco"><div class="pxcoh2">Committed orders<span class="pxcn">${co.length}</span></div><div class="pxcoscr"><table class="mini"><thead><tr><th>Order number</th><th>Order status</th><th class="right">Quantity committed</th></tr></thead><tbody>${co.length?co.map(({o,q})=>`<tr><td><button class="linkbtn" data-act="open" data-id="${o.id}">${o.no}</button></td><td><span class="ost ${o.status==='shipped'?'ok':(o.status==='printed'||o.status==='short')?'warn':''}">${STAT[o.status]}</span></td><td class="right mono">${q}</td></tr>`).join(''):'<tr class="pxco0"><td colspan="3" class="sub"><i>No open orders are using this stock</i></td></tr>'}</tbody></table></div></div>`}
     else invBody=`<div class="pxg2">${pxxField('Starting stock','pxxf-stock','stock',pd.stock,{ns:'stock',mode:'numeric',err:er.stock,hint:'New products start with the stock you enter. You can adjust it later.'})}</div>`;
     const mods={details:mod('details','Product details',details),dims:mod('dims','Dimensions and weight',dimTable,dimAct),inv:mod('inv','Inventory',invBody,invAct)};
-    const org=`<div class="pxxcol">${pxxField('Category','pxxf-cat','cat',d.cat,{list:'pxx-cats',dis,ph:'Type or pick a category'})}<datalist id="pxx-cats">${cats.map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist>${pxxField('Brand','pxxf-brand','brand',d.brand,{dis})}${pxxField('Unit cost (AUD)','pxxf-cost','cost',d.cost,{mode:'decimal',err:er.cost,dis})}${pxxSelect('Size class <span class="qh" tabindex="0" role="button" aria-label="About size class">?<span class="qhp" role="tooltip"><span class="qhb">A product gets its size class automatically when it matches your size rules. You can also pick a class manually here. <button type="button" class="linkbtn" data-act="rulesOpen">Edit size rules</button></span></span></span>','pxxf-over','over',(d.over&&clsDef(d.over)?d.over:(p&&clsDef(p.cls)?p.cls:'')),szOptions(p),{dis})}</div>`;
+    const org=`<div class="pxxcol">${pxxField('Category','pxxf-cat','cat',d.cat,{dis,ph:'e.g. Sofas'})}${pxxField('Brand','pxxf-brand','brand',d.brand,{dis})}${pxxField('Unit cost (AUD)','pxxf-cost','cost',d.cost,{mode:'decimal',err:er.cost,dis})}${pxxSelect('Size class <span class="qh" tabindex="0" role="button" aria-label="About size class">?<span class="qhp" role="tooltip"><span class="qhb">A product gets its size class automatically when it matches your size rules. You can also pick a class manually here. <button type="button" class="linkbtn" data-act="rulesOpen">Edit size rules</button></span></span></span>','pxxf-over','over',(d.over&&clsDef(d.over)?d.over:(p&&clsDef(p.cls)?p.cls:'')),szOptions(p),{dis})}</div>`;
     const rmods={org:mod('org','Product attributes',org)};if(edit)rmods.store=mod('store','Store information',pxxStoreBody(p));
     main=`<div class="pxdg"><div class="pxdm">${pxdOrder().map(k=>mods[k]).join('')}</div><div class="pxds">${pxdROrder().filter(k=>rmods[k]).map(k=>rmods[k]).join('')}</div></div>`}
   const foot=`<div class="ofoot pff pxsave"><div class="pxsl">${pd.mode==='edit'?`<label class="pfapply"><input type="checkbox" data-pxx="apply" ${pd.apply?'checked':''}><span>Apply changes to open orders</span></label>`:`<span></span>`}${pd.tried&&ne?`<span class="pxbw">${ico('alert')}Fix ${pxPl(ne,'field','fields')} before saving</span>`:''}</div><div class="row2" style="gap:10px"><button class="btn" data-act="pxxBack">Cancel</button><button class="btn primary" data-act="pxxSave" ${pd.mode==='edit'&&!dirty?'disabled':''}>${pd.mode==='edit'?'Save':'Create product'}</button></div></div>`;
   return `<div class="pfwrap">${banners}${tabs}${main}</div>${p&&p.deleted?'':foot}`}
 document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='pximgf'||!S.pd||!S.pd.d)return;const f=t.files&&t.files[0];if(!f)return;
-  if(!/^image\/(png|jpe?g|webp)$/.test(f.type)){S.pd.imgErr='Choose a PNG, JPG or WebP image.';render();return}
+  if(!/^image\/(png|jpe?g)$/.test(f.type)){S.pd.imgErr='Choose a PNG or JPG image. WebP is not supported.';render();return}
   if(f.size>2*1024*1024){S.pd.imgErr='The image must be 2 MB or less.';render();return}
   const r=new FileReader();r.onload=()=>{S.pd.d.img=String(r.result);S.pd.imgErr='';render()};r.readAsDataURL(f)});
 function pxxSaveProd(){
@@ -6327,27 +6371,6 @@ function pxxSaveProd(){
   let nAp=0;if(pd.apply){S.orders.forEach(o2=>{if(editable(o2)&&o2.items.some(i=>i.sku===p.sku)){o2.parcels=null;o2.pkg=null;o2.manual=false;refresh(o2);checkClass(o2);hist(o2,'Product '+p.sku+' updated. Packaging rebuilt from the new product details');nAp++}})}
   pd.d=pxxDraft(p);pd.oo=JSON.parse(JSON.stringify(pd.d));pd.o=pxxPdSnap(pd);pd.tried=false;pd.apply=false;
   toast('Changes to '+p.sku+' saved'+(nAp?' and applied to '+pxPl(nAp,'open order','open orders'):''))}
-/* ---------- Barcodes dialog ---------- */
-function pxxBcModal(m,X){
-  const sku=S.pd&&(S.pd.mode==='edit'?S.pd.sku:(S.pd.skuIn||'New product'));const n=m.list.filter(r=>r.c.trim()).length;
-  const rows=m.list.map((r,i)=>{const pr=i===0,er=(m.errs||{})[i]||{};
-    return `<tr><td class="bcr-p"><input type="radio" name="bcp" ${pr?'checked':''} data-act="pxxBcPrimary" data-i="${i}" aria-label="Make barcode ${i+1} primary" ${r.c.trim()?'':'disabled'}></td>
-    <td><input class="field mono ${er.c?'bad':''}" data-bc="c" data-i="${i}" value="${esc(r.c)}" placeholder="Scan or enter barcode" inputmode="numeric" autocomplete="off" aria-label="Barcode ${i+1}">${er.c?`<div class="pxerr show">${esc(er.c)}</div>`:''}</td>
-    <td><input class="field mono bcpk ${er.pk?'bad':''}" data-bc="pk" data-i="${i}" value="${esc(r.pk)}" inputmode="numeric" autocomplete="off" aria-label="Pack size ${i+1}" ${pr?'disabled':''}>${er.pk?`<div class="pxerr show">${esc(er.pk)}</div>`:''}</td>
-    <td><label class="switch"><input type="checkbox" data-act="pxxBcAct" data-i="${i}" ${r.on?'checked':''} ${pr?'disabled':''} aria-label="Barcode ${i+1} active"><span class="track"></span></label></td>
-    <td class="bcr-x"><button class="iconsq sm" data-act="pxxBcRm" data-i="${i}" ${pr?'disabled':''} aria-label="Remove barcode ${i+1}">${ico('trash')}</button></td></tr>`}).join('');
-  return modalShell2(`<div class="md-head"><h2>Barcodes<span class="sub">${esc(sku)} \u00b7 ${pxPl(n,'barcode','barcodes')}</span></h2>${X}</div><div class="md-body"><table class="bcrt"><thead><tr><th>Primary</th><th>Barcode</th><th>Pack size</th><th>Active</th><th></th></tr></thead><tbody>${rows}</tbody></table><div style="margin-top:12px"><button class="btn" data-act="pxxBcAdd">${ico('plus')}Add barcode</button></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxBcSave">Save</button></div>`,'pxbcm')}
-function pxxBcOpen(){const d=S.pd.d,x=d.bcx||{};const list=d.codes.filter(c=>String(c).trim()).map(c=>({c,pk:String((x[c]&&x[c].pk)||1),on:!(x[c]&&x[c].on===false)}));if(!list.length)list.push({c:'',pk:'1',on:true});S.modal={type:'pxxbc',list,errs:{}}}
-function pxxBcSave(m){const errs={};const seen=new Set();const out=[];
-  m.list.forEach((r,i)=>{const c=r.c.trim();if(!c)return;const e={};
-    if(!/^\d{8,14}$/.test(c))e.c='Barcode must be 8 to 14 digits';
-    else if(seen.has(c))e.c='This barcode is already on the list';
-    else{const u=S.products.find(p=>p.sku!==S.pd.sku&&codesOf(p).includes(c));if(u)e.c='Barcode is already used by '+u.sku}
-    seen.add(c);
-    const pk=String(r.pk).trim();if(out.length&&!/^[1-9]\d{0,5}$/.test(pk))e.pk='Enter a whole number, 1 or more';
-    if(e.c||e.pk)errs[i]=e;out.push({c,pk:out.length?pk:'1',on:out.length?r.on:true})});
-  m.errs=errs;if(Object.keys(errs).length)return false;
-  const d=S.pd.d;d.codes=out.map(r=>r.c);d.bcx={};out.forEach(r=>{if(r.pk!=='1'||!r.on)d.bcx[r.c]={pk:+r.pk,on:r.on}});return true}
 /* ---------- Edit bundle ---------- */
 const pxxEbSnap=eb=>JSON.stringify([eb.comps,eb.pk,[...eb.applies].sort()]);
 function pxxBPk(b){const p=S.products.find(x=>x.sku===b.sku&&x.bundle);const src=p&&p.pk&&p.pk.length?p.pk:(b.items[0]&&b.items[0].pk)||[];return pxxPkRows(src)}
@@ -6476,7 +6499,6 @@ function pxxModal(m,X){
   if(T==='pxxdel'){const p=findP(m.sku);return modalShell(`<div class="md-head"><h2>Delete selected products?</h2>${X}</div><div class="md-body"><p class="dbody">Deleted products move to Deleted. You can restore them from there.</p><div class="dnote dwarn"><span class="dic">${ico('info')}</span><span><b>Check for committed orders.</b> Linked store items will be unlinked.</span></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn danger" data-act="pxxDelGo">Delete</button></div>`,true)}
   if(T==='pxxdigi')return modalShell(`<div class="md-head"><h2>Mark as no shipping needed?</h2>${X}</div><div class="md-body"><p style="margin:0">The ${pxPl(S.sd?S.sd.links.length:0,'mapped product','mapped products')} will be removed from this store item. Orders for it skip picking and shipping.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxDigiGo">Mark as digital</button></div>`,true);
   if(T==='pxxreset')return modalShell(`<div class="md-head"><h2>Reset package from products?</h2>${X}</div><div class="md-body"><p style="margin:0">The package you edited for this store item is replaced with the one built from its mapped products.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxResetGo">Reset package</button></div>`,true);
-  if(T==='pxxbc')return pxxBcModal(m,X);
   if(T==='pxximpb')return pxxImpBModal(m,X);
   if(T==='pxxmap')return pxxMapModal(m,X);
   return ''}
@@ -6497,15 +6519,8 @@ function pxxClick(a,el,e){
   case 'pxxLogPg':S.pd.log.p+=+v;break;
   case 'pxxCo':S.pd.coX=!S.pd.coX;break;
   case 'pxxImgRm':S.pd.d.img='';S.pd.imgErr='';break;
-  case 'pxxPkAdd':{const rows=el.dataset.ns==='pd'?S.pd.d.pk:S.eb.pk;rows.push({qty:'1',kg:'',l:'',w:'',h:'',ref:''});break}
+  case 'pxxPkAdd':{const rows=el.dataset.ns==='pd'?S.pd.d.pk:S.eb.pk;rows.push({qty:'1',kg:'',l:'',w:'',h:'',ref:'',pre:''});break}
   case 'pxxPkRm':{const rows=el.dataset.ns==='pd'?S.pd.d.pk:S.eb.pk;rows.splice(+el.dataset.i,1);break}
-  case 'pxxBc':pxxBcOpen();break;
-  case 'pxxBcNew':{pxxBcOpen();const m=S.modal;const last=m.list[m.list.length-1];if(last.c.trim())m.list.push({c:'',pk:'1',on:true});S.pxfocus='input[data-bc="c"][data-i="'+(m.list.length-1)+'"]';break}
-  case 'pxxBcAdd':{const m=S.modal;m.list.push({c:'',pk:'1',on:true});S.pxfocus='input[data-bc="c"][data-i="'+(m.list.length-1)+'"]';break}
-  case 'pxxBcRm':S.modal.list.splice(+el.dataset.i,1);if(!S.modal.list.length)S.modal.list.push({c:'',pk:'1',on:true});S.modal.errs={};break;
-  case 'pxxBcAct':{const r=S.modal.list[+el.dataset.i];r.on=!r.on;break}
-  case 'pxxBcPrimary':{const l=S.modal.list;const c=l.splice(+el.dataset.i,1)[0];c.pk='1';c.on=true;l.unshift(c);S.modal.errs={};break}
-  case 'pxxBcSave':{if(pxxBcSave(S.modal))S.modal=null;break}
   case 'pxxSIDr':S.pxsi=id;break;
   case 'pxxEditB':{pxxOpenBundle(k,pxxHere());break}
   case 'pxxOpenP':{pxxOpenProd(sku,pxxHere());break}
@@ -6551,7 +6566,7 @@ function pxxIn(t){
   else if(x==='bc0'&&S.pd&&S.pd.d)S.pd.d.codes[0]=t.value.replace(/[^\d]/g,'');
   else if(x==='sku'&&S.pd)S.pd.skuIn=t.value;
   else if(x==='stock'&&S.pd)S.pd.stock=t.value;
-  else if(x==='pk'){const rows=t.dataset.ns==='pd'?(S.pd&&S.pd.d.pk):(S.eb&&S.eb.pk);if(rows&&rows[+t.dataset.i])rows[+t.dataset.i][f]=t.value}
+  else if(x==='pk'){const rows=t.dataset.ns==='pd'?(S.pd&&S.pd.d.pk):(S.eb&&S.eb.pk);const r=rows&&rows[+t.dataset.i];if(r){if(f==='pre'){const b=((S.pm&&S.pm.boxes)||[]).find(x=>x.id===t.value);r.pre=t.value;if(b){r.l=pxxN(b.l);r.w=pxxN(b.w);r.h=pxxN(b.h);const kg=boxKg(b,0);if(kg>0)r.kg=pxxN(kg);}render()}else r[f]=t.value}}
   else if(x==='dg'&&S.pd){S.pd.d.dg=t.checked}
   else if(x==='apply'&&S.pd){S.pd.apply=t.checked}
   else if(x==='logf'&&S.pd){S.pd.log.f=t.value;S.pd.log.p=1}
@@ -6571,7 +6586,6 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.da
   if(t.id==='pxxbfile'&&t.files&&t.files[0]){}
 });
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='pxxbfile'&&t.files&&t.files[0]){const f=t.files[0];const rd=new FileReader();rd.onload=()=>pxxBFile(f.name,rd.result);rd.onerror=()=>{S.modal={type:'pxximpb',step:1,err:'The file is empty.'};render()};rd.readAsText(f)}});
-document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.bc||!S.modal||S.modal.type!=='pxxbc')return;const r=S.modal.list[+t.dataset.i];if(!r)return;if(t.dataset.bc==='pk'){const v=t.value.replace(/\D/g,'');if(v!==t.value)t.value=v;r.pk=v}else r.c=t.value;const er=(S.modal.errs||{})[t.dataset.i];if(er){delete er[t.dataset.bc];const nx=t.parentNode.querySelector('.pxerr');if(nx)nx.remove();t.classList.remove('bad')}});
 /* ---------- top bars ---------- */
 function pxxTopbar(){
   const g=gbar(S.pfFrom==='inventory'?'Inventory':'Products');const bk=`<button class="btn backbtn" data-act="pxxBack">${ico('left')}Back</button>`;
@@ -6629,18 +6643,10 @@ function bundleInvHtml(comps,link){
    <h4 class="pf-sub">Bundle components inventory</h4>${rows.length?`<table class="mini bi"><thead><tr><th>Component</th><th class="right">On hand</th><th class="right">Qty required</th><th class="right">Committed</th><th class="right">Available</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${link?`<button class="linkbtn" data-act="productOpen" data-sku="${esc(r.cp.sku)}">${esc(r.cp.name)}</button>`:esc(r.cp.name)}<div class="sub">SKU: ${esc(r.cp.sku)}</div></td><td class="right mono">${r.cp.unknown?'Unknown':r.cp.onHand}</td><td class="right mono">${r.q}</td><td class="right mono">${r.co}</td><td class="right mono ${r.av<0&&!r.cp.unknown?'neg':''}">${r.cp.unknown?'-':r.av}</td></tr>`).join('')}</tbody></table>`:'<div class="note warn" style="margin:0">Add components above to see how many bundles can be sold.</div>'}</div>`;
 }
 const PF_KEYS=['details','dims','vars','inv','alias'];
-function pfOrder(){
-  if(!S.pfOrder){let a=null;try{a=JSON.parse(localStorage.getItem('sb_pf_order')||'null')}catch(e){}S.pfOrder=Array.isArray(a)?a:PF_KEYS.slice()}
-  const o=S.pfOrder.filter(k=>PF_KEYS.includes(k));PF_KEYS.forEach(k=>{if(!o.includes(k))o.push(k)});return o;
-}
+function pfOrder(){return PF_KEYS.slice()}
 const PXD_KEYS=['details','dims','inv'];const PXD_RKEYS=['store','org'];
-function pxdROrder(){
-  if(!S.pxdROrd){let a=null;try{a=JSON.parse(localStorage.getItem('sb_pxd_rorder')||'null')}catch(e){}S.pxdROrd=Array.isArray(a)?a:PXD_RKEYS.slice()}
-  const o=S.pxdROrd.filter(k=>PXD_RKEYS.includes(k));PXD_RKEYS.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
-function pxdOrder(){
-  if(!S.pxdOrd){let a=null;try{a=JSON.parse(localStorage.getItem('sb_pxd_order')||'null')}catch(e){}S.pxdOrd=Array.isArray(a)?a:PXD_KEYS.slice()}
-  const o=S.pxdOrd.filter(k=>PXD_KEYS.includes(k));PXD_KEYS.forEach(k=>{if(!o.includes(k))o.push(k)});return o;
-}
+function pxdROrder(){return PXD_RKEYS.slice()}
+function pxdOrder(){return PXD_KEYS.slice()}
 function pfMove(from,to,after){
   const px=S.route==='pxd';const rt=px&&PXD_RKEYS.includes(from);
   const o=(rt?pxdROrder():px?pxdOrder():pfOrder()).filter(k=>k!==from);let i=o.indexOf(to);if(i<0)return;if(after)i++;o.splice(i,0,from);
@@ -6667,7 +6673,7 @@ function productFormPage(){
   const itemRow=f.bundle?'':`<div class="dims"><h4 class="dim-t">Item${tip('The size of the product itself. It is not used for shipping rates.')}</h4><div class="fgrid" style="grid-template-columns:repeat(4,1fr)">${num('WGT (kg)','pfKg',f.kg)}${num('L (cm)','pfL',f.l)}${num('W (cm)','pfW',f.w)}${num('H (cm)','pfH',f.h)}</div></div>`;
   const dimsUI=pkTable+itemRow;
   const physical=rowBL+dimsUI;
-  const mh=(t,act)=>`<div class="pf-mh"><h3>${t}</h3>${act||''}<span class="pf-drag" role="button" tabindex="0" data-tip="Click and drag to reorder" aria-label="${t}, drag to reorder">${ico('grip')}</span></div>`;
+  const mh=(t,act)=>`<div class="pf-mh"><h3>${t}</h3>${act||''}</div>`;
   const wrap=(key,h)=>{if(!h)return '';let m=h.match(/^<div class="card pfcard"><div class="pf-h"><h3>(.*?)<\/h3>(<button.*?<\/button>)<\/div>/);if(m)return `<div class="card pfcard pfmod" data-mod="${key}">`+mh(m[1],m[2])+h.slice(m[0].length);m=h.match(/^<div class="card pfcard"><h3>(.*?)<\/h3>/);return `<div class="card pfcard pfmod" data-mod="${key}">`+mh(m[1])+h.slice(m[0].length)};
   const codes=(isNew||f.bundle||!p)?'':`<div class="fgrid" style="grid-template-columns:1fr;margin-top:12px"><div class="flab"><label for="newcode">Barcodes</label><div class="chipfield" data-focus="newcode">${codesOf(p).map((c,i)=>`<span class="chip small mono alias-chip">${esc(c)}<button type="button" data-act="rmCode" data-sku="${esc(p.sku)}" data-i="${i}" aria-label="Remove barcode ${esc(c)}">${ico('close')}</button></span>`).join('')}<input id="newcode" data-sku="${esc(p.sku)}" placeholder="${codesOf(p).length?'Add another':'Add a barcode or supplier code'}" autocomplete="off"></div><span class="hint">Press Enter to add</span></div></div>`;
   const detailsHead=`<div class="card pfcard"><h3>Details</h3><div class="fgrid" style="grid-template-columns:2fr 1fr">${fl('Product name <span class="req">*</span>','pfName',f.name)}${fl('SKU <span class="req">*</span>','pfSku',f.sku,isNew?'':'disabled')}</div><div class="fgrid" style="grid-template-columns:1fr;margin-top:12px">${fl('Image URL','pfImg',f.img||'','placeholder="https://"')}</div><div class="fgrid" style="grid-template-columns:1fr;margin-top:12px">${fl('Category','pfCat',f.cat||'','list="pf-cats" placeholder="e.g. Sofas. Type your own or pick an existing one" autocomplete="off"')}<datalist id="pf-cats">${[...new Set(S.products.concat(S.parents).map(x=>x.cat).filter(c=>c&&!/^Imported from /.test(c)&&c!=='Bundles'))].sort().map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist></div>${codes}${rowBL}${sw}`;
@@ -6689,7 +6695,7 @@ function productFormPage(){
     <table class="mini inv1"><thead><tr><th>Location</th><th class="right">On hand</th><th class="right">Committed</th><th class="right">Available</th><th class="right">Incoming</th></tr></thead><tbody><tr><td class="mono">${p.loc?esc(p.loc):'<span class="sub">-</span>'}</td><td class="right mono">${p.unknown?'<span class="chip warn">Unknown</span>':p.onHand}</td><td class="right mono">${r}</td><td class="right mono ${a<0&&!p.unknown?'neg':''}">${p.unknown?'-':a}</td><td class="right mono">${incCell(p.sku)}</td></tr></tbody></table>
     <div style="margin-top:12px"><button class="linkbtn shdlk" data-act="shdOpen" data-sku="${p.sku}">View stock history</button></div>
     <h4 class="pf-sub">Committed orders</h4>
-    <table class="mini"><thead><tr><th>Order number</th><th>Order status</th><th class="right">Quantity committed</th></tr></thead><tbody>${co.length?co.map(({o,q})=>`<tr><td><button class="linkbtn" data-act="open" data-id="${o.id}">${o.no}</button></td><td><span class="chip small">${STAT[o.status]}</span></td><td class="right mono">${q}</td></tr>`).join(''):'<tr><td colspan="3" class="sub" style="text-align:center;padding:14px"><i>No open orders are using this stock</i></td></tr>'}</tbody></table></div>`;
+    <table class="mini"><thead><tr><th>Order number</th><th>Order status</th><th class="right">Quantity committed</th></tr></thead><tbody>${co.length?co.map(({o,q})=>`<tr><td><button class="linkbtn" data-act="open" data-id="${o.id}">${o.no}</button></td><td><span class="ost ${o.status==='shipped'?'ok':(o.status==='printed'||o.status==='short')?'warn':''}">${STAT[o.status]}</span></td><td class="right mono">${q}</td></tr>`).join(''):'<tr><td colspan="3" class="sub" style="text-align:center;padding:14px"><i>No open orders are using this stock</i></td></tr>'}</tbody></table></div>`;
   }
   // variants (parent)
   const vars=!isPar?'':`<div class="card pfcard"><h3>Variants</h3><table class="mini"><thead><tr><th>SKU</th><th>Name</th></tr></thead><tbody>${S.products.filter(x=>x.parent===f.sku).map(x=>`<tr class="row" data-act="productOpen" data-sku="${x.sku}"><td class="mono">${x.sku}</td><td>${esc(x.name)}</td></tr>`).join('')||'<tr><td colspan="2" class="sub">No variants.</td></tr>'}</tbody></table></div>`;
@@ -6825,13 +6831,14 @@ document.addEventListener('dragend',()=>{if(S.auDrag!=null){S.auDrag=null;docume
 /* ---------- inbound (ASN) ---------- */
 const addDays=(iso,n)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return isoD(d)};
 const ASN_ST={expected:['Expected','small'],partial:['Partially received','warn'],received:['Received','ok'],cancelled:['Cancelled','bad']};
+function asnReceive(a,l,q){const p=prod(l.sku);const tt=DEMO_TODAY+' '+pad(new Date().getHours())+':'+pad(new Date().getMinutes());if(p){p.onHand+=q;p.unknown=false;p.mod=nowMod()}l.rec+=q;a.hist.push({t:tt,sku:l.sku,q});logMove(l.sku,q,'Stock receipt',a.id)}
 function seedAsns(){
-  const t=DEMO_TODAY;S.asnNo=4;S.asnq='';S.asnf2='all';S.asnd=null;
+  const t=DEMO_TODAY;S.asnNo=4;S.asnq='';S.asnTab='all';S.asnd=null;S.asnrm=null;
   S.suppliers=[{name:'Brightline Lighting',email:'orders@brightline.example',phone:'03 9555 0142',country:'Australia',a1:'18 Foundry Road',a2:'',suburb:'Clayton',state:'VIC',pc:'3168'},{name:'Harbour Furniture Supply',email:'sales@harbourfs.example',phone:'',country:'Australia',a1:'7 Dock Street',a2:'',suburb:'Port Melbourne',state:'VIC',pc:'3207'},{name:'Nordic Living Co',email:'hello@nordicliving.example',phone:'',country:'Denmark',a1:'',a2:'',suburb:'',state:'',pc:''},{name:'Pacific Trade',email:'trade@pacifictrade.example',phone:'+86 21 5555 0100',country:'China',a1:'',a2:'',suburb:'',state:'',pc:''},{name:'Southern Cross Imports',email:'info@southerncross.example',phone:'02 9555 0188',country:'Australia',a1:'220 Botany Road',a2:'',suburb:'Alexandria',state:'NSW',pc:'2015'}];
   S.asns=[
-   {id:'ASN-0003',ref:'PO-5530',supplier:'Nordic Living Co',eta:addDays(t,5),carrier:'Container MSKU4417',note:'',created:addDays(t,-3),lines:[{sku:'SOF-OSL3',exp:20,rec:0},{sku:'DIN-ATL18',exp:12,rec:0}],hist:[]},
-   {id:'ASN-0002',ref:'PO-5524',supplier:'Brightline Lighting',eta:addDays(t,-1),carrier:'',note:'Second half is delayed at the port.',created:addDays(t,-9),lines:[{sku:'LMP-ARC',exp:30,rec:20},{sku:'TOY-BOX',exp:40,rec:0}],hist:[{t:addDays(t,-1)+' 10:15',sku:'LMP-ARC',q:20}]},
-   {id:'ASN-0001',ref:'PO-5521',supplier:'Pacific Trade',eta:addDays(t,-12),carrier:'',note:'',created:addDays(t,-20),lines:[{sku:'TRD-T200',exp:6,rec:6},{sku:'KBD-BUNK',exp:8,rec:8}],hist:[{t:addDays(t,-12)+' 09:00',sku:'TRD-T200',q:6},{t:addDays(t,-12)+' 10:00',sku:'KBD-BUNK',q:8}]}
+   {id:'ASN-0003',ref:'PO-5530',supplier:'Nordic Living Co',eta:addDays(t,5),carrier:'Container MSKU4417',note:'',created:addDays(t,-3),lines:[{sku:'SOF-OSL3',exp:20,rec:0,price:389},{sku:'DIN-ATL18',exp:12,rec:0,price:96.5}],hist:[]},
+   {id:'ASN-0002',ref:'PO-5524',supplier:'Brightline Lighting',eta:addDays(t,-1),carrier:'',note:'Second half is delayed at the port.',created:addDays(t,-9),lines:[{sku:'LMP-ARC',exp:30,rec:20,price:54},{sku:'TOY-BOX',exp:40,rec:0,price:17.8}],hist:[{t:addDays(t,-1)+' 10:15',sku:'LMP-ARC',q:20}]},
+   {id:'ASN-0001',ref:'PO-5521',supplier:'Pacific Trade',eta:addDays(t,-12),carrier:'',note:'One carton of KBD-BUNK was damaged in transit.',created:addDays(t,-20),closed:true,lines:[{sku:'TRD-T200',exp:6,rec:6,price:42.5},{sku:'KBD-BUNK',exp:8,rec:7,price:118}],hist:[{t:addDays(t,-12)+' 09:00',sku:'TRD-T200',q:6},{t:addDays(t,-12)+' 10:00',sku:'KBD-BUNK',q:7}]}
   ];
 }
 const asnById=id=>S.asns.find(a=>a.id===id);
@@ -6840,29 +6847,71 @@ const asnRemain=l=>Math.max(0,l.exp-l.rec);
 function asnStatus(a){if(a.cancelled)return 'cancelled';if(a.closed||a.lines.every(l=>l.rec>=l.exp))return 'received';if(a.lines.some(l=>l.rec>0))return 'partial';return 'expected'}
 const asnOpenList=()=>S.asns.filter(a=>asnOpen(a)).sort((x,y)=>String(x.eta||'9').localeCompare(String(y.eta||'9'))||x.id.localeCompare(y.id));
 const asnOpen=a=>{const s=asnStatus(a);return s==='expected'||s==='partial'};
-const asnChip=a=>{const [l,c]=ASN_ST[asnStatus(a)];return `<span class="chip ${c}">${l}${a.closed&&asnStatus(a)==='received'&&a.lines.some(x=>x.rec<x.exp)?' (short)':''}</span>`};
+const asnShort=a=>a.closed&&asnStatus(a)==='received'&&a.lines.some(x=>x.rec<x.exp);
+const asnChip=a=>{const st=asnStatus(a);const [l]=ASN_ST[st];const k=st==='received'?'ok':st==='partial'?'warn':st==='cancelled'?'mute':'';const ic=st==='received'?ico('start'):st==='partial'?ico('pausec'):'';return `<span class="asst ${k}">${ic}${l}${asnShort(a)?' (short)':''}</span>`}
 const asnLate=a=>asnOpen(a)&&a.eta&&a.eta<DEMO_TODAY;
 function incomingOf(sku){let n=0,eta=null;const list=[];S.asns.filter(asnOpen).forEach(a=>a.lines.forEach(l=>{if(l.sku===sku&&asnRemain(l)>0){n+=asnRemain(l);list.push({a,q:asnRemain(l)});if(a.eta&&(!eta||a.eta<eta))eta=a.eta}}));return {n,eta,list}}
 const incCell=sku=>{const i=incomingOf(sku);return i.n?`<span title="${i.eta?'Next arrival '+fmtD(i.eta):'No expected date'}">${i.n}</span>`:'<span class="sub">-</span>'};
+const ASN_TABS=[['all','All'],['expected','Expected'],['partial','Partially received'],['received','Received'],['cancelled','Cancelled']];
+const asnTabN=k=>k==='all'?S.asns.length:S.asns.filter(a=>asnStatus(a)===k).length;
+const asnCan=(a,w)=>{const st=asnStatus(a);return w==='edit'?(st==='expected'||st==='partial'):w==='cancel'?st==='expected':w==='close'?st==='partial':false};
 function asnTable(){
-  const q=(S.asnq||'').trim().toLowerCase(),f=S.asnf2||'all';
-  const rows=S.asns.filter(a=>{const st=asnStatus(a);if(f==='open'&&!asnOpen(a))return false;if(f!=='all'&&f!=='open'&&st!==f)return false;if(q&&!(a.id+' '+(a.asn||'')+' '+a.ref+' '+a.supplier+' '+a.lines.map(l=>l.sku).join(' ')).toLowerCase().includes(q))return false;return true})
+  const q=(S.asnq||'').trim().toLowerCase(),f=S.asnTab||'all';
+  const rows=S.asns.filter(a=>{if(f!=='all'&&asnStatus(a)!==f)return false;if(q&&!(a.id+' '+(a.asn||'')+' '+a.ref+' '+a.supplier+' '+a.lines.map(l=>l.sku).join(' ')).toLowerCase().includes(q))return false;return true})
    .sort((x,y)=>String(y.created||'').localeCompare(String(x.created||''))||y.id.localeCompare(x.id));
   const PGa=pgOf('asn',rows);
   if(!S.asns.length)return `<div class="empty"><b>No ASNs yet</b>Create an ASN when a delivery is on its way. Receiving against it keeps the count exact and shows Incoming stock.</div>`;
-  if(!rows.length)return `<div class="empty"><b>No ASNs match</b>Change the search or the status filter.</div>`;
+  if(!rows.length)return `<div class="empty"><b>No ASNs match</b>Change the search or pick another tab.</div>`;
   const dash='<span class="sub">-</span>';
-  return `<div class="tbl-wrap"><table data-ct="asn-v2"><thead><tr><th>Reference</th><th>Supplier</th><th>ASN</th><th>Date</th><th>Status</th><th class="right">Actions</th></tr></thead><tbody>${PGa.rows.map(a=>`<tr class="row" data-act="asnOpen" data-id="${a.id}"><td>${a.ref?esc(a.ref):dash}</td><td>${a.supplier?esc(a.supplier):dash}</td><td class="mono" style="white-space:nowrap">${a.id}</td><td style="white-space:nowrap">${fmtD(a.created)}</td><td>${asnChip(a)}</td><td class="right">${asnOpen(a)?`<button class="btn sm primary" data-act="receiveAsn" data-id="${a.id}">Receive</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tbl-wrap"><table data-ct="asn-v3"><thead><tr><th>Reference</th><th>ASN</th><th>Supplier</th><th>Created</th><th>Status</th><th class="right">Received</th><th class="right rtt" style="width:44px"><span class="sr-only">Actions</span></th></tr></thead><tbody>${PGa.rows.map(a=>`<tr class="row" data-act="asnOpen" data-id="${a.id}"><td>${a.ref?esc(a.ref):dash}</td><td style="white-space:nowrap">${a.asn?esc(a.asn):dash}</td><td>${a.supplier?esc(a.supplier):dash}</td><td style="white-space:nowrap">${fmtD(a.created)}</td><td>${asnChip(a)}</td><td class="right" style="white-space:nowrap">${asnRec(a)} / ${asnExp(a)}</td><td class="right rtt"><button class="iconsq sm" data-act="asnRowMenu" data-id="${a.id}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${a.id}" title="More actions">${ico('dots')}</button></td></tr>`).join('')}</tbody></table></div>`;
 }
 function inboundPage(){
-  const f=S.asnf2||'all';
-  return `<div class="toolbar"><div class="filters" style="flex-wrap:wrap"><div class="pw fw" style="max-width:300px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="asnq" placeholder="Search reference, supplier, ASN or SKU" value="${esc(S.asnq||'')}" aria-label="Search ASNs" autocomplete="off"></div>
-   <select class="select" data-in="asnSt" style="width:220px" aria-label="Status filter">${[['all','All statuses'],['open','Open (Expected + Partial)'],['expected','Expected'],['partial','Partially received'],['received','Received'],['cancelled','Cancelled']].map(([v,l])=>`<option value="${v}" ${f===v?'selected':''}>${l}</option>`).join('')}</select></div>
+  return `<div class="toolbar"><div class="filters" style="flex-wrap:wrap"><div class="pw fw" style="max-width:320px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="asnq" placeholder="Search reference, supplier, ASN or SKU" value="${esc(S.asnq||'')}" aria-label="Search ASNs" autocomplete="off"></div></div>
    <div class="actions"><button class="btn primary" data-act="asnNew">${ico('plus')}Create ASN</button></div></div>
   <div class="card" id="asntbl">${asnTable()}</div><div id="asntblpg">${pagerHtml('asn')}</div>`;
 }
-function asnNew(){S.asnd={id:null,ref:'',supplier:'',asn:'',note:'',lines:[],ps:'',fe:{},err:''};S.route='asn';S.pop=null;S.modal=null}
-function asnEdit(id){const a=asnById(id);if(!a)return;S.asnd={id:a.id,ref:a.ref,supplier:a.supplier,asn:a.asn||'',note:a.note||'',lines:a.lines.map(l=>({sku:l.sku,exp:String(l.exp),price:l.price==null?'':String(l.price),rec:l.rec})),ps:'',fe:{},err:''};S.route='asn';S.pop=null;S.modal=null}
+function asnRmHtml(){const m=S.asnrm;if(S.pop!=='asnrm'||!m||S.route!=='inbound')return '';const a=asnById(m.id);if(!a)return '';
+  return `<div class="pop menu asnrmenu" role="menu" style="top:${m.top}px;left:${m.left}px;width:190px"><button data-act="asnOpen" data-id="${a.id}">View details</button>${asnCan(a,'edit')?`<button data-act="asnEditGo" data-id="${a.id}">Edit</button>`:''}${asnOpen(a)?`<button data-act="asnRecvAll" data-id="${a.id}">Receive all</button>`:''}<button data-act="asnPrintHdr" data-id="${a.id}">Print header sheet</button>${asnCan(a,'cancel')?`<button class="danger" data-act="asnCancel" data-id="${a.id}">Cancel ASN</button>`:''}</div>`}
+const asnPrice=l=>l.price==null||l.price===''?null:parseFloat(l.price);
+const asnMoney=n=>n==null?'':'$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const asnTotal=a=>a.lines.reduce((n,l)=>n+(asnPrice(l)==null?0:asnPrice(l)*l.exp),0);
+const asnHasPrice=a=>a.lines.some(l=>asnPrice(l)!=null);
+const asnExc=l=>l.rec>l.exp?'over':(l.rec<l.exp&&l.rec>0)?'short':'';
+function asnExcList(a){const done=asnStatus(a)==='received';return a.lines.filter(l=>l.rec>l.exp||(done&&l.rec<l.exp))}
+function asnRxVal(d,l){return d.rx&&d.rx[l.sku]!=null?d.rx[l.sku]:String(l.rec)}
+function asnRxBad(d,l){const v=asnRxVal(d,l);if(!/^\d+$/.test(String(v).trim()))return 'Enter a whole number';if(parseInt(v,10)<l.rec)return 'Received cannot go below '+l.rec+'. To correct stock, use Adjust stock.';return ''}
+function asnRxAct(d,l){const dirty=d.rx&&d.rx[l.sku]!=null&&String(d.rx[l.sku]).trim()!==String(l.rec);const bad=dirty?asnRxBad(d,l):'';
+  if(dirty)return `<span class="ivact"><span title="${esc(bad)}"><button type="button" class="ivic ok" data-act="asnRxSave" data-sku="${esc(l.sku)}" aria-label="Save received quantity for ${esc(l.sku)}" title="Save" ${bad?'disabled':''}>${ico('check')}</button></span><button type="button" class="ivic" data-act="asnRxCancel" data-sku="${esc(l.sku)}" aria-label="Discard changes for ${esc(l.sku)}" title="Discard changes">${ico('close')}</button></span>`;
+  return l.rec<l.exp?`<button class="btn sm" data-act="asnRecvLine" data-sku="${esc(l.sku)}" title="Receive the remaining ${l.exp-l.rec} ${l.exp-l.rec===1?'unit':'units'}">Receive</button>`:''}
+function asnView(a){
+  const d=S.asnd,tab=d.tab||'all',st=asnStatus(a),open=asnOpen(a),hp=asnHasPrice(a);
+  const ex=asnExcList(a);
+  const kv=(k,v)=>`<div><dt>${k}</dt><dd>${v||'<span class="sub">-</span>'}</dd></div>`;
+  const head=`<div class="card pfcard"><dl class="asnkv">${kv('Reference',esc(a.ref))}${kv('Supplier',esc(a.supplier))}${kv('ASN',esc(a.asn||''))}${kv('Created',fmtD(a.created))}${kv('Total lines',String(a.lines.length))}${kv('Units received',asnRec(a)+' / '+asnExp(a))}${kv('Total price',hp?asnMoney(asnTotal(a)):'')}${kv('Notes',esc(a.note||''))}</dl></div>`;
+  const tb=(k,l,n)=>`<button class="tab ${tab===k?'on':''}" data-act="asnVTab" data-k="${k}">${l}${n!=null?`<span class="count">${n}</span>`:''}</button>`;
+  const tabs=`<div class="asnvtabs">${tb('all','All lines',a.lines.length)}${tb('exc','Lines with exceptions',ex.length)}${tb('rec','Receipt summary',a.hist.length)}</div>`;
+  const imgc=p=>p&&hasImg(p)?thumb(p):'<span class="pimg none" aria-label="No image"></span>';
+  let body;
+  if(tab==='rec'){
+    body=a.hist.length?`<div class="tbl-wrap"><table class="mini asnvt"><thead><tr><th>Date</th><th>SKU</th><th>Product name</th><th class="right">Received</th></tr></thead><tbody>${a.hist.slice().reverse().map(h=>{const p=prod(h.sku);return `<tr><td>${fmtDT(h.t)}</td><td>${esc(h.sku)}</td><td class="nm">${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</td><td class="right">+${h.q}</td></tr>`}).join('')}</tbody><tfoot><tr><td colspan="3"><b>Total received</b></td><td class="right"><b>${asnRec(a)}</b></td></tr></tfoot></table></div>`:`<div class="empty"><b>Nothing received yet</b>Receipts you record against this ASN are listed here.</div>`;
+  }else if(tab==='exc'){
+    body=ex.length?`<div class="tbl-wrap"><table class="mini asnvt"><thead><tr><th>SKU</th><th>Product name</th><th class="right">Ordered</th><th class="right">Received</th><th class="right">Difference</th><th>Exception</th></tr></thead><tbody>${ex.map(l=>{const p=prod(l.sku),df=l.rec-l.exp;return `<tr><td>${esc(l.sku)}</td><td class="nm"><span class="nmc">${imgc(p)}<span>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</span></span></td><td class="right">${l.exp}</td><td class="right">${l.rec}</td><td class="right ${df>0?'asnover':''}">${df>0?'+':''}${df}</td><td><span class="asst ${df>0?'warn':'warn'}">${ico('pausec')}${df>0?'Over':'Short'}</span></td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty"><b>No exceptions</b>Lines show here when the received quantity is over the ordered quantity, or short once the ASN is closed.</div>`;
+  }else{
+    const ro=!open;
+    body=`<div class="tbl-wrap"><table class="mini asnvt"><thead><tr><th>SKU</th><th>Product name</th><th>Barcode</th><th class="right">Ordered</th><th class="right">Received</th><th>Progress</th>${hp?'<th class="right">Invoice price</th><th class="right">Subtotal</th>':''}<th class="right rtt"><span class="sr-only">Actions</span></th></tr></thead><tbody>${a.lines.map(l=>{const p=prod(l.sku),pc=Math.min(100,Math.round(l.exp?l.rec/l.exp*100:0)),bad=asnRxBad(d,l),dirty=d.rx&&d.rx[l.sku]!=null&&String(d.rx[l.sku]).trim()!==String(l.rec);
+      return `<tr data-sku="${esc(l.sku)}"><td>${esc(l.sku)}</td><td class="nm"><span class="nmc">${imgc(p)}<span>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</span></span></td><td>${p&&codesOf(p).length?esc(codesOf(p)[0]):'<span class="sub">-</span>'}</td><td class="right">${l.exp}</td><td class="right">${ro?`${l.rec}${l.rec>l.exp?` <span class="asnover">(+${l.rec-l.exp})</span>`:''}`:`<input class="field asn-n ${dirty&&bad?'bad':''}" type="number" min="${l.rec}" step="1" data-in="asnRx" data-sku="${esc(l.sku)}" value="${esc(asnRxVal(d,l))}" aria-label="Received quantity of ${esc(l.sku)}">`}</td><td><span class="asnprog"><i><b style="width:${pc}%"></b></i>${pc}%</span></td>${hp?`<td class="right">${asnPrice(l)==null?'<span class="sub">-</span>':asnMoney(asnPrice(l))}</td><td class="right">${asnPrice(l)==null?'<span class="sub">-</span>':asnMoney(asnPrice(l)*l.exp)}</td>`:''}<td class="right rtt asnact">${ro?'':asnRxAct(d,l)}</td></tr>`}).join('')}</tbody>${hp?`<tfoot><tr><td colspan="${5+1}"></td><td class="right"><b>Total price</b></td><td class="right"><b>${asnMoney(asnTotal(a))}</b></td><td></td></tr></tfoot>`:''}</table></div>`;
+  }
+  const note=st==='cancelled'?'<p class="note" style="margin:0 0 12px">This ASN was cancelled. Its units are no longer counted as Incoming.</p>':asnShort(a)?'<p class="note" style="margin:0 0 12px">Closed short. The units that did not arrive were dropped from Incoming.</p>':'';
+  return `<div class="pfwrap">${head}<div class="card pfcard">${note}${tabs}${body}</div></div>`;
+}
+function asnVBar(a){
+  const open=asnOpen(a);
+  const prt=S.pop==='asnprint'?`<div class="pop menu right"><button data-act="asnPrintHdr" data-id="${a.id}">Print ASN header sheet</button><button data-act="asnPrintSku" data-id="${a.id}">Print SKU labels</button></div>`:'';
+  const more=(asnCan(a,'close')||asnCan(a,'cancel'))?`<div class="pw"><button class="iconsq" data-act="pop" data-v="asnmore" data-popbtn aria-haspopup="menu" aria-label="More actions" title="More actions">${ico('dots')}</button>${S.pop==='asnmore'?`<div class="pop menu right">${asnCan(a,'close')?`<button data-act="asnClose">Close short</button>`:''}${asnCan(a,'cancel')?`<button class="danger" data-act="asnCancel">Cancel ASN</button>`:''}</div>`:''}</div>`:'';
+  return `<span class="asnvbar"><div class="pw"><button class="btn" data-act="pop" data-v="asnprint" data-popbtn aria-haspopup="menu">${ico('print')}Print${ico('down')}</button>${prt}</div><button class="btn" data-act="asnExport" data-id="${a.id}">${ico('download')}Export</button>${asnCan(a,'edit')?`<button class="btn" data-act="asnEditGo" data-id="${a.id}">${ico('edit')}Edit</button>`:''}${open?`<button class="btn primary" data-act="asnRecvAll" data-id="${a.id}">Receive all</button>`:''}${more}</span>`}
+function asnNew(){S.asnd={mode:'new',id:null,ref:'',supplier:'',asn:'',note:'',lines:[],ps:'',fe:{},err:''};S.route='asn';S.pop=null;S.modal=null}
+function asnView0(id){const a=asnById(id);if(!a)return;S.asnd={mode:'view',id:a.id,tab:'all',rx:{}};S.route='asn';S.pop=null;S.modal=null}
+function asnEdit(id){const a=asnById(id);if(!a)return;S.asnd={mode:'edit',id:a.id,ref:a.ref,supplier:a.supplier,asn:a.asn||'',note:a.note||'',lines:a.lines.map(l=>({sku:l.sku,exp:String(l.exp),price:l.price==null?'':String(l.price),rec:l.rec})),ps:'',fe:{},err:''};S.route='asn';S.pop=null;S.modal=null}
 const asnTplMenu=()=>`<div class="pop menu right"><button data-act="asnTemplate">Download template</button><button data-act="asnUpload">Upload CSV</button></div>`;
 const ASN_ADDR=[{a1:'12 Collins Street',suburb:'Melbourne',state:'VIC',pc:'3000'},{a1:'200 George Street',suburb:'Sydney',state:'NSW',pc:'2000'},{a1:'1 Eagle Street',suburb:'Brisbane',state:'QLD',pc:'4000'},{a1:'45 Murray Street',suburb:'Perth',state:'WA',pc:'6000'},{a1:'10 Rundle Mall',suburb:'Adelaide',state:'SA',pc:'5000'},{a1:'33 Elizabeth Street',suburb:'Hobart',state:'TAS',pc:'7000'}];
 const ASN_CTRY=['Australia','New Zealand','China','Denmark','Singapore','United Kingdom','United States'];
@@ -6887,27 +6936,28 @@ function asnPsMenu(q){q=(q||'').trim().toLowerCase();if(!q)return '';
   return list.length?list.map(p=>`<button type="button" role="option" data-act="asnPick" data-sku="${esc(p.sku)}"><span class="mono">${esc(p.sku)}</span><span>${esc(p.name)}</span>${d.lines.some(l=>l.sku===p.sku)?'<span class="sub">Added</span>':''}</button>`).join(''):'<div class="asn-supno">No product found</div>'}
 function asnPage(){
   const d=S.asnd;if(!d)return inboundPage();
+  if(d.mode==='view'&&d.id&&asnById(d.id))return asnView(asnById(d.id));
   const a=d.id?asnById(d.id):null,st=a?asnStatus(a):'new';
   const ro=st==='received'||st==='cancelled';
   const locked=!!a&&(a.lines.some(l=>l.rec>0)||ro);
   const fe=d.fe||{};
   const fl=(label,f,ph,type,req)=>`<label><span>${label}${req?' <span class="req">*</span>':''}</span><input class="field ${fe[f]?'bad':''}" ${type?`type="${type}"`:''} data-in="asnF" data-f="${f}" value="${esc(d[f])}" placeholder="${ph||''}" ${ro?'disabled':''}>${req?`<span class="acerr" data-fe="${f}" ${fe[f]?'':'hidden'}>${esc(fe[f]||'')}</span>`:''}</label>`;
-  const acts=a?`<div class="pf-h" style="margin-bottom:12px"><div class="row2">${asnChip(a)}${asnOpen(a)?`<button class="btn primary" data-act="receiveAsn" data-id="${a.id}">Receive stock</button>`:''}${st==='partial'?`<button class="btn" data-act="asnClose">Close short</button>`:''}${st==='expected'?`<button class="btn" data-act="asnCancel">Cancel ASN</button>`:''}</div></div>`:'';
+  const acts='';
   const supHtml=`<label><span>Supplier <span class="req">*</span></span><div class="asn-sup" id="asn-sup"><div class="asn-supf"><input class="field ${fe.supplier?'bad':''}" id="asn-supq" data-in="asnSupQ" data-act="asnSupOpen" value="${esc(d.supplier)}" placeholder="Please select supplier" autocomplete="off" ${ro?'disabled':''}><span class="asn-supi">${ico('search')}</span></div><div class="pop menu asn-supm" id="asn-supm" hidden>${asnSupMenu(d)}</div><span class="acerr" data-fe="supplier" ${fe.supplier?'':'hidden'}>${esc(fe.supplier||'')}</span></div></label>`;
   const head=`<div class="card pfcard">${acts}
    <div class="fgrid" style="grid-template-columns:1fr 1fr">${fl('Reference','ref','Your PO number, container or supplier reference','',true)}${supHtml}</div>
    <div class="fgrid" style="grid-template-columns:1fr 2fr;margin-top:12px">${fl('ASN','asn','Optional')}${fl('Notes','note','Optional')}</div></div>`;
   let lines;
   if(locked){
-    lines=`<div class="card pfcard"><h3>Lines</h3><table class="mini"><thead><tr><th>SKU</th><th>Product</th><th class="right">Ordered</th><th class="right">Received</th><th class="right">Remaining</th></tr></thead><tbody>${a.lines.map(l=>{const p=prod(l.sku);return `<tr><td class="mono">${l.sku}</td><td>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</td><td class="right mono">${l.exp}</td><td class="right mono">${l.rec}${l.rec>l.exp?` <span class="chip warn">+${l.rec-l.exp} over</span>`:''}</td><td class="right mono">${ro?'-':asnRemain(l)}</td></tr>`}).join('')}</tbody></table>${a.closed&&a.lines.some(l=>l.rec<l.exp)?'<p class="note" style="margin:10px 0 0">Closed short. The remaining units were dropped from Incoming.</p>':''}</div>`;
+    lines=`<div class="card pfcard"><h3>Lines</h3><table class="mini"><thead><tr><th>SKU</th><th>Product</th><th class="right">Ordered</th><th class="right">Received</th><th class="right">Remaining</th></tr></thead><tbody>${a.lines.map(l=>{const p=prod(l.sku);return `<tr><td>${l.sku}</td><td>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</td><td class="right">${l.exp}</td><td class="right">${l.rec}${l.rec>l.exp?` <span class="chip warn">+${l.rec-l.exp} over</span>`:''}</td><td class="right">${ro?'-':asnRemain(l)}</td></tr>`}).join('')}</tbody></table>${a.closed&&a.lines.some(l=>l.rec<l.exp)?'<p class="note" style="margin:10px 0 0">Closed short. The remaining units were dropped from Incoming.</p>':''}</div>`;
   }else{
     lines=`<div class="card pfcard"><div class="pf-h"><h3>Lines</h3><div class="pw"><button class="btn" data-act="pop" data-v="asnimp" data-popbtn aria-haspopup="menu">Import lines${ico('down')}</button>${S.pop==='asnimp'?asnTplMenu():''}</div></div>
     <div class="asn-ps" id="asn-ps"><div class="asn-psf"><input class="field" id="asn-psq" data-in="asnPS" value="${esc(d.ps||'')}" placeholder="Search product" autocomplete="off" aria-label="Search product"><button type="button" class="btn primary asn-psb" data-act="asnPsGo" aria-label="Search">${ico('search')}</button></div><div class="pop menu asn-psm" id="asn-psm" hidden></div></div>
-    <div class="tbl-wrap asn-lt"><table class="mini asn-lines"><thead><tr><th>SKU</th><th>Image</th><th>Product name</th><th>Barcode</th><th class="right">Ordered</th><th class="right">Invoice price</th><th class="right">Actions</th></tr></thead><tbody>${d.lines.length?d.lines.map((l,i)=>{const p=prod(l.sku);return `<tr><td class="mono">${esc(l.sku)}</td><td>${p&&hasImg(p)?thumb(p):'<span class="pimg none" aria-label="No image"></span>'}</td><td>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</td><td class="mono">${p&&codesOf(p).length?esc(codesOf(p)[0]):'<span class="sub">-</span>'}</td><td class="right"><input class="field asn-n" type="number" min="1" data-in="asnQ" data-i="${i}" value="${esc(l.exp)}" aria-label="Ordered quantity of ${esc(l.sku)}"></td><td class="right"><input class="field asn-n asn-pr" type="number" min="0" step="0.01" data-in="asnPr" data-i="${i}" value="${esc(l.price)}" placeholder="0.00" aria-label="Invoice price of ${esc(l.sku)}"></td><td class="right"><button class="iconsq sm" data-act="asnLineRm" data-i="${i}" aria-label="Remove ${esc(l.sku)}">${ico('trash')}</button></td></tr>`}).join(''):'<tr class="asn-nodata"><td colspan="7">No data</td></tr>'}</tbody></table></div></div>`;
+    <div class="tbl-wrap asn-lt"><table class="mini asn-lines"><thead><tr><th>SKU</th><th>Image</th><th>Product name</th><th>Barcode</th><th class="right">Ordered</th><th class="right">Invoice price</th><th class="right">Subtotal</th><th class="right">Actions</th></tr></thead><tbody>${d.lines.length?d.lines.map((l,i)=>{const p=prod(l.sku),sv=asnSubOf(l);return `<tr><td>${esc(l.sku)}</td><td>${p&&hasImg(p)?thumb(p):'<span class="pimg none" aria-label="No image"></span>'}</td><td>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</td><td>${p&&codesOf(p).length?esc(codesOf(p)[0]):'<span class="sub">-</span>'}</td><td class="right"><input class="field asn-n" type="number" min="1" data-in="asnQ" data-i="${i}" value="${esc(l.exp)}" aria-label="Ordered quantity of ${esc(l.sku)}"></td><td class="right"><input class="field asn-n asn-pr" type="number" min="0" step="0.01" data-in="asnPr" data-i="${i}" value="${esc(l.price)}" placeholder="0.00" aria-label="Invoice price of ${esc(l.sku)}"></td><td class="right asnsub" data-i="${i}">${sv==null?'<span class="sub">-</span>':asnMoney(sv)}</td><td class="right"><button class="iconsq sm" data-act="asnLineRm" data-i="${i}" aria-label="Remove ${esc(l.sku)}">${ico('trash')}</button></td></tr>`}).join(''):'<tr class="asn-nodata"><td colspan="8">No data</td></tr>'}</tbody>${d.lines.length?`<tfoot><tr><td colspan="6"></td><td class="right" style="white-space:nowrap"><b>Total price</b></td><td class="right"><b id="asn-tot">${(()=>{const v=d.lines.map(asnSubOf).filter(x=>x!=null);return v.length?asnMoney(v.reduce((a,b)=>a+b,0)):'-'})()}</b></td><td></td></tr></tfoot>`:''}</table></div></div>`;
   }
-  const hist=a&&a.hist.length?`<div class="card pfcard"><h3>Receipts</h3><table class="mini"><thead><tr><th>Date</th><th>SKU</th><th class="right">Received</th></tr></thead><tbody>${a.hist.slice().reverse().map(h=>`<tr><td>${fmtDT(h.t)}</td><td class="mono">${h.sku}</td><td class="right mono">+${h.q}</td></tr>`).join('')}</tbody></table></div>`:'';
+  const hist=a&&a.hist.length?`<div class="card pfcard"><h3>Receipts</h3><table class="mini"><thead><tr><th>Date</th><th>SKU</th><th class="right">Received</th></tr></thead><tbody>${a.hist.slice().reverse().map(h=>`<tr><td>${fmtDT(h.t)}</td><td class="mono">${h.sku}</td><td class="right">+${h.q}</td></tr>`).join('')}</tbody></table></div>`:'';
   return `<div class="pfwrap">${d.err?`<div class="note warn" role="alert" style="margin:0 0 12px">${esc(d.err)}</div>`:''}${head}${lines}${hist}
-   <div class="pf-foot"><button class="btn" data-act="nav" data-k="inbound">${ro?'Back':'Cancel'}</button>${ro?'':`<button class="btn primary" data-act="asnSave">${a?'Save changes':'Create ASN'}</button>`}</div></div>`;
+   <div class="pf-foot"><button class="btn" data-act="asnBack">${ro?'Back':'Cancel'}</button>${ro?'':`<button class="btn primary" data-act="asnSave">${a?'Save changes':'Create ASN'}</button>`}</div></div>`;
 }
 function csvRows(text){
   const rows=[];let cur=[],f='',q=false;
@@ -6926,23 +6976,12 @@ function asnImport(text){
   rows.slice(1).forEach(r=>{const p=adjProd(r[si]),q=parseInt((r[qi]||'').trim(),10);if(!p||!(q>0)){bad++;return}const ex=d.lines.find(l=>l.sku===p.sku);if(ex)ex.exp=String((parseInt(ex.exp,10)||0)+q);else d.lines.push({sku:p.sku,exp:String(q),price:'',rec:0});ok++});
   toast(ok+(ok===1?' line':' lines')+' imported'+(bad?', '+bad+(bad===1?' row':' rows')+' skipped (SKU not found, a bundle, or no quantity)':''));
 }
+function asnSubOf(l){const q=parseInt(l.exp,10),pr=String(l.price).trim()===''?NaN:parseFloat(l.price);return q>0&&pr>=0?pr*q:null}
+function asnSubRefresh(){const d=S.asnd;if(!d)return;let t=0,any=false;d.lines.forEach((l,i)=>{const v=asnSubOf(l);const c=document.querySelector('td.asnsub[data-i="'+i+'"]');if(c)c.innerHTML=v==null?'<span class="sub">-</span>':asnMoney(v);if(v!=null){t+=v;any=true}});const T=document.getElementById('asn-tot');if(T)T.textContent=any?asnMoney(t):'-'}
 function asnTemplate(){
   const csv='SKU,Quantity\nDIN-ATL18,12\nSOF-OSL3,20\n';
   try{const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));el.download='asn-lines-template.csv';document.body.appendChild(el);el.click();el.remove()}catch(_){}
   toast('Template downloaded');
-}
-function receiveModalHtml(m){
-  const open=asnOpenList();
-  const head=`<div class="md-head"><h2>Receive stock</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div>`;
-  const a=asnById(m.asn)&&asnOpen(asnById(m.asn))?asnById(m.asn):null;
-  if(!a)return modalShell(`${head}<div class="md-body"><div class="note" style="margin:0">${open.length?'Pick the ASN the delivery belongs to.':'No ASN is waiting for stock. Create an ASN when a delivery is on its way, then receive against it. To fix a quantity without an ASN, use Adjust stock on the product page, or Import.'}</div>
-    ${open.length?`<div class="fgrid" style="grid-template-columns:minmax(260px,420px)"><label><span>ASN</span><select class="select" data-in="rcvAsn"><option value="">Select ASN</option>${open.map(x=>`<option value="${x.id}">${x.id} · ${esc(x.ref||'No reference')}${x.supplier?' · '+esc(x.supplier):''}</option>`).join('')}</select></label></div>`:''}</div>
-    <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button>${open.length?'':`<button class="btn primary" data-act="asnNew">${ico('plus')}Create ASN</button>`}</div>`);
-  return modalShell(`${head}<div class="md-body">
-   <div class="fgrid" style="grid-template-columns:minmax(260px,420px)"><label><span>ASN</span><select class="select" data-in="rcvAsn">${open.map(x=>`<option value="${x.id}" ${x.id===a.id?'selected':''}>${x.id} · ${esc(x.ref||'No reference')}${x.supplier?' · '+esc(x.supplier):''}</option>`).join('')}</select></label></div>
-   <p class="note" style="margin:0">Enter what actually arrived. It starts at the remaining quantity. Receiving less keeps the ASN open for the next delivery; receiving more is allowed and is shown as over.</p>
-   <div class="tbl-wrap"><table class="mini rcvtbl"><thead><tr><th>SKU</th><th>Product</th><th class="right">Expected</th><th class="right">Received</th><th class="right">Remaining</th><th class="right">Receiving now</th><th>Bin location</th></tr></thead><tbody>${a.lines.map((l,i)=>{const p=prod(l.sku);const rem=asnRemain(l);return `<tr><td class="mono">${l.sku}</td><td>${p?esc(p.name):'-'}</td><td class="right mono">${l.exp}</td><td class="right mono">${l.rec}</td><td class="right mono">${rem}</td><td class="right"><input class="field" id="r-a${i}" type="number" min="0" value="${rem}" style="width:84px;height:34px;text-align:right" aria-label="Receiving now ${l.sku}"></td><td><input class="field" id="r-al${i}" value="${esc(p?p.loc||'':'')}" placeholder="optional" style="height:34px;min-width:130px" aria-label="Bin location ${l.sku}"></td></tr>`}).join('')}</tbody></table></div></div>
-   <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="receiveGo">Receive stock</button></div>`);
 }
 seedAsns();
 
@@ -7649,9 +7688,25 @@ document.addEventListener('click',e=>{
       const list=shippedManifestable().filter(x=>x.carrier===m.carrier);const mid='M-'+(S.mNo++);
       list.forEach(x=>{x.manifest=mid;hist(x,'Added to manifest '+mid)});S.manifests.push({id:mid,carrier:m.carrier,date:newDate(),ids:list.map(x=>x.id)});
       wbAuto(list,'manifest');S.modal=null;toast('Manifest '+mid+' created with '+list.length+(list.length===1?' order':' orders')+'.'+wbNote());break}
-    case 'receiveAsn':S.modal={type:'receive',sku:null,asn:el.dataset.id};break;
     case 'asnNew':asnNew();break;
-    case 'asnOpen':asnEdit(el.dataset.id);break;
+    case 'asnOpen':S.pop=null;asnView0(el.dataset.id);break;
+    case 'asnTab':S.asnTab=el.dataset.k;S.pgs=S.pgs||{};if(S.pgs.asn)S.pgs.asn.p=1;break;
+    case 'asnRowMenu':{window.__popT=Date.now();const id=el.dataset.id;if(S.pop==='asnrm'&&S.asnrm&&S.asnrm.id===id){S.pop=null;S.asnrm=null;break}const pos=pxAnch(el,190);S.pop='asnrm';S.asnrm=Object.assign({id},pos);break}
+    case 'asnEditGo':S.pop=null;asnEdit(el.dataset.id||(S.asnd&&S.asnd.id));break;
+    case 'asnBack':{const d=S.asnd;S.pop=null;if(d&&d.id&&asnById(d.id))asnView0(d.id);else{S.asnd=null;S.route='inbound'}break}
+    case 'asnVTab':S.asnd.tab=el.dataset.k;S.pop=null;break;
+    case 'asnRxCancel':{const d=S.asnd;if(d&&d.rx)delete d.rx[el.dataset.sku];break}
+    case 'asnRxSave':{const a=asnById(S.asnd.id),l=a&&a.lines.find(x=>x.sku===el.dataset.sku);if(!l)break;const d=S.asnd;if(asnRxBad(d,l))break;const n=parseInt(d.rx[l.sku],10);delete d.rx[l.sku];if(n>l.rec){const q=n-l.rec;asnReceive(a,l,q);toast(q+(q===1?' unit':' units')+' of '+l.sku+' received against '+a.id+' ('+ASN_ST[asnStatus(a)][0]+').'+relMsg())}break}
+    case 'asnRecvLine':{const a=asnById(S.asnd.id),l=a&&a.lines.find(x=>x.sku===el.dataset.sku);if(!l||l.rec>=l.exp)break;const q=l.exp-l.rec;asnReceive(a,l,q);if(S.asnd.rx)delete S.asnd.rx[l.sku];toast(q+(q===1?' unit':' units')+' of '+l.sku+' received against '+a.id+' ('+ASN_ST[asnStatus(a)][0]+').'+relMsg());break}
+    case 'asnRecvAll':{S.pop=null;const a=asnById(el.dataset.id||(S.asnd&&S.asnd.id));if(!a)break;const ls=a.lines.filter(l=>l.rec<l.exp),u=ls.reduce((n,l)=>n+l.exp-l.rec,0);
+      S.modal={type:'confirm',title:'Receive all on '+a.id+'?',body:u?'This adds '+u+(u===1?' unit':' units')+' across '+ls.length+(ls.length===1?' line':' lines')+' to stock. Lines that are already fully received do not change.':'Every line is already fully received.',ok:'Receive all',act:'asnRecvAllGo',id:a.id};break}
+    case 'asnRecvAllGo':{const a=asnById(S.modal.id);S.modal=null;if(!a)break;let u=0;a.lines.forEach(l=>{if(l.rec<l.exp){const q=l.exp-l.rec;asnReceive(a,l,q);u+=q}});if(S.asnd)S.asnd.rx={};toast(u?u+(u===1?' unit':' units')+' received against '+a.id+' ('+ASN_ST[asnStatus(a)][0]+').'+relMsg():'Nothing to receive');break}
+    case 'asnPrintHdr':S.pop=null;S.asnrm=null;toast('ASN header sheet for '+(el.dataset.id||S.asnd.id)+' sent to your printer');break;
+    case 'asnPrintSku':{S.pop=null;const a=asnById(el.dataset.id||S.asnd.id);if(a)pxPrintBC(a.lines.map(l=>l.sku));break}
+    case 'asnExport':{S.pop=null;const a=asnById(el.dataset.id);if(!a)break;const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+      const rows=[['SKU','Product name','Barcode','Ordered','Received','Invoice price','Subtotal']].concat(a.lines.map(l=>{const p=prod(l.sku),pr=asnPrice(l);return [l.sku,p?p.name:'',p&&codesOf(p).length?codesOf(p)[0]:'',l.exp,l.rec,pr==null?'':pr.toFixed(2),pr==null?'':(pr*l.exp).toFixed(2)]}));
+      try{const el2=document.createElement('a');el2.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));el2.download=a.id+'.csv';document.body.appendChild(el2);el2.click();el2.remove()}catch(_){}
+      toast(a.id+' exported');return}
     case 'asnSupOpen':{const m=$('#asn-supm'),q=$('#asn-supq');if(m&&m.hidden){m.innerHTML=asnSupMenu(S.asnd,'');m.hidden=false;if(q)q.select()}return}
     case 'asnSupPick':{const d=S.asnd;d.supplier=el.dataset.v;if(d.fe)delete d.fe.supplier;break}
     case 'asnSupAdd':S.modal={type:'asnsup',f:{name:'',email:'',phone:'',country:'',a1:'',a2:'',suburb:'',state:'',pc:''},q:'',fe:{}};break;
@@ -7679,19 +7734,11 @@ document.addEventListener('click',e=>{
       const lines=d.lines.map(l=>({sku:l.sku,exp:parseInt(l.exp,10),price:String(l.price).trim()===''?null:parseFloat(l.price),rec:l.rec||0}));
       if(a){a.ref=d.ref.trim();a.supplier=d.supplier.trim();a.asn=d.asn.trim();a.note=d.note.trim();if(!a.lines.some(l=>l.rec>0))a.lines=lines;toast(a.id+' saved')}
       else{const id='ASN-'+String(S.asnNo++).padStart(4,'0');S.asns.push({id,ref:d.ref.trim(),supplier:d.supplier.trim(),asn:d.asn.trim(),eta:'',carrier:'',note:d.note.trim(),created:DEMO_TODAY,lines,hist:[]});toast(id+' created. Its units now show as Incoming.')}
-      S.asnd=null;S.route='inbound';break}
-    case 'asnCancel':S.modal={type:'confirm',title:'Cancel '+S.asnd.id+'?',body:'Nothing has been received against it. Its units will no longer show as Incoming.',ok:'Cancel ASN',act:'asnCancelGo',danger:true};break;
-    case 'asnCancelGo':{const a=asnById(S.asnd.id);a.cancelled=true;S.modal=null;S.asnd=null;S.route='inbound';toast(a.id+' cancelled');break}
-    case 'asnClose':S.modal={type:'confirm',title:'Close '+S.asnd.id+' short?',body:'The units that have not arrived will be dropped from Incoming and the ASN is marked Received. What was already received stays in stock.',ok:'Close short',act:'asnCloseGo'};break
-    case 'asnCloseGo':{const a=asnById(S.asnd.id);a.closed=true;S.modal=null;S.asnd=null;S.route='inbound';toast(a.id+' closed short');break}
-    case 'receiveGo':{
-      {
-        const a=asnById(S.modal.asn);if(!a)return;let n=0,units=0;const tt=DEMO_TODAY+' '+pad(new Date().getHours())+':'+pad(new Date().getMinutes());
-        a.lines.forEach((l,i)=>{const q=parseInt($('#r-a'+i).value,10)||0;if(q<1)return;const p=prod(l.sku);if(!p)return;const loc=$('#r-al'+i).value;
-          p.onHand+=q;p.unknown=false;const add=locSplit(loc).filter(x=>!locList(p).includes(x));if(add.length)p.loc=locList(p).concat(add).join(' / ');p.mod=nowMod();
-          l.rec+=q;a.hist.push({t:tt,sku:l.sku,q});logMove(l.sku,q,'Stock receipt',a.id);n++;units+=q});
-        if(!n){toast('Enter a received quantity for at least one line');return}
-        S.modal=null;toast(units+(units===1?' unit':' units')+' received against '+a.id+' ('+ASN_ST[asnStatus(a)][0]+').'+relMsg());break}}
+      if(a){asnView0(a.id)}else{S.asnd=null;S.route='inbound'}break}
+    case 'asnCancel':{S.pop=null;const id=el.dataset.id||S.asnd.id;S.modal={type:'confirm',title:'Cancel '+id+'?',body:'Nothing has been received against it. Its units will no longer show as Incoming.',ok:'Cancel ASN',act:'asnCancelGo',danger:true,id};break}
+    case 'asnCancelGo':{const a=asnById(S.modal.id);a.cancelled=true;S.modal=null;if(S.route==='asn'){S.asnd=null;S.route='inbound'}toast(a.id+' cancelled');break}
+    case 'asnClose':S.pop=null;S.modal={type:'confirm',id:S.asnd.id,title:'Close '+S.asnd.id+' short?',body:'The units that have not arrived will be dropped from Incoming and the ASN is marked Received. What was already received stays in stock.',ok:'Close short',act:'asnCloseGo'};break
+    case 'asnCloseGo':{const a=asnById(S.modal.id);a.closed=true;S.modal=null;if(S.asnd&&S.asnd.id===a.id){S.asnd.rx={};S.asnd.mode='view'}toast(a.id+' closed short');break}
     case 'shortView':S.shortView=v;break;
     case 'lowOnly':S.lowOnly=v==='1';break;
     case 'settingsOpen':{if(S.route!=='settings'){S.backRoute=S.route;S.backLbl=el.dataset.ctx?ctxBackLabel():null}S.route='settings';S.setTab=v||'account';S.pop=null;S.sel.clear();S.drawer=null;S.pdrawer=null;S.modal=null;S.invEdit=null;
@@ -7907,15 +7954,16 @@ document.addEventListener('click',e=>{
     case 'addCode':{const p=prod(el.dataset.sku);const c=($('#newcode').value||'').trim();if(!c){toast('Enter a barcode');return}codesOf(p).push(c);toast('Barcode added to '+p.sku);break}
     case 'skuLabel':toast('SKU label sent to the printer');return;
     case 'invImport':S.imp=impInit('inv');S.modal={type:'impflow'};S.pop=null;break;
+    case 'pbuOpen':S.modal={type:'bulkstock',kind:'prod',modes:['name'],file:'',res:null,err:''};S.pop=null;break;
     case 'bsuOpen':S.modal={type:'bulkstock',modes:['bin'],file:'',res:null,err:''};S.pop=null;break;
     case 'bsuDD':{const m=S.modal;m.dd=!m.dd;break}
-    case 'bsuAll':{const m=S.modal;const a=m.modes||[];m.modes=BSU.every(x=>a.includes(x[0]))?[]:BSU.map(x=>x[0]);m.file='';m.res=null;m.err='';break}
-    case 'bsuMode':{const m=S.modal;const a=m.modes||[];m.modes=a.includes(v)?a.filter(x=>x!==v):BSU.map(c=>c[0]).filter(x=>a.includes(x)||x===v);m.file='';m.res=null;m.err='';break}
-    case 'bsuTpl':{const m=S.modal,ds=(m.modes||[]).map(bsuDef);if(!ds.length)return;dlCsv('inventory-import-template.csv',[['SKU'].concat(ds.map(d=>d[2]))].concat(stockPool().map(p=>[p.sku].concat(ds.map(()=>'')))));toast('Template downloaded');break}
+    case 'bsuAll':{const m=S.modal;const a=m.modes||[];const BSU=bsuCols(m);m.modes=BSU.every(x=>a.includes(x[0]))?[]:BSU.map(x=>x[0]);m.file='';m.res=null;m.err='';break}
+    case 'bsuMode':{const m=S.modal;const a=m.modes||[];const BSU=bsuCols(m);m.modes=a.includes(v)?a.filter(x=>x!==v):BSU.map(c=>c[0]).filter(x=>a.includes(x)||x===v);m.file='';m.res=null;m.err='';break}
+    case 'bsuTpl':{const m=S.modal,ds=(m.modes||[]).map(k=>bsuDef(m,k));if(!ds.length)return;dlCsv(m.kind==='prod'?'product-import-template.csv':'inventory-import-template.csv',[['SKU'].concat(ds.map(d=>d[2]))].concat((m.kind==='prod'?pxReal().filter(p=>!p.deleted&&!p.bundle):stockPool()).map(p=>[p.sku].concat(ds.map(()=>'')))));toast('Template downloaded');break}
     case 'bsuPick':{const inp=document.createElement('input');inp.type='file';inp.accept='.csv,text/csv';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{if(S.modal&&S.modal.type==='bulkstock'){bsuParse(S.modal,f.name,String(rd.result));render()}};rd.readAsText(f)};inp.click();return}
     case 'bsuClear':{const m=S.modal;m.file='';m.res=null;m.err='';break}
     case 'bsuErr':{const m=S.modal;if(m.res)dlCsv('error-report.csv',[['Row','SKU','Error']].concat(m.res.errs.map(x=>[x.line,x.sku,x.msg])));break}
-    case 'bsuGo':{const m=S.modal;if(!m.res||!m.res.ok.length)return;const n=bsuApply(m);S.modal=null;toast(n+(n===1?' SKU updated':' SKUs updated'));break}
+    case 'bsuGo':{const m=S.modal;if(!m||m.phase||!m.file||!(m.modes||[]).length)return;m.phase='busy';m.dd=false;render();setTimeout(()=>{if(S.modal!==m)return;const R=m.res;m.out=R?(m.kind==='prod'?pbuApply(m):{updated:bsuApply(m),skip:R.skip,errs:R.errs,neg:R.neg}):{updated:0,skip:0,errs:[],neg:0,fatal:m.err||'The file could not be read.'};m.phase='done';render()},1400);return}
     case 'ivRowMenu':{window.__popT=Date.now();const sku=el.dataset.sku;if(S.pop==='ivrm'&&S.ivrm&&S.ivrm.sku===sku){S.pop=null;S.ivrm=null;break}S.ivrm=Object.assign({sku},pxAnch(el,180));S.pop='ivrm';break}
     case 'shdOpen':S.shd=el.dataset.sku;S.pop=null;S.shf={acts:[],tm:'all',from:'',to:'',pg:1,wide:false,menu:null};break;
     case 'shdMenu':{const f=S.shf;f.menu=f.menu===el.dataset.v?null:el.dataset.v;break}
@@ -7924,7 +7972,8 @@ document.addEventListener('click',e=>{
     case 'shdPg':{S.shf.pg+=+el.dataset.v;break}
     case 'shdWide':{S.shf.wide=!S.shf.wide;break}
     case 'shdClose':case 'scrimShd':S.shd=null;break;
-    case 'invAdj':{S.modal={type:'adjstock',sku:el.dataset.sku,mode:'add',qty:'',reason:'',note:''};break}
+    case 'ivEdit':{const p=prod(el.dataset.sku);if(!p)return;S.pop=null;S.ied=S.ied||{};if(!S.ied[p.sku])S.ied[p.sku]={loc:p.loc||'',rp:String(lowAt(p))};setTbl('tblcard',invTable(),'inventory');setTimeout(()=>{const i=document.querySelector('#tblcard tr[data-sku="'+CSS.escape(p.sku)+'"] input[data-iv]');if(i)i.focus()},0);return}
+    case 'invAdj':{S.pop=null;S.ivrm=null;S.modal={type:'adjstock',sku:el.dataset.sku,mode:'add',qty:'',reason:'',note:''};break}
     case 'asSave':{const m=S.modal;if(!asOk(m))return;const c=asCalc(m);const p=c.p;const was=c.on;p.onHand=c.nOn;p.unknown=false;if(c.nOn-was)logMove(p.sku,c.nOn-was,'Adjustment: '+m.reason+(m.reason==='Other'&&m.note?' ('+m.note+')':''),'');S.modal=null;toast('Stock updated for '+p.sku);break}
     case 'impPick':{const inp=document.createElement('input');inp.type='file';inp.accept='.csv,text/csv';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{impLoad(f.name,String(rd.result));render()};rd.readAsText(f)};inp.click();break}
     case 'impSample':impLoad('sample-'+S.imp.kind+'-import.csv',IMP_SAMPLE[S.imp.kind]);break;
@@ -8072,9 +8121,10 @@ document.addEventListener('input',e=>{
   if(k&&k.startsWith('pf')&&S.pf){const mp={pfName:'name',pfSku:'sku',pfCat:'cat',pfLoc:'loc',pfL:'l',pfW:'w',pfH:'h',pfKg:'kg',pfStock:'stock',pfImg:'img',pfCSku:'cSku',pfCQty:'cQty',pfANew:'aNew'};if(mp[k])S.pf[mp[k]]=e.target.value;else if(k==='pfCompQ')S.pf.comps[+e.target.dataset.i].qty=e.target.value;else if(k==='pfPkF')S.pf.pk[+e.target.dataset.i][e.target.dataset.f]=e.target.value;return}
   if(k==='adjSku'||k==='adjQty'||k==='adjLoc'||k==='adjRef'||k==='adjBRef'){const m={adjSku:'sku',adjQty:'qty',adjLoc:'loc',adjRef:'ref',adjBRef:'bref'};S.adj[m[k]]=e.target.value;if(k==='adjSku'){adjSync();const li=document.querySelector('[data-in="adjLoc"]');if(li)li.value=S.adj.loc}const pv=$('#adjprev');if(pv)pv.innerHTML=adjPrev();const pi=$('#adjinfo');if(pi)pi.innerHTML=adjInfo();return}
   if(k==='asnq'){S.asnq=e.target.value;setTbl('asntbl',asnTable(),'asn');return}
+  if(k==='asnRx'){const d=S.asnd;if(!d||d.mode!=='view')return;const sku=e.target.dataset.sku;d.rx=d.rx||{};d.rx[sku]=e.target.value;const a=asnById(d.id),l=a&&a.lines.find(x=>x.sku===sku);if(!l)return;const dirty=String(e.target.value).trim()!==String(l.rec),bad=dirty?asnRxBad(d,l):'';e.target.classList.toggle('bad',!!(dirty&&bad));const td=e.target.closest('tr').querySelector('td.asnact');if(td)td.innerHTML=asnRxAct(d,l);return}
   if(k==='asnF'){const f=e.target.dataset.f;S.asnd[f]=e.target.value;if(S.asnd.fe&&S.asnd.fe[f]){delete S.asnd.fe[f];e.target.classList.remove('bad');const r=e.target.parentElement.querySelector('[data-fe]');if(r)r.hidden=true}return}
-  if(k==='asnQ'){S.asnd.lines[+e.target.dataset.i].exp=e.target.value;return}
-  if(k==='asnPr'){S.asnd.lines[+e.target.dataset.i].price=e.target.value;return}
+  if(k==='asnQ'){S.asnd.lines[+e.target.dataset.i].exp=e.target.value;asnSubRefresh();return}
+  if(k==='asnPr'){S.asnd.lines[+e.target.dataset.i].price=e.target.value;asnSubRefresh();return}
   if(k==='asnPS'){S.asnd.ps=e.target.value;const m=$('#asn-psm');if(m){m.innerHTML=asnPsMenu(e.target.value);m.hidden=!e.target.value.trim()}return}
   if(k==='asnSupQ'){const m=$('#asn-supm');if(m){m.innerHTML=asnSupMenu(S.asnd,e.target.value);m.hidden=false}return}
   if(k==='asnSupF'){const m=S.modal,f=e.target.dataset.f;if(m&&m.f){m.f[f]=e.target.value;if(m.fe&&m.fe[f]){delete m.fe[f];e.target.classList.remove('bad');const r=e.target.parentElement.querySelector('[data-fe]');if(r)r.hidden=true}}return}
@@ -8160,9 +8210,7 @@ document.addEventListener('change',e=>{
   else if(k==='trkCo'){S.trk.co=val}
   else if(k==='trkFrom'){S.trk.from=val}
   else if(k==='trkTo'){S.trk.to=val}
-  else if(k==='asnSt'){S.asnf2=val}
-  else if(k==='asnq'||k==='asnF'||k==='asnQ'||k==='asnPr'||k==='asnPS'||k==='asnSupQ'||k==='asnSupF'||k==='asnAddrQ'){return}
-  else if(k==='rcvAsn'){S.modal.asn=val||null}
+  else if(k==='asnRx'||k==='asnq'||k==='asnF'||k==='asnQ'||k==='asnPr'||k==='asnPS'||k==='asnSupQ'||k==='asnSupF'||k==='asnAddrQ'){return}
   else if(k==='impMode'){S.imp.mode=val}
   else if(k==='impOw'){S.imp.ow=e.target.checked}
   else if(k==='impMap'){S.imp.map[e.target.dataset.f]=parseInt(val,10)}
