@@ -835,7 +835,7 @@ select.select{appearance:none;-webkit-appearance:none;background-image:url("data
 .antbl{width:100%;min-width:0!important;border-collapse:collapse}
 .antbl th{height:38px;padding:0 12px;text-align:left;background:var(--surface-2);font-weight:650;border-bottom:1px solid var(--line);white-space:nowrap}
 .antbl td{height:36px;padding:0 12px;border-bottom:1px solid var(--line)}.antbl tr:last-child td{border-bottom:0}
-.antbl .r{text-align:right}.antbl td.anempty{color:var(--muted);text-align:left}
+.antbl .r{text-align:left}.antbl td.anempty{color:var(--muted);text-align:left}
 .ansh{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}.anbar{display:inline-block;width:72px;height:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:3px;overflow:hidden}.anbar i{display:block;height:100%;background:var(--amber)}
 .ancar{display:inline-flex;align-items:center;gap:8px;font-weight:650}.ancar i{font-style:normal}
 
@@ -1146,7 +1146,7 @@ body:has(#tblcard.hvhold) .pop.fpanel .fp-top .seg button.on{background:var(--su
 .main.ordl #content #tblcard.hv2 td .chip{background:none;padding:0;border-radius:0;border:0;font-weight:450;font-size:12px}
 .main.ordl #content #tblcard.hv2 td b{font-weight:450}
 .main.ordl #content #tblcard.hv2 td .btn.sm{height:28px;border-radius:4px}
-.main.ordl #content #tblcard.hv2 :is(th,td).right{text-align:right}
+.main.ordl #content #tblcard.hv2 :is(th,td).right{text-align:left}
 /* Refresh tracking: plain text action, not a button */
 .main #content .trkrf{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0 4px;height:32px;color:var(--blue-text);font:450 12px/18px var(--ui);cursor:pointer;border-radius:4px}
 .main #content .trkrf svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1299,7 +1299,7 @@ body #overlay .modal.syncm{width:min(976px,calc(100vw - 48px));height:min(622px,
 .syncm .sy-tbl th{position:sticky;top:0;z-index:2;height:38px;padding:0 10px;text-align:left;font-weight:550;background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap}
 .syncm .sy-tbl td{height:40px;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:normal}
 .syncm .sy-tbl th:first-child,.syncm .sy-tbl td:first-child{width:40px}
-.syncm .sy-tbl .r{text-align:right}
+.syncm .sy-tbl .r{text-align:left}
 .syncm .sy-tbl tr.dis td{color:var(--muted)}
 .syncm .sy-n{display:flex;align-items:center;gap:4px;margin-top:2px;color:var(--muted)}
 .syncm .sy-n.bad,.syncm .sy-st.warn{color:var(--danger-text)}
@@ -1317,7 +1317,7 @@ body #overlay .modal.syncm{width:min(976px,calc(100vw - 48px));height:min(622px,
 .rs-tbl th{height:38px;padding:0 10px;text-align:left;font-weight:550;background:var(--surface-2);border-bottom:1px solid var(--line)}
 .rs-tbl td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .rs-tbl tr:last-child td{border-bottom:0}
-.rs-tbl .r{text-align:right;font-variant-numeric:normal}
+.rs-tbl .r{text-align:left;font-variant-numeric:normal}
 .rs-tbl th:nth-child(2){width:110px}.rs-tbl th:nth-child(4){width:150px}
 .rs-tbl tr.rs-g td{background:var(--surface-2);height:36px;padding-top:0;padding-bottom:0}
 .rs-tbl tr.rs-g .rs-gr{text-align:right;white-space:nowrap}
@@ -1840,13 +1840,13 @@ body:has(.main.prd) #overlay .iconsq.sm{width:28px;height:28px}
 body:has(.main.prd) #overlay .card,body:has(.main.prd) #overlay .pxshl{border-radius:6px}.bcrt th:first-child,.bcrt td:first-child{width:64px;text-align:center}.bcrt th:nth-child(3){width:96px}.bcrt th:nth-child(4){width:64px}.bcrt th:last-child{width:44px}.bcrt input[type=radio]{accent-color:#FF5000;width:16px;height:16px;margin:8px 0 0}.bcrt .switch{margin-top:4px}.bcrt .bcr-x{text-align:right}
 .main.ordl.inv #content #tblcard.hv2 .invtbl th:first-child,.main.ordl.inv #content #tblcard.hv2 .invtbl td:first-child{width:64px;min-width:64px;padding-left:12px;text-align:left}
 .main.ordl.inv #content #tblcard.hv2 td.ivalert .oos-ic{margin:0;vertical-align:middle}
-.main.ordl.inv #content #tblcard.hv2 .invtbl td.right{text-align:right}
+.main.ordl.inv #content #tblcard.hv2 .invtbl td.right{text-align:left}
 .main.ordl.inv #content #tblcard.hv2 .ivc{position:relative;display:block;width:calc(100% + 16px);margin:0 -8px}
 .main.ordl.inv #content #tblcard.hv2 .iin{display:block;width:100%;min-width:0;height:30px;box-sizing:border-box;margin:0;padding:0 26px 0 8px;border:0;border-radius:6px;background:transparent;color:var(--h-ink);font:inherit;outline:0}
 .main.ordl.inv #content #tblcard.hv2 .iin.ivn{min-width:240px}
 .main.ordl.inv #content #tblcard.hv2 .iin.ivl{min-width:110px}
 .main.ordl.inv #content #tblcard.hv2 .ivcr{width:84px;margin:0 -8px 0 auto}
-.main.ordl.inv #content #tblcard.hv2 .iin.ivr{padding:0 8px 0 26px;text-align:right;-moz-appearance:textfield;appearance:textfield}
+.main.ordl.inv #content #tblcard.hv2 .iin.ivr{padding:0 8px 0 26px;text-align:left;-moz-appearance:textfield;appearance:textfield}
 .main.ordl.inv #content #tblcard.hv2 .iin.ivr::-webkit-inner-spin-button,.main.ordl.inv #content #tblcard.hv2 .iin.ivr::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .main.ordl.inv #content #tblcard.hv2 tbody tr:hover .iin,.main.ordl.inv #content #tblcard.hv2 .iin:hover{background:var(--h-surface);box-shadow:inset 0 0 0 1px var(--h-line)}
 .main.ordl.inv #content #tblcard.hv2 .iin:focus,.main.ordl.inv #content #tblcard.hv2 .iin:focus-visible{background:var(--h-surface);outline:0!important;box-shadow:inset 0 0 0 1px var(--h-focus)!important}
@@ -1957,7 +1957,7 @@ body:has(.main.prd) #overlay .card,body:has(.main.prd) #overlay .pxshl{border-ra
 .asn-ps{position:relative;margin:0 0 14px;max-width:640px}.asn-psf{display:flex}.asn-psf .field{flex:1;min-width:0;border-radius:5px 0 0 5px;height:32px;box-sizing:border-box}
 .asn-psb{width:40px;height:32px;padding:0;border-radius:0 5px 5px 0;justify-content:center}.asn-psb svg{width:16px;height:16px}
 .asn-lines th,.asn-lines td{vertical-align:middle}.asn-lines .pimg{width:32px;height:32px}
-.asn-n{width:96px;height:32px;box-sizing:border-box;text-align:right;font-size:12px;border-radius:5px}.asn-pr{width:110px}
+.asn-n{width:96px;height:32px;box-sizing:border-box;text-align:left;font-size:12px;border-radius:5px}.asn-pr{width:110px}
 .asn-nodata td{text-align:center;color:var(--muted);height:140px}
 .acerr[hidden]{display:none}
 #overlay .modal.asnm{width:min(560px,calc(100vw - 32px))}
@@ -1983,7 +1983,7 @@ body:has(.main.prd) #overlay .card,body:has(.main.prd) #overlay .pxshl{border-ra
 .main.prl #content #tblcard.hv2 td .btn.sm:not(:disabled):hover{border-color:var(--h-focus);background:var(--h-surface)}
 /* Products: columns v4 */
 .main.prl #content #tblcard.hv2 .pxtbl thead th.lk2,.main.prl #content #tblcard.hv2 .pxtbl tbody td.lk2{left:44px;width:120px;min-width:120px;box-shadow:inset -1px 0 0 var(--line)}
-.main.prl .pxtbl th.right,.main.prl .pxtbl td.right{text-align:right}
+.main.prl .pxtbl th.right,.main.prl .pxtbl td.right{text-align:left}
 .main.prl .pxtbl td.pxim,.main.prl .pxtbl th.pximh{width:64px;min-width:64px}
 .main.prl .pxtbl td.pxnm{min-width:160px;max-width:none;white-space:normal}
 .main.prl .pxtbl .pxcp{opacity:0}
@@ -2050,7 +2050,7 @@ body:has(:is(.main.ordp,.main.ordl)) #overlay .modal.pbcm,#overlay .modal.pbcm{w
 .pbc-sz button:hover{border-color:var(--line-strong)}.pbc-sz button.on{border-color:var(--amber-line);background:var(--amber-soft);box-shadow:inset 0 0 0 1px var(--amber-line)}
 .pbc-sz b{display:block;font-size:12px;font-weight:650}.pbc-sz small{display:block;font-size:11px;color:var(--muted)}.pbc-ic{width:34px;display:inline-grid;place-items:center;flex:none}.pbc-ic i{display:block;border:1.5px solid var(--muted);border-radius:2px}
 .pbc-ckr{display:flex;gap:18px;flex-wrap:wrap}.pbc-ck{display:inline-flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}
-.pbc-cp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}.pbc-cp label{font-weight:550}.pbc-cp .field{width:64px;height:32px;text-align:right;padding:0 10px}
+.pbc-cp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}.pbc-cp label{font-weight:550}.pbc-cp .field{width:64px;height:32px;text-align:left;padding:0 10px}
 .pbc-pv{height:220px;border:1px dashed var(--line-strong);border-radius:8px;background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/14px 14px;display:grid;place-items:center}
 .pbl{background:#fff;color:#000;border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.12);display:flex;flex-direction:column;padding:calc(var(--s)*1.6);gap:calc(var(--s)*.5);overflow:hidden;box-sizing:border-box}
 .pbl-n{font-size:calc(var(--s)*3);font-weight:750;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pbl-bw{flex:1;min-height:0;display:flex}.pbl-bars{width:100%;height:100%;fill:#000}
@@ -2058,7 +2058,7 @@ body:has(:is(.main.ordp,.main.ordl)) #overlay .modal.pbcm,#overlay .modal.pbcm{w
 .pbl-no{margin:auto;font-size:calc(var(--s)*2.4);color:#777}
 .pbl-r{flex-direction:row;align-items:center;gap:calc(var(--s)*2)}.pbl-qw{height:100%;aspect-ratio:1;flex:none}.pbl-qr{width:100%;height:100%;fill:#000}.pbl-t{display:flex;flex-direction:column;gap:calc(var(--s)*.8);min-width:0}.pbl-r .pbl-b,.pbl-r .pbl-s{text-align:left;font-size:calc(var(--s)*2)}.pbl-r .pbl-n{font-size:calc(var(--s)*2.4);white-space:normal}
 .pbc-s{position:relative}.pbc-sg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;padding:4px}.pbc-sg button{display:flex;gap:12px;align-items:center;width:100%;text-align:left}.pbc-sn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pbc-t{margin-top:12px;border:1px solid var(--line);border-radius:6px}.pbc-t table{margin:0}.pbc-n{width:72px;height:30px;text-align:right;padding:0 8px}
+.pbc-t{margin-top:12px;border:1px solid var(--line);border-radius:6px}.pbc-t table{margin:0}.pbc-n{width:72px;height:30px;text-align:left;padding:0 8px}
 .pbc-e{display:flex;flex-direction:column;align-items:center;gap:4px;padding:28px 0}.pbc-ei{width:36px;height:36px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--muted)}
 .pbc-f .btn svg{margin-right:6px}
 @media (max-width:760px){.pbc-top{grid-template-columns:1fr}}
@@ -2090,7 +2090,7 @@ th.lk1 .ivhd{margin-right:8px}
 .asnkv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:0}.asnkv div{min-width:0}.asnkv dt{color:var(--muted);font-size:12px;margin:0 0 2px}.asnkv dd{margin:0;font-size:12px;overflow-wrap:anywhere}
 .asnvtabs{display:flex;gap:4px;margin:0 0 12px}.asnvtabs .tab{padding:5px 10px;border-radius:6px;font-weight:550;font-size:12px;height:28px}.asnvtabs .tab.on{background:var(--surface-2);color:var(--fg)}.asnvtabs .tab .count{min-width:0;padding:1px 6px;font-size:10px;font-weight:550}
 .asnvt{width:100%}.asnvt th,.asnvt td{white-space:nowrap}.asnvt td.nm{white-space:normal;min-width:180px}.asnvt .nmc{display:flex;align-items:center;gap:8px}
-.asnvt .asn-n{width:76px;height:30px;text-align:right;border-color:transparent;background:transparent;padding:0 8px;-moz-appearance:textfield;appearance:textfield}.asnvt .asn-n::-webkit-inner-spin-button,.asnvt .asn-n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.asnvt tr:hover .asn-n,.asnvt .asn-n:hover{border-color:var(--line);background:var(--surface)}.asnvt .asn-n:focus{border-color:var(--focus,var(--fg));background:var(--surface)}.asnvt .asn-n.bad{border-color:var(--danger)}
+.asnvt .asn-n{width:76px;height:30px;text-align:left;border-color:transparent;background:transparent;padding:0 8px;-moz-appearance:textfield;appearance:textfield}.asnvt .asn-n::-webkit-inner-spin-button,.asnvt .asn-n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.asnvt tr:hover .asn-n,.asnvt .asn-n:hover{border-color:var(--line);background:var(--surface)}.asnvt .asn-n:focus{border-color:var(--focus,var(--fg));background:var(--surface)}.asnvt .asn-n.bad{border-color:var(--danger)}
 .asnvtabs .tab.on .count{background:var(--amber);color:#fff}
 .asnvt td.rtt,.asnvt th.rtt{width:110px;text-align:right}
 .asnprog{display:inline-flex;align-items:center;gap:8px}.asnprog i{display:block;width:56px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.asnprog i b{display:block;height:100%;background:var(--ok)}
@@ -2133,12 +2133,12 @@ th.lk1 .ivhd{margin-right:8px}
 .impr2 th{background:none;border:0;border-bottom:1px solid var(--line);padding:0 10px;height:38px;box-sizing:border-box;font-size:12px;font-weight:550;color:var(--fg);text-align:left;white-space:nowrap}
 .impr2 td{border:0;border-bottom:1px solid var(--line);padding:10px;font-size:12px;font-weight:450;color:var(--fg);line-height:17.4px;vertical-align:top;text-align:left}
 .impr2 tbody tr:last-child td{border-bottom:0}
-.impr2 th.right,.impr2 td.right{text-align:right}.impr2 td:nth-child(-n+3),.impr2 th:nth-child(-n+3){white-space:nowrap}.impr2 td:last-child{width:100%}
+.impr2 th.right,.impr2 td.right{text-align:left}.impr2 td:nth-child(-n+3),.impr2 th:nth-child(-n+3){white-space:nowrap}.impr2 td:last-child{width:100%}
 .impr2 .linkbtn{display:block;text-align:left;padding:0;font-size:12px}
 .impi-m{flex:1;min-width:0}.impi-t{font-size:12px;line-height:18px}.impi-s{font-size:12px;line-height:18px;color:var(--muted)}.impi .linkbtn{flex:none;font-size:12px}
 #overlay .modal.bsufix{height:min(430px,calc(100vh - 32px))}#overlay .modal.bsufix .md-body{flex:1;min-height:0;overflow:auto}
 .impr-pg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.impr-pb{display:inline-flex;align-items:center;gap:10px}
-.impr th,.impr td{font-size:12px;padding:8px 12px;vertical-align:top;text-align:left}.impr th.right,.impr td.right{text-align:right}
+.impr th,.impr td{font-size:12px;padding:8px 12px;vertical-align:top;text-align:left}.impr th.right,.impr td.right{text-align:left}
 .impr thead th{position:sticky;top:0;background:var(--surface-2);z-index:1}
 .impr .linkbtn{font-size:12px;margin-top:2px}
 body:has(:is(.main.ordp,.main.ordl)) #overlay .modal.bsu{width:min(680px,calc(100vw - 32px))}
@@ -2294,7 +2294,7 @@ body:has(:is(.main.ordp,.main.ordl)) #overlay .modal.pxnbm .md-body{padding:16px
 .main.ordl #content #tblcard.hvhold .pxu tbody td:nth-child(2){text-decoration:none}
 #overlay .modal.pxnbm{height:auto!important;max-height:calc(100vh - 32px)}#overlay .modal.pxnbm .md-body{flex:0 1 auto;min-height:410px}
 /* Store item detail */
-.dmmap th:nth-child(4){width:90px;text-align:right}.dmmap td:nth-child(4){text-align:right}.dmmap th:nth-child(5){width:130px}.dmmap th:nth-child(6){width:76px}
+.dmmap th:nth-child(4){width:90px;text-align:left}.dmmap td:nth-child(4){text-align:left}.dmmap th:nth-child(5){width:130px}.dmmap th:nth-child(6){width:76px}
 .pxces.pxmapw{margin-top:0!important}.pxmapw .dmmap thead th,.main.prd #content .pxmapw .dmmap thead th{padding-top:0!important}
 .pxmapw .dmmap td.pxcen .linkbtn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pxmapw .dmmap .pxqin{width:88px}
@@ -2327,7 +2327,10 @@ body:has(:is(.main.ordp,.main.ordl)) #overlay .modal.pxnbm .md-body{padding:16px
 .pxlpm .md-body .pxcew .pxsug{left:0;right:0;width:auto}
 #overlay .modal.pxlpm .pxh3{gap:10px;font-size:13px;font-weight:550}
 #overlay .modal.pxlpm .pxstep2{border-top:0;padding-top:0;margin-top:0}
-.pxtbl .iin.pxn{text-align:right}
+table th.right:not(.rtact),table td.right:not(.rtact){text-align:left}
+table td.right:has(>button,>.btn,>.split){text-align:right}
+table th.rtact{text-align:right}
+.rs-tbl tr.rs-g .rs-gr{text-align:right}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -5240,13 +5243,13 @@ function ocManModal(m){
   const nc=[...new Set(pick.map(i=>ord(i).carrier))].length;
   const grp=k=>{const l=g[k],e=l.filter(o=>okIds.includes(o.id)),tk=e.filter(o=>pick.includes(o.id)).length,c=CARR[k];
     const head=`<tr class="rs-g ${e.length?'':'dis'}"><td><input type="checkbox" data-act="ocmGrp" data-v="${k}" ${e.length&&tk===e.length?'checked':''} ${e.length?'':'disabled'} aria-label="Select all ${esc(c.name)} consignments"></td><td colspan="2"><b>${esc(c.name)}</b> <span class="sub">${l.length} ${l.length===1?'consignment':'consignments'}</span></td><td class="rs-gr">${e.length?`<span class="sub">${tk} of ${e.length} ticked</span>`:`<span class="rs-st warn">${ico('alert')}Not dispatched yet</span>`}</td></tr>`;
-    return head+l.map(o=>{const r=okIds.includes(o.id),tr=trackAll(o);return `<tr class="${r?'':'dis'}"><td><input type="checkbox" data-act="ocmTog" data-id="${o.id}" ${pick.includes(o.id)?'checked':''} ${r?'':'disabled'} aria-label="Include ${esc(o.no)}"></td><td class="mono" ${tr.length>1?`title="${esc(tr.join(', '))}"`:''}>${esc(tr[0]||'')}${tr.length>1?` <span class="sub">+${tr.length-1} more</span>`:''}</td><td class="mono">${esc(o.no)}</td><td class="right">${parcelsOf(o)}</td></tr>`}).join('')};
+    return head+l.map(o=>{const r=okIds.includes(o.id),tr=trackAll(o);return `<tr class="${r?'':'dis'}"><td><input type="checkbox" data-act="ocmTog" data-id="${o.id}" ${pick.includes(o.id)?'checked':''} ${r?'':'disabled'} aria-label="Include ${esc(o.no)}"></td><td class="mono" ${tr.length>1?`title="${esc(tr.join(', '))}"`:''}>${esc(tr[0]||'')}${tr.length>1?` <span class="sub">+${tr.length-1} more</span>`:''}</td><td class="mono">${esc(o.no)}</td><td>${parcelsOf(o)}</td></tr>`}).join('')};
   return modalShell(`<div class="md-head"><h2>Create manifest</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body rsm"><p style="margin:0">You selected ${os.length} ${os.length===1?'consignment':'consignments'} from ${keys.length} ${keys.length===1?'carrier':'carriers'}. One manifest is created for each carrier. Untick any consignment you do not want to include.${skipN?` ${skipN} ${skipN===1?'consignment is':'consignments are'} not dispatched yet and ${skipN===1?'is':'are'} greyed out.`:''}</p>
-   <div class="rs-scroll"><table class="rs-tbl ocm"><thead><tr><th><input type="checkbox" data-act="ocmAll" ${ok.length&&pn===ok.length?'checked':''} ${ok.length?'':'disabled'} aria-label="Select all consignments that can be manifested"></th><th>Tracking</th><th>Order #</th><th class="right"># of packages</th></tr></thead><tbody>${keys.map(grp).join('')}</tbody></table></div></div>
+   <div class="rs-scroll"><table class="rs-tbl ocm"><thead><tr><th><input type="checkbox" data-act="ocmAll" ${ok.length&&pn===ok.length?'checked':''} ${ok.length?'':'disabled'} aria-label="Select all consignments that can be manifested"></th><th>Tracking</th><th>Order #</th><th># of packages</th></tr></thead><tbody>${keys.map(grp).join('')}</tbody></table></div></div>
    <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="ocmGo" ${pn?'':'disabled'}>${pn?'Create '+nc+(nc===1?' manifest':' manifests')+' with '+pn+(pn===1?' consignment':' consignments'):'No consignments ticked'}</button></div>`)}
 function ocTable(){const all0=ocRows();const PGo=pgOf('openc',all0);const all=PGo.rows;
   if(!all.length)return openCons().length?`<div class="empty"><b>No consignments match</b>Change or clear the search and carrier filter to see more.</div>`:`<div class="empty"><b>No open consignments</b>Every order with a purchased label is already on a manifest.</div>`;
-  return `<div class="tbl-wrap"><table style="min-width:0"><thead><tr><th class="lk lk1"><input type="checkbox" data-act="ocAll" ${all.length&&all.every(o=>OCS().has(o.id))?'checked':''} aria-label="Select all consignments on this page"></th><th>Carrier</th><th>Tracking</th><th class="right"># of packages</th><th class="right">Shipping cost</th><th>Order #</th><th>Order date</th></tr></thead><tbody>${all.map(o=>{const c=CARR[o.carrier];return `<tr class="row" data-act="openMan" data-id="${o.id}"><td class="lk lk1"><input type="checkbox" data-act="ocTog" data-id="${o.id}" ${OCS().has(o.id)?'checked':''} aria-label="Select ${o.no}"></td><td><span class="carrier"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}</span></td><td class="mono" ${trackAll(o).length>1?`title="${trackAll(o).join(', ')}"`:''}>${trackAll(o)[0]}${trackAll(o).length>1?` <span class="sub">+${trackAll(o).length-1} more</span>`:''}</td><td class="right">${parcelsOf(o)}</td><td class="right" title="Incl. GST">${o.label&&o.label.price!=null?money(o.label.price):''}</td><td><button class="linkbtn ordno" data-act="openMan" data-id="${o.id}">${o.no}</button></td><td class="odate" title="${o.date}">${odShort(o.date)}</td></tr>`}).join('')}</tbody></table></div>`}
+  return `<div class="tbl-wrap"><table style="min-width:0"><thead><tr><th class="lk lk1"><input type="checkbox" data-act="ocAll" ${all.length&&all.every(o=>OCS().has(o.id))?'checked':''} aria-label="Select all consignments on this page"></th><th>Carrier</th><th>Tracking</th><th># of packages</th><th>Shipping cost</th><th>Order #</th><th>Order date</th></tr></thead><tbody>${all.map(o=>{const c=CARR[o.carrier];return `<tr class="row" data-act="openMan" data-id="${o.id}"><td class="lk lk1"><input type="checkbox" data-act="ocTog" data-id="${o.id}" ${OCS().has(o.id)?'checked':''} aria-label="Select ${o.no}"></td><td><span class="carrier"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}</span></td><td class="mono" ${trackAll(o).length>1?`title="${trackAll(o).join(', ')}"`:''}>${trackAll(o)[0]}${trackAll(o).length>1?` <span class="sub">+${trackAll(o).length-1} more</span>`:''}</td><td>${parcelsOf(o)}</td><td title="Incl. GST">${o.label&&o.label.price!=null?money(o.label.price):''}</td><td><button class="linkbtn ordno" data-act="openMan" data-id="${o.id}">${o.no}</button></td><td class="odate" title="${o.date}">${odShort(o.date)}</td></tr>`}).join('')}</tbody></table></div>`}
 function openPage(){
   const f=S.oc,n=eligibleManifest().length,cs=[...new Set(openCons().map(o=>o.carrier))];
   const btn=`<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="autoManOpen">Schedule auto manifests</button><button class="btn primary" data-act="manifestModal" ${n?'':'disabled'}>Create manifest</button></div>`;
@@ -5998,7 +6001,7 @@ function pxProducts(){
     const allSel=rows.length&&rows.every(p=>S.pxall||S.pxsel.has(p.sku));
     const banner='';
     const th=(k,l)=>sth('pt',k,l);
-    body=`${banner}<div class="tbl-wrap"><table class="pxtbl" data-ct="products-v6" data-defhide="Barcode,Category,Brand"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" id="pxhdr" data-act="pxSelPage" ${allSel?'checked':''} ${!allSel&&rows.some(p=>S.pxall||S.pxsel.has(p.sku))?'data-ind="1"':''} aria-label="Select this page"></th>${sth('pt','sku','SKU','lk lk2')}${sth('pt','name','Product name')}${pxthf('part','Part of bundle','part')}${sth('pt','avail','Available','right')}${pxthf('kg','Item weight (kg)','kg','right')}${pxthf('dims','Item L × W × H (cm)','dims')}${pxthf('size','Size class')}${pxthf('store','Store','','pxst')}${pxthf('bc','Barcode','bc')}${th('cat','Category')}${th('brand','Brand')}<th class="rt rtt" data-keep><span class="sr-only">Actions</span></th></tr></thead><tbody class="pxb">${rows.map(pxRow).join('')}</tbody></table></div>`;
+    body=`${banner}<div class="tbl-wrap"><table class="pxtbl" data-ct="products-v6" data-defhide="Barcode,Category,Brand"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" id="pxhdr" data-act="pxSelPage" ${allSel?'checked':''} ${!allSel&&rows.some(p=>S.pxall||S.pxsel.has(p.sku))?'data-ind="1"':''} aria-label="Select this page"></th>${sth('pt','sku','SKU','lk lk2')}${sth('pt','name','Product name')}${pxthf('part','Part of bundle','part')}${sth('pt','avail','Available','right')}${pxthf('kg','Item weight (kg)','kg')}${pxthf('dims','Item L × W × H (cm)','dims')}${pxthf('size','Size class')}${pxthf('store','Store','','pxst')}${pxthf('bc','Barcode','bc')}${th('cat','Category')}${th('brand','Brand')}<th class="rt rtt" data-keep><span class="sr-only">Actions</span></th></tr></thead><tbody class="pxb">${rows.map(pxRow).join('')}</tbody></table></div>`;
   }
   return `${bar}<div class="card pxcard hv2 hvhold" id="tblcard">${S.pxLoading==='products'||!all.length?'':pxBulkBar(all,rows)}${body}</div><div id="pxpg" class="hvrad">${S.pxLoading==='products'||!all.length?'':pagerHtml('pt')}</div>`;
 }
@@ -6032,7 +6035,7 @@ function pxRow(p){
   const nm=ed?`<td class="pxnm"><span class="pxnmw">${inp('name','Product name','pxw')}${p.dg?'<span class="chip bad">DG</span>':''}</span>${E('name',er.name)}</td>`:`<td class="pxnm"><span class="pxt2">${esc(p.name)}${p.dg?' <span class="chip bad">DG</span>':''}</span></td>`;
   const part=`<td>${pxInBundle(p.sku)?`<button class="linkbtn" data-act="pxPB" data-sku="${p.sku}" title="Show the bundles that use this product">Yes</button>`:''}</td>`;
   const avail=`<td class="right mono pxav ${crit?'neg':''}">${a}</td>`;
-  const kgC=ed?`<td class="right">${inp('kg','kg','pxn','decimal')}${E('kg',er.kg)}</td>`:`<td class="mono right">${p.kg>0?p.kg:''}</td>`;
+  const kgC=ed?`<td>${inp('kg','kg','pxn','decimal')}${E('kg',er.kg)}</td>`:`<td class="mono">${p.kg>0?p.kg:''}</td>`;
   const dimV=x=>x>0?x:'-';
   const dimC=ed?`<td><span class="pxsz">${inp('l','L','pxd','decimal',1)}<i>×</i>${inp('w','W','pxd','decimal',1)}<i>×</i>${inp('h','H','pxd','decimal',1)}</span>${E('size',er.l||er.w||er.h||'')}</td>`:`<td class="mono" style="white-space:nowrap">${p.l>0||p.w>0||p.h>0?dimV(p.l)+' × '+dimV(p.w)+' × '+dimV(p.h):''}</td>`;
   const sizeC=ed?`<td><span class="ivc"><select class="iin pxi pxsel" data-px="ef" data-f="cls" aria-label="Size class for ${esc(p.sku)}">${szOptions(p,1).map(([v,l])=>`<option value="${esc(v)}" ${String(d.cls)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select></span></td>`:`<td>${pchip(p)}</td>`;
@@ -6306,7 +6309,7 @@ function pxOverlay(){
   if(S.nb)h+=pxNBDrawer();
   if(S.pxsi){const i=pxSIOf(S.pxsi);if(i)h+=`<div class="scrim" data-act="pxDrScrim"><div class="drawer pxsd" role="dialog" aria-label="Store item">${pxSIDrawer(i)}</div></div>`}
   return h}
-function pxPost(){
+function pxPost(){try{document.querySelectorAll('th.right:not(.rtact)').forEach(th=>{const t=th.textContent.trim();if(!t||/^actions$/i.test(t))th.classList.add('rtact')})}catch(_){}
   document.querySelectorAll('input[data-ind]').forEach(i=>{i.indeterminate=true});
   pxFitStores();
   
