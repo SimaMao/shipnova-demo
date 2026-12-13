@@ -871,6 +871,7 @@ select.select{appearance:none;-webkit-appearance:none;background-image:url("data
 .abname{font-weight:500;padding:0}
 .main.lst #abtbl{flex:1 1 auto;min-height:0;overflow:auto}.main.lst #content>#abtbl{flex:1 1 auto}.main.lst #abtbl .tbl-wrap{overflow:visible}
 .main.lst #abtbl thead th{position:sticky;top:0;z-index:6;background:var(--surface-2)}.main.lst #abtblpg{flex:none}
+/* ASN list uses the Inventory list layout (.ordl.inv) */
 .modal:has(.abgrid){width:min(920px,96vw)}
 .abgrid{display:grid;grid-template-columns:130px 1fr 110px 1fr;gap:12px 16px;align-items:start;margin-top:14px}
 .abgrid .abl{padding-top:9px;font-weight:600}.abgrid .field,.abgrid .select{width:100%}
@@ -1951,11 +1952,10 @@ body:has(.main.prd) #overlay .card,body:has(.main.prd) #overlay .pxshl{border-ra
 .asn-supm,.asn-psm{left:0;right:0;top:calc(100% + 4px);min-width:0;max-height:260px;overflow:auto;padding:4px;border-radius:6px;gap:0;z-index:40}
 .asn-supm button,.asn-psm button{display:flex;align-items:center;gap:10px;width:100%;min-height:32px;padding:4px 10px;border:0;border-radius:4px;background:none;font:inherit;font-size:12px;font-weight:400;text-align:left;color:var(--fg);cursor:pointer;white-space:normal}
 .asn-supm button:hover,.asn-psm button:hover,.asn-supm button.on{background:var(--surface-2)}
-.asn-psm button .mono{flex:none;min-width:96px}.asn-psm .sub{margin-left:auto}
+.asn-psm button .asn-pse{margin-left:auto;display:inline-flex;align-items:center;gap:12px;flex:none}.asn-psm button .mono{flex:none}
 .asn-supadd{color:var(--blue-text)!important;margin-top:2px;border-top:1px solid var(--line)!important;border-radius:0 0 4px 4px!important;font-weight:500!important}.asn-supadd svg{width:14px;height:14px}
 .asn-supno{padding:8px 10px;color:var(--muted);font-size:12px}
-.asn-ps{position:relative;margin:0 0 14px;max-width:640px}.asn-psf{display:flex}.asn-psf .field{flex:1;min-width:0;border-radius:5px 0 0 5px;height:32px;box-sizing:border-box}
-.asn-psb{width:40px;height:32px;padding:0;border-radius:0 5px 5px 0;justify-content:center}.asn-psb svg{width:16px;height:16px}
+.asn-ps{position:relative;margin:0 0 14px;max-width:320px}.asn-psf{width:100%}.main.prd #content .asn-psf input.field{height:32px;min-height:32px}
 .asn-lines th,.asn-lines td{vertical-align:middle}.asn-lines .pimg{width:32px;height:32px}
 .asn-n{width:96px;height:32px;box-sizing:border-box;text-align:left;font-size:12px;border-radius:5px}.asn-pr{width:110px}
 .asn-nodata td{text-align:center;color:var(--muted);height:140px}
@@ -2331,6 +2331,42 @@ table th.right:not(.rtact),table td.right:not(.rtact){text-align:left}
 table td.right:has(>button,>.btn,>.split){text-align:right}
 table th.rtact{text-align:right}
 .rs-tbl tr.rs-g .rs-gr{text-align:right}
+
+/* ASN: single ⋯ column = 44px, fixed at the far right */
+.main.ordl.inv #content #tblcard.hv2 .invtbl.asnt th.rtt,.main.ordl.inv #content #tblcard.hv2 .invtbl.asnt td.rtt{width:44px;min-width:44px;padding-left:6px;padding-right:6px;text-align:center}
+.main.ordl.inv #content #tblcard.hv2 .invtbl.asnt td.rtt .pxact2{justify-content:center}
+
+/* ASN detail lines: search, select, fixed Actions column */
+.card .pw.fw.asnls{max-width:320px;width:100%;margin:0 0 12px}
+.asnvt th.rtt,.asnvt td.rtt{width:136px;min-width:136px;box-sizing:border-box;position:sticky;right:0;z-index:2;background:var(--surface);border-left:1px solid var(--line);text-align:right}
+.asnvt th.rtt{background:var(--surface-2)}
+.asnvt tr.sel td.rtt{background:var(--surface)}
+.asnact2{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;width:100%}
+.asnvt th.lk1,.asnvt td.lk1{width:36px;padding-left:12px;padding-right:0;text-align:left}
+
+/* ASN pages: same scale as Products detail */
+.main.prd .fgrid label{color:var(--fg);font-weight:500}
+.main.prd #content .fgrid .field{font-weight:400;height:32px;min-height:32px;box-sizing:border-box}
+.main.prd #content .asnls input.field{height:32px;min-height:32px}
+.main.prd .asnvtabs .tab{border-radius:4px}
+.main.prd .subbar .asst{font-size:12px;font-weight:500}
+.main.prd #content .empty,.main.prd #content .empty b{font-size:12px}
+.main.prd #content .asnvt tfoot,.main.prd #content .asnvt tfoot *{font-size:12px}
+body:has(.main.prd) .pop.pxrmenu>button{border-radius:2px}
+#asnlt{position:relative}
+#asnlt>.selbar{position:absolute;top:0;left:36px;right:0;height:38px;box-sizing:border-box;padding:0 14px;flex-wrap:nowrap;white-space:nowrap;z-index:8;border-radius:0;border-bottom:1px solid var(--amber-line);font-size:12px}
+#asnlt>.selbar b,#asnlt>.selbar .btn,#asnlt>.selbar .linkbtn{font-size:12px}
+#asnlt>.selbar .btn.sm{height:26px;min-height:26px}
+#asnlt:has(>.selbar) .asnvt thead th:first-child{background:var(--amber-soft);border-bottom-color:var(--amber-line)}
+
+/* Product search results: name on the left, SKU on the right (grey) */
+.pxsug button.pxsr,.pxcew .pxsug button.pxsr{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.pxsr .pxsrn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;color:var(--fg);font-size:12px}
+.pxsr .mono{flex:none;font-size:12px}
+.pxit2.pxit2r{flex:1;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+#overlay .modal.pxlpm .pxpb2 .pxit2.pxit2r small{color:var(--muted);font-family:var(--mono,inherit);flex:none}
+.pxit2.pxit2r b{min-width:0}
+.pbc-sg button .pbc-sn{flex:1}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -3080,7 +3116,7 @@ function renderApp(){
     ${S.route==='settings'?settingsNav():`<nav class="nav">${NAVG.map(([g,ks])=>(g?`<div class="nav-label">${g}</div>`:'')+ks.map(k=>{const [,l,i]=NAV.find(x=>x[0]===k);return `<button class="${active===k?'on':''}" data-act="nav" data-k="${k}">${ico(i)}<span>${l}</span></button>`}).join('')).join('')}</nav>`}
  <div class="side-foot">${S.route==='settings'?'':`<nav class="nav foot-nav"><button class="${active==='billing'?'on':''}" data-act="nav" data-k="billing">${ico('card')}<span>Billing</span></button><button data-act="settingsOpen" data-v="account">${ico('gear')}<span>Settings</span></button></nav>`}</div>
   </aside>
-  <section class="main ${S.route==='settings'?'set':''} ${S.route==='order'||(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find')?'ordp':''} ${S.route==='orders'?'ordl':''} ${S.route==='inventory'?'ordl inv':''} ${S.route==='manifests'||S.route==='tracking'?'ordl mnf':''} ${S.route==='quotes'?'quo':''} ${S.route==='analytics'?'ana':''} ${S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?'prd':''} ${S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?'pxdp':''} ${S.route==='products'?'lst ordl prl':S.route==='address'?'lst':''}">${topbar()}<div class="content" id="content">${page()}</div></section>`;
+  <section class="main ${S.route==='settings'?'set':''} ${S.route==='order'||(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find')?'ordp':''} ${S.route==='orders'?'ordl':''} ${S.route==='inventory'||S.route==='inbound'?'ordl inv':''} ${S.route==='manifests'||S.route==='tracking'?'ordl mnf':''} ${S.route==='quotes'?'quo':''} ${S.route==='analytics'?'ana':''} ${S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'||S.route==='asn'?'prd':''} ${S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?'pxdp':''} ${S.route==='products'?'lst ordl prl':S.route==='address'?'lst':''}">${topbar()}<div class="content" id="content">${page()}</div></section>`;
 }
 function gbar(name,mid){return `<div class="topbar gbar"><h1>${name}</h1>${mid||''}<div class="top-right">${topTools()}</div></div>`}
 function subbar(inner){return `<div class="topbar subbar">${inner}</div>`}
@@ -5013,7 +5049,7 @@ function renderOverlay(){
   if(S.modal)h+=modalHtml(S.modal);
   if(S.pvw)h+=pvwHtml();
   if(S.shd)h+=shdHtml(S.shd);
-  h+=colMenuHtml();h+=pfPopHtml();h+=ivfPopHtml();h+=pxfPopHtml();h+=ivRmHtml();h+=asnRmHtml();h+=rowMenuHtml();h+=pxOverlay();
+  h+=colMenuHtml();h+=pfPopHtml();h+=ivfPopHtml();h+=pxfPopHtml();h+=ivRmHtml();h+=asnRmHtml();h+=asnLmHtml();h+=rowMenuHtml();h+=pxOverlay();
   $('#overlay').innerHTML=h;pxPost();
 }
 
@@ -5747,7 +5783,7 @@ document.addEventListener('scroll',e=>{if(Date.now()-(window.__popT||0)<600)retu
 
 /* ---------- products module ---------- */
 const nowMod=()=>{const d=new Date();return DEMO_TODAY+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
-const fmtDT=s=>s?fmtD(s.slice(0,10))+' '+s.slice(11,16):'-';
+const fmtDT=s=>{if(!s)return '-';const h=+s.slice(11,13),m=s.slice(14,16);if(isNaN(h))return fmtD(s.slice(0,10));return fmtD(s.slice(0,10))+' '+String(h%12||12).padStart(2,'0')+':'+m+' '+(h>=12?'PM':'AM')};
 const CLS_NAME=new Proxy({},{get:(t,k)=>k==='U'?'Unclassified':(clsDef(k)||{}).name});
 const findP=sku=>S.products.find(p=>p.sku===sku)||S.parents.find(p=>p.sku===sku);
 const ptypeOf=p=>p.isParent?'Parent':p.parent?'Variant':'Standalone';
@@ -6139,7 +6175,7 @@ function pxLPOthers(m){const its=pxLPItems(m);const sk=its.length===1?its[0].sku
 function pxLPRes(m){const q=(m.q||'').trim().toLowerCase();if(!q)return '';
   const L=pxReal().filter(p=>!p.deleted&&(p.name+' '+p.sku+' '+(p.bc||'')).toLowerCase().includes(q));
   if(!L.length)return `<div class="pxmsg">No products match “${esc(m.q)}”.</div>`;
-  return L.slice(0,5).map(p=>`<label class="pxit"><input type="checkbox" data-act="pxLPTog" data-sku="${p.sku}" ${m.picks.some(x=>x.sku===p.sku)?'checked':''}><span class="pxit2"><b>${esc(p.name)}</b><small class="mono">${esc(p.sku)} </small></span></label>`).join('')+(L.length>5?`<div class="pxmsg sub">Showing 5 of ${L.length}. Keep typing to narrow it down.</div>`:'')}
+  return L.slice(0,5).map(p=>`<label class="pxit"><input type="checkbox" data-act="pxLPTog" data-sku="${p.sku}" ${m.picks.some(x=>x.sku===p.sku)?'checked':''}><span class="pxit2 pxit2r"><b>${esc(p.name)}</b><small class="mono">${esc(p.sku)}</small></span></label>`).join('')+(L.length>5?`<div class="pxmsg sub">Showing 5 of ${L.length}. Keep typing to narrow it down.</div>`:'')}
 function pxLPBody(m){
   const oth=pxLPOthers(m);const its=pxLPItems(m);const alsoN=oth.length;
   return alsoN?`<label class="pxalso"><input type="checkbox" data-act="pxLPAlso" ${m.also?'checked':''}>Also link ${pxPl(alsoN,'other store item','other store items')} with SKU ${esc(its[0].sku)}</label>`:''}
@@ -6236,7 +6272,7 @@ function pxbcHtml(m,X){
     <div class="pbc-h">Copies</div><div class="pbc-cp"><label for="pbcper">Labels per product</label><input class="field" id="pbcper" data-px="bcper" value="${esc(m.per)}" inputmode="numeric" aria-label="Labels per product"><button class="btn" data-act="pxbcApply" ${m.rows.length?'':'disabled'}>Apply to all</button><span class="sub">or</span><button class="btn" data-act="pxbcMatch" ${m.rows.length?'':'disabled'}>Match stock</button></div><p class="sub" style="margin:8px 0 0">Change one product’s copies in the list below.</p>
    </div><div class="pbc-r"><div class="pbc-h" style="margin-top:0">Preview</div><div class="pbc-pv">${lab}</div><p class="sub" style="margin:8px 0 0">${first?'Label for '+esc(first.sku):'Sample label'} · ${sz[1]} · ${m.code==='qr'?'QR code':'Code 128'}</p></div></div>
    <div class="pbc-h" style="margin-top:18px">Products</div>
-   <div class="pw fw pbc-s"><span class="ficon">${ico('search')}</span><input class="field search finput" data-px="bcq" value="${esc(m.q||'')}" placeholder="Add by SKU or barcode, or paste several SKUs" autocomplete="off" aria-label="Add a product by SKU or barcode">${sug.length?`<div class="pop menu pbc-sg" role="listbox">${sug.map(p=>`<button role="option" data-act="pxbcAdd" data-sku="${esc(p.sku)}"><span class="mono">${esc(p.sku)}</span><span class="pbc-sn">${esc(p.name)}</span>${p.bc?`<span class="mono sub">${esc(p.bc)}</span>`:''}</button>`).join('')}</div>`:''}</div>
+   <div class="pw fw pbc-s"><span class="ficon">${ico('search')}</span><input class="field search finput" data-px="bcq" value="${esc(m.q||'')}" placeholder="Add by SKU or barcode, or paste several SKUs" autocomplete="off" aria-label="Add a product by SKU or barcode">${sug.length?`<div class="pop menu pbc-sg" role="listbox">${sug.map(p=>`<button role="option" data-act="pxbcAdd" data-sku="${esc(p.sku)}"><span class="pbc-sn">${esc(p.name)}</span>${p.bc?`<span class="mono sub">${esc(p.bc)}</span>`:''}<span class="mono sub">${esc(p.sku)}</span></button>`).join('')}</div>`:''}</div>
    <div class="tbl-wrap pbc-t"><table class="mini"><thead><tr><th>SKU</th><th>Product name</th><th>Barcode</th><th class="right" style="width:96px">Copies</th><th style="width:40px"></th></tr></thead><tbody>${m.rows.length?m.rows.map(r=>{const p=findP(r.sku);return `<tr><td class="mono">${esc(r.sku)}</td><td>${esc(p.name)}</td><td class="mono">${p.bc?esc(p.bc):`<span class="sub">${m.code==='barcode'?'No barcode, skipped':'-'}</span>`}</td><td class="right"><input class="field pbc-n" type="number" min="1" max="999" step="1" data-px="bcn" data-sku="${esc(r.sku)}" value="${r.n}" inputmode="numeric" aria-label="Copies of ${esc(r.sku)}"></td><td class="right"><button class="btn sm" data-act="pxbcRm" data-sku="${esc(r.sku)}" aria-label="Remove ${esc(r.sku)}">Remove</button></td></tr>`}).join(''):`<tr><td colspan="5"><div class="pbc-e"><span class="pbc-ei">${ico('barcode')}</span><b>No products yet</b><span class="sub">Search above, or select products in the list first.</span></div></td></tr>`}</tbody></table></div>
   </div><div class="md-foot pbc-f"><span class="sub" style="margin-right:auto">${total} ${total===1?'label':'labels'}${skipped?` · ${skipped} skipped (no barcode)`:''}</span><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxbcGo" ${total?'':'disabled'}>${ico('print')}Print</button></div>`,'pbcm');
 }
@@ -6266,7 +6302,7 @@ function pxCE(st,pre){
   const none=q&&!sug.length&&!st.comps.some(c=>(pxName(c.sku)+' '+c.sku).toLowerCase().includes(q));
   const valid=pxCEvalid(st.comps);
   const addPart=`<div class="pxcew"><div class="pw fw"><span class="ficon">${ico('search')}</span><input class="field search finput" data-px="ceq" placeholder="${st===S.eb||st.k==='lp'?'Search by product name or SKU':'Search products by name or SKU'}" value="${esc(st.q2||'')}" autocomplete="off" aria-label="Add a product"></div>
-  ${sug.length?`<div class="pxsug" role="listbox" aria-label="${q?'Matching products':'Suggested products'}">${sug.map(p=>`<button data-act="pxCEAdd" data-sku="${p.sku}" role="option"><span class="pxsgt"><b>${esc(p.name)}</b><small>${esc(p.sku)}</small></span></button>`).join('')}</div>`:''}</div>
+  ${sug.length?`<div class="pxsug" role="listbox" aria-label="${q?'Matching products':'Suggested products'}">${sug.map(p=>`<button class="pxsr" data-act="pxCEAdd" data-sku="${p.sku}" role="option"><span class="pxsrn">${esc(p.name)}</span><span class="sub mono">${esc(p.sku)}</span></button>`).join('')}</div>`:''}</div>
   ${none?`<div class="pxmsg">No products match “${esc(st.q2)}”.</div>`:''}`;
   const tblPart=`<div class="pxces">${st.comps.length?`<div class="dmw" style="padding:0"><table class="mini dmtbl dmce"><thead><tr><th>Product name</th><th>SKU</th><th>Qty</th><th></th></tr></thead><tbody>${st.comps.map(x=>`<tr><td class="pxcen">${esc(pxName(x.sku))}</td><td class="pxces-sku">${esc(x.sku)}</td><td><input class="field" type="number" min="1" max="999" step="1" data-px="ceqty" data-sku="${x.sku}" value="${x.qty}" aria-label="Quantity of ${esc(x.sku)}"></td><td class="right"><button class="btn sm" data-act="pxCEDel" data-sku="${x.sku}" aria-label="Remove ${esc(x.sku)}">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="pxmsg">No products yet. Search above to add one.</div>'}</div>
   ${st.k!=='lp'&&st.comps.length&&!pxCEvalid(st.comps)?`<div class="pxerr show" role="alert">One product × 1 isn’t a bundle. Raise the quantity or add another product.</div>`:''}`;
@@ -6847,7 +6883,7 @@ function pxxMapModal(m,X){
   return modalShell(`<div class="md-head"><div><h2>Map listed item</h2><div class="sub">${esc(it.title)}</div></div>${X}</div><div class="md-body">
   ${dig?`<div class="infobar" style="margin:0 0 10px">${ico('info')}<span>This listed item is marked as digital, so nothing ships. <button class="linkbtn" data-act="pxxMapUndig">Map products instead</button></span></div>`:''}
   <div class="${dig?'pxoff':''}"><div class="pw fw"><span class="ficon">${ico('search')}</span><input class="field search finput" id="pxxmq" data-pxx="mapq" placeholder="Search product by name or SKU" value="${esc(m.q||'')}" autocomplete="off" aria-label="Search products" ${dig?'disabled':''}></div>
-  ${res.length?`<div class="pxsug">${res.map(p=>`<button data-act="pxxMapAdd" data-sku="${esc(p.sku)}"><b>${esc(p.name)}</b><small class="mono">${esc(p.sku)}</small></button>`).join('')}</div>`:q?`<div class="pxmsg">No products match “${esc(m.q)}”.</div>`:''}
+  ${res.length?`<div class="pxsug">${res.map(p=>`<button class="pxsr" data-act="pxxMapAdd" data-sku="${esc(p.sku)}"><span class="pxsrn">${esc(p.name)}</span><span class="sub mono">${esc(p.sku)}</span></button>`).join('')}</div>`:q?`<div class="pxmsg">No products match “${esc(m.q)}”.</div>`:''}
   <div class="pxh4" style="margin-top:12px">${m.picks.length?'Maps to':'Nothing mapped yet'}</div>
   <div class="pxces">${m.picks.length?m.picks.map(x=>`<div class="pxsr"><span class="pxsn2"><b>${esc(pxName(x.sku))}</b><small class="mono">${esc(x.sku)}</small></span><input class="field pxqn" type="number" min="1" max="999" step="1" data-pxx="mapqty" data-sku="${esc(x.sku)}" value="${x.qty}" aria-label="Quantity of ${esc(x.sku)}"><button class="btn sm" data-act="pxxMapRm" data-sku="${esc(x.sku)}" aria-label="Remove ${esc(x.sku)}">Remove</button></div>`).join(''):'<div class="pxmsg">Search above to add a product. Add more than one, or a quantity above 1, to make a bundle.</div>'}</div>
   <div class="pxcr"><div class="pxh4">Not in your products yet?</div><div class="row2" style="gap:8px;align-items:flex-start"><div class="pxxf" style="flex:1"><label for="pxxmc" class="sr">New product SKU</label><input class="field ${m.cerr?'bad':''}" id="pxxmc" data-pxx="mapc" value="${esc(m.csku==null?(it.sku||''):m.csku)}" placeholder="New product SKU" autocomplete="off" ${dig?'disabled':''}>${m.cerr?`<div class="pxerr show">${esc(m.cerr)}</div>`:(it.sku&&(m.csku==null||m.csku===it.sku)?`<div class="pxxh">Uses the same SKU as the listed item.</div>`:'')}</div><button class="btn" data-act="pxxMapCreate" ${dig?'disabled':''}>Create product from listed item</button></div></div></div>
@@ -7203,64 +7239,89 @@ document.addEventListener('dragend',()=>{if(S.auDrag!=null){S.auDrag=null;docume
 
 /* ---------- inbound (ASN) ---------- */
 const addDays=(iso,n)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return isoD(d)};
-const ASN_ST={expected:['Expected','small'],partial:['Partially received','warn'],received:['Received','ok'],cancelled:['Cancelled','bad']};
+const ASN_ST={expected:['Awaiting Receipt','small'],partial:['Partially received','warn'],completed:['Completed','small'],received:['Fully received','ok'],cancelled:['Deleted','bad']};
 function asnReceive(a,l,q){const p=prod(l.sku);const tt=DEMO_TODAY+' '+pad(new Date().getHours())+':'+pad(new Date().getMinutes());if(p){p.onHand+=q;p.unknown=false;p.mod=nowMod()}l.rec+=q;a.hist.push({t:tt,sku:l.sku,q});logMove(l.sku,q,'Stock receipt',a.id)}
 function seedAsns(){
-  const t=DEMO_TODAY;S.asnNo=4;S.asnq='';S.asnTab='all';S.asnd=null;S.asnrm=null;
+  const t=DEMO_TODAY;S.asnNo=6;S.asnq='';S.asnTab='all';S.asnd=null;S.asnrm=null;
   S.suppliers=[{name:'Brightline Lighting',email:'orders@brightline.example',phone:'03 9555 0142',country:'Australia',a1:'18 Foundry Road',a2:'',suburb:'Clayton',state:'VIC',pc:'3168'},{name:'Harbour Furniture Supply',email:'sales@harbourfs.example',phone:'',country:'Australia',a1:'7 Dock Street',a2:'',suburb:'Port Melbourne',state:'VIC',pc:'3207'},{name:'Nordic Living Co',email:'hello@nordicliving.example',phone:'',country:'Denmark',a1:'',a2:'',suburb:'',state:'',pc:''},{name:'Pacific Trade',email:'trade@pacifictrade.example',phone:'+86 21 5555 0100',country:'China',a1:'',a2:'',suburb:'',state:'',pc:''},{name:'Southern Cross Imports',email:'info@southerncross.example',phone:'02 9555 0188',country:'Australia',a1:'220 Botany Road',a2:'',suburb:'Alexandria',state:'NSW',pc:'2015'}];
   S.asns=[
-   {id:'ASN-0003',ref:'PO-5530',supplier:'Nordic Living Co',eta:addDays(t,5),carrier:'Container MSKU4417',note:'',created:addDays(t,-3),lines:[{sku:'SOF-OSL3',exp:20,rec:0,price:389},{sku:'DIN-ATL18',exp:12,rec:0,price:96.5}],hist:[]},
-   {id:'ASN-0002',ref:'PO-5524',supplier:'Brightline Lighting',eta:addDays(t,-1),carrier:'',note:'Second half is delayed at the port.',created:addDays(t,-9),lines:[{sku:'LMP-ARC',exp:30,rec:20,price:54},{sku:'TOY-BOX',exp:40,rec:0,price:17.8}],hist:[{t:addDays(t,-1)+' 10:15',sku:'LMP-ARC',q:20}]},
-   {id:'ASN-0001',ref:'PO-5521',supplier:'Pacific Trade',eta:addDays(t,-12),carrier:'',note:'One carton of KBD-BUNK was damaged in transit.',created:addDays(t,-20),closed:true,lines:[{sku:'TRD-T200',exp:6,rec:6,price:42.5},{sku:'KBD-BUNK',exp:8,rec:7,price:118}],hist:[{t:addDays(t,-12)+' 09:00',sku:'TRD-T200',q:6},{t:addDays(t,-12)+' 10:00',sku:'KBD-BUNK',q:7}]}
+   {id:'ASN-0003',ref:'PO-5530',supplier:'Nordic Living Co',eta:addDays(t,5),carrier:'Container MSKU4417',note:'',created:addDays(t,-3)+' 14:52',lines:[{sku:'SOF-OSL3',exp:20,rec:0,price:389},{sku:'DIN-ATL18',exp:12,rec:0,price:96.5}],hist:[]},
+   {id:'ASN-0002',ref:'PO-5524',supplier:'Brightline Lighting',eta:addDays(t,-1),carrier:'',note:'Second half is delayed at the port.',created:addDays(t,-9)+' 10:41',lines:[{sku:'LMP-ARC',exp:30,rec:20,price:54},{sku:'TOY-BOX',exp:40,rec:0,price:17.8}],hist:[{t:addDays(t,-1)+' 10:15',sku:'LMP-ARC',q:20}]},
+   {id:'ASN-0001',ref:'PO-5521',supplier:'Pacific Trade',eta:addDays(t,-12),carrier:'',note:'One carton of KBD-BUNK was damaged in transit.',created:addDays(t,-20)+' 09:15',closed:true,lines:[{sku:'TRD-T200',exp:6,rec:6,price:42.5},{sku:'KBD-BUNK',exp:8,rec:7,price:118}],hist:[{t:addDays(t,-12)+' 09:00',sku:'TRD-T200',q:6},{t:addDays(t,-12)+' 10:00',sku:'KBD-BUNK',q:7}]}
+,
+   {id:'ASN-0004',ref:'PO-5517',supplier:'Harbour Furniture Supply',eta:addDays(t,-22),carrier:'',note:'',created:addDays(t,-30)+' 15:34',lines:[{sku:'BKS-ROW5',exp:10,rec:10,price:128}],hist:[{t:addDays(t,-22)+' 11:30',sku:'BKS-ROW5',q:10}]},
+   {id:'ASN-0005',ref:'PO-5533',supplier:'Southern Cross Imports',eta:addDays(t,9),carrier:'',note:'Supplier cancelled the shipment.',created:addDays(t,-2)+' 11:08',cancelled:true,lines:[{sku:'CSH-LIN45',exp:50,rec:0,price:6.4}],hist:[]}
   ];
 }
 const asnById=id=>S.asns.find(a=>a.id===id);
 const asnRec=a=>a.lines.reduce((n,l)=>n+l.rec,0),asnExp=a=>a.lines.reduce((n,l)=>n+l.exp,0);
 const asnRemain=l=>Math.max(0,l.exp-l.rec);
-function asnStatus(a){if(a.cancelled)return 'cancelled';if(a.closed||a.lines.every(l=>l.rec>=l.exp))return 'received';if(a.lines.some(l=>l.rec>0))return 'partial';return 'expected'}
+function asnStatus(a){if(a.cancelled)return 'cancelled';if(a.closed)return 'completed';if(a.lines.every(l=>l.rec>=l.exp))return 'received';if(a.lines.some(l=>l.rec>0))return 'partial';return 'expected'}
 const asnOpenList=()=>S.asns.filter(a=>asnOpen(a)).sort((x,y)=>String(x.eta||'9').localeCompare(String(y.eta||'9'))||x.id.localeCompare(y.id));
 const asnOpen=a=>{const s=asnStatus(a);return s==='expected'||s==='partial'};
-const asnShort=a=>a.closed&&asnStatus(a)==='received'&&a.lines.some(x=>x.rec<x.exp);
-const asnChip=a=>{const st=asnStatus(a);const [l]=ASN_ST[st];const k=st==='received'?'ok':st==='partial'?'warn':st==='cancelled'?'mute':'';const ic=st==='received'?ico('start'):st==='partial'?ico('pausec'):'';return `<span class="asst ${k}">${ic}${l}${asnShort(a)?' (short)':''}</span>`}
+const asnShort=a=>asnStatus(a)==='completed'&&a.lines.some(x=>x.rec<x.exp);
+const asnChip=a=>`<span class="asst">${ASN_ST[asnStatus(a)][0]}</span>`
 const asnLate=a=>asnOpen(a)&&a.eta&&a.eta<DEMO_TODAY;
 function incomingOf(sku){let n=0,eta=null;const list=[];S.asns.filter(asnOpen).forEach(a=>a.lines.forEach(l=>{if(l.sku===sku&&asnRemain(l)>0){n+=asnRemain(l);list.push({a,q:asnRemain(l)});if(a.eta&&(!eta||a.eta<eta))eta=a.eta}}));return {n,eta,list}}
 const incCell=sku=>{const i=incomingOf(sku);return i.n?`<span title="${i.eta?'Next arrival '+fmtD(i.eta):'No expected date'}">${i.n}</span>`:'<span class="sub">-</span>'};
-const ASN_TABS=[['all','All'],['expected','Expected'],['partial','Partially received'],['received','Received'],['cancelled','Cancelled']];
-const asnTabN=k=>k==='all'?S.asns.length:S.asns.filter(a=>asnStatus(a)===k).length;
-const asnCan=(a,w)=>{const st=asnStatus(a);return w==='edit'?(st==='expected'||st==='partial'):w==='cancel'?st==='expected':w==='close'?st==='partial':false};
-function asnTable(){
+const ASN_TABS=[['all','All'],['expected','Awaiting Receipt'],['partial','Partially received'],['received','Fully received'],['completed','Completed'],['cancelled','Deleted']];
+const asnTabN=k=>k==='all'?S.asns.filter(a=>asnStatus(a)!=='cancelled').length:S.asns.filter(a=>asnStatus(a)===k).length;
+const asnCan=(a,w)=>{const st=asnStatus(a);return w==='edit'?st==='expected':w==='cancel'?st==='expected':w==='close'?(st==='partial'||st==='received'):false};
+function asnRowsF(){
   const q=(S.asnq||'').trim().toLowerCase(),f=S.asnTab||'all';
-  const rows=S.asns.filter(a=>{if(f!=='all'&&asnStatus(a)!==f)return false;if(q&&!(a.id+' '+(a.asn||'')+' '+a.ref+' '+a.supplier+' '+a.lines.map(l=>l.sku).join(' ')).toLowerCase().includes(q))return false;return true})
+  return S.asns.filter(a=>{if(f==='all'?asnStatus(a)==='cancelled':asnStatus(a)!==f)return false;if(q&&!(a.id+' '+(a.asn||'')+' '+a.ref+' '+a.supplier).toLowerCase().includes(q))return false;return true})
    .sort((x,y)=>String(y.created||'').localeCompare(String(x.created||''))||y.id.localeCompare(x.id));
+}
+function asnSelIds(){S.asnsel=S.asnsel||new Set();const ids=new Set(asnRowsF().map(a=>a.id));return [...S.asnsel].filter(id=>ids.has(id))}
+function asnBulkBar(){const n=asnSelIds().length;if(!n)return '';
+  return `<div class="selbar" role="region" aria-label="Bulk actions"><b>${n} selected</b><button class="btn sm" data-act="asnBulkPrint">Print header sheet</button><button class="linkbtn" data-act="asnSelClear" style="margin-left:auto">Clear</button></div>`}
+function asnTable(){
+  const rows=asnRowsF();
   const PGa=pgOf('asn',rows);
   if(!S.asns.length)return `<div class="empty"><b>No ASNs yet</b>Create an ASN when a delivery is on its way. Receiving against it keeps the count exact and shows Incoming stock.</div>`;
   if(!rows.length)return `<div class="empty"><b>No ASNs match</b>Change the search or pick another tab.</div>`;
   const dash='<span class="sub">-</span>';
-  return `<div class="tbl-wrap"><table data-ct="asn-v3"><thead><tr><th>Reference</th><th>ASN</th><th>Supplier</th><th>Created</th><th>Status</th><th class="right">Received</th><th class="right rtt" style="width:44px"><span class="sr-only">Actions</span></th></tr></thead><tbody>${PGa.rows.map(a=>`<tr class="row" data-act="asnOpen" data-id="${a.id}"><td>${a.ref?esc(a.ref):dash}</td><td style="white-space:nowrap">${a.asn?esc(a.asn):dash}</td><td>${a.supplier?esc(a.supplier):dash}</td><td style="white-space:nowrap">${fmtD(a.created)}</td><td>${asnChip(a)}</td><td class="right" style="white-space:nowrap">${asnRec(a)} / ${asnExp(a)}</td><td class="right rtt"><button class="iconsq sm" data-act="asnRowMenu" data-id="${a.id}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${a.id}" title="More actions">${ico('dots')}</button></td></tr>`).join('')}</tbody></table></div>`;
+  const sel=new Set(asnSelIds()),pg=PGa.rows,allSel=pg.length&&pg.every(a=>sel.has(a.id)),some=pg.some(a=>sel.has(a.id));
+  return `${asnBulkBar()}<div class="tbl-wrap"><table class="invtbl asnt" data-ct="asn-v4"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" data-act="asnSelPage" ${allSel?'checked':''} ${!allSel&&some?'data-ind="1"':''} aria-label="Select this page"></th><th>Reference</th><th>ASN</th><th>Supplier</th><th>Created at</th><th>Status</th><th class="rt rtt" data-keep="1"><span class="sr-only">Actions</span></th></tr></thead><tbody>${pg.map(a=>`<tr class="row ${sel.has(a.id)?'sel':''}" data-act="asnOpen" data-id="${a.id}"><td class="lk lk1" data-act="asnSel" data-id="${a.id}"><input type="checkbox" data-act="asnSel" data-id="${a.id}" ${sel.has(a.id)?'checked':''} aria-label="Select ${esc(a.ref||a.id)}"></td><td>${a.ref?esc(a.ref):dash}</td><td style="white-space:nowrap">${a.asn?esc(a.asn):dash}</td><td>${a.supplier?esc(a.supplier):dash}</td><td style="white-space:nowrap">${fmtDT(a.created)}</td><td>${asnChip(a)}</td><td class="rt rtt"><span class="pxact2"><button type="button" class="iconsq sm" data-act="asnRowMenu" data-id="${a.id}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${a.id}" title="More actions">${ico('dots')}</button></span></td></tr>`).join('')}</tbody></table></div>`;
 }
 function inboundPage(){
-  return `<div class="toolbar"><div class="filters" style="flex-wrap:wrap"><div class="pw fw" style="max-width:320px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="asnq" placeholder="Search reference, supplier, ASN or SKU" value="${esc(S.asnq||'')}" aria-label="Search ASNs" autocomplete="off"></div></div>
-   <div class="actions"><button class="btn primary" data-act="asnNew">${ico('plus')}Create ASN</button></div></div>
-  <div class="card" id="asntbl">${asnTable()}</div><div id="asntblpg">${pagerHtml('asn')}</div>`;
+  return `<div class="toolbar hvrad"><div class="filters" style="flex-wrap:wrap"><div class="pw fw" style="max-width:320px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="asnq" placeholder="Search by reference, ASN, or supplier" value="${esc(S.asnq||'')}" aria-label="Search by reference, ASN, or supplier" autocomplete="off"></div></div>
+   <div class="actions"><button class="btn" data-act="asnImportOpen">Import</button><button class="btn primary" data-act="asnNew">${ico('plus')}Create ASN</button></div></div>
+  <div class="card hv2 hvhold" id="tblcard">${asnTable()}</div><div id="tblcardpg" class="hvrad">${pagerHtml('asn')}</div>`;
 }
 function asnRmHtml(){const m=S.asnrm;if(S.pop!=='asnrm'||!m||S.route!=='inbound')return '';const a=asnById(m.id);if(!a)return '';
-  return `<div class="pop menu asnrmenu" role="menu" style="top:${m.top}px;left:${m.left}px;width:190px"><button data-act="asnOpen" data-id="${a.id}">View details</button>${asnCan(a,'edit')?`<button data-act="asnEditGo" data-id="${a.id}">Edit</button>`:''}${asnOpen(a)?`<button data-act="asnRecvAll" data-id="${a.id}">Receive all</button>`:''}<button data-act="asnPrintHdr" data-id="${a.id}">Print header sheet</button>${asnCan(a,'cancel')?`<button class="danger" data-act="asnCancel" data-id="${a.id}">Cancel ASN</button>`:''}</div>`}
+  return `<div class="pop menu pxrmenu" role="menu" style="top:${m.top}px;left:${m.left}px;width:190px"><button data-act="asnOpen" data-id="${a.id}">View details</button>${asnCan(a,'edit')?`<button data-act="asnEditGo" data-id="${a.id}">Edit</button>`:''}${asnOpen(a)?`<button data-act="asnRecvAll" data-id="${a.id}">Receive all</button>`:''}${asnCan(a,'close')?`<button data-act="asnClose" data-id="${a.id}">Complete</button>`:''}<button data-act="asnPrintHdr" data-id="${a.id}">Print header sheet</button>${asnCan(a,'cancel')?`<button class="danger" data-act="asnCancel" data-id="${a.id}">Delete ASN</button>`:''}</div>`}
 const asnPrice=l=>l.price==null||l.price===''?null:parseFloat(l.price);
 const asnMoney=n=>n==null?'':'$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const asnTotal=a=>a.lines.reduce((n,l)=>n+(asnPrice(l)==null?0:asnPrice(l)*l.exp),0);
 const asnHasPrice=a=>a.lines.some(l=>asnPrice(l)!=null);
 const asnExc=l=>l.rec>l.exp?'over':(l.rec<l.exp&&l.rec>0)?'short':'';
-function asnExcList(a){const done=asnStatus(a)==='received';return a.lines.filter(l=>l.rec>l.exp||(done&&l.rec<l.exp))}
+function asnExcList(a){const done=['received','completed'].includes(asnStatus(a));return a.lines.filter(l=>l.rec>l.exp||(done&&l.rec<l.exp))}
 function asnRxVal(d,l){return d.rx&&d.rx[l.sku]!=null?d.rx[l.sku]:String(l.rec)}
 function asnRxBad(d,l){const v=asnRxVal(d,l);if(!/^\d+$/.test(String(v).trim()))return 'Enter a whole number';if(parseInt(v,10)<l.rec)return 'Received cannot go below '+l.rec+'. To correct stock, use Adjust stock.';return ''}
 function asnRxAct(d,l){const dirty=d.rx&&d.rx[l.sku]!=null&&String(d.rx[l.sku]).trim()!==String(l.rec);const bad=dirty?asnRxBad(d,l):'';
   if(dirty)return `<span class="ivact"><span title="${esc(bad)}"><button type="button" class="ivic ok" data-act="asnRxSave" data-sku="${esc(l.sku)}" aria-label="Save received quantity for ${esc(l.sku)}" title="Save" ${bad?'disabled':''}>${ico('check')}</button></span><button type="button" class="ivic" data-act="asnRxCancel" data-sku="${esc(l.sku)}" aria-label="Discard changes for ${esc(l.sku)}" title="Discard changes">${ico('close')}</button></span>`;
   return l.rec<l.exp?`<button class="btn sm" data-act="asnRecvLine" data-sku="${esc(l.sku)}" title="Receive the remaining ${l.exp-l.rec} ${l.exp-l.rec===1?'unit':'units'}">Receive</button>`:''}
+function asnLinesF(a){const d=S.asnd,q=((d&&d.lq)||'').trim().toLowerCase();return a.lines.filter(l=>{if(!q)return true;const p=prod(l.sku);return (l.sku+' '+(p?p.name:'')+' '+(p?codesOf(p).join(' '):'')).toLowerCase().includes(q)})}
+function asnLSelSkus(a){const d=S.asnd;d.sel=d.sel||new Set();const v=new Set(asnLinesF(a).map(l=>l.sku));return [...d.sel].filter(k=>v.has(k))}
+function asnLBulkBar(a){const sel=asnLSelSkus(a);if(!sel.length)return '';
+  const canRecv=asnOpen(a)&&sel.some(k=>{const l=a.lines.find(x=>x.sku===k);return l&&l.rec<l.exp});
+  return `<div class="selbar" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b>${canRecv?`<button class="btn sm" data-act="asnLRecv">Receive</button>`:''}<div class="pw split"><button class="btn sm" data-act="asnPrintHdr" data-id="${a.id}">Print header sheet</button><button class="btn sm scaret" data-act="pop" data-v="asnlp" data-popbtn aria-haspopup="menu" aria-label="More print options">${ico('down')}</button>${S.pop==='asnlp'?`<div class="pop menu slim"><button data-act="asnLPrintSku">Print SKU labels</button></div>`:''}</div><button class="linkbtn" data-act="asnLSelClear" style="margin-left:auto">Clear</button></div>`}
+function asnLinesBlock(a){
+  const d=S.asnd,open=asnOpen(a),hp=asnHasPrice(a),ro=!open,rows=asnLinesF(a);
+  const imgc=p=>p&&hasImg(p)?thumb(p):'<span class="pimg none" aria-label="No image"></span>';
+  if(!rows.length)return `<div class="empty"><b>No lines match</b>Change the search.</div>`;
+  const sel=new Set(asnLSelSkus(a)),allSel=rows.every(l=>sel.has(l.sku)),some=rows.some(l=>sel.has(l.sku));
+  return `${asnLBulkBar(a)}<div class="tbl-wrap"><table class="mini asnvt"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" data-act="asnLSelPage" ${allSel?'checked':''} ${!allSel&&some?'data-ind="1"':''} aria-label="Select all lines"></th><th>SKU</th><th>Product name</th><th>Barcode</th><th class="right">Ordered</th><th class="right">Received</th><th>Progress</th>${hp?'<th class="right">Invoice price</th><th class="right">Subtotal</th>':''}<th class="right rtt"><span class="sr-only">Actions</span></th></tr></thead><tbody>${rows.map(l=>{const p=prod(l.sku),pc=Math.min(100,Math.round(l.exp?l.rec/l.exp*100:0)),bad=asnRxBad(d,l),dirty=d.rx&&d.rx[l.sku]!=null&&String(d.rx[l.sku]).trim()!==String(l.rec);
+      return `<tr data-sku="${esc(l.sku)}" class="${sel.has(l.sku)?'sel':''}"><td class="lk lk1" data-act="asnLSel" data-sku="${esc(l.sku)}"><input type="checkbox" data-act="asnLSel" data-sku="${esc(l.sku)}" ${sel.has(l.sku)?'checked':''} aria-label="Select ${esc(l.sku)}"></td><td>${esc(l.sku)}</td><td class="nm"><span class="nmc">${imgc(p)}<span>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</span></span></td><td>${p&&codesOf(p).length?esc(codesOf(p)[0]):'<span class="sub">-</span>'}</td><td class="right">${l.exp}</td><td class="right">${ro?`${l.rec}${l.rec>l.exp?` <span class="asnover">(+${l.rec-l.exp})</span>`:''}`:`<input class="field asn-n ${dirty&&bad?'bad':''}" type="number" min="${l.rec}" step="1" data-in="asnRx" data-sku="${esc(l.sku)}" value="${esc(asnRxVal(d,l))}" aria-label="Received quantity of ${esc(l.sku)}">`}</td><td><span class="asnprog"><i><b style="width:${pc}%"></b></i>${pc}%</span></td>${hp?`<td class="right">${asnPrice(l)==null?'<span class="sub">-</span>':asnMoney(asnPrice(l))}</td><td class="right">${asnPrice(l)==null?'<span class="sub">-</span>':asnMoney(asnPrice(l)*l.exp)}</td>`:''}<td class="right rtt asnact"><span class="asnact2"><span class="asnrx">${ro?'':asnRxAct(d,l)}</span><button type="button" class="iconsq sm" data-act="asnLineMenu" data-sku="${esc(l.sku)}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${esc(l.sku)}" title="More actions">${ico('dots')}</button></span></td></tr>`}).join('')}</tbody></table></div>`;
+}
+function asnLmHtml(){const m=S.asnlm;if(S.pop!=='asnlm'||!m||S.route!=='asn')return '';
+  return `<div class="pop menu pxrmenu" role="menu" style="top:${m.top}px;right:${m.right}px;left:auto"><button data-act="shdOpen" data-sku="${esc(m.sku)}">View product log</button></div>`}
 function asnView(a){
   const d=S.asnd,tab=d.tab||'all',st=asnStatus(a),open=asnOpen(a),hp=asnHasPrice(a);
   const ex=asnExcList(a);
   const kv=(k,v)=>`<div><dt>${k}</dt><dd>${v||'<span class="sub">-</span>'}</dd></div>`;
-  const head=`<div class="card pfcard"><dl class="asnkv">${kv('Reference',esc(a.ref))}${kv('Supplier',esc(a.supplier))}${kv('ASN',esc(a.asn||''))}${kv('Created',fmtD(a.created))}${kv('Total lines',String(a.lines.length))}${kv('Units received',asnRec(a)+' / '+asnExp(a))}${kv('Total price',hp?asnMoney(asnTotal(a)):'')}${kv('Notes',esc(a.note||''))}</dl></div>`;
+  const head=`<div class="card pfcard"><dl class="asnkv">${kv('Reference',esc(a.ref))}${kv('Supplier',esc(a.supplier))}${kv('ASN',esc(a.asn||''))}${kv('Created at',fmtDT(a.created))}${kv('Total lines',String(a.lines.length))}${kv('Units received',asnRec(a)+' / '+asnExp(a))}${kv('Total price',hp?asnMoney(asnTotal(a)):'')}${kv('Notes',esc(a.note||''))}</dl></div>`;
   const tb=(k,l,n)=>`<button class="tab ${tab===k?'on':''}" data-act="asnVTab" data-k="${k}">${l}${n!=null?`<span class="count">${n}</span>`:''}</button>`;
   const tabs=`<div class="asnvtabs">${tb('all','All lines',a.lines.length)}${tb('exc','Lines with exceptions',ex.length)}${tb('rec','Receipt summary',a.hist.length)}</div>`;
   const imgc=p=>p&&hasImg(p)?thumb(p):'<span class="pimg none" aria-label="No image"></span>';
@@ -7270,18 +7331,14 @@ function asnView(a){
   }else if(tab==='exc'){
     body=ex.length?`<div class="tbl-wrap"><table class="mini asnvt"><thead><tr><th>SKU</th><th>Product name</th><th class="right">Ordered</th><th class="right">Received</th><th class="right">Difference</th><th>Exception</th></tr></thead><tbody>${ex.map(l=>{const p=prod(l.sku),df=l.rec-l.exp;return `<tr><td>${esc(l.sku)}</td><td class="nm"><span class="nmc">${imgc(p)}<span>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</span></span></td><td class="right">${l.exp}</td><td class="right">${l.rec}</td><td class="right ${df>0?'asnover':''}">${df>0?'+':''}${df}</td><td><span class="asst ${df>0?'warn':'warn'}">${ico('pausec')}${df>0?'Over':'Short'}</span></td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty"><b>No exceptions</b>Lines show here when the received quantity is over the ordered quantity, or short once the ASN is closed.</div>`;
   }else{
-    const ro=!open;
-    body=`<div class="tbl-wrap"><table class="mini asnvt"><thead><tr><th>SKU</th><th>Product name</th><th>Barcode</th><th class="right">Ordered</th><th class="right">Received</th><th>Progress</th>${hp?'<th class="right">Invoice price</th><th class="right">Subtotal</th>':''}<th class="right rtt"><span class="sr-only">Actions</span></th></tr></thead><tbody>${a.lines.map(l=>{const p=prod(l.sku),pc=Math.min(100,Math.round(l.exp?l.rec/l.exp*100:0)),bad=asnRxBad(d,l),dirty=d.rx&&d.rx[l.sku]!=null&&String(d.rx[l.sku]).trim()!==String(l.rec);
-      return `<tr data-sku="${esc(l.sku)}"><td>${esc(l.sku)}</td><td class="nm"><span class="nmc">${imgc(p)}<span>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</span></span></td><td>${p&&codesOf(p).length?esc(codesOf(p)[0]):'<span class="sub">-</span>'}</td><td class="right">${l.exp}</td><td class="right">${ro?`${l.rec}${l.rec>l.exp?` <span class="asnover">(+${l.rec-l.exp})</span>`:''}`:`<input class="field asn-n ${dirty&&bad?'bad':''}" type="number" min="${l.rec}" step="1" data-in="asnRx" data-sku="${esc(l.sku)}" value="${esc(asnRxVal(d,l))}" aria-label="Received quantity of ${esc(l.sku)}">`}</td><td><span class="asnprog"><i><b style="width:${pc}%"></b></i>${pc}%</span></td>${hp?`<td class="right">${asnPrice(l)==null?'<span class="sub">-</span>':asnMoney(asnPrice(l))}</td><td class="right">${asnPrice(l)==null?'<span class="sub">-</span>':asnMoney(asnPrice(l)*l.exp)}</td>`:''}<td class="right rtt asnact">${ro?'':asnRxAct(d,l)}</td></tr>`}).join('')}</tbody>${hp?`<tfoot><tr><td colspan="${5+1}"></td><td class="right"><b>Total price</b></td><td class="right"><b>${asnMoney(asnTotal(a))}</b></td><td></td></tr></tfoot>`:''}</table></div>`;
+    body=`<div class="pw fw asnls"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="asnLq" placeholder="Search by SKU, product name, or barcode" value="${esc(d.lq||'')}" aria-label="Search lines" autocomplete="off"></div><div id="asnlt">${asnLinesBlock(a)}</div>`;
   }
-  const note=st==='cancelled'?'<p class="note" style="margin:0 0 12px">This ASN was cancelled. Its units are no longer counted as Incoming.</p>':asnShort(a)?'<p class="note" style="margin:0 0 12px">Closed short. The units that did not arrive were dropped from Incoming.</p>':'';
+  const note=st==='cancelled'?'<p class="note" style="margin:0 0 12px">This ASN was deleted. Its units are no longer counted as Incoming.</p>':asnShort(a)?'<p class="note" style="margin:0 0 12px">Completed with a shortfall. The units that did not arrive were dropped from Incoming.</p>':'';
   return `<div class="pfwrap">${head}<div class="card pfcard">${note}${tabs}${body}</div></div>`;
 }
 function asnVBar(a){
   const open=asnOpen(a);
-  const prt=S.pop==='asnprint'?`<div class="pop menu right"><button data-act="asnPrintHdr" data-id="${a.id}">Print ASN header sheet</button><button data-act="asnPrintSku" data-id="${a.id}">Print SKU labels</button></div>`:'';
-  const more=(asnCan(a,'close')||asnCan(a,'cancel'))?`<div class="pw"><button class="iconsq" data-act="pop" data-v="asnmore" data-popbtn aria-haspopup="menu" aria-label="More actions" title="More actions">${ico('dots')}</button>${S.pop==='asnmore'?`<div class="pop menu right">${asnCan(a,'close')?`<button data-act="asnClose">Close short</button>`:''}${asnCan(a,'cancel')?`<button class="danger" data-act="asnCancel">Cancel ASN</button>`:''}</div>`:''}</div>`:'';
-  return `<span class="asnvbar"><div class="pw"><button class="btn" data-act="pop" data-v="asnprint" data-popbtn aria-haspopup="menu">${ico('print')}Print${ico('down')}</button>${prt}</div><button class="btn" data-act="asnExport" data-id="${a.id}">${ico('download')}Export</button>${asnCan(a,'edit')?`<button class="btn" data-act="asnEditGo" data-id="${a.id}">${ico('edit')}Edit</button>`:''}${open?`<button class="btn primary" data-act="asnRecvAll" data-id="${a.id}">Receive all</button>`:''}${more}</span>`}
+  return `<span class="asnvbar"><button class="btn" data-act="asnExport" data-id="${a.id}">${ico('download')}Export</button>${asnCan(a,'edit')?`<button class="btn" data-act="asnEditGo" data-id="${a.id}">${ico('edit')}Edit</button>`:''}${asnCan(a,'cancel')?`<button class="btn danger" data-act="asnCancel" data-id="${a.id}">Delete</button>`:''}${asnCan(a,'close')?`<button class="btn" data-act="asnClose" data-id="${a.id}">Complete</button>`:''}${open?`<button class="btn primary" data-act="asnRecvAll" data-id="${a.id}">Receive all</button>`:''}</span>`}
 function asnNew(){S.asnd={mode:'new',id:null,ref:'',supplier:'',asn:'',note:'',lines:[],ps:'',fe:{},err:''};S.route='asn';S.pop=null;S.modal=null}
 function asnView0(id){const a=asnById(id);if(!a)return;S.asnd={mode:'view',id:a.id,tab:'all',rx:{}};S.route='asn';S.pop=null;S.modal=null}
 function asnEdit(id){const a=asnById(id);if(!a)return;S.asnd={mode:'edit',id:a.id,ref:a.ref,supplier:a.supplier,asn:a.asn||'',note:a.note||'',lines:a.lines.map(l=>({sku:l.sku,exp:String(l.exp),price:l.price==null?'':String(l.price),rec:l.rec})),ps:'',fe:{},err:''};S.route='asn';S.pop=null;S.modal=null}
@@ -7306,12 +7363,12 @@ function asnSupMenu(d,q){q=(q||'').trim().toLowerCase();
   return (list.length?list.map(x=>`<button type="button" role="option" class="${x.name===d.supplier?'on':''}" data-act="asnSupPick" data-v="${esc(x.name)}">${esc(x.name)}</button>`).join(''):'<div class="asn-supno">No supplier found</div>')+`<button type="button" class="asn-supadd" data-act="asnSupAdd">${ico('plus')}Add supplier</button>`}
 function asnPsMenu(q){q=(q||'').trim().toLowerCase();if(!q)return '';
   const d=S.asnd,list=S.products.filter(p=>!p.bundle&&(p.sku+' '+p.name+' '+codesOf(p).join(' ')).toLowerCase().includes(q)).slice(0,8);
-  return list.length?list.map(p=>`<button type="button" role="option" data-act="asnPick" data-sku="${esc(p.sku)}"><span class="mono">${esc(p.sku)}</span><span>${esc(p.name)}</span>${d.lines.some(l=>l.sku===p.sku)?'<span class="sub">Added</span>':''}</button>`).join(''):'<div class="asn-supno">No product found</div>'}
+  return list.length?list.map(p=>`<button type="button" role="option" data-act="asnPick" data-sku="${esc(p.sku)}"><span>${esc(p.name)}</span><span class="asn-pse">${d.lines.some(l=>l.sku===p.sku)?'<span class="sub">Added</span>':''}<span class="sub mono">${esc(p.sku)}</span></span></button>`).join(''):'<div class="asn-supno">No product found</div>'}
 function asnPage(){
   const d=S.asnd;if(!d)return inboundPage();
   if(d.mode==='view'&&d.id&&asnById(d.id))return asnView(asnById(d.id));
   const a=d.id?asnById(d.id):null,st=a?asnStatus(a):'new';
-  const ro=st==='received'||st==='cancelled';
+  const ro=st==='received'||st==='completed'||st==='cancelled';
   const locked=!!a&&(a.lines.some(l=>l.rec>0)||ro);
   const fe=d.fe||{};
   const fl=(label,f,ph,type,req)=>`<label><span>${label}${req?' <span class="req">*</span>':''}</span><input class="field ${fe[f]?'bad':''}" ${type?`type="${type}"`:''} data-in="asnF" data-f="${f}" value="${esc(d[f])}" placeholder="${ph||''}" ${ro?'disabled':''}>${req?`<span class="acerr" data-fe="${f}" ${fe[f]?'':'hidden'}>${esc(fe[f]||'')}</span>`:''}</label>`;
@@ -7324,13 +7381,13 @@ function asnPage(){
   if(locked){
     lines=`<div class="card pfcard"><h3>Lines</h3><table class="mini"><thead><tr><th>SKU</th><th>Product</th><th class="right">Ordered</th><th class="right">Received</th><th class="right">Remaining</th></tr></thead><tbody>${a.lines.map(l=>{const p=prod(l.sku);return `<tr><td>${l.sku}</td><td>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</td><td class="right">${l.exp}</td><td class="right">${l.rec}${l.rec>l.exp?` <span class="chip warn">+${l.rec-l.exp} over</span>`:''}</td><td class="right">${ro?'-':asnRemain(l)}</td></tr>`}).join('')}</tbody></table>${a.closed&&a.lines.some(l=>l.rec<l.exp)?'<p class="note" style="margin:10px 0 0">Closed short. The remaining units were dropped from Incoming.</p>':''}</div>`;
   }else{
-    lines=`<div class="card pfcard"><div class="pf-h"><h3>Lines</h3><div class="pw"><button class="btn" data-act="pop" data-v="asnimp" data-popbtn aria-haspopup="menu">Import lines${ico('down')}</button>${S.pop==='asnimp'?asnTplMenu():''}</div></div>
-    <div class="asn-ps" id="asn-ps"><div class="asn-psf"><input class="field" id="asn-psq" data-in="asnPS" value="${esc(d.ps||'')}" placeholder="Search product" autocomplete="off" aria-label="Search product"><button type="button" class="btn primary asn-psb" data-act="asnPsGo" aria-label="Search">${ico('search')}</button></div><div class="pop menu asn-psm" id="asn-psm" hidden></div></div>
-    <div class="tbl-wrap asn-lt"><table class="mini asn-lines"><thead><tr><th>SKU</th><th>Image</th><th>Product name</th><th>Barcode</th><th class="right">Ordered</th><th class="right">Invoice price</th><th class="right">Subtotal</th><th class="right">Actions</th></tr></thead><tbody>${d.lines.length?d.lines.map((l,i)=>{const p=prod(l.sku),sv=asnSubOf(l);return `<tr><td>${esc(l.sku)}</td><td>${p&&hasImg(p)?thumb(p):'<span class="pimg none" aria-label="No image"></span>'}</td><td>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</td><td>${p&&codesOf(p).length?esc(codesOf(p)[0]):'<span class="sub">-</span>'}</td><td class="right"><input class="field asn-n" type="number" min="1" data-in="asnQ" data-i="${i}" value="${esc(l.exp)}" aria-label="Ordered quantity of ${esc(l.sku)}"></td><td class="right"><input class="field asn-n asn-pr" type="number" min="0" step="0.01" data-in="asnPr" data-i="${i}" value="${esc(l.price)}" placeholder="0.00" aria-label="Invoice price of ${esc(l.sku)}"></td><td class="right asnsub" data-i="${i}">${sv==null?'<span class="sub">-</span>':asnMoney(sv)}</td><td class="right"><button class="iconsq sm" data-act="asnLineRm" data-i="${i}" aria-label="Remove ${esc(l.sku)}">${ico('trash')}</button></td></tr>`}).join(''):'<tr class="asn-nodata"><td colspan="8">No data</td></tr>'}</tbody>${d.lines.length?`<tfoot><tr><td colspan="6"></td><td class="right" style="white-space:nowrap"><b>Total price</b></td><td class="right"><b id="asn-tot">${(()=>{const v=d.lines.map(asnSubOf).filter(x=>x!=null);return v.length?asnMoney(v.reduce((a,b)=>a+b,0)):'-'})()}</b></td><td></td></tr></tfoot>`:''}</table></div></div>`;
+    lines=`<div class="card pfcard">
+    <div class="asn-ps" id="asn-ps"><div class="pw fw asn-psf"><span class="ficon">${ico('search')}</span><input class="field search finput" id="asn-psq" data-in="asnPS" value="${esc(d.ps||'')}" placeholder="Search product" autocomplete="off" aria-label="Search product"></div><div class="pop menu asn-psm" id="asn-psm" hidden></div></div>
+    <div class="tbl-wrap asn-lt"><table class="mini asn-lines"><thead><tr><th>SKU</th><th>Image</th><th>Product name</th><th>Barcode</th><th class="right">Ordered</th><th class="right">Invoice price</th><th class="right">Subtotal</th><th class="right"><span class="sr-only">Actions</span></th></tr></thead><tbody>${d.lines.length?d.lines.map((l,i)=>{const p=prod(l.sku),sv=asnSubOf(l);return `<tr><td>${esc(l.sku)}</td><td>${p&&hasImg(p)?thumb(p):'<span class="pimg none" aria-label="No image"></span>'}</td><td>${p?esc(p.name):'<span class="sub">Unknown SKU</span>'}</td><td>${p&&codesOf(p).length?esc(codesOf(p)[0]):'<span class="sub">-</span>'}</td><td class="right"><input class="field asn-n" type="number" min="1" data-in="asnQ" data-i="${i}" value="${esc(l.exp)}" aria-label="Ordered quantity of ${esc(l.sku)}"></td><td class="right"><input class="field asn-n asn-pr" type="number" min="0" step="0.01" data-in="asnPr" data-i="${i}" value="${esc(l.price)}" placeholder="0.00" aria-label="Invoice price of ${esc(l.sku)}"></td><td class="right asnsub" data-i="${i}">${sv==null?'<span class="sub">-</span>':asnMoney(sv)}</td><td class="right"><button class="btn sm" data-act="asnLineRm" data-i="${i}" aria-label="Remove ${esc(l.sku)}">Remove</button></td></tr>`}).join(''):'<tr class="asn-nodata"><td colspan="8">No data</td></tr>'}</tbody></table></div></div>`;
   }
   const hist=a&&a.hist.length?`<div class="card pfcard"><h3>Receipts</h3><table class="mini"><thead><tr><th>Date</th><th>SKU</th><th class="right">Received</th></tr></thead><tbody>${a.hist.slice().reverse().map(h=>`<tr><td>${fmtDT(h.t)}</td><td class="mono">${h.sku}</td><td class="right">+${h.q}</td></tr>`).join('')}</tbody></table></div>`:'';
-  return `<div class="pfwrap">${d.err?`<div class="note warn" role="alert" style="margin:0 0 12px">${esc(d.err)}</div>`:''}${head}${lines}${hist}
-   <div class="pf-foot"><button class="btn" data-act="asnBack">${ro?'Back':'Cancel'}</button>${ro?'':`<button class="btn primary" data-act="asnSave">${a?'Save changes':'Create ASN'}</button>`}</div></div>`;
+  return `<div class="pfwrap">${d.err?`<div class="note warn" role="alert" style="margin:0 0 12px">${esc(d.err)}</div>`:''}${head}${lines}${hist}</div>
+   <div class="ofoot pff pxsave"><div class="pxsl"><span></span></div><div class="row2" style="gap:10px"><button class="btn" data-act="asnBack">${ro?'Back':'Cancel'}</button>${ro?'':`<button class="btn primary" data-act="asnSave">${a?'Save changes':'Create ASN'}</button>`}</div></div>`;
 }
 function csvRows(text){
   const rows=[];let cur=[],f='',q=false;
@@ -7629,6 +7686,9 @@ const IMS={
  alias:{title:'Import product aliases',cols:'SKU, Alias SKU',tpl:['product-alias-import-sample.csv','SKU,Alias SKU\nDIN-ATL18,ATLAS-180\nLMP-ARC,ARC-LAMP\n'],
   sample:'SKU,Alias SKU\nDIN-ATL18,ATLAS-180\nLMP-ARC,ARC-LAMP\nXXX-000,NOPE-1\n',
   intro:`<p style="margin:0">If you'd like to import product alias information from a spreadsheet or other data source, you can provide your data in our standard CSV file format. An alias can't already be a SKU or an alias in the system.</p>`},
+ asn:{title:'Import ASNs',cols:'Reference, Supplier, ASN, SKU, Quantity, Invoice price',tpl:['asn-import-sample.csv','Reference,Supplier,ASN,SKU,Quantity,Invoice price\nPO-5601,Nordic Living Co,SHIP-8841,SOF-OSL3,20,389\nPO-5601,Nordic Living Co,SHIP-8841,DIN-ATL18,12,96.5\n'],
+  sample:'Reference,Supplier,ASN,SKU,Quantity,Invoice price\nPO-5601,Nordic Living Co,SHIP-8841,SOF-OSL3,20,389\nPO-5601,Nordic Living Co,SHIP-8841,DIN-ATL18,12,96.5\nPO-5602,Pacific Trade,,XXX-000,5,\n',
+  intro:`<p style="margin:0">Upload your inbound shipments using a CSV file in the format specified in the sample file.</p><p style="margin:10px 0 0">For each row:</p><ul class="imp-ul"><li>Rows with the same Reference are added to one ASN, one line per SKU.</li><li>Reference and Supplier are required. ASN and Invoice price can stay empty.</li><li>Every ASN is created as Awaiting Receipt.</li></ul>`},
  bundle:{title:'Import product bundles',cols:'Bundle SKU, Bundle name, Component SKU, Quantity',tpl:['product-bundle-import-sample.csv','Bundle SKU,Bundle name,Component SKU,Quantity\nKIT-LOUNGE,Outdoor Comfort Set,LNG-OUT,1\nKIT-LOUNGE,Outdoor Comfort Set,CSH-LIN45,4\n'],
   sample:'Bundle SKU,Bundle name,Component SKU,Quantity\nKIT-LOUNGE,Outdoor Comfort Set,LNG-OUT,1\nKIT-LOUNGE,Outdoor Comfort Set,CSH-LIN45,4\nKIT-LOUNGE,Outdoor Comfort Set,XXX-000,2\n',
   intro:`<p style="margin:0">Upload your product bundle configurations using a CSV file in the format specified in the sample file.</p><p style="margin:10px 0 0">For each row:</p><ul class="imp-ul"><li>If a bundle doesn't exist, we'll create it with its components.</li><li>If the bundle already exists, we'll add the new components or update their quantities as needed.</li><li>A bundle must have more than 1 item in total: 2 of the same SKU, or 2 different SKUs.</li></ul>`}};
@@ -7656,6 +7716,22 @@ function impsRun(){
       if(skuTaken(al))return errs.push(ln+'Alias "'+al+'" is already a SKU or an alias');
       p.aliases=(p.aliases||[]).concat([al]);p.mod=nowMod();n++});
       if(n)oks.push(n+(n===1?' alias':' aliases')+' imported')}
+  }else if(I.kind==='asn'){
+    const ri=col('reference','ref','referenceponumber','ponumber'),si=col('supplier'),ai=col('asn','asnnumber'),ki=col('sku'),qi=col('quantity','qty','ordered'),pi=col('invoiceprice','price','unitprice');
+    if(ri<0||si<0||ki<0||qi<0)errs.push('The first row needs Reference, Supplier, SKU and Quantity columns. Download the sample CSV file to see the format.');
+    else{const g=new Map();
+      rows.slice(1).forEach((r,i)=>{const ln='Row '+(i+1)+': ',ref=get(r,ri),sup=get(r,si),sku=get(r,ki),q=get(r,qi),pr=get(r,pi),p=prod(sku);
+        if(!ref)return errs.push(ln+'Reference is empty');
+        if(!sup)return errs.push(ln+'Supplier is empty');
+        if(!p||p.bundle)return errs.push(ln+'Sku '+(sku||'(empty)')+' not found, or it is a bundle');
+        if(!/^[1-9]\d*$/.test(q))return errs.push(ln+'Quantity must be a whole number, 1 or more');
+        if(pr!==''&&!/^\d+(\.\d+)?$/.test(pr))return errs.push(ln+'Invoice price must be a number, 0 or more');
+        const key=ref.toLowerCase();if(!g.has(key))g.set(key,{ref,sup,asn:get(r,ai),lines:[]});const x=g.get(key);
+        const ex=x.lines.find(l=>l.sku===p.sku);if(ex)ex.exp+=parseInt(q,10);else x.lines.push({sku:p.sku,exp:parseInt(q,10),rec:0,price:pr===''?null:parseFloat(pr)})});
+      g.forEach(x=>{const id='ASN-'+String(S.asnNo++).padStart(4,'0');
+        if(!S.suppliers.some(u=>u.name.toLowerCase()===x.sup.toLowerCase()))S.suppliers.push({name:x.sup,email:'',phone:'',country:'Australia',a1:'',a2:'',suburb:'',state:'',pc:''});
+        S.asns.push({id,ref:x.ref,supplier:x.sup,asn:x.asn,eta:'',carrier:'',note:'',created:DEMO_TODAY+' '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()),lines:x.lines,hist:[]});
+        oks.push(id+' created for '+x.ref+' with '+x.lines.length+(x.lines.length===1?' line':' lines'))})}
   }else{
     const bi=col('bundlesku','sku'),ni=col('bundlename','name'),ci=col('componentsku','component'),qi=col('quantity','qty');
     if(bi<0||ci<0||qi<0)errs.push('The first row needs Bundle SKU, Component SKU and Quantity columns. Download the sample CSV file to see the format.');
@@ -8063,7 +8139,18 @@ document.addEventListener('click',e=>{
       wbAuto(list,'manifest');S.modal=null;toast('Manifest '+mid+' created with '+list.length+(list.length===1?' order':' orders')+'.'+wbNote());break}
     case 'asnNew':asnNew();break;
     case 'asnOpen':S.pop=null;asnView0(el.dataset.id);break;
-    case 'asnTab':S.asnTab=el.dataset.k;S.pgs=S.pgs||{};if(S.pgs.asn)S.pgs.asn.p=1;break;
+    case 'asnSel':{S.asnsel=S.asnsel||new Set();const id=el.dataset.id;if(S.asnsel.has(id))S.asnsel.delete(id);else S.asnsel.add(id);break}
+    case 'asnSelPage':{S.asnsel=S.asnsel||new Set();const pg=pgOf('asn',asnRowsF()).rows;const all=pg.every(a=>S.asnsel.has(a.id));pg.forEach(a=>{if(all)S.asnsel.delete(a.id);else S.asnsel.add(a.id)});break}
+    case 'asnSelClear':if(S.asnsel)S.asnsel.clear();break;
+    case 'asnBulkPrint':{const n=asnSelIds().length;toast('ASN header '+(n===1?'sheet':'sheets')+' for '+n+(n===1?' ASN':' ASNs')+' sent to your printer');break}
+    case 'asnImportOpen':S.imps={kind:'asn',file:'',text:''};S.modal={type:'impsimple'};S.pop=null;break;
+    case 'asnLSel':{const d=S.asnd;d.sel=d.sel||new Set();const k=el.dataset.sku;if(d.sel.has(k))d.sel.delete(k);else d.sel.add(k);break}
+    case 'asnLSelPage':{const d=S.asnd,a=asnById(d.id);d.sel=d.sel||new Set();const rows=asnLinesF(a),all=rows.every(l=>d.sel.has(l.sku));rows.forEach(l=>{if(all)d.sel.delete(l.sku);else d.sel.add(l.sku)});break}
+    case 'asnLSelClear':if(S.asnd.sel)S.asnd.sel.clear();break;
+    case 'asnLRecv':{const d=S.asnd,a=asnById(d.id);let n=0,u=0;asnLSelSkus(a).forEach(k=>{const l=a.lines.find(x=>x.sku===k);if(l&&l.rec<l.exp){const q=l.exp-l.rec;asnReceive(a,l,q);if(d.rx)delete d.rx[k];n++;u+=q}});d.sel.clear();if(n)toast(u+(u===1?' unit':' units')+' on '+n+(n===1?' line':' lines')+' received against '+a.id+' ('+ASN_ST[asnStatus(a)][0]+').'+relMsg());break}
+    case 'asnLPrintSku':{S.pop=null;const a=asnById(S.asnd.id);pxPrintBC(asnLSelSkus(a));break}
+    case 'asnLineMenu':{window.__popT=Date.now();const sku=el.dataset.sku;if(S.pop==='asnlm'&&S.asnlm&&S.asnlm.sku===sku){S.pop=null;S.asnlm=null;break}S.asnlm=Object.assign({sku},pxAnch(el,180));S.pop='asnlm';break}
+    case 'asnTab':S.asnTab=el.dataset.k;if(S.asnsel)S.asnsel.clear();S.pgs=S.pgs||{};if(S.pgs.asn)S.pgs.asn.p=1;break;
     case 'asnRowMenu':{window.__popT=Date.now();const id=el.dataset.id;if(S.pop==='asnrm'&&S.asnrm&&S.asnrm.id===id){S.pop=null;S.asnrm=null;break}const pos=pxAnch(el,190);S.pop='asnrm';S.asnrm=Object.assign({id},pos);break}
     case 'asnEditGo':S.pop=null;asnEdit(el.dataset.id||(S.asnd&&S.asnd.id));break;
     case 'asnBack':{const d=S.asnd;S.pop=null;if(d&&d.id&&asnById(d.id))asnView0(d.id);else{S.asnd=null;S.route='inbound'}break}
@@ -8106,12 +8193,12 @@ document.addEventListener('click',e=>{
       const a=d.id?asnById(d.id):null;
       const lines=d.lines.map(l=>({sku:l.sku,exp:parseInt(l.exp,10),price:String(l.price).trim()===''?null:parseFloat(l.price),rec:l.rec||0}));
       if(a){a.ref=d.ref.trim();a.supplier=d.supplier.trim();a.asn=d.asn.trim();a.note=d.note.trim();if(!a.lines.some(l=>l.rec>0))a.lines=lines;toast(a.id+' saved')}
-      else{const id='ASN-'+String(S.asnNo++).padStart(4,'0');S.asns.push({id,ref:d.ref.trim(),supplier:d.supplier.trim(),asn:d.asn.trim(),eta:'',carrier:'',note:d.note.trim(),created:DEMO_TODAY,lines,hist:[]});toast(id+' created. Its units now show as Incoming.')}
+      else{const id='ASN-'+String(S.asnNo++).padStart(4,'0');S.asns.push({id,ref:d.ref.trim(),supplier:d.supplier.trim(),asn:d.asn.trim(),eta:'',carrier:'',note:d.note.trim(),created:DEMO_TODAY+' '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()),lines,hist:[]});toast(id+' created. Its units now show as Incoming.')}
       if(a){asnView0(a.id)}else{S.asnd=null;S.route='inbound'}break}
-    case 'asnCancel':{S.pop=null;const id=el.dataset.id||S.asnd.id;S.modal={type:'confirm',title:'Cancel '+id+'?',body:'Nothing has been received against it. Its units will no longer show as Incoming.',ok:'Cancel ASN',act:'asnCancelGo',danger:true,id};break}
-    case 'asnCancelGo':{const a=asnById(S.modal.id);a.cancelled=true;S.modal=null;if(S.route==='asn'){S.asnd=null;S.route='inbound'}toast(a.id+' cancelled');break}
-    case 'asnClose':S.pop=null;S.modal={type:'confirm',id:S.asnd.id,title:'Close '+S.asnd.id+' short?',body:'The units that have not arrived will be dropped from Incoming and the ASN is marked Received. What was already received stays in stock.',ok:'Close short',act:'asnCloseGo'};break
-    case 'asnCloseGo':{const a=asnById(S.modal.id);a.closed=true;S.modal=null;if(S.asnd&&S.asnd.id===a.id){S.asnd.rx={};S.asnd.mode='view'}toast(a.id+' closed short');break}
+    case 'asnCancel':{S.pop=null;const id=el.dataset.id||S.asnd.id;S.modal={type:'confirm',title:'Delete '+id+'?',body:'Nothing has been received against it. Its units will no longer show as Incoming.',ok:'Delete ASN',act:'asnCancelGo',danger:true,id};break}
+    case 'asnCancelGo':{const a=asnById(S.modal.id);a.cancelled=true;S.modal=null;if(S.route==='asn'){S.asnd=null;S.route='inbound'}toast(a.id+' deleted');break}
+    case 'asnClose':{S.pop=null;S.asnrm=null;const id=el.dataset.id||S.asnd.id,a=asnById(id),sh=a&&a.lines.some(l=>l.rec<l.exp);S.modal={type:'confirm',id,title:'Complete '+id+'?',body:sh?'The units that have not arrived will be dropped from Incoming and the ASN is marked Completed. What was already received stays in stock.':'The ASN is marked Completed and no more units can be received against it.',ok:'Complete',act:'asnCloseGo'};break}
+    case 'asnCloseGo':{const a=asnById(S.modal.id);a.closed=true;S.modal=null;if(S.asnd&&S.asnd.id===a.id){S.asnd.rx={};S.asnd.mode='view'}toast(a.id+' completed');break}
     case 'shortView':S.shortView=v;break;
     case 'lowOnly':S.lowOnly=v==='1';break;
     case 'settingsOpen':{if(S.route!=='settings'){S.backRoute=S.route;S.backLbl=el.dataset.ctx?ctxBackLabel():null}S.route='settings';S.setTab=v||'account';S.pop=null;S.sel.clear();S.drawer=null;S.pdrawer=null;S.modal=null;S.invEdit=null;
@@ -8497,8 +8584,9 @@ document.addEventListener('input',e=>{
   if(k==='cbSku'||k==='cbName'){S.modal[k==='cbSku'?'sku':'name']=e.target.value;const b=$('#cbGo');if(b)b.disabled=!cbValid();const r=$('#cb-err');if(r)r.textContent=cbErr();return}
   if(k&&k.startsWith('pf')&&S.pf){const mp={pfName:'name',pfSku:'sku',pfCat:'cat',pfLoc:'loc',pfL:'l',pfW:'w',pfH:'h',pfKg:'kg',pfStock:'stock',pfImg:'img',pfCSku:'cSku',pfCQty:'cQty',pfANew:'aNew'};if(mp[k])S.pf[mp[k]]=e.target.value;else if(k==='pfCompQ')S.pf.comps[+e.target.dataset.i].qty=e.target.value;else if(k==='pfPkF')S.pf.pk[+e.target.dataset.i][e.target.dataset.f]=e.target.value;return}
   if(k==='adjSku'||k==='adjQty'||k==='adjLoc'||k==='adjRef'||k==='adjBRef'){const m={adjSku:'sku',adjQty:'qty',adjLoc:'loc',adjRef:'ref',adjBRef:'bref'};S.adj[m[k]]=e.target.value;if(k==='adjSku'){adjSync();const li=document.querySelector('[data-in="adjLoc"]');if(li)li.value=S.adj.loc}const pv=$('#adjprev');if(pv)pv.innerHTML=adjPrev();const pi=$('#adjinfo');if(pi)pi.innerHTML=adjInfo();return}
-  if(k==='asnq'){S.asnq=e.target.value;setTbl('asntbl',asnTable(),'asn');return}
-  if(k==='asnRx'){const d=S.asnd;if(!d||d.mode!=='view')return;const sku=e.target.dataset.sku;d.rx=d.rx||{};d.rx[sku]=e.target.value;const a=asnById(d.id),l=a&&a.lines.find(x=>x.sku===sku);if(!l)return;const dirty=String(e.target.value).trim()!==String(l.rec),bad=dirty?asnRxBad(d,l):'';e.target.classList.toggle('bad',!!(dirty&&bad));const td=e.target.closest('tr').querySelector('td.asnact');if(td)td.innerHTML=asnRxAct(d,l);return}
+  if(k==='asnq'){S.asnq=e.target.value;setTbl('tblcard',asnTable(),'asn');return}
+  if(k==='asnLq'){const d=S.asnd;if(!d||d.mode!=='view')return;d.lq=e.target.value;const a=asnById(d.id),el=document.getElementById('asnlt');if(a&&el){el.innerHTML=asnLinesBlock(a);try{pxPost()}catch(_){}}return}
+  if(k==='asnRx'){const d=S.asnd;if(!d||d.mode!=='view')return;const sku=e.target.dataset.sku;d.rx=d.rx||{};d.rx[sku]=e.target.value;const a=asnById(d.id),l=a&&a.lines.find(x=>x.sku===sku);if(!l)return;const dirty=String(e.target.value).trim()!==String(l.rec),bad=dirty?asnRxBad(d,l):'';e.target.classList.toggle('bad',!!(dirty&&bad));const td=e.target.closest('tr').querySelector('td.asnact .asnrx');if(td)td.innerHTML=asnRxAct(d,l);return}
   if(k==='asnF'){const f=e.target.dataset.f;S.asnd[f]=e.target.value;if(S.asnd.fe&&S.asnd.fe[f]){delete S.asnd.fe[f];e.target.classList.remove('bad');const r=e.target.parentElement.querySelector('[data-fe]');if(r)r.hidden=true}return}
   if(k==='asnQ'){S.asnd.lines[+e.target.dataset.i].exp=e.target.value;asnSubRefresh();return}
   if(k==='asnPr'){S.asnd.lines[+e.target.dataset.i].price=e.target.value;asnSubRefresh();return}
@@ -8587,7 +8675,7 @@ document.addEventListener('change',e=>{
   else if(k==='trkCo'){S.trk.co=val}
   else if(k==='trkFrom'){S.trk.from=val}
   else if(k==='trkTo'){S.trk.to=val}
-  else if(k==='asnRx'||k==='asnq'||k==='asnF'||k==='asnQ'||k==='asnPr'||k==='asnPS'||k==='asnSupQ'||k==='asnSupF'||k==='asnAddrQ'){return}
+  else if(k==='asnRx'||k==='asnLq'||k==='asnq'||k==='asnF'||k==='asnQ'||k==='asnPr'||k==='asnPS'||k==='asnSupQ'||k==='asnSupF'||k==='asnAddrQ'){return}
   else if(k==='impMode'){S.imp.mode=val}
   else if(k==='impOw'){S.imp.ow=e.target.checked}
   else if(k==='impMap'){S.imp.map[e.target.dataset.f]=parseInt(val,10)}
@@ -8883,7 +8971,7 @@ syncClassViews();render();authRender();
     for(var c=n.firstChild;c;c=c.nextSibling)walk(c)
   }
   var busy=false;
-  function run(){if(busy)return;if(typeof S!=='undefined'&&/^(products|inventory|pxd|pxb|pxs|product)$/.test(S.route))return;busy=true;try{['app','overlay'].forEach(function(id){var e=document.getElementById(id);if(e)walk(e)})}finally{busy=false}}
+  function run(){if(busy)return;if(typeof S!=='undefined'&&/^(products|inventory|pxd|pxb|pxs|product|inbound|asn)$/.test(S.route))return;busy=true;try{['app','overlay'].forEach(function(id){var e=document.getElementById(id);if(e)walk(e)})}finally{busy=false}}
   var mo=new MutationObserver(function(){run()});
   ['app','overlay'].forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})});
   run();
