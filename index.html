@@ -2367,6 +2367,10 @@ body:has(.main.prd) .pop.pxrmenu>button{border-radius:2px}
 #overlay .modal.pxlpm .pxpb2 .pxit2.pxit2r small{color:var(--muted);font-family:var(--mono,inherit);flex:none}
 .pxit2.pxit2r b{min-width:0}
 .pbc-sg button .pbc-sn{flex:1}
+
+#overlay .modal.bsurev.asnrev .pxrev th:nth-child(3){width:120px}#overlay .modal.bsurev.asnrev .pxrev th:nth-child(4){width:64px}#overlay .modal.bsurev.asnrev .pxrev th:nth-child(5){width:auto}
+#overlay .modal.bsurev.asnrev .pxrev td:nth-child(2),#overlay .modal.bsurev.asnrev .pxrev td:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overlay .modal.asnimp1 .bsu-body{padding-top:16px}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -5470,13 +5474,14 @@ function pbuApply(m){let add=0,upd=0;
 const IMPLOG=(()=>{const mk=(t,total,bad,msg,sku)=>({t,total,ok:total-bad,errs:Array.from({length:bad},(_,i)=>({line:i+2,sku:sku,msg}))});
   return {inv:[mk('2026-11-23 16:28:52',528,1,'Quantity is not a whole number','LMP-ARC'),mk('2026-11-02 11:05:40',86,0),mk('2026-10-28 09:14:07',86,0),mk('2026-10-21 15:42:19',12,2,'SKU not found','ZZZ-001'),mk('2026-10-14 10:20:03',240,0),mk('2026-10-07 08:55:31',240,3,'Bin location is too long','BKS-ROW5'),mk('2026-09-30 17:12:48',35,0)],
           prod:[mk('2026-12-10 12:38:49',1,1,'Weight must be a number more than 0','BED-NQ'),mk('2026-11-23 16:28:52',528,1,'Barcode must be 8 to 14 digits','LMP-ARC'),mk('2026-11-12 09:30:11',64,0),mk('2026-11-05 14:08:57',18,4,'Product name is required for a new SKU','NEW-0042'),mk('2026-10-29 10:44:26',300,0),mk('2026-10-22 16:03:35',300,2,'Duplicate SKU in the file','TRD-T200'),mk('2026-10-15 13:27:09',9,0)],
-          bun:[mk('2026-12-02 10:12:30',12,0),mk('2026-11-18 15:40:02',30,2,'Product SKU not found','ZZZ-404'),mk('2026-11-05 09:08:44',8,0)]}})();
+          bun:[mk('2026-12-02 10:12:30',12,0),mk('2026-11-18 15:40:02',30,2,'Product SKU not found','ZZZ-404'),mk('2026-11-05 09:08:44',8,0)],
+          asn:[mk('2026-12-04 11:20:15',9,0),mk('2026-11-20 14:02:48',24,2,'SKU not found','ZZZ-404'),mk('2026-11-06 09:41:03',6,0)]}})();
 const impNow=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
 const IMP_PG=3;
-function impRecords(m){const PR=m.kind==='prod';const BN=m.kind==='bun';const L=IMPLOG[PR?'prod':BN?'bun':'inv'];
+function impRecords(m){const PR=m.kind==='prod';const BN=m.kind==='bun';const AS=m.kind==='asn';const L=IMPLOG[PR?'prod':BN?'bun':AS?'asn':'inv'];
   const pages=Math.max(1,Math.ceil(L.length/IMP_PG));const pg=Math.min(Math.max(1,m.rp||1),pages);m.rp=pg;const from=(pg-1)*IMP_PG;
   const rows=L.slice(from,from+IMP_PG).map((r,j)=>{const i=from+j;const bad=r.errs.length;
-    return `<tr><td>${pxxFmtMod(r.t)}</td><td class="right">${r.total}</td><td>demo@example.com</td><td><div>${PR?'Importing product data':BN?'Importing bundle data':'Importing inventory data'} completed, with <b>${r.ok}</b> ${r.ok===1?'success':'successes'} and <b class="${bad?'neg':''}">${bad}</b> ${bad===1?'failure':'failures'}</div>${bad?`<button type="button" class="linkbtn" data-act="impIssue" data-i="${i}">Download issue data</button>`:''}</td></tr>`}).join('');
+    return `<tr><td>${pxxFmtMod(r.t)}</td><td class="right">${r.total}</td><td>demo@example.com</td><td><div>${PR?'Importing product data':BN?'Importing bundle data':AS?'Importing ASN data':'Importing inventory data'} completed, with <b>${r.ok}</b> ${r.ok===1?'success':'successes'} and <b class="${bad?'neg':''}">${bad}</b> ${bad===1?'failure':'failures'}</div>${bad?`<button type="button" class="linkbtn" data-act="impIssue" data-i="${i}">Download issue data</button>`:''}</td></tr>`}).join('');
   const pager=L.length?`<div class="impr-pg"><span class="sub">Showing ${from+1}-${Math.min(from+IMP_PG,L.length)} of ${L.length}</span><span class="impr-pb"><button class="btn sm" data-act="impPg" data-v="-1" ${pg<=1?'disabled':''}>Previous</button><span class="sub">Page ${pg} of ${pages}</span><button class="btn sm" data-act="impPg" data-v="1" ${pg>=pages?'disabled':''}>Next</button></span></div>`:'';
   return `<div class="impr-w">${L.length?`<table class="impr2"><thead><tr><th>Datetime</th><th class="right"># of rows</th><th>Operator</th><th>Results</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="sub dmempty">No imports yet.</div>`}</div>${pager}`}
 function bsuModal(m){
@@ -5552,7 +5557,7 @@ document.addEventListener('click',e=>{const t=e.target,c=t.closest?t.closest.bin
   const am=$('#asn-addrm');if(am&&!am.hidden&&!c('.asn-ad'))am.hidden=true},true);
 document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-dz3]');if(!z)return;e.preventDefault();z.classList.add('over')});
 document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('[data-dz3]');if(z)z.classList.remove('over')});
-document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-dz3]');if(!z)return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f||!S.modal||S.modal.type!=='pxximpb')return;const rd=new FileReader();rd.onload=()=>pxxBFile(f.name,String(rd.result));rd.readAsText(f)});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-dz3]');if(!z)return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f||!S.modal||(S.modal.type!=='pxximpb'&&S.modal.type!=='pxxasnimp'))return;const rd=new FileReader();const isA=S.modal.type==='pxxasnimp';rd.onload=()=>isA?asnImpFile(f.name,String(rd.result)):pxxBFile(f.name,String(rd.result));rd.readAsText(f)});
 document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-dz2]');if(!z)return;e.preventDefault();z.classList.add('over')});
 document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('[data-dz2]');if(z)z.classList.remove('over')});
 document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-dz2]');if(!z)return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f||!S.modal||S.modal.type!=='bulkstock')return;const rd=new FileReader();rd.onload=()=>{bsuParse(S.modal,f.name,String(rd.result));render()};rd.readAsText(f)});
@@ -6843,6 +6848,40 @@ function pxxImpBModal(m,X){
      <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxBUpload" ${m.file&&m.rows?'':'disabled'}>Upload</button></div>`,'bsu bsufix bsutall')}
   const c={new:0,update:0,same:0,error:0};m.rows.forEach(r=>c[r.st]++);const go=c.new+c.update;const lab={new:'New',update:'Update',same:'No change',error:'Error'};
   return modalShell2(`<div class="md-head"><div><h2>Import bundles</h2><div class="sub">Review before importing</div></div>${X}</div><div class="md-body bsu-body"><div class="row2" style="gap:8px"><b>${esc(m.file)}</b><span class="sub">${pxPl(m.rows.length,'bundle','bundles')}</span><button class="linkbtn" data-act="pxxBSample0" style="margin-left:auto">Choose another file</button></div><div class="pxtiles">${[['new','New'],['update','Update'],['same','No change'],['error','Errors']].map(([k,l])=>`<div class="pxtile ${k}"><b>${c[k]}</b><span>${l}</span></div>`).join('')}</div><div class="tbl-wrap pxrev"><table class="mini"><thead><tr><th>Bundle SKU</th><th>Contents</th><th class="right">Store items</th><th>Status</th></tr></thead><tbody>${m.rows.map(r=>`<tr><td class="mono">${esc(r.sku||'No SKU')}</td><td>${r.comps.length?r.comps.map(x=>esc(pxName(x.sku))+' ×'+x.qty).join(' + '):'<span class="sub">-</span>'}</td><td class="right mono">${r.items.length}</td><td><span class="chip ${r.st==='error'?'bad':r.st==='new'?'ok':r.st==='update'?'warn':''}">${lab[r.st]}</span>${r.err?`<div class="pxerr show">${esc(r.err)}</div>`:''}</td></tr>`).join('')}</tbody></table></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxBGo" ${go?'':'disabled'}>${go?'Import '+pxPl(go,'bundle','bundles'):'Import'}</button></div>`,'bsu bsurev bsutall')}
+const ASN_IMP_HEAD=['Reference','Supplier','ASN','SKU','Quantity','Invoice price'];
+function asnImpParse(name,text){
+  if(!/\.csv$/i.test(name))return {err:'Choose a .csv file.'};
+  const rows=pxCsv(String(text).replace(/^\ufeff/,''));if(!rows.length)return {err:'The file is empty.'};
+  const h=rows[0].map(x=>x.trim().toLowerCase());const ix=n=>h.indexOf(n.toLowerCase());
+  if(ix('reference')<0||ix('supplier')<0||ix('sku')<0||ix('quantity')<0)return {err:'Columns not found. The first row must include Reference, Supplier, SKU and Quantity.'};
+  if(rows.length<2)return {err:'The file is empty.'};
+  if(rows.length-1>5000)return {err:'This file has more than 5,000 rows.'};
+  const g=new Map(),get=(r,n)=>ix(n)<0?'':String(r[ix(n)]==null?'':r[ix(n)]).trim();
+  rows.slice(1).forEach((r,n)=>{const ln='Row '+(n+2)+': ',ref=get(r,'reference'),sup=get(r,'supplier'),sku=get(r,'sku'),q=get(r,'quantity'),pr=get(r,'invoice price');
+    const k=ref?ref.toLowerCase():'(row '+(n+2)+')';if(!g.has(k))g.set(k,{ref,supplier:sup,asn:get(r,'asn'),lines:[],errs:[],rows:[]});const G=g.get(k);G.rows.push(n+2);
+    if(!ref){G.errs.push(ln+'Reference is required');return}
+    if(!sup)G.errs.push(ln+'Supplier is required');else if(G.supplier&&sup.toLowerCase()!==G.supplier.toLowerCase())G.errs.push(ln+'Supplier differs from the first row of this Reference');
+    const p=pxReal().find(x=>x.sku===sku&&!x.deleted&&!x.bundle);
+    if(!sku)G.errs.push(ln+'SKU is required');else if(!p)G.errs.push(ln+'SKU '+sku+' not found, or it is a bundle');
+    if(!/^[1-9]\d*$/.test(q))G.errs.push(ln+'Quantity must be a whole number, 1 or more');
+    if(pr!==''&&!/^\d+(\.\d+)?$/.test(pr))G.errs.push(ln+'Invoice price must be a number, 0 or more');
+    if(p&&/^[1-9]\d*$/.test(q)){const ex=G.lines.find(l=>l.sku===p.sku);if(ex)ex.exp+=parseInt(q,10);else G.lines.push({sku:p.sku,exp:parseInt(q,10),rec:0,price:pr===''?null:parseFloat(pr)})}});
+  return {rows:[...g.values()].map(G=>Object.assign(G,{st:G.errs.length?'error':'new',err:G.errs[0]||''}))}}
+function asnImpFile(name,text){const r=asnImpParse(name,text);S.modal=r.err?{type:'pxxasnimp',step:1,err:r.err}:{type:'pxxasnimp',step:1,file:name,rows:r.rows};render()}
+function asnImpModal(m,X){
+  if(m.step!==2){
+    if(m.tab==='records'){const rhead=`<div class="md-head"><div class="row2" style="gap:8px"><button type="button" class="iconbtn" data-act="bsuTab" data-v="import" aria-label="Back to import" title="Back">${ico('left')}</button><div><h2>Import records</h2><div class="sub">ASN</div></div></div>${X}</div>`;
+      return modalShell2(rhead+`<div class="md-body bsu-body">${impRecords(Object.assign(m,{kind:'asn'}))}</div><div class="md-foot"><button class="btn primary" data-act="closeModal">Close</button></div>`,'bsu bsufix')}
+    const head=`<div class="md-head"><div><h2>Import ASN</h2><div class="sub">Bulk create ASN</div></div><div class="row2" style="gap:8px"><button type="button" class="btn sm" data-act="bsuTab" data-v="records">${ico('history')}Import records</button>${X}</div></div>`;
+    const step=(i,t,b)=>`<section class="bsu-step"><div class="bsu-h"><span class="bsu-n">${i}</span><b>${t}</b></div>${b}</section>`;
+    const up=m.file?`<div class="bsu-file"><span class="bsu-fi">${ico('csvfile')}</span><div class="bsu-fn"><b>${esc(m.file)}</b></div><button type="button" class="btn sm" data-act="asnImpPick">Replace</button><button type="button" class="iconbtn" data-act="asnImpClear" aria-label="Remove file" title="Remove file">${ico('trash')}</button></div>`
+      :`<div class="bsu-dz" data-dz3="1"><span class="bsu-dzi">${ico('upload')}</span><span>Drop a CSV file here or <button type="button" class="linkbtn" data-act="asnImpPick">choose a file</button></span></div>`;
+    return modalShell2(head+`<div class="md-body bsu-body">
+     ${step(1,'Download the template',`<div class="bsu-tpl"><button type="button" class="btn" data-act="asnImpTpl">${ico('download')}Download template</button></div>`)}
+     ${step(2,'Upload the file',up+(m.err?`<p class="note bsu-bad" style="margin:0" role="alert">${ico('alert')}<span>${esc(m.err)}</span></p>`:''))}</div>
+     <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="asnImpUpload" ${m.file&&m.rows?'':'disabled'}>Upload</button></div>`,'bsu bsufix bsutall asnimp1')}
+  const c={new:0,error:0};m.rows.forEach(r=>c[r.st]++);const lab={new:'New',error:'Error'};
+  return modalShell2(`<div class="md-head"><div><h2>Import ASN</h2><div class="sub">Review before importing</div></div>${X}</div><div class="md-body bsu-body"><div class="row2" style="gap:8px"><b>${esc(m.file)}</b><span class="sub">${pxPl(m.rows.length,'ASN','ASN')}</span><button class="linkbtn" data-act="asnImpClear" style="margin-left:auto">Choose another file</button></div><div class="pxtiles">${[['new','New'],['error','Errors']].map(([k,l])=>`<div class="pxtile ${k}"><b>${c[k]}</b><span>${l}</span></div>`).join('')}</div><div class="tbl-wrap pxrev"><table class="mini"><thead><tr><th>Reference</th><th>Supplier</th><th>ASN</th><th>Lines</th><th>Status</th></tr></thead><tbody>${m.rows.map(r=>`<tr><td>${r.ref?esc(r.ref):'<span class="sub">-</span>'}</td><td>${r.supplier?esc(r.supplier):'<span class="sub">-</span>'}</td><td>${r.asn?esc(r.asn):'<span class="sub">-</span>'}</td><td>${r.lines.length}</td><td><span class="chip ${r.st==='error'?'bad':'ok'}">${lab[r.st]}</span>${r.err?`<div class="pxerr show">${esc(r.err)}</div>`:''}</td></tr>`).join('')}</tbody></table></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="asnImpGo" ${c.new?'':'disabled'}>${c.new?'Import '+pxPl(c.new,'ASN','ASN'):'Import'}</button></div>`,'bsu bsurev bsutall asnrev')}
 function pxxBFile(name,text){const r=pxxImpBParse(name,text);S.modal=r.err?{type:'pxximpb',step:1,err:r.err}:{type:'pxximpb',step:1,file:name,rows:r.rows};render()}
 /* ---------- Store item detail ---------- */
 function pxxSdCur(sd){return {links:sd.links.map(l=>({sku:l.sku,qty:String(l.qty)})),digital:!!sd.digital,pk:sd.pk}}
@@ -6905,6 +6944,7 @@ function pxxModal(m,X){
   if(T==='pxxdigi')return modalShell(`<div class="md-head"><h2>Mark as no shipping needed?</h2>${X}</div><div class="md-body"><p style="margin:0">The ${pxPl(S.sd?S.sd.links.length:0,'mapped product','mapped products')} will be removed from this store item. Orders for it skip picking and shipping.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxDigiGo">Mark as digital</button></div>`,true);
   if(T==='pxxreset')return modalShell(`<div class="md-head"><h2>Reset package from products?</h2>${X}</div><div class="md-body"><p style="margin:0">The package you edited for this store item is replaced with the one built from its mapped products.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pxxResetGo">Reset package</button></div>`,true);
   if(T==='pxximpb')return pxxImpBModal(m,X);
+  if(T==='pxxasnimp')return asnImpModal(m,X);
   if(T==='pxxmap')return pxxMapModal(m,X);
   return ''}
 /* ---------- clicks ---------- */
@@ -7278,8 +7318,8 @@ function asnBulkBar(){const n=asnSelIds().length;if(!n)return '';
 function asnTable(){
   const rows=asnRowsF();
   const PGa=pgOf('asn',rows);
-  if(!S.asns.length)return `<div class="empty"><b>No ASNs yet</b>Create an ASN when a delivery is on its way. Receiving against it keeps the count exact and shows Incoming stock.</div>`;
-  if(!rows.length)return `<div class="empty"><b>No ASNs match</b>Change the search or pick another tab.</div>`;
+  if(!S.asns.length)return `<div class="empty"><b>No ASN yet</b>Create an ASN when a delivery is on its way. Receiving against it keeps the count exact and shows Incoming stock.</div>`;
+  if(!rows.length)return `<div class="empty"><b>No ASN match</b>Change the search or pick another tab.</div>`;
   const dash='<span class="sub">-</span>';
   const sel=new Set(asnSelIds()),pg=PGa.rows,allSel=pg.length&&pg.every(a=>sel.has(a.id)),some=pg.some(a=>sel.has(a.id));
   return `${asnBulkBar()}<div class="tbl-wrap"><table class="invtbl asnt" data-ct="asn-v4"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" data-act="asnSelPage" ${allSel?'checked':''} ${!allSel&&some?'data-ind="1"':''} aria-label="Select this page"></th><th>Reference</th><th>ASN</th><th>Supplier</th><th>Created at</th><th>Status</th><th class="rt rtt" data-keep="1"><span class="sr-only">Actions</span></th></tr></thead><tbody>${pg.map(a=>`<tr class="row ${sel.has(a.id)?'sel':''}" data-act="asnOpen" data-id="${a.id}"><td class="lk lk1" data-act="asnSel" data-id="${a.id}"><input type="checkbox" data-act="asnSel" data-id="${a.id}" ${sel.has(a.id)?'checked':''} aria-label="Select ${esc(a.ref||a.id)}"></td><td>${a.ref?esc(a.ref):dash}</td><td style="white-space:nowrap">${a.asn?esc(a.asn):dash}</td><td>${a.supplier?esc(a.supplier):dash}</td><td style="white-space:nowrap">${fmtDT(a.created)}</td><td>${asnChip(a)}</td><td class="rt rtt"><span class="pxact2"><button type="button" class="iconsq sm" data-act="asnRowMenu" data-id="${a.id}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${a.id}" title="More actions">${ico('dots')}</button></span></td></tr>`).join('')}</tbody></table></div>`;
@@ -7686,9 +7726,6 @@ const IMS={
  alias:{title:'Import product aliases',cols:'SKU, Alias SKU',tpl:['product-alias-import-sample.csv','SKU,Alias SKU\nDIN-ATL18,ATLAS-180\nLMP-ARC,ARC-LAMP\n'],
   sample:'SKU,Alias SKU\nDIN-ATL18,ATLAS-180\nLMP-ARC,ARC-LAMP\nXXX-000,NOPE-1\n',
   intro:`<p style="margin:0">If you'd like to import product alias information from a spreadsheet or other data source, you can provide your data in our standard CSV file format. An alias can't already be a SKU or an alias in the system.</p>`},
- asn:{title:'Import ASNs',cols:'Reference, Supplier, ASN, SKU, Quantity, Invoice price',tpl:['asn-import-sample.csv','Reference,Supplier,ASN,SKU,Quantity,Invoice price\nPO-5601,Nordic Living Co,SHIP-8841,SOF-OSL3,20,389\nPO-5601,Nordic Living Co,SHIP-8841,DIN-ATL18,12,96.5\n'],
-  sample:'Reference,Supplier,ASN,SKU,Quantity,Invoice price\nPO-5601,Nordic Living Co,SHIP-8841,SOF-OSL3,20,389\nPO-5601,Nordic Living Co,SHIP-8841,DIN-ATL18,12,96.5\nPO-5602,Pacific Trade,,XXX-000,5,\n',
-  intro:`<p style="margin:0">Upload your inbound shipments using a CSV file in the format specified in the sample file.</p><p style="margin:10px 0 0">For each row:</p><ul class="imp-ul"><li>Rows with the same Reference are added to one ASN, one line per SKU.</li><li>Reference and Supplier are required. ASN and Invoice price can stay empty.</li><li>Every ASN is created as Awaiting Receipt.</li></ul>`},
  bundle:{title:'Import product bundles',cols:'Bundle SKU, Bundle name, Component SKU, Quantity',tpl:['product-bundle-import-sample.csv','Bundle SKU,Bundle name,Component SKU,Quantity\nKIT-LOUNGE,Outdoor Comfort Set,LNG-OUT,1\nKIT-LOUNGE,Outdoor Comfort Set,CSH-LIN45,4\n'],
   sample:'Bundle SKU,Bundle name,Component SKU,Quantity\nKIT-LOUNGE,Outdoor Comfort Set,LNG-OUT,1\nKIT-LOUNGE,Outdoor Comfort Set,CSH-LIN45,4\nKIT-LOUNGE,Outdoor Comfort Set,XXX-000,2\n',
   intro:`<p style="margin:0">Upload your product bundle configurations using a CSV file in the format specified in the sample file.</p><p style="margin:10px 0 0">For each row:</p><ul class="imp-ul"><li>If a bundle doesn't exist, we'll create it with its components.</li><li>If the bundle already exists, we'll add the new components or update their quantities as needed.</li><li>A bundle must have more than 1 item in total: 2 of the same SKU, or 2 different SKUs.</li></ul>`}};
@@ -7716,22 +7753,6 @@ function impsRun(){
       if(skuTaken(al))return errs.push(ln+'Alias "'+al+'" is already a SKU or an alias');
       p.aliases=(p.aliases||[]).concat([al]);p.mod=nowMod();n++});
       if(n)oks.push(n+(n===1?' alias':' aliases')+' imported')}
-  }else if(I.kind==='asn'){
-    const ri=col('reference','ref','referenceponumber','ponumber'),si=col('supplier'),ai=col('asn','asnnumber'),ki=col('sku'),qi=col('quantity','qty','ordered'),pi=col('invoiceprice','price','unitprice');
-    if(ri<0||si<0||ki<0||qi<0)errs.push('The first row needs Reference, Supplier, SKU and Quantity columns. Download the sample CSV file to see the format.');
-    else{const g=new Map();
-      rows.slice(1).forEach((r,i)=>{const ln='Row '+(i+1)+': ',ref=get(r,ri),sup=get(r,si),sku=get(r,ki),q=get(r,qi),pr=get(r,pi),p=prod(sku);
-        if(!ref)return errs.push(ln+'Reference is empty');
-        if(!sup)return errs.push(ln+'Supplier is empty');
-        if(!p||p.bundle)return errs.push(ln+'Sku '+(sku||'(empty)')+' not found, or it is a bundle');
-        if(!/^[1-9]\d*$/.test(q))return errs.push(ln+'Quantity must be a whole number, 1 or more');
-        if(pr!==''&&!/^\d+(\.\d+)?$/.test(pr))return errs.push(ln+'Invoice price must be a number, 0 or more');
-        const key=ref.toLowerCase();if(!g.has(key))g.set(key,{ref,sup,asn:get(r,ai),lines:[]});const x=g.get(key);
-        const ex=x.lines.find(l=>l.sku===p.sku);if(ex)ex.exp+=parseInt(q,10);else x.lines.push({sku:p.sku,exp:parseInt(q,10),rec:0,price:pr===''?null:parseFloat(pr)})});
-      g.forEach(x=>{const id='ASN-'+String(S.asnNo++).padStart(4,'0');
-        if(!S.suppliers.some(u=>u.name.toLowerCase()===x.sup.toLowerCase()))S.suppliers.push({name:x.sup,email:'',phone:'',country:'Australia',a1:'',a2:'',suburb:'',state:'',pc:''});
-        S.asns.push({id,ref:x.ref,supplier:x.sup,asn:x.asn,eta:'',carrier:'',note:'',created:DEMO_TODAY+' '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()),lines:x.lines,hist:[]});
-        oks.push(id+' created for '+x.ref+' with '+x.lines.length+(x.lines.length===1?' line':' lines'))})}
   }else{
     const bi=col('bundlesku','sku'),ni=col('bundlename','name'),ci=col('componentsku','component'),qi=col('quantity','qty');
     if(bi<0||ci<0||qi<0)errs.push('The first row needs Bundle SKU, Component SKU and Quantity columns. Download the sample CSV file to see the format.');
@@ -8142,8 +8163,17 @@ document.addEventListener('click',e=>{
     case 'asnSel':{S.asnsel=S.asnsel||new Set();const id=el.dataset.id;if(S.asnsel.has(id))S.asnsel.delete(id);else S.asnsel.add(id);break}
     case 'asnSelPage':{S.asnsel=S.asnsel||new Set();const pg=pgOf('asn',asnRowsF()).rows;const all=pg.every(a=>S.asnsel.has(a.id));pg.forEach(a=>{if(all)S.asnsel.delete(a.id);else S.asnsel.add(a.id)});break}
     case 'asnSelClear':if(S.asnsel)S.asnsel.clear();break;
-    case 'asnBulkPrint':{const n=asnSelIds().length;toast('ASN header '+(n===1?'sheet':'sheets')+' for '+n+(n===1?' ASN':' ASNs')+' sent to your printer');break}
-    case 'asnImportOpen':S.imps={kind:'asn',file:'',text:''};S.modal={type:'impsimple'};S.pop=null;break;
+    case 'asnBulkPrint':{const n=asnSelIds().length;toast('ASN header '+(n===1?'sheet':'sheets')+' for '+n+(n===1?' ASN':' ASN')+' sent to your printer');break}
+    case 'asnImportOpen':S.pop=null;S.modal={type:'pxxasnimp',step:1};break;
+    case 'asnImpTpl':{dlCsv('asn-template.csv',[ASN_IMP_HEAD]);toast('Template downloaded');return}
+    case 'asnImpPick':{const inp=document.createElement('input');inp.type='file';inp.accept='.csv,text/csv';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>asnImpFile(f.name,String(rd.result));rd.readAsText(f)};inp.click();return}
+    case 'asnImpClear':S.modal={type:'pxxasnimp',step:1};break;
+    case 'asnImpUpload':{const m=S.modal;if(m&&m.rows)m.step=2;break}
+    case 'asnImpGo':{const m=S.modal;let n=0,sk=0;IMPLOG.asn.unshift({t:impNow(),total:m.rows.reduce((a,r)=>a+r.rows.length,0),ok:m.rows.filter(r=>r.st!=='error').reduce((a,r)=>a+r.rows.length,0),errs:m.rows.filter(r=>r.st==='error').map(r=>({line:r.rows[0],sku:r.ref,msg:r.err}))});m.rows.forEach(g=>{if(g.st==='error'){sk++;return}
+      const id='ASN-'+String(S.asnNo++).padStart(4,'0');
+      if(!S.suppliers.some(u=>u.name.toLowerCase()===g.supplier.toLowerCase()))S.suppliers.push({name:g.supplier,email:'',phone:'',country:'Australia',a1:'',a2:'',suburb:'',state:'',pc:''});
+      S.asns.push({id,ref:g.ref,supplier:g.supplier,asn:g.asn,eta:'',carrier:'',note:'',created:DEMO_TODAY+' '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()),lines:g.lines,hist:[]});n++});
+      S.modal=null;S.asnTab='all';if(S.asnsel)S.asnsel.clear();toast(pxPl(n,'ASN','ASN')+' imported'+(sk?' · '+sk+' skipped':''));break}
     case 'asnLSel':{const d=S.asnd;d.sel=d.sel||new Set();const k=el.dataset.sku;if(d.sel.has(k))d.sel.delete(k);else d.sel.add(k);break}
     case 'asnLSelPage':{const d=S.asnd,a=asnById(d.id);d.sel=d.sel||new Set();const rows=asnLinesF(a),all=rows.every(l=>d.sel.has(l.sku));rows.forEach(l=>{if(all)d.sel.delete(l.sku);else d.sel.add(l.sku)});break}
     case 'asnLSelClear':if(S.asnd.sel)S.asnd.sel.clear();break;
@@ -8419,7 +8449,7 @@ document.addEventListener('click',e=>{
     case 'bsuOpen':S.modal={type:'bulkstock',modes:['bin'],file:'',res:null,err:''};S.pop=null;break;
     case 'bsuTab':{const m=S.modal;m.tab=v==='records'?'records':'import';m.rp=1;m.dd=false;break}
     case 'impPg':{const m=S.modal;m.rp=(m.rp||1)+(+v);break}
-    case 'impIssue':{const m=S.modal;const r=IMPLOG[m.kind==='prod'?'prod':m.kind==='bun'?'bun':'inv'][+el.dataset.i];if(r)dlCsv('issue-data.csv',[['Row','SKU','Error']].concat(r.errs.map(x=>[x.line,x.sku,x.msg])));break}
+    case 'impIssue':{const m=S.modal;const r=IMPLOG[m.kind==='prod'?'prod':m.kind==='bun'?'bun':m.kind==='asn'?'asn':'inv'][+el.dataset.i];if(r)dlCsv('issue-data.csv',[['Row','SKU','Error']].concat(r.errs.map(x=>[x.line,x.sku,x.msg])));break}
     case 'bsuDD':{const m=S.modal;m.dd=!m.dd;break}
     case 'bsuAll':{const m=S.modal;const a=m.modes||[];const BSU=bsuCols(m);m.modes=BSU.every(x=>a.includes(x[0]))?[]:BSU.map(x=>x[0]);m.file='';m.res=null;m.err='';break}
     case 'bsuMode':{const m=S.modal;const a=m.modes||[];const BSU=bsuCols(m);m.modes=a.includes(v)?a.filter(x=>x!==v):BSU.map(c=>c[0]).filter(x=>a.includes(x)||x===v);m.file='';m.res=null;m.err='';break}
