@@ -2371,6 +2371,12 @@ body:has(.main.prd) .pop.pxrmenu>button{border-radius:2px}
 #overlay .modal.bsurev.asnrev .pxrev th:nth-child(3){width:120px}#overlay .modal.bsurev.asnrev .pxrev th:nth-child(4){width:64px}#overlay .modal.bsurev.asnrev .pxrev th:nth-child(5){width:auto}
 #overlay .modal.bsurev.asnrev .pxrev td:nth-child(2),#overlay .modal.bsurev.asnrev .pxrev td:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #overlay .modal.asnimp1 .bsu-body{padding-top:16px}
+.pwr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;margin-top:2px}
+.pwri{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--muted)}
+.pwri:last-child{grid-column:1/-1}
+.pwrc{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-strong);flex:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.pwri.ok .pwrc{background:var(--ok);border-color:var(--ok);color:#fff}
+.pwri.bad{color:var(--danger-text)}.pwri.bad .pwrc{border-color:var(--danger)}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -3468,21 +3474,26 @@ function usersPage(){if(S.uf)return userFormPage();
   const right=`<div class="tgsearch"><span class="tgsi">${ico('search')}</span><input class="field" id="userq" placeholder="Search by username or email" value="${esc(S.userQ||'')}" aria-label="Search by username or email" autocomplete="off"></div><div id="usertbl">${usersTable()}</div>
    <div class="row2"><button class="btn primary" data-act="uAdd" ${n>=U_MAX?'disabled':''}>Add user</button><span class="chip">${n} of ${U_MAX} users</span></div><p class="sub" style="margin:0">You can configure at most ${U_MAX} user accounts.</p>`;
   return settingsHead('Users','')+`<div style="max-width:1200px"><div class="slipcard ${S.usCollapse?'pmcol':''}"><div class="slipl"><div class="row2" style="justify-content:space-between;align-items:flex-start"><h3>Users</h3><button class="pmtog" data-act="usLeft" aria-label="${S.usCollapse?'Show':'Hide'} help panel">${S.usCollapse?'»':'«'}</button></div>${S.usCollapse?'':left}</div><div class="slipr">${right}</div></div></div>`}
+const PW_RULES=[['len','8–128 characters'],['lo','A lowercase letter'],['up','An uppercase letter'],['num','A number'],['sym','A symbol such as ! or @'],['bad','No \\ < > ` " * % : ? or hidden characters']];
+function pwChk(p){p=p||'';const bad=/[\\<>`"*%:?\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2060\ufeff]/.test(p);return{len:p.length>=8&&p.length<=128,lo:/[a-z]/.test(p),up:/[A-Z]/.test(p),num:/[0-9]/.test(p),sym:/[!#$&'()+,\-.\/;=@\[\]^_{|}~]/.test(p),bad:p.length>0&&!bad,_bad:bad}}
+function pwOk(p){const c=pwChk(p);return c.len&&c.lo&&c.up&&c.num&&c.sym&&c.bad}
+function pwRulesHtml(p,tried,fid){const c=pwChk(p);return `<div class="pwr"${fid?` data-for="${fid}" data-t="${tried?1:0}"`:''} role="list" aria-label="Password requirements">${PW_RULES.map(([k,t])=>{const on=c[k],bad=k==='bad'?c._bad:(!on&&tried);return `<div class="pwri${on?' ok':bad?' bad':''}" role="listitem"><span class="pwrc" aria-hidden="true">${on?'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':''}</span><span>${esc(t)}</span><span class="sr-only">${on?' (met)':' (not met)'}</span></div>`}).join('')}</div>`}
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;const r=document.querySelector('.pwr[data-for="'+t.id+'"]');if(r)r.outerHTML=pwRulesHtml(t.value,r.dataset.t==='1',t.id)});
 const uEmailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||'');
-function uErr(){const f=S.uf;if(!f)return 'x';if(!f.id){if(!f.name)return 'Enter a username.';if(!/^[A-Za-z0-9._-]{3,30}$/.test(f.name))return 'Use 3 to 30 letters, numbers, dots, dashes or underscores for the username.';if(S.users.some(u=>u.name.toLowerCase()===f.name.toLowerCase()))return 'This username is already taken.';if(!uEmailOk(f.email))return 'Enter a valid email address.';if(S.users.some(u=>u.email.toLowerCase()===f.email.toLowerCase()))return 'This email already has a user.';if((f.pw||'').length<6)return 'Password must be at least 6 characters long.';if(!f.pw2)return 'Confirm the password.';if(f.pw2!==f.pw)return 'The passwords do not match. Enter the same password in both fields.';if(!f.human)return 'Confirm the verification.';if(S.users.length>=U_MAX)return 'You can configure at most '+U_MAX+' user accounts.'}return ''}
+function uErr(){const f=S.uf;if(!f)return 'x';if(!f.id){if(!f.name)return 'Enter a username.';if(!/^[A-Za-z0-9._-]{3,30}$/.test(f.name))return 'Use 3 to 30 letters, numbers, dots, dashes or underscores for the username.';if(S.users.some(u=>u.name.toLowerCase()===f.name.toLowerCase()))return 'This username is already taken.';if(!uEmailOk(f.email))return 'Enter a valid email address.';if(S.users.some(u=>u.email.toLowerCase()===f.email.toLowerCase()))return 'This email already has a user.';if(!pwOk(f.pw))return 'Password does not meet all the requirements.';if(!f.pw2)return 'Confirm the password.';if(f.pw2!==f.pw)return 'The passwords do not match. Enter the same password in both fields.';if(!f.human)return 'Confirm the verification.';if(S.users.length>=U_MAX)return 'You can configure at most '+U_MAX+' user accounts.'}return ''}
 function uRead(){const f=S.uf;if(!f)return;const e=document.getElementById('uf-email');if(e&&!f.id)f.email=e.value.trim();const n=document.getElementById('uf-name');if(n&&!f.id)f.name=n.value.trim();const a=document.getElementById('uf-pn'),b=document.getElementById('uf-pc');if(a)f.pn=a.value;if(b)f.pc=b.value;const w=document.getElementById('uf-pw'),w2=document.getElementById('uf-pw2');if(w)f.pw=w.value;if(w2)f.pw2=w2.value;const en=document.getElementById('uf-en'),ec=document.getElementById('uf-ec');if(en)f.en=en.value.trim();if(ec)f.ec=ec.value.trim()}
-function ufPwErrs(){const f=S.uf,e={};if((f.pn||'').length<6)e.n='Password must be at least 6 characters long.';if(!f.pc)e.c='Confirm the new password.';else if(f.pc!==f.pn)e.c='The passwords do not match. Enter the same password in both fields.';return e}
+function ufPwErrs(){const f=S.uf,e={};if(!pwOk(f.pn))e.n='Enter a password that meets all the requirements.';if(!f.pc)e.c='Confirm the new password.';else if(f.pc!==f.pn)e.c='The passwords do not match. Enter the same password in both fields.';return e}
 function ufEmErrs(){const f=S.uf,e={};const n=(f.en||'').toLowerCase();if(!uEmailOk(f.en))e.n='Enter a valid email address.';else if(n===f.email.toLowerCase())e.n='This is already the user\u2019s email address. Enter a different one.';else if(S.users.some(u=>u.id!==f.id&&u.email.toLowerCase()===n))e.n='This email already has a user.';if(!f.ec)e.c='Confirm the new email address.';else if(f.ec.toLowerCase()!==n)e.c='The email addresses do not match. Enter the same address in both fields.';return e}
 function userFormPage(){const f=S.uf;const ed=!!f.id;const err=uErr();
   const pe=f.pt?ufPwErrs():{};const per=m=>m?`<span class="acerr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>${m}</span>`:'';
   const pwf=(lab,id,val,ph,er)=>`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>${lab}</b></span><input class="field${er?' bad':''}" id="${id}" type="password" value="${esc(val||'')}" placeholder="${ph}" autocomplete="new-password" ${er?'aria-invalid="true"':''}>${per(er)}</label>`;
-  const pwCard=ed?slipCard('Change password','<p>Set a new password for this user. They will use it the next time they log in.</p><p>Password must be at least 6 characters long.</p>',`${pwf('New password','uf-pn',f.pn,'Enter new password',pe.n)}${pwf('Confirm new password','uf-pc',f.pc,'Confirm new password',pe.c)}<div class="row2"><button class="btn primary" data-act="ufPw">Update password</button></div>`):'';
+  const pwCard=ed?slipCard('Change password','<p>Set a new password for this user. They will use it the next time they log in.</p>',`${pwf('New password','uf-pn',f.pn,'Enter new password',pe.n)}${pwRulesHtml(f.pn,f.pt,'uf-pn')}${pwf('Confirm new password','uf-pc',f.pc,'Confirm new password',pe.c)}<div class="row2"><button class="btn primary" data-act="ufPw">Update password</button></div>`):'';
   const ee=f.et?ufEmErrs():{};
   const emCard=ed?slipCard('Change email','<p>Update the email address for this user.</p>',`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>Current email</b></span><input class="field" id="uf-cur" value="${esc(f.email)}" readonly></label>${pwf('New email','uf-en',f.en,'new@example.com',ee.n).replace('type="password"','type="text"').replace('autocomplete="new-password"','autocomplete="off"')}${pwf('Confirm new email','uf-ec',f.ec,'new@example.com',ee.c).replace('type="password"','type="text"').replace('autocomplete="new-password"','autocomplete="off"')}<div class="row2"><button class="btn primary" data-act="ufEm">Update email</button></div>`):'';
   const left=`<h3>${ed?'Edit user':'Add a new user'}</h3><p>Choose what this person can see.</p>`;
   const right=`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>Username</b></span><input class="field" id="uf-name" value="${esc(f.name)}" placeholder="e.g. jsmith" autocomplete="off" ${ed?'disabled':''}></label>
    ${ed?'':`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>Email address</b></span><input class="field" id="uf-email" value="${esc(f.email)}" placeholder="user@example.com" autocomplete="off"></label>
-   <label class="slipfield" style="gap:6px;max-width:520px"><span><b>Password</b></span><input class="field" id="uf-pw" type="password" value="${esc(f.pw||'')}" placeholder="Enter password" autocomplete="new-password"><span class="sub">At least 6 characters.</span></label>
+   <label class="slipfield" style="gap:6px;max-width:520px"><span><b>Password</b></span><input class="field" id="uf-pw" type="password" value="${esc(f.pw||'')}" placeholder="Enter password" autocomplete="new-password"></label>${pwRulesHtml(f.pw,false,'uf-pw')}
    <label class="slipfield" style="gap:6px;max-width:520px"><span><b>Confirm password</b></span><input class="field" id="uf-pw2" type="password" value="${esc(f.pw2||'')}" placeholder="Confirm password" autocomplete="new-password"></label>`}
    ${ed?'':`<div class="slipfield" style="gap:6px"><span><b>Human verification</b></span><label class="uhuman"><input type="checkbox" data-act="ufHuman" ${f.human?'checked':''}> I am not a robot</label></div>`}
    <div class="slipfield" style="gap:8px"><span><b>Permissions</b></span><div class="stopt"><label class="switch"><input type="checkbox" role="switch" data-act="ufAn" ${uCanAn(f)?'checked':''} aria-label="Analytics"><span class="track"></span></label><div><b>Analytics</b><div class="sub">Allow this user to see the Analytics page.</div></div></div></div>`;
@@ -3599,7 +3610,7 @@ function ceErrs(){const c=AC().ce,e={};
   if(c.h!=='done')e.h='Confirm that you are human.';return e}
 function cpErrs(){const c=AC().cp,e={};
   if(!c.u)e.u='Enter your current password.';
-  if(c.n.length<6)e.n='Password must be at least 6 characters long.';else if(c.n===c.u)e.n='Choose a password that is different from your current one.';
+  if(!pwOk(c.n))e.n='Enter a password that meets all the requirements.';else if(c.n===c.u)e.n='Choose a password that is different from your current one.';
   if(!c.c)e.c='Confirm your new password.';else if(c.c!==c.n)e.c='The passwords do not match. Enter the same password in both fields.';return e}
 function accountPage(){
   const row=(l,v)=>`<div class="setrow"><div class="sl">${l}</div><div class="sv" style="text-align:left">${v}</div></div>`;
@@ -3613,8 +3624,8 @@ function accountPage(){
    <div class="slipfield" style="gap:6px;max-width:520px"><span><b>reCAPTCHA verification</b></span><div class="au-human${ee.h?' err':''}"><button type="button" class="au-hbtn" data-act="ceHuman" aria-label="Verify that you are human">${hum}</button><span style="flex:1">I'm not a robot</span><span class="au-hs">${AI.shield}reCAPTCHA</span></div>${er(ee.h)}</div>
    ${ce.sent?`<div class="acok">${ICO}We’ve sent a verification link to <b>${esc(ce.sent)}</b>. Your email changes once you verify it.</div>`:''}
    <div class="row2"><button class="btn primary" data-act="ceSend">Update email</button></div>`);
-  const pwCard=slipCard('Change password','<p>Update your password to keep your account secure. Use a strong password with a mix of letters, numbers, and symbols.</p><p>Password must be at least 6 characters long.</p>',
-   `${fld('Current password','cp-u',cp.u,'Enter current password','password',pe.u)}${fld('New password','cp-n',cp.n,'Enter new password','password',pe.n)}${fld('Confirm new password','cp-c',cp.c,'Confirm new password','password',pe.c)}
+  const pwCard=slipCard('Change password','<p>Update your password to keep your account secure. Use a strong password with a mix of letters, numbers, and symbols.</p>',
+   `${fld('Current password','cp-u',cp.u,'Enter current password','password',pe.u)}${fld('New password','cp-n',cp.n,'Enter new password','password',pe.n)}${pwRulesHtml(cp.n,cp.t,'cp-n')}${fld('Confirm new password','cp-c',cp.c,'Confirm new password','password',pe.c)}
    <div class="row2"><button class="btn primary" data-act="cpSave">Update password</button></div>`);
   return settingsHead('Account','')+`<div class="acct" style="max-width:1100px"><div class="setcard"><div class="setcard-h"><h3>Sign-in</h3></div>
    ${row('Email',esc(AUE()))}${row('Account ID','100245')}${row('Account','Standalone account')}${row('Type','Retail')}${row('Plan','Professional')}</div>
@@ -8828,7 +8839,7 @@ function loginPage(){
    </div>${auFoot()}</div></div>`}
 
 function auEmailOk(s){return /^\S+@\S+\.\S+$/.test(s.trim())}
-function auValid(){const f=AU.f;return !!(f.first.trim()&&f.last.trim()&&auEmailOk(f.email)&&f.pw&&f.phone.trim()&&f.ship&&f.agree&&f.human==='done')}
+function auValid(){const f=AU.f;return !!(f.first.trim()&&f.last.trim()&&auEmailOk(f.email)&&pwOk(f.pw)&&f.phone.trim()&&f.ship&&f.agree&&f.human==='done')}
 function auField(id,label,req,inner,err,msg,hint){return `<div class="au-fg"><label class="au-lbl" for="${id}">${label}${req?' <span aria-hidden="true">*</span>':''}</label>${inner}${err?auMsg(msg):''}${hint?`<div class="au-hint">${hint}</div>`:''}</div>`}
 function auInp(id,key,val,o){o=o||{};return `<div class="au-fld${o.err?' err':''}"><input id="${id}" data-ai="${key}" ${o.type?`type="${o.type}"`:''} ${o.ac?`autocomplete="${o.ac}"`:''} ${o.im?`inputmode="${o.im}" maxlength="${o.ml}"`:''}${o.em?' inputmode="email" autocapitalize="off" spellcheck="false"':''} value="${esc(val)}">${o.eye?auEye():''}</div>`}
 function auMulti(k){
@@ -8848,7 +8859,7 @@ function auHear(){
    ${open?`<div class="au-back" data-au="close"></div><div class="au-menu"><div class="au-list" role="listbox">${rows}</div></div>`:''}</div></div>`}
 
 function signupPage(){
-  const f=AU.f,s=AU.sub,eF=s&&!f.first.trim(),eL=s&&!f.last.trim(),eE=s&&!auEmailOk(f.email),eP=s&&!f.pw,eT=s&&!f.phone.trim(),eS=s&&!f.ship,eA=s&&!f.agree,eH=s&&f.human!=='done';
+  const f=AU.f,s=AU.sub,eF=s&&!f.first.trim(),eL=s&&!f.last.trim(),eE=s&&!auEmailOk(f.email),eP=s&&!pwOk(f.pw),eT=s&&!f.phone.trim(),eS=s&&!f.ship,eA=s&&!f.agree,eH=s&&f.human!=='done';
   const shipOpen=AU.open==='ship';
   const human=f.human==='checking'?'<span class="au-spin"></span>':f.human==='done'?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#17855A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':'';
   const emailEmpty=!f.email.trim();
@@ -8863,7 +8874,7 @@ function signupPage(){
     ${auField('au-post','Postcode',0,auInp('au-post','postcode',f.postcode,{ac:'postal-code',im:'numeric',ml:4}))}
    </div>
    ${auField('au-email','Email',1,auInp('au-email','email',f.email,{err:eE,type:'text',ac:'email',em:1}),eE,emailEmpty?'Please enter your email address':'Please enter a valid email address')}
-   ${auField('au-pw','Password',1,auInp('au-pw','pw',f.pw,{err:eP,type:AU.pw?'text':'password',ac:'new-password',eye:1}),eP,'Please enter a password')}
+   ${auField('au-pw','Password',1,auInp('au-pw','pw',f.pw,{err:eP,type:AU.pw?'text':'password',ac:'new-password',eye:1}),eP,f.pw?'Please enter a password that meets all the requirements':'Please enter a password',pwRulesHtml(f.pw,s))}
    ${auField('au-phone','Phone',1,auInp('au-phone','phone',f.phone,{err:eT,type:'tel',ac:'tel'}),eT,'Please enter your phone number','For phone numbers outside Australia, start with a + and your country code.')}
    <div class="au-fg"><span class="au-lbl">How many shipments do you currently send per month? <span aria-hidden="true">*</span></span><div class="au-rel"><div class="au-fld ms${eS?' err':''}" data-au="menu" data-v="ship"><div class="au-chips">${f.ship?`<span style="padding:2px 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.ship)}</span>`:'<span class="au-ph">Select</span>'}</div><button type="button" class="au-eye" aria-haspopup="listbox" aria-expanded="${shipOpen}" aria-label="Open list">${AI.down}</button></div>
      ${shipOpen?`<div class="au-back" data-au="close"></div><div class="au-menu"><div class="au-list" role="listbox">${AU_SHIP.map(l=>`<div class="au-opt" role="option" aria-selected="${f.ship===l}" data-au="ship" data-v="${esc(l)}"><span style="width:16px;display:inline-flex;flex:none">${f.ship===l?AI.tick:''}</span>${esc(l)}</div>`).join('')}</div></div>`:''}
