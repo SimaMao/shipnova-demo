@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: Starshipit-style shell. Brand and menu share one left rail; status tabs sit on the top bar; work happens in a table plus a right-hand drawer. Amber from the LOFKO colour blocks is the single accent; pink and blue appear only as small class tags. */
+/* Layout: reference-style shell. Brand and menu share one left rail; status tabs sit on the top bar; work happens in a table plus a right-hand drawer. Amber from the LOFKO colour blocks is the single accent; pink and blue appear only as small class tags. */
 :root{
   --amber:#FF5000;--amber-ink:#FFFFFF;--amber-hover:#E04600;--amber-soft:#FFF1EB;--amber-line:#FFD0BC;--amber-text:#D63E00;
   --pink:#ED297B;--pink-soft:#FDE4EE;--pink-text:#BF145E;
@@ -304,7 +304,7 @@ tr:last-child td{border-bottom:0}
 .stepper{display:inline-flex;flex-direction:column;vertical-align:middle}.stepper button{border:0;background:none;padding:0 4px;line-height:0;color:var(--fg);cursor:pointer}.stepper button .i{width:16px;height:16px}
 .iconbtn.undo{color:var(--danger)}.wffoot{position:sticky;bottom:0;margin:18px -8px -24px;padding:14px 20px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:flex-end;z-index:5}
 .field.bad{border-color:var(--danger)}.acerr{display:flex;align-items:center;gap:6px;color:var(--danger-text);font-size:12px;line-height:16px}.acerr svg{width:14px;height:14px;flex:none}.acok{display:flex;align-items:flex-start;gap:8px;color:var(--ok-text);font-size:12px;line-height:16px}.acok svg{width:14px;height:14px;flex:none;margin-top:1px}
-.slipcard{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);margin-bottom:16px}.slipl{background:var(--surface-2);padding:26px 28px;border-right:1px solid var(--line)}.slipl h3{margin:0 0 12px;font-size:20px}.slipl p{margin:0 0 12px;color:var(--muted);line-height:1.5}.slipr{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.slipcard{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);margin-bottom:16px}.slipl{background:var(--surface-2);padding:26px 28px;border-right:1px solid var(--line)}.slipl h3{margin:0 0 12px;font-size:20px}.slipl p{margin:0 0 12px;color:var(--muted);line-height:1.5}.slipr{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
 .slipopt{display:flex;gap:12px;align-items:flex-start}.slipopt input{margin-top:4px;accent-color:var(--amber-hover);width:18px;height:18px;flex:none}.slipopt label{flex:1;display:flex;flex-direction:column;gap:2px;cursor:pointer}.slipopt label .sub{font-size:13px}.slipfield{display:flex;flex-direction:column;gap:6px}.slipfield>label{font-weight:600}
 @media (max-width:900px){.slipcard{grid-template-columns:1fr}.slipl{border-right:0;border-bottom:1px solid var(--line)}}
 .logobox{display:inline-grid;place-items:center;height:64px;min-width:130px;padding:0 18px;border:1px solid var(--line-strong);border-radius:10px;font:italic 800 22px system-ui;color:var(--amber-hover);background:var(--surface)}
@@ -465,9 +465,9 @@ th.sortable[aria-sort=descending]::after{opacity:1;border-bottom-width:0;border-
 .backbtn{display:inline-flex;align-items:center;gap:4px;font-weight:600;padding-left:10px}
 .topbar{align-items:center}
 .sw-row{display:flex;gap:12px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.switch{position:relative;display:inline-block;width:42px;height:24px;flex:none}.switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}.switch input:disabled{cursor:not-allowed}
-.switch .track{position:absolute;inset:0;border-radius:999px;background:var(--line-strong);transition:background .15s}.switch .track::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
-.switch input:checked+.track{background:var(--amber)}.switch input:checked+.track::after{transform:translateX(18px)}.switch input:disabled+.track{opacity:.55}.switch input:focus-visible+.track{outline:2px solid var(--blue-text);outline-offset:2px}
+.switch{position:relative;display:inline-block;width:32px;height:18px;flex:none}.switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}.switch input:disabled{cursor:not-allowed}
+.switch .track{position:absolute;inset:0;border-radius:999px;background:var(--line-strong);transition:background .15s}.switch .track::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.switch input:checked+.track{background:var(--amber)}.switch input:checked+.track::after{transform:translateX(14px)}.switch input:disabled+.track{opacity:.55}.switch input:focus-visible+.track{outline:2px solid var(--blue-text);outline-offset:2px}
 #tblcard th,#tblcard td,#tblcard .sub,#tblcard .mono,#tblcard .linkbtn,#tblcard .btn,#tblcard .chip{font-size:14px}
 .pf-mh{display:flex;align-items:center;gap:10px;margin:-16px -18px 14px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}.pf-mh h3{margin:0;flex:1;font-size:15px;font-weight:600;color:var(--fg);text-transform:none;letter-spacing:0}
 .pf-drag{position:relative;width:28px;height:28px;flex:none;background:none;border-radius:6px;display:inline-grid;place-items:center;color:var(--muted);cursor:grab}.pf-drag:hover{background:var(--line);color:var(--fg)}.pf-drag:active{cursor:grabbing}
@@ -578,7 +578,7 @@ select.select{appearance:none;-webkit-appearance:none;background-image:url("data
 .fc.on.inc{background:#E4F4EA;border-color:#8CC9A3;color:#17653F}
 .fc.on.exc{background:#FCE8E6;border-color:#E9928A;color:#A52A1E}
 .fc .fcm{display:inline-flex;vertical-align:-2px;margin-right:4px}
-/* Orders > Hold uses Inter, matching the Starshipit orders page */
+/* Orders > Hold uses Inter, matching the the reference app orders page */
 .main .tab{font-weight:500}.main th{font-weight:500;color:var(--fg)}.main .btn{font-weight:400}.main .btn.primary{font-weight:500}.main .chip{font-weight:500}.main td a,.main td .linkbtn,.main td .ordno{font-weight:400}
 /* Orders > Hold: row 36px, header 38px */
 .main #content table thead th{height:38px;padding-top:6px;padding-bottom:6px}.main thead .colbtn{width:24px;height:24px}.main #content table tbody td{padding-top:3px;padding-bottom:3px}.main #content table tbody tr{height:36px}
@@ -954,7 +954,7 @@ select.select{appearance:none;-webkit-appearance:none;background-image:url("data
 .main.ordl #content #tblcard.hv2 thead .colbtn{color:var(--blue-text)}
 .pop.vpop{padding:12px!important;width:332px;gap:10px}
 body:has(#tblcard.hvhold) .gbar .tab{border-radius:4px}body:has(#tblcard.hvhold) .gbar .tab .count{border-radius:9999px}
-/* tags column: + button, inline remove, Starshipit-style dialog */
+/* tags column: + button, inline remove, reference-style dialog */
 .main.ordl #content #tblcard.hv2 .hv-tags{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
 .main.ordl #content #tblcard.hv2 .tgadd{flex:none;width:24px;height:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--chk-line);border-radius:4px;background:var(--h-surface);color:var(--h-ink);cursor:pointer}.main.ordl #content #tblcard.hv2 .tgadd svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.main.ordl #content #tblcard.hv2 .tgadd:hover{background:var(--h-sub)}
 .tgrm{gap:4px}.tgrm .tgl{min-width:0}.tgx{flex:none;width:14px;height:14px;padding:0;border:0;border-radius:3px;background:none;color:var(--danger,#c02f2f);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.tgx svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.tgx:hover{background:color-mix(in srgb,var(--danger,#c02f2f) 14%,transparent)}
@@ -962,7 +962,7 @@ body:has(#tblcard.hvhold) .gbar .tab{border-radius:4px}body:has(#tblcard.hvhold)
 .tg-body{display:flex;flex-direction:column;gap:18px;min-height:300px}.tg-l{display:block;font-weight:600;font-size:12px;margin-bottom:6px}
 .tg-box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2)}.tg-box .chip.tag{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:2px 8px;font-size:12px;font-weight:400;color:var(--fg)}.tg-box .sub{font-size:12px}
 .tg-find{position:relative}.tg-find .field{width:100%;box-sizing:border-box}.tg-dd{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;box-shadow:var(--shadow);padding:4px;max-height:170px;overflow:auto}.tg-opt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:2px;padding:8px 10px;font-size:12px;color:var(--fg);cursor:pointer}.tg-opt:hover,.tg-opt:focus-visible{background:var(--surface-2)}.tg-opt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;flex:none}
-/* tags: Starshipit badge shape (4px, 2/8 padding), soft tint backgrounds */
+/* tags: the reference app badge shape (4px, 2/8 padding), soft tint backgrounds */
 .main.ordl #content #tblcard.hv2 {--h-tg-bg:#F3F3F3;--h-tg-fg:#181818;--h-tw-bg:#fff4bf;--h-tw-fg:#8a5a00;--h-tb-bg:#ffdfdf;--h-tb-fg:#db2e2e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .main.ordl #content #tblcard.hv2{--h-tg-bg:#2e2b27;--h-tg-fg:#ece8df;--h-tw-bg:#3a2f10;--h-tw-fg:#f5c453;--h-tb-bg:#4a2323;--h-tb-fg:#ff9ea5}}
 :root[data-theme="dark"] .main.ordl #content #tblcard.hv2{--h-tg-bg:#2e2b27;--h-tg-fg:#ece8df;--h-tw-bg:#3a2f10;--h-tw-fg:#f5c453;--h-tb-bg:#4a2323;--h-tb-fg:#ff9ea5}
@@ -1028,7 +1028,7 @@ body:has(#tblcard.hvhold) .gbar .tab{border-radius:4px}body:has(#tblcard.hvhold)
 .main.ordl #content #tblcard.hvhold tbody td{height:38px;padding-top:4px;padding-bottom:4px}
 .main.ordl #content #tblcard.hvhold tbody tr{height:38px}
 .main.ordl #content #tblcard.hvhold>.selbar{height:38px;margin-bottom:-38px}
-/* Hold page corner radii, measured from Starshipit: frame 6px, buttons 4px, inputs and dropdowns 4-5px, badges stay pills */
+/* Hold page corner radii, measured from the reference app: frame 6px, buttons 4px, inputs and dropdowns 4-5px, badges stay pills */
 .main.ordl #content #tblcard.hvhold{border-radius:6px}
 .main.ordl #content #tblcard.hvhold>.selbar{border-radius:0 5px 0 0!important}
 .main.ordl #content #tblcard.hvhold :is(.btn,.btn.sm,.hv-empty .btn,.pw .btn){border-radius:4px}
@@ -1040,7 +1040,7 @@ body:has(#tblcard.hvhold) .gbar .tab{border-radius:4px}body:has(#tblcard.hvhold)
 .main.ordl #content .hvrad :is(.viewbtn,.select,button[data-v=import]){border-radius:5px}
 .main.ordl #content .hvrad .split>.btn:first-child{border-radius:4px 0 0 4px}.main.ordl #content .hvrad .split>.btn:last-child{border-radius:0 4px 4px 0}
 .main.ordl #content .hvrad .count{border-radius:9999px}
-/* Hold page, radii measured from Starshipit: dropdown panels 4px (filter panel and dialogs 6px), menu items 2px, inputs/selects 5px, buttons 4px */
+/* Hold page, radii measured from the reference app: dropdown panels 4px (filter panel and dialogs 6px), menu items 2px, inputs/selects 5px, buttons 4px */
 body:has(#tblcard.hvhold) :is(.pop,.rowmenu,.menu.pop,.colmenu){border-radius:4px}
 body:has(#tblcard.hvhold) .pop.fpanel{border-radius:6px}
 body:has(#tblcard.hvhold) :is(.pop,.rowmenu) :is(.field,.select,input,select){border-radius:5px}
@@ -1079,7 +1079,7 @@ body:has(#tblcard.hvhold) .pop.fpanel .fp-top .seg button.on{background:var(--su
 .main.ordl #content .seg.seg2 button.on{background:var(--surface);color:var(--fg);border:0;box-shadow:none}
 .main.ordl #content .fbox.open,.main.ordl #content .fbox:focus-within{border-color:var(--line-strong);box-shadow:none;outline:0}
 .main.ordl #content .fbox .fin:focus,.main.ordl #content .fbox .fin:focus-visible{outline:0;box-shadow:none}
-/* sidebar menu: 6px items, soft hover, orange-soft selected with a 3px bar (design doc + Starshipit) */
+/* sidebar menu: 6px items, soft hover, orange-soft selected with a 3px bar (design doc + the reference app) */
 @media (min-width:861px){
 .side .nav button{position:relative;border-radius:6px;transition:background-color .12s,color .12s;cursor:pointer}
 .side .nav button:hover:not(.on){background:color-mix(in srgb,var(--surface-2) 60%,var(--line));color:var(--fg)}
@@ -2377,6 +2377,49 @@ body:has(.main.prd) .pop.pxrmenu>button{border-radius:2px}
 .pwrc{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-strong);flex:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 .pwri.ok .pwrc{background:var(--ok);border-color:var(--ok);color:#fff}
 .pwri.bad{color:var(--danger-text)}.pwri.bad .pwrc{border-color:var(--danger)}
+.stact{display:flex;align-items:center;gap:4px;white-space:nowrap}.stsep{width:1px;height:16px;background:var(--line);margin:0 4px}
+.sticon{width:24px;height:24px;border:0;background:none;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;padding:0}.sticon:hover{background:var(--surface-2);color:var(--fg)}.sticon.danger:hover{color:var(--danger-text)}.sticon svg{width:16px;height:16px}
+.stcard{overflow:visible}.stcard .slipl{border-radius:13px 0 0 13px}@media (max-width:900px){.stcard .slipl{border-radius:13px 13px 0 0}}
+.stch{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.stch .pxlogo{width:20px;height:20px;font-size:11px}
+.tbl-wrap th.stlast,.tbl-wrap td.stlast{position:sticky;right:0;z-index:2;border-left:1px solid var(--line);width:1%}.tbl-wrap td.stlast{background:var(--surface)}.tbl-wrap th.stlast{background:var(--surface-2)}
+.sticon.danger{color:var(--danger-text)}.sticon.danger:hover{background:var(--danger-soft);color:var(--danger-text)}
+.stact{gap:12px}
+/* left help panels: every settings card can be collapsed */
+.slipcard.slg .slipl{position:relative}.slipcard.slg .slipl h3{padding-right:40px}.slipcard.slg .pmtog{position:absolute;top:18px;right:14px}
+.slipcard.slg.pmcol .pmtog{right:auto;left:16px}.slipcard.slg.pmcol .slipl>:not(.pmtog){display:none}
+.bcrow{margin:4px 0 14px;gap:14px;flex-wrap:nowrap;align-items:center}.bcrow .crumbs{margin:0}
+.stlg{width:48px;height:48px;font-size:22px;border-radius:10px!important}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.stpc{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.stpl{height:48px;display:flex;align-items:center}.stpn{font-weight:500}.stpm{justify-content:center}.stpmt{font-size:14px;font-weight:600;margin-bottom:6px}
+.stol{margin:0 0 12px;padding-left:18px;color:var(--muted);line-height:1.5;display:flex;flex-direction:column;gap:2px}
+.stlk{color:var(--blue-text);font-weight:600;text-decoration:underline;cursor:pointer}
+.stshop{flex-wrap:nowrap;gap:8px;align-items:center}.stsuf{position:relative;flex:1;max-width:380px;min-width:0}.stsuf .field{width:100%;padding-right:112px}.stsx{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.tbl-wrap tr.stbulk th{background:var(--surface-2);padding:0 12px;height:38px}.stbc{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.stshop a.btn,.stpc a.btn{text-decoration:none;color:var(--fg);display:inline-flex;align-items:center}
+/* Channels: follow the design system scale (32px controls, 4/5px control radii, 6px cards, 12px text, 38px rows, no 700 weight) */
+.main.chn #content :is(.field,.sy-date){height:32px;min-height:32px;box-sizing:border-box;border-radius:4px}
+.main.chn #content .select{height:32px;min-height:32px;box-sizing:border-box;border-radius:5px}
+.main.chn #content .btn:not(.sm){height:32px;min-height:32px;padding-top:0;padding-bottom:0;border-radius:4px;font-weight:500;box-sizing:border-box}
+.main.chn #content .btn.primary{font-weight:600}
+.main.chn #content .btn.sm{height:28px;min-height:28px;border-radius:4px;font-weight:500}
+.main.chn #content a.btn{text-decoration:none}
+.main.chn #content .pmtog{width:28px;height:28px;border-radius:4px;font-size:14px}
+.main.chn #content .slipcard{border-radius:6px}.main.chn #content .slipl{border-radius:5px 0 0 5px}
+@media (max-width:900px){.main.chn #content .slipl{border-radius:5px 5px 0 0}}
+.main.chn #content .slipl h3{font-weight:600}
+.main.chn #content :is(b,strong){font-weight:600}
+.main.chn #content .stopt{border-radius:6px}
+.main.chn #content .stpc{border-radius:6px}
+.main.chn #content .stlg{border-radius:6px!important}
+.main.chn #content .tbl-wrap :is(th,td){box-sizing:border-box}
+.main.chn #content .tbl-wrap thead th{height:38px;padding-top:0;padding-bottom:0}
+.main.chn #content .tbl-wrap tbody td{height:38px;padding-top:0;padding-bottom:0}
+.main.chn #content tr.stbulk th{height:38px}
+.main.chn #content .sticon{width:28px;height:28px}.main.chn #content .sticon svg{width:18px;height:18px}
+.main.chn #content .fs-sel{border-radius:4px}
+td>.switch,td>label.switch{vertical-align:middle;display:inline-block}
+.main.chn #content #sttbl>.tbl-wrap{border:1px solid var(--line);border-radius:6px;overflow-x:auto;overflow-y:hidden}.main.chn #content #sttbl>.tbl-wrap table{margin:0}.main.chn #content #sttbl>.tbl-wrap tbody tr:last-child td{border-bottom:0}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -3015,7 +3058,7 @@ function buyLabel(o){
 const dlOk=o=>purchased(o)&&!o.manifest;
 const dlBtn=(o,c='danger')=>`<button class="${c}" data-act="dropLabelAsk" data-id="${o.id}" ${dlOk(o)?'':`disabled title="${o.manifest?'Already on manifest '+esc(o.manifest)+', so the label cannot be deleted':'No purchased label to delete'}"`}>Delete label</button>`;
 function dropLabel(o){if(!purchased(o))return;o.label=null;if(o.status==='printed'||o.status==='shipped')o.status='new';hist(o,'Label deleted');refresh(o)}
-const WB_DEF={node:'manifest',off:false,noNotify:false,events:false,tag:false,noFul:false,pickup:false};
+const WB_DEF={node:'shipped',off:false,noNotify:false,events:false,tag:false,noFul:false,pickup:false};
 const WB_NODE_L={manifest:'After manifest',shipped:'After dispatch or mark shipped',manual:'Only when I use Writeback to source'};
 const wbOf=t=>Object.assign({},WB_DEF,t&&t.wb);
 function wbFix(w){if(w.off||w.noNotify)w.events=false;if(!w.tag)w.noFul=false}
@@ -3126,7 +3169,7 @@ function renderApp(){
     ${S.route==='settings'?settingsNav():`<nav class="nav">${NAVG.map(([g,ks])=>(g?`<div class="nav-label">${g}</div>`:'')+ks.map(k=>{const [,l,i]=NAV.find(x=>x[0]===k);return `<button class="${active===k?'on':''}" data-act="nav" data-k="${k}">${ico(i)}<span>${l}</span></button>`}).join('')).join('')}</nav>`}
  <div class="side-foot">${S.route==='settings'?'':`<nav class="nav foot-nav"><button class="${active==='billing'?'on':''}" data-act="nav" data-k="billing">${ico('card')}<span>Billing</span></button><button data-act="settingsOpen" data-v="account">${ico('gear')}<span>Settings</span></button></nav>`}</div>
   </aside>
-  <section class="main ${S.route==='settings'?'set':''} ${S.route==='order'||(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find')?'ordp':''} ${S.route==='orders'?'ordl':''} ${S.route==='inventory'||S.route==='inbound'?'ordl inv':''} ${S.route==='manifests'||S.route==='tracking'?'ordl mnf':''} ${S.route==='quotes'?'quo':''} ${S.route==='analytics'?'ana':''} ${S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'||S.route==='asn'?'prd':''} ${S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?'pxdp':''} ${S.route==='products'?'lst ordl prl':S.route==='address'?'lst':''}">${topbar()}<div class="content" id="content">${page()}</div></section>`;
+  <section class="main ${S.route==='settings'?'set':''} ${S.route==='settings'&&S.setTab==='channels'?'chn':''} ${S.route==='order'||(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find')?'ordp':''} ${S.route==='orders'?'ordl':''} ${S.route==='inventory'||S.route==='inbound'?'ordl inv':''} ${S.route==='manifests'||S.route==='tracking'?'ordl mnf':''} ${S.route==='quotes'?'quo':''} ${S.route==='analytics'?'ana':''} ${S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'||S.route==='asn'?'prd':''} ${S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?'pxdp':''} ${S.route==='products'?'lst ordl prl':S.route==='address'?'lst':''}">${topbar()}<div class="content" id="content">${page()}</div></section>`;
 }
 function gbar(name,mid){return `<div class="topbar gbar"><h1>${name}</h1>${mid||''}<div class="top-right">${topTools()}</div></div>`}
 function subbar(inner){return `<div class="topbar subbar">${inner}</div>`}
@@ -3497,7 +3540,7 @@ function userFormPage(){const f=S.uf;const ed=!!f.id;const err=uErr();
    <label class="slipfield" style="gap:6px;max-width:520px"><span><b>Confirm password</b></span><input class="field" id="uf-pw2" type="password" value="${esc(f.pw2||'')}" placeholder="Confirm password" autocomplete="new-password"></label>`}
    ${ed?'':`<div class="slipfield" style="gap:6px"><span><b>Human verification</b></span><label class="uhuman"><input type="checkbox" data-act="ufHuman" ${f.human?'checked':''}> I am not a robot</label></div>`}
    <div class="slipfield" style="gap:8px"><span><b>Permissions</b></span><div class="stopt"><label class="switch"><input type="checkbox" role="switch" data-act="ufAn" ${uCanAn(f)?'checked':''} aria-label="Analytics"><span class="track"></span></label><div><b>Analytics</b><div class="sub">Allow this user to see the Analytics page.</div></div></div></div>`;
-  return `<div class="row2" style="margin:4px 0 8px"><button class="btn backbtn" data-act="ufBack">${ico('left')}Back</button></div>`+settingsHead(ed?'Edit user':'Add user',ed?'Change this user\u2019s access.':'Add a new user to your account.')+`<div class="crumbs"><button class="linkbtn" data-act="ufBack" data-k="settings">Settings</button> › <button class="linkbtn" data-act="ufBack">Users</button> › <span>${ed?'Edit user':'Add user'}</span></div><div style="max-width:1200px">
+  return `<div class="row2 bcrow"><button class="btn backbtn" data-act="ufBack">${ico('left')}Back</button><div class="crumbs"><button class="linkbtn" data-act="ufBack" data-k="settings">Settings</button> › <button class="linkbtn" data-act="ufBack">Users</button> › <span>${ed?'Edit user':'Add user'}</span></div></div>`+settingsHead(ed?'Edit user':'Add user',ed?'Change this user\u2019s access.':'Add a new user to your account.')+`<div style="max-width:1200px">
    <div class="slipcard"><div class="slipl">${left}</div><div class="slipr">${right}</div></div>
    ${ed?emCard+pwCard:''}
    <div class="savebar"><span class="sub" id="uf-msg">${(f.email||f.name||f.pw)&&err&&!ed?esc(err):''}</span><button class="btn" data-act="ufBack">Cancel</button><button class="btn primary" id="uf-save" data-act="ufSave" ${err?'disabled':''}>Save</button></div></div>`}
@@ -3536,38 +3579,62 @@ const finOf=t=>(t&&Array.isArray(t.fin)&&t.fin.length?t.fin.slice():['any']);
 const finSum=f=>f.includes('any')?'Any':FIN_OPTS.filter(x=>f.includes(x[0])).map(x=>x[1]).join(', ');
 const finKey=p=>String(p||'').toLowerCase().replace(/\s+/g,'_');
 const finMatch=(st,r)=>{const f=finOf(st);return f.includes('any')||f.includes(finKey(r.pay))};
-function storesPage(){
-  const rows=S.stores.map(t=>{const held=S.orders.filter(o=>o.channel===t.channel&&o.status==='short'&&unmappedOf(o).length).length;
-    return `<tr><td><b>${esc(t.channel)}</b><div class="sub" style="font-size:12.5px">${esc(t.name)}</div></td><td><span class="chip ok">Connected</span><div class="sub" style="font-size:12.5px">Last sync ${t.last}</div></td><td>${esc(storeRuleShort(t))}${held?`<div class="sub" style="font-size:12.5px;color:var(--danger-text,#b42318)">${held} ${held===1?'order is':'orders are'} on hold for a listing that is not linked</div>`:''}</td><td>${esc(finSum(finOf(t)))}</td><td>${wbOf(t).off?'<span class="sub">Disabled</span>':esc(WB_NODE_L[wbOf(t).node])}</td><td class="right"><button class="btn sm" data-act="stEdit" data-id="${t.id}">Edit settings</button></td></tr>`}).join('');
-  return settingsHead('Channels','Choose what happens when an order arrives with a listing that is not in your products yet.')+`<div style="max-width:1100px"><div class="aucard"><div class="aubar"><span class="sub">${S.stores.length} connected ${S.stores.length===1?'channel':'channels'}</span><button class="btn primary" data-act="stNew">Connect channel</button></div>
-  <table class="autbl"><thead><tr><th>Channel</th><th>Status</th><th>Listings not in your products</th><th>Order financial status</th><th>Writeback</th><th class="right">Actions</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="sub" style="margin-top:14px;max-width:760px">Listings come in with each order. Mapping links a listing to a product you already have, so the order uses that product's stock. If a listing cannot be mapped or created, the order stays in New with the tag <b>Listing not linked</b> and cannot be processed until you link it.</p></div>`}
-function storeModal(){const d=S.stEd;if(!d)return '';const ed=!!d.id;const avail=PLATFORMS.filter(x=>!S.stores.some(t=>t.channel===x));
+const stDt=v=>{const m=/^(\d\d\/\d\d\/\d\d) (\d\d):(\d\d)$/.exec(v||'');if(!m)return esc(v||'');const h=+m[2],h12=h%12||12;return '<span class="nofix">'+m[1]+' '+String(h12).padStart(2,'0')+':'+m[3]+' '+(h<12?'AM':'PM')+'</span>'};
+const ST_PLAT=[['eBay','#2563EB','e'],['BigCommerce','#1F2937','B'],['Magento','#E8590C','M'],['Shopify','#1F8A4C','S'],['Neto','#2B9BC9','n'],['Groupon','#53A318','G'],['Amazon AU','#E08A00','A'],['Tradevine','#374151','T'],['Cin7','#1D3FFF','C'],['PrestaShop','#C2185B','P'],['Kogan','#C62839','K'],['ChannelAdvisor','#475569','C'],['Cin7 Core','#1E3A8A','C'],['Unleashed','#D9473F','U'],['Bunnings','#0F5E4D','B'],['Shopline','#111827','S'],['NetSuite','#B3261E','N'],['MYOB Exo','#6D28D9','M'],['WooCommerce','#7F54B3','W'],['Temu','#EA7A1A','T'],['FreedomStore','#111827','F'],['Omnivore','#43A047','O'],['Woolworths','#2E7D32','W']];
+const stLogo=(ch,lg)=>{const p=ST_PLAT.find(x=>x[0]===ch)||[ch,'#6B6B6B',(ch||'?').slice(0,1).toUpperCase()];return `<span class="pxlogo${lg?' stlg':''}" style="background:${p[1]}" aria-hidden="true">${p[2]}</span>`};
+function stFiltered(){const q=(S.stQ||'').trim().toLowerCase();return S.stores.filter(t=>!q||t.channel.toLowerCase().includes(q)||t.name.toLowerCase().includes(q))}
+function storesTable(){S.stSel=S.stSel||new Set();const rows=stFiltered();const allOn=rows.length>0&&rows.every(t=>S.stSel.has(t.id));
+  const body=rows.map(t=>{const held=S.orders.filter(o=>o.channel===t.channel&&o.status==='short'&&unmappedOf(o).length).length;const nm=esc(t.channel+' ('+t.name+')');
+    return `<tr><td><input type="checkbox" data-act="stSel" data-id="${t.id}" ${S.stSel.has(t.id)?'checked':''} aria-label="Select ${nm}"></td><td><span class="stch">${stLogo(t.channel)}<b>${esc(t.channel)}</b></span></td><td>${esc(t.name)}${held?`<div class="sub" style="color:var(--danger-text)">${held} ${held===1?'order is':'orders are'} on hold for a listing that is not linked</div>`:''}</td><td style="white-space:nowrap">${stDt(t.last)}</td><td><label class="switch"><input type="checkbox" role="switch" data-act="stSyncTog" data-id="${t.id}" ${t.sync!==false?'checked':''} aria-label="Sync orders for ${nm}"><span class="track"></span></label></td><td class="stlast"><div class="stact"><button class="linkbtn" data-act="stEdit" data-id="${t.id}" aria-label="Edit ${nm}">Edit</button><button class="sticon danger" data-act="stDelAsk" data-id="${t.id}" title="Disconnect channel" aria-label="Disconnect ${nm}">${ico('trash')}</button></div></td></tr>`}).join('');
+  return `<div class="tbl-wrap"><table style="min-width:640px"><thead>${S.stSel.size?`<tr class="stbulk"><th style="width:36px"><input type="checkbox" data-act="stSelAll" ${allOn?'checked':''} aria-label="Select all channels"></th><th colspan="5"><span class="stbc"><b>${S.stSel.size} selected</b><button class="btn sm" data-act="stSyncAll">${ico('refresh')}Sync store items</button><button class="linkbtn" data-act="stSelClear">Clear</button></span></th></tr>`:`<tr><th style="width:36px"><input type="checkbox" data-act="stSelAll" ${allOn?'checked':''} aria-label="Select all channels"></th><th>Channel</th><th>Store name</th><th>Last synced</th><th>Sync orders</th><th class="stlast"><span class="sr-only">Actions</span></th></tr>`}</thead><tbody>${body||`<tr><td colspan="6" class="sub">${S.stores.length?'No channels found.':'No channels connected yet.'}</td></tr>`}</tbody></table></div>`}
+function storesPage(){if(S.stEd)return storeFormPage();
+  const left=`<p>Use channels to streamline your fulfilment. We import order details to generate labels and customs documents, then send tracking updates and delivery status back to your connected platforms.</p>`;
+  const right=`<div class="row2" style="justify-content:space-between;flex-wrap:wrap"><div class="tgsearch" style="flex:1;min-width:220px"><span class="tgsi">${ico('search')}</span><input class="field" id="stq" placeholder="Search by channel or store name" value="${esc(S.stQ||'')}" aria-label="Search by channel or store name" autocomplete="off"></div><div class="row2"><button class="btn primary" data-act="stNew">${ico('plus')}Add channel</button></div></div><div id="sttbl">${storesTable()}</div>`;
+  return settingsHead('Channels','')+`<div><div class="slipcard ${S.chCollapse?'pmcol':''}"><div class="slipl"><div class="row2" style="justify-content:space-between;align-items:flex-start"><h3>Channels</h3><button class="pmtog" data-act="chLeft" aria-label="${S.chCollapse?'Show':'Hide'} help panel">${S.chCollapse?'»':'«'}</button></div>${S.chCollapse?'':left}</div><div class="slipr">${right}</div></div></div>`}
+function stPerErr(d){if(!d.perFrom||!d.perTo)return '';if(d.perFrom>d.perTo)return 'The start date is after the end date.';if(d.perFrom<synMin()||d.perTo>DEMO_TODAY)return 'Choose dates within the last 30 days.';return ''}
+const stShopName=d=>d.channel==='Shopify'?d.name.replace(/\.myshopify\.com$/i,'')+'.myshopify.com':d.name;
+function stRd(){const a=document.getElementById('st-addr');if(a&&S.stEd)S.stEd.addr=a.value}
+function storeFormPage(){const d=S.stEd;if(!d.id&&d.step!=='form')return storePickPage();const ed=!!d.id;
   const by=d.mapBy==='sku'?'SKU':'barcode';
   const res=d.autoMap&&d.autoCreate?`Each new listing is matched to a product by ${by}. If nothing matches, a new product is created. Orders are never left waiting for a product.`:d.autoMap?`Each new listing is matched to a product by ${by}. If nothing matches, the order stays in New (Listing not linked) until you link a product.`:d.autoCreate?`A new product is created for every new listing. Existing products are not checked, so you may get duplicates.`:'No product is matched or created. Every order with a new listing stays in New (Listing not linked) until you link it yourself.';
-  const W=d.wb||(d.wb=wbOf(d));const ch=d.channel,sh=ch==='Shopify';
-  const wbc=(k,title,desc,dis)=>`<div class="wbopt ${dis?'dis':''}"><input type="checkbox" id="wb-${k}" data-act="stWb" data-k="${k}" ${W[k]?'checked':''} ${dis?'disabled':''}><label for="wb-${k}"><b>${title}</b><span class="sub">${desc}</span></label></div>`;
-  const wbHtml=`<div class="wbsec"><div><h3 style="margin:4px 0 4px;font-size:15px">Writeback</h3><p class="sub" style="margin:0">Control how shipped orders, fulfilments, tracking${sh?', tags,':''} and customer notifications are sent back to ${esc(ch)}.</p></div>
-   <label class="slipfield" style="gap:6px;max-width:420px"><span>When to write back</span><select class="select" data-in="stWbNode" ${W.off?'disabled':''}>${Object.entries(WB_NODE_L).map(([v,l])=>`<option value="${v}" ${W.node===v?'selected':''}>${l}${v==='manifest'?' (default)':''}</option>`).join('')}</select><span class="sub">Writeback to source is also in the More actions menu of Printed and Shipped orders.</span></label>
-   ${wbc('off','Disable writeback','Orders will not be updated or marked as fulfilled in '+esc(ch)+'.')}
-   ${wbc('noNotify','Disable '+esc(ch)+' customer notification','Customers will not be notified by '+esc(ch)+' when an order is updated as shipped.',W.off)}
-   ${wbc('events','Enable fulfilment event writeback','Carrier tracking events will be sent to '+esc(ch)+'. This can only be enabled when writeback and '+esc(ch)+' customer notifications are enabled.',W.off||W.noNotify)}
-   ${sh?wbc('tag','Tag orders as shipped and add tracking to order note','Adds the "SHIPPED" order tag and appends carrier tracking details to the order note in Shopify. Shopify fulfilments are not created when this option is enabled.',W.off)+wbc('noFul','Do not create Shopify fulfilments after tag and note writeback','Use this only when another third party fulfilment service will complete the Shopify fulfilment.',W.off||!W.tag)+wbc('pickup','Mark pickup in store orders as ready for pickup','Pickup in store orders will be marked as ready for pickup in Shopify when writeback occurs.',W.off):''}
-   </div>`;
+  const W=d.wb||(d.wb=wbOf(d));const ch=d.channel;
   const F=d.fin=finOf(d);
+  const card=(title,intro,body)=>`<div class="slipcard stcard"><div class="slipl"><h3>${title}</h3>${intro}</div><div class="slipr">${body}</div></div>`;
   const finPop=d.dd?`<div class="fs-bd" data-act="stFinDd"></div><div class="fs-pop" role="listbox" aria-multiselectable="true">${FIN_OPTS.concat([['any','Any']]).map(([k,l])=>`<label class="fs-opt" role="option" aria-selected="${F.includes(k)}"><input type="checkbox" data-act="stFin" data-v="${k}" ${F.includes(k)?'checked':''}><span>${l}</span></label>`).join('')}</div>`:'';
-  const finHtml=`<div class="finsec"><div><h3 style="margin:4px 0 4px;font-size:15px">Orders to import</h3><p class="sub" style="margin:0">Only orders with these financial statuses are imported from ${esc(ch)}. Orders with any other status stay in ${esc(ch)} and are not imported.</p></div>
-   <div class="slipfield" style="gap:6px;max-width:420px"><span id="fs-l">Order financial status</span><div class="fs-w"><button type="button" class="fs-sel" data-act="stFinDd" aria-labelledby="fs-l" aria-haspopup="listbox" aria-expanded="${!!d.dd}"><span>${esc(finSum(F))}</span>${ico('down')}</button>${finPop}</div></div></div>`;
   const opt=(act,on,title,desc,extra)=>`<div class="stopt"><label class="switch"><input type="checkbox" role="switch" data-act="${act}" ${on?'checked':''} aria-label="${title}"><span class="track"></span></label><div><b>${title}</b><div class="sub">${desc}</div>${extra||''}</div></div>`;
-  return modalShell(`<div class="md-head"><h2>${ed?'Channel settings':'Connect channel'}</h2><button class="x" data-act="stCancel" aria-label="Close">${ico('close')}</button></div><div class="md-body stack">
-   ${ed?`<div><b>${esc(d.channel)}</b> <span class="sub">${esc(d.name)}</span></div>`:`<label class="slipfield" style="gap:6px">Platform<select class="select" data-in="stPlat">${avail.map(x=>`<option ${d.channel===x?'selected':''}>${x}</option>`).join('')}</select></label><label class="slipfield" style="gap:6px">Store name or URL<input class="field" id="st-name" value="${esc(d.name)}" placeholder="e.g. my-shop.myshopify.com" autocomplete="off"></label>`}
-   <div><h3 style="margin:4px 0 4px;font-size:15px">Listings that come in with orders</h3><p class="sub" style="margin:0">When an order has a listing that is not in your products yet, choose what ShipNova should do. This decides whether the order can be processed straight away.</p></div>
-   ${opt('stMap',d.autoMap,'Map to an existing product','Match the listing to a product you already have, so the order uses that product and its stock.',d.autoMap?`<label class="row2" style="gap:8px;margin-top:8px">Match by <select class="select" data-in="stMapBy" style="max-width:160px"><option value="sku" ${d.mapBy==='sku'?'selected':''}>SKU</option><option value="barcode" ${d.mapBy==='barcode'?'selected':''}>Barcode</option></select></label>`:'')}
+  const sh=ch==='Shopify';const nm=d.name||'';const pre=sh?nm.replace(/\.myshopify\.com$/i,''):nm;
+  const steps=(x)=>`<p>To enable ${x}:</p><ol class="stol"><li>Enter your ${x} store name</li><li>Click 'Authorise'</li><li>Follow the prompts in ${x}</li><li>Return to ShipNova and test the connection by clicking 'Test to ensure it works'</li></ol>`;
+  const chIntro=`<p>Enter your ${esc(ch)} store name, then authorise the connection to send orders and fulfilment updates between ${esc(ch)} and ShipNova.</p>${steps(esc(ch))}${sh?'<p>For more information, please read our <a class="stlk" role="link" tabindex="0">support guide</a>.</p>':''}`;
+  const stat=`${d.auth?`<span class="acok">${ico('check')}${d.tested?'Authorised. The connection works.':'Authorised.'}</span>`:''}`;
+  const chBody=sh?`<div class="slipfield" style="gap:6px"><span><b>Store name</b></span><span class="sub">Enter the store prefix before .myshopify.com.</span></div>
+   <div class="row2 stshop"><div class="stsuf"><input class="field" id="st-name" value="${esc(pre)}" placeholder="your-store" autocomplete="off" aria-label="Store name"><span class="stsx" aria-hidden="true">.myshopify.com</span></div>${pre?`<a class="btn" href="https://${esc(pre)}.myshopify.com" target="_blank" rel="noopener">Visit</a>`:`<button class="btn" disabled>Visit</button>`}<button class="btn primary" data-act="stAuth">Authorise</button></div>
+   <div class="row2"><button class="btn" data-act="stTest">Test to ensure it works</button></div>${stat}`
+   :`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>Store name</b></span><input class="field" id="st-name" value="${esc(nm)}" placeholder="e.g. ShipNova Home" autocomplete="off"></label><label class="slipfield" style="gap:6px;max-width:520px"><span><b>Store address</b></span><input class="field" id="st-addr" value="${esc(d.addr||'')}" placeholder="e.g. https://my-shop.example.com" autocomplete="off"></label>
+   <div class="row2"><button class="btn primary" data-act="stAuth">Authorise</button><button class="btn" data-act="stTest">Test to ensure it works</button></div>${stat}`;
+  const chCard=card(esc(ch)+' settings',chIntro,chBody);
+  const lsCard=card('Listing handling','<p>When an order has a listing that is not in your products yet, choose what ShipNova should do. This decides whether the order can be processed straight away.</p>',
+   `${opt('stMap',d.autoMap,'Map to an existing product','Match the listing to a product you already have, so the order uses that product and its stock.','')}
    ${opt('stCreate',d.autoCreate,'Create a new product','Create a product from the listing when there is no match (or mapping is off). New products start with 0 on hand.')}
-   <div class="note" style="margin:0"><b>Result:</b> ${res}</div>
-   ${finHtml}
-   ${wbHtml}</div>
-   <div class="md-foot"><button class="btn" data-act="stCancel">Cancel</button><button class="btn primary" data-act="stSave">${ed?'Save':'Connect channel'}</button></div>`)}
+   <div class="note" style="margin:0"><b>Result:</b> ${res}</div>`);
+  const PER=[['today','Today'],['3','Last 3 days'],['7','Last 7 days'],['14','Last 14 days'],['30','Last 30 days'],['custom','Custom']];
+  const per=d.per||'30',perErr=per==='custom'&&d.perFrom&&d.perTo?stPerErr(d):'';
+  const finCard=card('Import settings',`<p>Choose which orders ShipNova imports from ${esc(ch)}. Only orders with a selected status that were placed in the chosen period are imported. Other orders stay in ${esc(ch)}.</p>`,
+   `<div class="slipfield" style="gap:6px;max-width:520px"><span id="fs-l"><b>Status to import</b></span><div class="fs-w"><button type="button" class="fs-sel" data-act="stFinDd" aria-labelledby="fs-l" aria-haspopup="listbox" aria-expanded="${!!d.dd}"><span>${esc(finSum(F))}</span>${ico('down')}</button>${finPop}</div></div>
+   <label class="slipfield" style="gap:6px;max-width:520px"><span><b>Sync period</b></span><select class="select" data-in="stPer">${PER.map(([v,l])=>`<option value="${v}" ${per===v?'selected':''}>${l}</option>`).join('')}</select></label>
+   ${per==='custom'?`<div class="row2" style="gap:12px;flex-wrap:wrap"><label class="slipfield" style="gap:6px"><span><b>From</b></span><input type="date" class="field" style="width:160px" id="st-pf" data-in="stPerFrom" value="${esc(d.perFrom||'')}" min="${synMin()}" max="${DEMO_TODAY}"></label><label class="slipfield" style="gap:6px"><span><b>To</b></span><input type="date" class="field" style="width:160px" id="st-pt" data-in="stPerTo" value="${esc(d.perTo||'')}" min="${synMin()}" max="${DEMO_TODAY}"></label></div>${perErr?`<span class="sy-err">${ico('alert')}${perErr}</span>`:!(d.perFrom&&d.perTo)?'<span class="sub">Up to 30 days back</span>':''}`:''}`);
+  const wbCard=card('Writeback',`<p>Control how shipped orders, fulfilments, tracking and customer notifications are sent back to ${esc(ch)}.</p>`,
+   `<label class="slipfield" style="gap:6px;max-width:520px"><span><b>When to write back</b></span><select class="select" data-in="stWbNode">${Object.entries(WB_NODE_L).map(([v,l])=>`<option value="${v}" ${W.node===v?'selected':''}>${l}${v==='shipped'?' (default)':''}</option>`).join('')}</select></label>`);
+  const crumb=ed?`<span>Edit settings</span>`:`<button class="linkbtn" data-act="stBack">Add channel</button> › <span>${esc(ch)}</span>`;
+  return `<div class="row2 bcrow"><button class="btn backbtn" data-act="stBack">${ico('left')}Back</button><div class="crumbs"><button class="linkbtn" data-act="stCancel" data-k="settings">Settings</button> › <button class="linkbtn" data-act="stCancel">Channels</button> › ${crumb}</div></div>`+settingsHead(ed?'Edit channel settings':'Add channel','')+`<div>
+   ${chCard}${lsCard}${finCard}${wbCard}
+   <div class="savebar"><button class="btn" data-act="stCancel">Cancel</button><button class="btn primary" data-act="stSave">${ed?'Save':'Add channel'}</button></div></div>`}
+
+function stGridHtml(){const q=(S.stPQ||'').trim().toLowerCase();const rows=ST_PLAT.filter(p=>!q||p[0].toLowerCase().includes(q));
+  return rows.map(p=>`<div class="stpc"><div class="stpl">${stLogo(p[0],1)}</div><div class="stpn">${esc(p[0])}</div><button class="btn" data-act="stPick" data-v="${esc(p[0])}" aria-label="Select ${esc(p[0])}">Select</button></div>`).join('')+(q&&!rows.length?'<div class="sub" style="grid-column:1/-1">No platforms found.</div>':'')}
+function storePickPage(){
+  const left=`<p>Choose an ecommerce platform to connect your store and import orders automatically. If the platform you need is not listed, you can <a class="stlk" role="link" tabindex="0">request it</a>.</p>`;
+  const right=`<div class="tgsearch"><span class="tgsi">${ico('search')}</span><input class="field" id="stpq" placeholder="Search" value="${esc(S.stPQ||'')}" aria-label="Search platforms" autocomplete="off"></div><div class="stgrid" id="stgrid">${stGridHtml()}</div>`;
+  return `<div class="row2 bcrow"><button class="btn backbtn" data-act="stCancel">${ico('left')}Back</button><div class="crumbs"><button class="linkbtn" data-act="stCancel" data-k="settings">Settings</button> › <button class="linkbtn" data-act="stCancel">Channels</button> › <span>Add channel</span></div></div>`+settingsHead('Add channel','')+`<div><div class="slipcard"><div class="slipl"><h3>eCommerce platforms</h3>${left}</div><div class="slipr">${right}</div></div></div>`}
 
 const hrLbl=h=>(h%12===0?12:h%12)+(h<12?' am':' pm');
 const amOn=a=>a.carriers.length>0&&a.hours.length>0;
@@ -4893,7 +4960,6 @@ function modalHtml0(m){
   if(m.type==='repgen')return repGenModal();
   if(m.type==='repsch')return repSchModal();
   if(m.type==='aurule')return auModal();
-  if(m.type==='store')return storeModal();
   if(m.type==='holdset')return holdSetModal(m);
   if(m.type==='holdinfo'){const o=ord(m.id);if(!o||o.status!=='short')return '';
     return modalShell(`<div class="md-head"><div><h2>Why ${esc(o.no)} is on hold</h2><div class="sub">${esc(o.customer)} · ${esc(o.channel)}</div></div><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body hinfo">${holdBlock(o)}</div><div class="md-foot"><button class="btn primary" data-act="closeModal">Close</button></div>`,true)}
@@ -8243,7 +8309,7 @@ document.addEventListener('click',e=>{
     case 'shortView':S.shortView=v;break;
     case 'lowOnly':S.lowOnly=v==='1';break;
     case 'settingsOpen':{if(S.route!=='settings'){S.backRoute=S.route;S.backLbl=el.dataset.ctx?ctxBackLabel():null}S.route='settings';S.setTab=v||'account';S.pop=null;S.sel.clear();S.drawer=null;S.pdrawer=null;S.modal=null;S.invEdit=null;
-      if(el.dataset.store){const t=S.stores.find(x=>x.id===el.dataset.store);if(t){S.stEd=Object.assign({},t,{wb:wbOf(t)});S.modal={type:'store'}}}
+      if(el.dataset.store){const t=S.stores.find(x=>x.id===el.dataset.store);if(t){S.stEd=Object.assign({},t,{wb:wbOf(t),fin:finOf(t),dd:false})}}
       if(el.dataset.rule){const r=S.rules.find(x=>x.id===el.dataset.rule);if(r){S.auEd=clone(r);S.modal={type:'aurule'}}}
       break}
     case 'settingsBack':S.route=S.backRoute&&S.backRoute!=='settings'?S.backRoute:'orders';S.invEdit=null;S.pop=null;break;
@@ -8322,16 +8388,30 @@ document.addEventListener('click',e=>{
     case 'pmSave':{if(S.pmForm){toast('Save or cancel the open package first');return}S.pm=clone(S.pmEd);syncBoxes();toast('Packaging settings saved');break}
     case 'pmDiscard':S.pmEd=clone(S.pm);S.pmForm=null;toast('Changes discarded');break;
     case 'storeGo':{if(S.route!=='settings')S.backRoute=S.route;S.pop=null;S.sel.clear();S.route='settings';S.setTab='channels';S.modal=null;break}
-    case 'stNew':{const a=PLATFORMS.filter(x=>!S.stores.some(t=>t.channel===x));S.stEd={id:null,channel:a[0],name:'',autoMap:true,mapBy:'sku',autoCreate:false,fin:['any'],dd:false,wb:Object.assign({},WB_DEF)};S.modal={type:'store'};break}
-    case 'stEdit':{const t=S.stores.find(x=>x.id===id);S.stEd=Object.assign({},t,{wb:wbOf(t),fin:finOf(t),dd:false});S.modal={type:'store'};break}
-    case 'stCancel':S.modal=null;S.stEd=null;break;
-    case 'stFinDd':{const n=$('#st-name');if(n)S.stEd.name=n.value;S.stEd.dd=!S.stEd.dd;break}
-    case 'stFin':{const n=$('#st-name');if(n)S.stEd.name=n.value;let f=finOf(S.stEd);if(v==='any')f=['any'];else{f=f.filter(x=>x!=='any');f=f.includes(v)?f.filter(x=>x!==v):f.concat(v);if(!f.length)f=['any']}S.stEd.fin=f;break}
-    case 'stWb':{const n=$('#st-name');if(n)S.stEd.name=n.value;const w=S.stEd.wb;w[el.dataset.k]=!w[el.dataset.k];wbFix(w);break}
-    case 'stMap':case 'stCreate':{const n=$('#st-name');if(n)S.stEd.name=n.value;if(a==='stMap')S.stEd.autoMap=!S.stEd.autoMap;else S.stEd.autoCreate=!S.stEd.autoCreate;break}
-    case 'stSave':{const d=S.stEd;const n=$('#st-name');if(n)d.name=n.value.trim();if(!d.id&&!d.name){toast('Enter the store name or URL');return}
-      if(d.id){const t=S.stores.find(x=>x.id===d.id);t.autoMap=d.autoMap;t.mapBy=d.mapBy;t.autoCreate=d.autoCreate;t.fin=finOf(d);t.wb=Object.assign({},d.wb);const r=applyStore(t);S.modal=null;S.stEd=null;toast('Channel settings saved for '+t.channel+'.'+(r.rel?' '+r.rel+(r.rel===1?' held order':' held orders')+' released to New.':''))}
-      else{S.stores.push({id:'st'+(Date.now()%100000),channel:d.channel,name:d.name,last:'Just now',autoMap:d.autoMap,mapBy:d.mapBy,autoCreate:d.autoCreate,fin:finOf(d),wb:Object.assign({},d.wb)});S.modal=null;S.stEd=null;toast(d.channel+' connected. '+storeRuleShort(S.stores[S.stores.length-1])+'.')}break}
+    case 'stNew':{S.stPQ='';S.stEd={id:null,step:'pick',channel:'',name:'',addr:'',auth:false,per:'30',autoMap:true,mapBy:'sku',autoCreate:false,fin:['any'],dd:false,wb:Object.assign({},WB_DEF)};S.modal=null;break}
+    case 'stEdit':{const t=S.stores.find(x=>x.id===id);S.stEd=Object.assign({},t,{wb:wbOf(t),fin:finOf(t),dd:false,auth:true,step:'form'});S.modal=null;break}
+    case 'stPick':{S.stEd.step='form';S.stEd.channel=v;S.stEd.name='';S.stEd.addr='';S.stEd.auth=false;S.stEd.tested=false;break}
+    case 'stBack':{if(S.stEd&&!S.stEd.id&&S.stEd.step==='form'){S.stEd.step='pick'}else{S.stEd=null;S.modal=null}break}
+    case 'stAuth':{const n=$('#st-name');if(n)S.stEd.name=n.value.trim();stRd();const d=S.stEd;if(!d.name){toast('Enter your '+d.channel+' store name first');return}d.auth=true;d.tested=false;toast(d.channel+' authorised for '+stShopName(d))+'';break}
+    case 'stTest':{const n=$('#st-name');if(n)S.stEd.name=n.value.trim();stRd();const d=S.stEd;if(!d.name){toast('Enter your '+d.channel+' store name first');return}if(!d.auth){toast('Authorise the connection first');return}d.tested=true;toast('Connection to '+d.channel+' works');break}
+    case 'stCancel':S.modal=null;S.stEd=null;if(el.dataset.k==='settings')S.setTab='account';break;
+    case 'chLeft':S.chCollapse=!S.chCollapse;break;
+    case 'stSel':{S.stSel=S.stSel||new Set();if(S.stSel.has(id))S.stSel.delete(id);else S.stSel.add(id);break}
+    case 'stSelAll':{S.stSel=S.stSel||new Set();const all=stFiltered();if(all.length&&all.every(t=>S.stSel.has(t.id)))all.forEach(t=>S.stSel.delete(t.id));else all.forEach(t=>S.stSel.add(t.id));break}
+    case 'stSyncTog':{const t=S.stores.find(x=>x.id===id);if(t){t.sync=t.sync===false;toast(t.sync?'Syncing orders turned on for '+t.channel:'Syncing orders turned off for '+t.channel)}break}
+    case 'stSelClear':S.stSel=new Set();break;
+    case 'stSyncAll':{S.stSel=S.stSel||new Set();const ts=S.stores.filter(t=>S.stSel.has(t.id));if(!ts.length)return;ts.forEach(t=>t.last=newDate());S.stSel=new Set();toast('Store items synced for '+ts.length+(ts.length===1?' channel':' channels'));break}
+    case 'stDelAsk':{const t=S.stores.find(x=>x.id===id);if(t)S.modal={type:'confirm',title:'Disconnect '+t.channel+'?',body:'Disconnect <b>'+esc(t.name)+'</b>? ShipNova stops importing its orders and sending tracking back. Orders already in ShipNova stay.',ok:'Disconnect',danger:true,act:'stDelGo',sid:id};break}
+    case 'stDelGo':{const sid=S.modal&&S.modal.sid;const t=S.stores.find(x=>x.id===sid);S.modal=null;if(t){S.stores=S.stores.filter(x=>x.id!==sid);if(S.stSel)S.stSel.delete(sid);toast(t.channel+' disconnected')}break}
+    case 'stFinDd':{const n=$('#st-name');if(n)S.stEd.name=n.value;stRd();S.stEd.dd=!S.stEd.dd;break}
+    case 'stFin':{const n=$('#st-name');if(n)S.stEd.name=n.value;stRd();let f=finOf(S.stEd);if(v==='any')f=['any'];else{f=f.filter(x=>x!=='any');f=f.includes(v)?f.filter(x=>x!==v):f.concat(v);if(!f.length)f=['any']}S.stEd.fin=f;break}
+    case 'stWb':{const n=$('#st-name');if(n)S.stEd.name=n.value;stRd();const w=S.stEd.wb;w[el.dataset.k]=!w[el.dataset.k];wbFix(w);break}
+    case 'stMap':case 'stCreate':{const n=$('#st-name');if(n)S.stEd.name=n.value;stRd();if(a==='stMap')S.stEd.autoMap=!S.stEd.autoMap;else S.stEd.autoCreate=!S.stEd.autoCreate;break}
+    case 'stSave':{const d=S.stEd;const n=$('#st-name');if(n)d.name=n.value.trim();stRd();if(d.addr)d.addr=d.addr.trim();if(!d.name){toast('Enter the store name');return}
+      if(d.channel==='Shopify'){d.name=d.name.replace(/\.myshopify\.com$/i,'')+'.myshopify.com';d.addr='https://'+d.name}
+      if((d.per||'30')==='custom'&&(!d.perFrom||!d.perTo||stPerErr(d))){toast(stPerErr(d)||'Choose the start and end dates for the sync period');return}
+      if(d.id){const t=S.stores.find(x=>x.id===d.id);t.autoMap=d.autoMap;t.mapBy=d.mapBy;t.autoCreate=d.autoCreate;t.fin=finOf(d);t.per=d.per||'30';t.perFrom=d.perFrom;t.perTo=d.perTo;t.wb=Object.assign({},d.wb);const r=applyStore(t);S.modal=null;S.stEd=null;toast('Channel settings saved for '+t.channel+'.'+(r.rel?' '+r.rel+(r.rel===1?' held order':' held orders')+' released to New.':''))}
+      else{S.stores.push({id:'st'+(Date.now()%100000),channel:d.channel,name:d.name,conn:newDate(),addr:d.addr||'',per:d.per||'30',perFrom:d.perFrom,perTo:d.perTo,sync:true,last:newDate(),autoMap:d.autoMap,mapBy:d.mapBy,autoCreate:d.autoCreate,fin:finOf(d),wb:Object.assign({},d.wb)});S.modal=null;S.stEd=null;toast(d.channel+' connected. '+storeRuleShort(S.stores[S.stores.length-1])+'.')}break}
     case 'holdMore':S.modal={type:'holdinfo',id};break;
     case 'auInactive':S.auInactive=!S.auInactive;break;
     case 'auToggle':{const r=S.rules.find(x=>x.id===id);if(r){r.active=!r.active;r.mod=auToday();toast('Rule '+(r.active?'turned on':'turned off'))}break}
@@ -8600,12 +8680,15 @@ document.addEventListener('input',e=>{
   if(e.target.id==='supq'){S.sup.draft=e.target.value;const b=document.querySelector('[data-act=supSend]');if(b)b.disabled=!e.target.value.trim();return}
   {const t=e.target;if(t&&t.dataset&&['l','w','h'].includes(t.dataset.f)){const tr=t.closest('tr'),c=tr&&tr.querySelector('td[data-cubw]');if(c){const g=f=>{const i=tr.querySelector('[data-f="'+f+'"]');return i?parseFloat(i.value)||0:0};c.textContent=cubKg(g('l'),g('w'),g('h'))}}}
   if(e.target.id==='tg-q'&&S.modal&&S.modal.type==='tagEdit'){S.modal.q=e.target.value;tgDdRender();return}
+  if(e.target.dataset&&(e.target.dataset.in==='stPerFrom'||e.target.dataset.in==='stPerTo')&&S.stEd){S.stEd[e.target.dataset.in==='stPerFrom'?'perFrom':'perTo']=e.target.value;const n=$('#st-name');if(n)S.stEd.name=n.value;stRd();render();const f=document.getElementById(e.target.id);if(f)f.focus();return}
   if(e.target.dataset&&(e.target.dataset.in==='syfrom'||e.target.dataset.in==='syto')&&S.modal&&S.modal.type==='syncord'){const m=S.modal;m[e.target.dataset.in==='syfrom'?'from':'to']=e.target.value;syncFind(m);render();const f=document.getElementById(e.target.id);if(f)f.focus();return}
   if(e.target.dataset&&e.target.dataset.in==='syq'&&S.modal&&S.modal.type==='syncord'){const m=S.modal;m.q=e.target.value;const b=document.getElementById('sy-go');if(b)b.disabled=!(m.store&&m.q.trim());return}
   if(e.target.dataset&&e.target.dataset.in==='courQ'&&S.modal&&S.modal.type==='courier'){S.modal.cq=e.target.value;render();const q=document.querySelector('[data-in=courQ]');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}return}
   if(e.target.dataset&&e.target.dataset.in==='itemQ'&&S.modal&&S.modal.type==='items'){const m=S.modal;m.q=e.target.value;const ex=S.products.find(p=>(p.name+' ('+p.sku+')')===m.q);m.pick=ex?ex.sku:'';m.qopen=true;render();const q=document.querySelector('[data-in=itemQ]');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}return}
   if(e.target.dataset&&e.target.dataset.in==='carQ'){S.carQ=e.target.value;render();const q=document.querySelector('[data-in=carQ]');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}return}
   if(e.target.dataset&&AUK.test(e.target.dataset.in||'')&&e.target.tagName==='INPUT'){auSet(e.target.dataset.in,e.target);auSaveRefresh();return}
+  if(e.target.id==='stpq'){S.stPQ=e.target.value;const g=document.getElementById('stgrid');if(g)g.innerHTML=stGridHtml();return}
+  if(e.target.id==='stq'){S.stQ=e.target.value;const t=document.getElementById('sttbl');if(t)t.innerHTML=storesTable();return}
   if(e.target.id==='userq'){S.userQ=e.target.value;const t=document.getElementById('usertbl');if(t)t.innerHTML=usersTable();return}
   if(['uf-email','uf-name','uf-pw','uf-pw2'].includes(e.target.id)&&S.uf&&!S.uf.id){uRead();const er=uErr();const b=document.getElementById('uf-save');if(b)b.disabled=!!er;const m=document.getElementById('uf-msg');if(m)m.textContent=(S.uf.email||S.uf.name||S.uf.pw)&&er?er:'';return}
   if(e.target.dataset&&e.target.dataset.in==='clsName'&&S.modal&&S.modal.draft){const dr=S.modal.draft;dr.classes[+e.target.dataset.ci].name=e.target.value;return}
@@ -8663,8 +8746,9 @@ document.addEventListener('change',e=>{
   if(k==='ufRole'){uRead();const f=S.uf;f.role=val;if(val)f.perms=Object.assign({},PRESETS_U()[val]);render();return}
   if(k==='ufPerm'){uRead();S.uf.perms[e.target.dataset.k]=val;S.uf.role='';S.uf.touched=true;render();return}
   if(k==='pmCombine'){S.pmEd.combine=val;render();return}
-  if(k==='stWbNode'){S.stEd.wb.node=val;const n=$('#st-name');if(n)S.stEd.name=n.value;render();return}
-  if(k==='stPlat'||k==='stMapBy'){const n=$('#st-name');if(n)S.stEd.name=n.value;if(k==='stPlat')S.stEd.channel=val;else S.stEd.mapBy=val;render();return}
+  if(k==='stPer'){S.stEd.per=val;const n=$('#st-name');if(n)S.stEd.name=n.value;stRd();render();return}
+  if(k==='stWbNode'){S.stEd.wb.node=val;const n=$('#st-name');if(n)S.stEd.name=n.value;stRd();render();return}
+  if(k==='stPlat'||k==='stMapBy'){const n=$('#st-name');if(n)S.stEd.name=n.value;stRd();if(k==='stPlat')S.stEd.channel=val;else S.stEd.mapBy=val;render();return}
   if(AUK.test(k)){auSet(k,e.target);if(e.target.tagName==='INPUT'){auSaveRefresh();return}render();return}
   if(k==='fClass'){S.fClass=val;S.sel.clear()}
   else if(k==='fCarrier'){S.fCarrier=val;S.sel.clear()}
@@ -8781,7 +8865,7 @@ ORDERS.push(mk('SO-20440','21/10/26 12:05','eBay','Kara Nolan','Geelong VIC',[['
  mk('SO-20455','21/10/26 15:52','Manual','Hannah Pike','Brisbane QLD',[['LMP-ARC',2]],{hist:[{t:'21/10/26',x:'Order created by hand'}]}),
  mk('SO-20456','21/10/26 16:05','Manual','Kevin Doyle','Perth WA',[['SOF-OSL3',1]],{status:'short',holdWhy:'manual',holdNote:'Waiting for payment by bank transfer',heldAt:Date.now()-864e5,hist:[{t:'21/10/26',x:'Order created by hand'},{t:'21/10/26',x:'Put on hold: Waiting for payment by bank transfer'}]}));
 SYNCQ.unshift(mk('SO-20441','21/10/26 13:30','eBay','Tom Hsu','Fremantle WA',[['EBAY-LST-88310',1],['TLS-ALLEN',1]]),mk('SO-20442','21/10/26 14:05','Shopify','Mia Chen','Newcastle NSW',[['SHP-LST-5521',1],['DIN-ATL18',1]]),mk('SO-20443','21/10/26 14:40','Amazon AU','Sam Ortiz','Darwin NT',[['AMZ-LST-3090',1],['CSH-LIN45',1]]));
-S.stores=[{id:'st1',channel:'Shopify',name:'shipnova-home.myshopify.com',last:'21/10/26 13:30',autoMap:true,mapBy:'sku',autoCreate:true},{id:'st4',channel:'eBay',name:'shipnova_home (eBay)',last:'21/10/26 13:30',autoMap:false,mapBy:'sku',autoCreate:false},{id:'st5',channel:'Amazon AU',name:'ShipNova Home (Amazon AU)',last:'21/10/26 11:55',autoMap:true,mapBy:'sku',autoCreate:true}];S.stEd=null;S.trk={q:'',run:null,tab:'All',co:'',from:'',to:'',cd:null,at:'21/10/26 17:00'};S.trkDr=null;S.manOpen={};S.mtab='open';S.qt=qtNew();S.rep=repInit();S.oc={q:'',carrier:''};
+S.stores=[{id:'st1',channel:'Shopify',name:'shipnova-home.myshopify.com',conn:'14/03/25 10:12',addr:'https://shipnova-home.myshopify.com',per:'30',sync:true,last:'21/10/26 13:30',autoMap:true,mapBy:'sku',autoCreate:true},{id:'st4',channel:'eBay',name:'shipnova_home (eBay)',conn:'02/06/25 09:40',addr:'https://www.ebay.com.au/str/shipnovahome',per:'30',sync:false,last:'21/10/26 13:30',autoMap:false,mapBy:'sku',autoCreate:false},{id:'st5',channel:'Amazon AU',name:'ShipNova Home (Amazon AU)',conn:'19/08/25 15:05',addr:'https://www.amazon.com.au/sp?seller=shipnovahome',per:'30',sync:true,last:'21/10/26 11:55',autoMap:true,mapBy:'sku',autoCreate:true}];S.stEd=null;S.trk={q:'',run:null,tab:'All',co:'',from:'',to:'',cd:null,at:'21/10/26 17:00'};S.trkDr=null;S.manOpen={};S.mtab='open';S.qt=qtNew();S.rep=repInit();S.oc={q:'',carrier:''};
 (function(){const f=n=>ORDERS.concat(SYNCQ).find(o=>o.no===n);f('SO-20419').pc='2000';f('SO-20422').street='';f('SO-20426').pc='3000';applyRules();ORDERS.concat(SYNCQ).forEach(o=>{if(cls(o)==='unknown'&&!purchased(o)){o.flow=null;o.pkg=null;o.parcels=null;refresh(o)}checkAddr(o,true);checkClass(o)});S.orders=ORDERS;(function(){const man={'SO-20450':['Waiting for the customer to confirm the delivery date',2],'SO-20451':['Payment is under review',1]};Object.keys(man).forEach(n=>{const o=ORDERS.find(x=>x.no===n);o.status='short';o.holdWhy='manual';o.holdNote=man[n][0];o.heldAt=hNow()-man[n][1]*864e5-36e5;hist(o,'Put on hold: '+man[n][0])})})();(function(){const R={'SO-20419':{addr:{pc:'3220'}},'SO-20422':{addr:{street:'45 Chapel Street'}},'SO-20446':{addr:{st:'QLD'}},'SO-20447':{addr:{pc:'2600'}},'SO-20449':{addr:{street:'8 Kent Street'}},'SO-20418':{items:[['SOF-OSL3',2]]},'SO-20420':{items:[['CSH-LIN45',3],['LMP-ARC',1]]}};Object.keys(R).forEach(n=>{const o=ORDERS.find(x=>x.no===n);if(o)o.remote=R[n]})})();
 reeval();runRules(ORDERS.find(x=>x.no==='SO-20452'));ORDERS.concat(SYNCQ).forEach(o=>{S.rules.filter(r=>r.active&&r.acts.some(a=>a.t==='pkgmethod')&&ruleMatch(r,o)).forEach(r=>r.acts.filter(a=>a.t==='pkgmethod').forEach(a=>applyAct(o,a,r)))});S.orders.filter(o=>o.status==='short'&&o.holdWhy!=='manual').forEach((o,i)=>{o.heldAt=hNow()-(i%3)*864e5-36e5})})();
 S.orders.forEach(o=>{if(o.carrier==='allied'&&o.label&&o.label.kind==='purchased')o.label.price=priceFor(o,'allied')});
@@ -9016,6 +9100,21 @@ syncClassViews();render();authRender();
   var mo=new MutationObserver(function(){run()});
   ['app','overlay'].forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})});
   run();
+})();
+
+(function(){
+  var st={};
+  function key(l,i){var h=l.querySelector('h3');return (h?h.textContent.trim():'')+'#'+i}
+  function sync(){document.querySelectorAll('.slipcard').forEach(function(c,i){
+    var l=c.querySelector(':scope>.slipl');if(!l)return;
+    if(l.querySelector('.pmtog')&&!l.querySelector('.pmtog[data-sl]'))return;
+    var k=key(l,0),b=l.querySelector('.pmtog[data-sl]');
+    if(!b){b=document.createElement('button');b.type='button';b.className='pmtog';b.setAttribute('data-sl','1');l.appendChild(b);c.classList.add('slg')}
+    b.setAttribute('data-k',k);var on=!!st[k];c.classList.toggle('pmcol',on);
+    var t=on?'\u00bb':'\u00ab';if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-label',(on?'Show':'Hide')+' help panel');b.setAttribute('aria-expanded',String(!on))})}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pmtog[data-sl]');if(!b)return;e.preventDefault();e.stopPropagation();var k=b.getAttribute('data-k');st[k]=!st[k];sync()},true);
+  var app=document.getElementById('app');if(app)new MutationObserver(function(){sync()}).observe(app,{childList:true,subtree:true});
+  sync();
 })();
 </script>
 
