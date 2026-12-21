@@ -2834,6 +2834,66 @@ details.note.warn.pkw>summary{list-style:none}details.note.warn.pkw>summary::-we
 .ivfbox .fchx.fgr{background:var(--h-tg-bg,#F3F3F3);border-color:var(--h-tg-bg,#F3F3F3);color:var(--fg);padding:0 4px 0 9px}.ivfbox .fchx.fgr .fcx{color:var(--muted)}
 .fbox.ivfbox{flex-wrap:nowrap!important;height:32px!important;min-height:32px!important;padding:0 10px 0 34px!important;align-items:center}.fbox.ivfbox .ficon2{top:50%!important;transform:translateY(-50%)}.fbox.ivfbox .fchs~.fin:focus,.fbox.ivfbox .fchs~.fin.hasq{min-width:80px}
 /* Stock history (v990): opens wide with no Expand button; activity search matches the Orders field search (28px, search icon); a time filter shows as a chip next to the Activity chip */.shdmenu .shdaq.selq{position:relative;padding:6px;border-bottom:1px solid var(--line)}.shdmenu .shdaq.selq .field{height:28px;min-height:28px;width:100%;box-sizing:border-box;padding-left:30px;font-size:12px}.shdmenu .shdaq.selq .ficon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex}.shdmenu .shdaq.selq .ficon .i{width:14px;height:14px}
+/* Scan (v990): Scan by picker; candidate orders for a product barcode; order summary card under the Packing validation / Packing verified title; label buttons in the Carrier module */
+.wfbar .wfsel.wfby{width:180px}.wfbar .wfl .field::placeholder{font-family:Inter,system-ui,sans-serif}
+.wfcands{padding:0;overflow:hidden}.wfcands-h{display:flex;flex-direction:column;gap:4px;padding:16px 20px 12px}.wfcands-h b{font-size:12px;font-weight:600}
+.wfct{width:100%}.wfct th,.wfct td{height:38px;padding:0 10px;font-size:12px;text-align:left;border-bottom:1px solid var(--line)}.wfct th{font-weight:500;color:var(--fg)}.wfct th:first-child,.wfct td:first-child{padding-left:20px}.wfct tbody tr{cursor:pointer}.wfct tbody tr:hover td{background:var(--surface-2)}.wfct tbody tr:last-child td{border-bottom:0}
+.wfpack{display:flex;flex-direction:column;gap:16px}.wfpack .wfdesc{margin:0}
+.wfinfo{padding:16px 20px;display:flex;flex-direction:column;gap:16px}
+.wfkv{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px 24px}
+.wfkv-i{display:flex;flex-direction:column;gap:4px;min-width:0}.wfkv-i.wide{grid-column:span 2}
+.wfkv-l{font-size:12px;color:var(--muted)}.wfkv-v{font-size:12px;color:var(--fg);min-height:22px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;overflow-wrap:anywhere}
+.wfkv-v .linkbtn{font-size:12px}
+.wfrc{border-top:1px solid var(--line);padding-top:16px}.wfrc h3{margin:0 0 12px;font-size:12px;font-weight:600;color:var(--fg)}
+.wfver{max-width:1180px}
+.wfcar .wfcf{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 18px 16px;border-top:1px solid var(--line)}
+.wfcar.wfcl{display:flex;align-items:center}.wfcar.wfcl>.crow{flex:1;min-width:0}.wfcar .wfclb{flex:none;padding:0 18px 0 12px}
+/* Scan (v992): find page fills the width (workflow cards left, scan by + box right); Packing validation shows the order as text; Packing verified is the order page */
+.wffindp{max-width:none}
+.card.wffind{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0;padding:0}
+.wff-l,.wff-r{padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.wff-r{border-left:1px solid var(--line)}
+.wff-h{font-size:12px;font-weight:600;color:var(--fg)}
+.wfopts{display:flex;flex-direction:column;gap:8px}
+.wfopt{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer}
+.wfopt:hover{background:var(--surface-2)}.wfopt.on{border-color:var(--amber)}
+.wfopt input{width:16px;height:16px;margin:1px 0 0;accent-color:var(--amber-hover);flex:none}
+.wfopt-t{display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:18px}.wfopt-t b{font-weight:600;color:var(--fg)}
+#content .wfseg{display:inline-flex;align-self:flex-start;height:34px;padding:3px;gap:4px;border:0;border-radius:4px;background:color-mix(in srgb,var(--fg) 6%,var(--bg));box-sizing:border-box}#content .wfseg button{height:28px;padding:0 16px;border:0;border-radius:4px;background:transparent;box-shadow:none;color:var(--muted);font-size:12px;font-weight:500;font-family:var(--ui);line-height:1;cursor:pointer}#content .wfseg button:hover:not(.on){color:var(--fg)}#content .wfseg button.on{background:var(--surface);color:var(--fg)}
+.wffind .wfbar{display:flex;gap:12px;align-items:flex-end}
+.wff-n{margin:0;font-size:12px;color:var(--muted);line-height:18px}
+.wfempty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 20px}.wfempty-i{width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--muted)}.wfempty-i .i{width:20px;height:20px}
+@media (max-width:900px){.card.wffind{grid-template-columns:1fr}.wff-r{border-left:0;border-top:1px solid var(--line)}}
+.wfo{display:flex;flex-direction:column;gap:4px}
+.main.ordp #content h2.wfono:not(.ohead):not(.ohead *){font-size:15px!important;font-weight:600;color:var(--fg);line-height:24px;margin:0}
+.wfometa{display:flex;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:18px}.wfometa .linkbtn{font-size:12px;margin-left:4px}.wfdot{margin:0 8px}
+.wfotg{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+/* Scan (v992): Product scan offers Barcode or Keyword search; keyword results drop down under the box (same rows as the Add item search) */
+.wfpby{margin:-2px 0 0}
+.wffind .wfl>label{font-size:12px;font-weight:600;color:var(--fg)}
+.wfkw{position:relative}#content .wfkw input.field.wfkwf{font-family:var(--ui)}
+.wfkw .wfkw-res{top:calc(100% + 4px);bottom:auto;left:0;right:0;min-width:0}
+.wfkw-res .wfkw-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Packing validation (v994): the Pack column hugs Mark as packed and the reset icon; its header lines up with the button */
+.wftbl th.wfpk,.wftbl td.wfpk{width:1%;white-space:nowrap;text-align:left;padding-right:16px}
+/* Scan find (v995): one full-width card, one row: Workflow and Scan by dropdowns, the box, Find; Scan by groups the two product ways under Product */
+.card.wffind1{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.wffind1 .wfbar{display:flex;gap:12px;align-items:flex-end}
+.wffind1 .wfl{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--fg)}
+.wffind1 .wfl>label{font-size:12px;font-weight:600}
+.wffind1 .wfsel{width:210px}.wffind1 .wfsel.wfby{width:180px}
+/* Scan pages follow the design system (v996): cards 6px, fields, selects and buttons 4px, text Inter 12px (titles 15/600), notes 6px 12/18, list table header 40px / rows 38px, thumbnails 4px */
+#content .wffindp .card,#content .wfwrap .card{border-radius:6px}
+#content .wffindp :is(.field,.select,select){border-radius:4px;font-family:var(--ui);font-size:12px}
+#content .wffindp .btn{border-radius:4px}
+#content .wffindp .note{border-radius:6px;font-size:12px;line-height:18px}
+#content .wfempty{font-size:12px;color:var(--muted);gap:8px}#content .wfempty b{font-size:15px;font-weight:600;color:var(--fg)}#content .wfempty .sub{font-size:12px}
+#content .wfct thead th{height:40px}#content .wfct tbody td{height:38px}
+#content .wfwrap .wfimg{border-radius:4px}
+#content .wffindp :is(.field,.select,select){font-weight:400}
+#content .wfempty .btn.sm{font-weight:500;color:var(--fg)}
+#content .wfwrap .pbadge{height:22px;display:inline-flex;align-items:center;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;box-sizing:border-box}
+#content .wfwrap .wffoot{height:64px;box-sizing:border-box;padding-top:0;padding-bottom:0}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -2892,6 +2952,7 @@ const IC={
 IC.minus='<path d="M5 12h14"/>';IC.chk2='<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 IC.plusc='<circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/>';IC.pen='<path d="M16.5 3.8a2.1 2.1 0 013 3L8 18.3l-4.2 1 1-4.2z"/><path d="M14.5 5.8l3.7 3.7"/>';
 IC.addrok='<circle cx="12" cy="12" r="9.5"/><path d="M8 12.4l2.7 2.7L16 9.6"/>';IC.addrbad='<circle cx="12" cy="12" r="9.5"/><path d="M12 7.2v5.6M12 16.4h.01"/>';
+IC.pkok='<path d="M12 21.2L4 17V7l8-4.2L20 7v5.5"/><path d="M4.4 7.2L12 11.4l7.6-4.2M12 11.4v9.6"/><path d="M15.5 18.5l2 2 4-4"/>';
 const ico=(k)=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 
 /* ---------- reference data ---------- */
@@ -3654,7 +3715,7 @@ function topTools(){
   const hs=`<div class="pw"><button class="iconsq ${S.sup.open?'on':''}" data-act="supToggle" aria-label="Support" aria-expanded="${S.sup.open}">${ico('headset')}</button></div>`;
   return gs+bellHtml()+hs+ac}
 function renderApp(){
-  const active=S.route==='order'?'orders':S.route==='asn'?'inbound':S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?(S.pfFrom==='inventory'?'inventory':'products'):S.route;
+  const active=S.route==='order'?(S.oscan?'workflows':'orders'):S.route==='asn'?'inbound':S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?(S.pfFrom==='inventory'?'inventory':'products'):S.route;
   const mini=!!S.navMini;$('#app').classList.toggle('mini',mini);
   $('#app').innerHTML=`<aside class="side">
     <button type="button" class="brand brandbtn" data-act="navToggle" aria-label="${mini?'Expand menu':'Collapse menu'}" title="${mini?'Expand menu':'Collapse menu'}">${logoImgs()}</button>
@@ -3666,7 +3727,7 @@ function renderApp(){
 function gbar(name,mid){return `<div class="topbar gbar"><h1>${name}</h1>${mid||''}<div class="top-right">${topTools()}</div></div>`}
 function subbar(inner){return `<div class="topbar subbar">${inner}</div>`}
 function topbar(){
-  if(S.route==='order'){const oo=ord(S.orderId);return gbar('Orders')+orderHead()}
+  if(S.route==='order'){const oo=ord(S.orderId);return gbar(S.oscan?'Scan':'Orders')+orderHead()}
   if(S.route==='manifests'){const tb=(k,l,n)=>`<button class="tab ${S.mtab===k?'on':''}" data-act="mtab" data-k="${k}">${l}${n!=null?`<span class="count">${n}</span>`:''}</button>`;return gbar('Manifests',`<div class="tabs">${tb('open','Open consignments',openCons().length)}${tb('manifest','Manifest',S.manifests.length)}</div>`)}
   if(S.route==='tracking')return gbar('Tracking');
   if(S.route==='products')return gbar('Products',pxTabs());
@@ -3676,7 +3737,7 @@ function topbar(){
     return gbar('Orders',`<div class="tabs">${[['short','Hold'],['new','New'],['printed','Printed'],['shipped','Shipped'],['archived','Archived']].map(([k,l])=>tb(k,l)).join('')}</div>`);
   }
   const bk=(act,k)=>`<button class="btn backbtn" data-act="${act}"${k?` data-k="${k}"`:''}>${ico('left')}Back</button>`;
-  if(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find'){const o=ord(S.wf.id);return gbar('Scan')+`<div class="topbar ohead"><button class="btn" data-act="wfBack">${ico('left')}Back</button>${S.wf.step==='pack'?`<span style="color:var(--blue-text)">${ico('orders')}</span><h1>Packing validation</h1>`:`<h1>${o?o.no:''}</h1>`}</div>`}
+  if(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find'){const o=ord(S.wf.id);return gbar('Scan')+`<div class="topbar ohead"><button class="btn" data-act="wfBack">${ico('left')}Back</button><span style="color:var(--blue-text)">${ico('scan')}</span><h1>Packing validation</h1></div>`}
   const back='';
   if(S.route==='inbound')return gbar('ASN',`<div class="tabs">${ASN_TABS.map(([k,l])=>`<button class="tab ${(S.asnTab||'all')===k?'on':''}" data-act="asnTab" data-k="${k}">${l}<span class="count">${asnTabN(k)}</span></button>`).join('')}</div>`);
   if(S.route==='asn'){const d=S.asnd,a=d&&d.id?asnById(d.id):null,vw=d&&d.mode==='view'&&a;return gbar('ASN')+subbar(`${bk(vw||!d||!d.id||d.mode==='new'?'nav':'asnBack',vw||!d||!d.id||d.mode==='new'?'inbound':'')}<h1>${d&&d.id?(d.mode==='edit'?'Edit '+d.id:d.id):'New ASN'}</h1>${vw?asnHeadChip(a)+asnVBar(a):''}`)}
@@ -4979,6 +5040,7 @@ function orderHead(){
   const back=`<button class="btn" data-act="backOrders">${ico('left')}Back</button>`;
   if(!o)return `<div class="topbar">${back}</div>`;
   if(o.draft){const st0=o.st||stateOf(o);return `<div class="topbar ohead"><button class="btn" data-act="cloneCancel">${ico('left')}Cancel</button><span style="color:var(--blue-text)">${ico('orders')}</span><h1>New order - ${esc(o.customer)} - ${o.delivery==='pickup'?'Pickup':(st0?st0+', ':'')+'Australia'}</h1><span class="chip warn">Draft</span></div>`}
+  if(S.oscan===o.id)return `<div class="topbar ohead"><button class="btn" data-act="wfVBack">${ico('left')}Back</button><span style="color:var(--blue-text)">${ico('pkok')}</span><h1>Packing verified</h1><span class="chip ${o.status==='printed'?'warn':o.status==='new'?'new':'small'}">${STAT[o.status]}</span></div>`;
   const L=orderList(o);const i=L.findIndex(x=>x.id===o.id);const isNew=o.status==='new';
   const st=stateOf(o);const title=o.no+' - '+esc(o.customer)+' - '+(o.delivery==='pickup'?'Pickup':(st?st+', ':'')+'Australia');
   const mi=(a,l,c)=>`<button class="${c||''}" data-act="${a}" data-id="${o.id}">${l}</button>`;const hr0='<div class="hr"></div>';
@@ -5154,7 +5216,7 @@ function orderPage(){
     return sh.length?`<div class="note warn"><div class="hrt">Right now there is not enough stock for ${sh.map(k=>esc(prod(k).name)).join(', ')}, so the order would be created with an out of stock warning.</div></div>`:''})();
   const main=`<div class="stack">
    ${addrCard(o,a,pk)}
-   ${itemsCard(o,ed)}
+   ${itemsCard(o,ed&&S.oscan!==o.id)}
    ${pk?sec('pack','Packages','No package',pkgBody,''):packCard(o,ed)}
    ${carrierCard}
    ${sec('hist','History',o.hist.length+' events',histBody)}
@@ -5169,6 +5231,7 @@ function orderPage(){
   else if(o.status==='shipped')foot=`${purchased(o)?`<button class="btn" data-act="reprintOne" data-id="${o.id}">Reprint label</button>`:''}`;
   else foot='';
   if(foot&&!o.draft&&o.status!=='archived')foot=`<button class="btn" data-act="orderSave" data-id="${o.id}">Save</button>`+foot;
+  if(S.oscan===o.id){const lb=purchased(o);foot=`<button class="btn" data-act="wfClose">Close</button><button class="btn" data-act="packOne" data-id="${o.id}">Print packing slip</button>${lb?`<button class="btn" data-act="reprintOne" data-id="${o.id}">Reprint label</button>`:`<button class="btn primary" data-act="orderPrint" data-id="${o.id}" data-v="stay" ${o.carrier?'':'disabled title="Choose a carrier first"'}>${pk?'Print plain label':'Print label'}</button>`}<button class="btn ${lb?'primary':''}" data-act="wfDisp" data-id="${o.id}" ${o.status==='printed'?'':'disabled title="Print the label first"'}>Dispatch</button>`}
   else if(!foot&&!o.draft&&o.status==='shipped')foot=`<button class="btn" data-act="orderSave" data-id="${o.id}">Save</button>`;
   const topNotes=[o.status==='archived'?`<div class="alertbar" role="alert">${ico('info')}<span>This order is <b>${o.deleted?'deleted':'archived'}</b>.</span></div>`:'',dNote].filter(Boolean).join('');
   return `${topNotes?`<div class="onotes">${topNotes}</div>`:''}<div class="ogrid">${main}${right}</div>${foot?`<div class="ofoot">${foot}</div>`:''}`;
@@ -5683,7 +5746,7 @@ function modalHtml0(m){
     const x=ord(m.id);if(!x)return '';
     const done=scannedOf(x),tot=totalQty(x);
     const miss=wfLines(x).filter(i=>(x.scanned[i.sku]||0)<i.qty).map(i=>`<li>${esc(prod(i.sku).name)} <span class="mono">${i.sku}</span> · ${i.qty-(x.scanned[i.sku]||0)} not packed</li>`).join('');
-    return modalShell(`<div class="md-head"><div><h2>Items are missing</h2><div class="sub">${x.no}</div></div><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body stack"><p style="margin:0">Only ${done} of ${tot} items are packed. Do you want to split the missing items into a new order?</p><ul style="margin:0;padding-left:18px">${miss}</ul><p class="note" style="margin:0">Splitting keeps the packed items on this order and puts the rest into a new order. You stay on this page. Choose Don't split to continue with the order as it is.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn" data-act="wfNoSplit">Don't split</button><button class="btn primary" data-act="wfSplitGo">Split order</button></div>`,true);
+    return modalShell(`<div class="md-head"><div><h2>Not all items scanned</h2><div class="sub">${x.no}</div></div><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body stack"><p style="margin:0">Would you like to split this order?</p><p class="note" style="margin:0">If you split this order, the scanned items will remain on the current order and the unscanned items will be moved to a new order.</p></div><div class="md-foot"><button class="btn" data-act="closeModal">Back to scanning</button><button class="btn" data-act="wfNoSplit">Continue without splitting</button><button class="btn primary" data-act="wfSplitGo">Split order</button></div>`,true);
   }
   if(m.type==='split'){
     const x=ord(m.id);if(!x)return '';
@@ -5692,7 +5755,7 @@ function modalHtml0(m){
       return `<tr><td style="width:32px"><input type="checkbox" data-act="spTick" data-id="${i}" ${on?'checked':''} aria-label="Keep ${nm} on this order"></td><td>${nm}</td><td class="mono">${esc(it.sku)}</td><td>${on?`<div class="spq"><input class="field" type="number" min="1" max="${it.qty}" value="${kept}" data-in="spStay" data-i="${i}" style="width:72px" aria-label="Quantity of ${esc(it.sku)} to keep on this order"><span class="sub">of ${it.qty}</span></div>`:`<span class="sub">0 of ${it.qty}</span>`}</td></tr>`}).join('');
     const moving=x.items.map((it,i)=>m.take[i]>0?esc(prod(it.sku).name)+' × '+m.take[i]:'').filter(Boolean);
     const hint=stay<1?'Keep at least one item on this order.':mv<1?'Untick an item, or lower its quantity, to split it off.':'';
-    const where=m.ctx==='orders'?(x.status==='short'?'It stays in Hold until its listings are linked to products.':'It is created in New.'):'You then go back to Scan to Verify & Print to check the rest of '+x.no+'.';
+    const where=m.ctx==='orders'?(x.status==='short'?'It stays in Hold until its listings are linked to products.':'It is created in New.'):'You then go back to Scan to verify & print to check the rest of '+x.no+'.';
     const msg=mv>0&&stay>0?`<p class="note" style="margin:0"><b>The remaining ${mv===1?'item':'items'} will be split into a new order, ${pl.nn}:</b> ${moving.join(', ')}. ${x.no} becomes ${pl.keep}. ${where}</p>`:`<p class="note" style="margin:0">The items you don't keep will be split into a new order, ${pl.nn}. ${where}</p>`;
     return modalShell(`<div class="md-head"><div><h2>Split order</h2><div class="sub">${x.no}</div></div><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body stack">${x.pj?`<p class="note warn" style="margin:0">${esc(x.no)} is in pick job ${x.pj}. After splitting, neither order is in a pick job. The pick job itself doesn't change.</p>`:''}<p style="margin:0">Choose the items to keep on this order. Items you don't keep will be split into a new order.</p>
      <table class="mini" style="table-layout:fixed;width:100%"><thead><tr><th style="width:32px"></th><th>Item</th><th style="width:120px">SKU</th><th style="width:150px">Quantity</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -5854,24 +5917,57 @@ function renderOverlay(){
 const openOrders=()=>S.orders.filter(o=>o.status==='new'||o.status==='printed');
 const scannedOf=o=>lines(o).reduce((a,i)=>a+Math.min(o.scanned[i.sku]||0,i.qty),0);
 const totalQty=o=>lines(o).reduce((a,i)=>a+i.qty,0);
-const WF_L={verify:'Scan to Verify & Print',print:'Scan to Print'};
+const WF_L={verify:'Scan to verify & print',print:'Scan to print'};
+const WF_D={verify:'Confirm the packed quantities item by item, then check the order and print the label.',print:'Skip the packing check and go straight to the order to print the label.'};
 const wfKind=o=>o.flow==='small'||(!o.flow&&cls(o)==='small')?'small':'large';
 const wfEff=o=>wfKind(o)==='small'&&o.delivery!=='pickup'?Object.assign({},o,{pkg:o.pkg||suggestBox(o)}):o;
 const quoteKey=o=>JSON.stringify(pkgSummary(o));
-function wfLoad(o){S.wf.id=o.id;S.wf.rk=null;S.wf.msg='';S.wf.err='';S.wf.step=S.wf.mode==='print'?'info':'pack'}
-function wfReset(){S.wf.id=null;S.wf.step='find';S.wf.rk=null;S.wf.fixId=null}
+function wfLoad(o){S.wf.id=o.id;S.wf.rk=null;S.wf.msg='';S.wf.err='';if(S.wf.mode==='print')wfVerified(o.id);else S.wf.step='pack'}
+/* Packing verified is the order detail page itself, opened from Scan (S.oscan) */
+function wfVerified(id){S.wf.id=id;S.wf.step='info';S.route='order';S.orderId=id;S.oscan=id;S.pop=null;S.carV=null}
+function wfLeave(){S.oscan=null;S.route='workflows'}
+/* end of a Scan visit: back to Orders (list or order page) when packing validation was opened from there, otherwise to the find page */
+function wfHome(){const f=S.wf.from;S.wf.from=null;S.oscan=null;wfReset();S.wf.err='';if(f){S.route=f.route;if(f.route==='order'&&f.orderId&&ord(f.orderId))S.orderId=f.orderId;else if(f.route==='order')S.route='orders';return true}S.route='workflows';return false}
+function wfReset(){S.wf.id=null;S.wf.step='find';S.wf.rk=null;S.wf.fixId=null;S.wf.cands=null}
 function wfMatch(x,T){return x.no.toLowerCase()===T||trackAll(x).some(k=>k.toLowerCase()===T)}
 function wfAddrBlock(o){if(!o||o.delivery==='pickup'||purchased(o))return false;const pr=addrProblems(o);if(!pr.length)return false;
   S.wf.err=o.no+' has an invalid address. '+pr[0].replace(/[.\s]+$/,'')+'. Fix the address on the order before packing or printing.';S.wf.fixId=o.id;S.wf.msg='';return true}
+const WF_BY={order:'Order number',label:'Label number',product:'Product'};
+const WF_PBY={barcode:'Barcode',keyword:'Keyword search'};
+const WF_FL={order:'Order number',label:'Label number',pbarcode:'Product barcode',pkeyword:'Product keyword'};
+const WF_PH={order:'Scan or enter the order number',label:'Scan or enter the label number',pbarcode:'Scan the product barcode',pkeyword:'Search by product name or SKU'};
+/* which box the find page shows: order, label, pbarcode or pkeyword */
+const wfKey=()=>{const by=S.wf.by==='barcode'?'product':(S.wf.by||'order');return by==='product'?'p'+(S.wf.pby||'barcode'):by};
+const wfKwHits=q=>{q=String(q||'').trim().toLowerCase();return q?S.products.filter(p=>!p.bundle&&(p.name+' '+p.sku).toLowerCase().includes(q)):[]};
+const wfKwList=q=>{const h=wfKwHits(q).slice(0,6);return h.length?h.map(p=>`<button type="button" data-act="wfKwPick" data-v="${esc(p.sku)}" role="option"><span class="wfkw-n">${esc(p.name)}</span><span class="sub mono" style="margin-left:auto">${esc(p.sku)}</span></button>`).join(''):'<div class="sub itnone">No products match.</div>'};
+function wfKwShow(){const r=document.getElementById('wfkw-res');if(!r)return;const q=(S.wf.kwq||'').trim();if(!q){r.hidden=true;S.wf.kwOpen=false;return}r.innerHTML=wfKwList(q);r.hidden=false;S.wf.kwOpen=true}
+/* a product was found (by barcode or keyword): open its only order, or list the orders to choose from */
+function wfProdFind(p,scanned){
+  const L=openOrders().filter(x=>lines(x).some(i=>i.sku===p.sku)).sort((a,b)=>trkParse(a.date)-trkParse(b.date));
+  if(!L.length){S.wf.err='No order in New or Printed has '+p.name+' ('+p.sku+').';return}
+  if(L.length===1)return wfOpen(L[0],scanned?p.sku:null);
+  S.wf.cands={sku:p.sku,ids:L.map(x=>x.id),scan:!!scanned}}
+function wfOpen(m,sku){S.wf.cands=null;if(wfAddrBlock(m))return;wfLoad(m);if(sku&&S.wf.step==='pack'){const it=wfLines(m).find(i=>i.sku===sku);if(it&&(m.scanned[sku]||0)<it.qty)m.scanned[sku]=(m.scanned[sku]||0)+1}}
 function wfFind(tok){
-  const t=String(tok).trim();const T=t.toLowerCase();S.dispHold=null;S.wf.err='';S.wf.msg='';S.wf.fixId=null;
-  if(!t){S.wf.err='Enter an order number.';return}
-  const m=openOrders().find(x=>wfMatch(x,T));
-  if(m){if(wfAddrBlock(m))return;wfLoad(m);return}
-  const hm=S.orders.find(x=>x.status==='short'&&wfMatch(x,T));
+  const t=String(tok).trim();const T=t.toLowerCase();const by=S.wf.by||'order';S.dispHold=null;S.wf.err='';S.wf.msg='';S.wf.fixId=null;S.wf.cands=null;
+  const fk=wfKey();S.wf.kwOpen=false;
+  if(!t){S.wf.err=fk==='order'?'Enter an order number.':fk==='label'?'Enter a label number.':fk==='pbarcode'?'Scan or enter a product barcode.':'Enter a product name or SKU.';return}
+  if(fk==='pbarcode'){
+    const p=S.products.find(p=>!p.bundle&&codesOf(p).some(c=>String(c).toLowerCase()===T));
+    if(!p){S.wf.err='No product has the barcode "'+t+'".';return}
+    return wfProdFind(p,true)}
+  if(fk==='pkeyword'){
+    S.wf.kwq=t;const H=wfKwHits(t);const ex=H.find(p=>p.sku.toLowerCase()===T);
+    if(!H.length){S.wf.err='No products match "'+t+'".';return}
+    if(ex||H.length===1){S.wf.kwq='';return wfProdFind(ex||H[0],false)}
+    S.wf.kwOpen=true;return}
+  const hit=x=>by==='order'?x.no.toLowerCase()===T:trackAll(x).some(k=>String(k).toLowerCase()===T);
+  const m=openOrders().find(hit);
+  if(m)return wfOpen(m);
+  const hm=S.orders.find(x=>x.status==='short'&&hit(x));
   if(hm){S.dispHold=hm.id;return}
-  const other=S.orders.find(x=>wfMatch(x,T));
-  S.wf.err=other?other.no+' is in '+STAT[other.status]+' and cannot be processed here.':'No shipment found for "'+t+'".';
+  const other=S.orders.find(hit);
+  S.wf.err=other?other.no+' is in '+STAT[other.status]+' and cannot be processed here.':(by==='order'?'No order found for "':'No label found for "')+t+'".';
 }
 function wfScanItem(tok){
   const o=ord(S.wf.id);const t=String(tok).trim();if(!t||!o)return;
@@ -5884,7 +5980,7 @@ function wfScanItem(tok){
 }
 function wfSubmit(v){
   const o=S.wf.id?ord(S.wf.id):null;const T=String(v).trim().toLowerCase();
-  const packing=S.wf.step==='pack'&&o&&!purchased(o);
+  const packing=S.wf.step==='pack'&&!!o;
   if(packing&&!S.orders.some(x=>wfMatch(x,T)))return wfScanItem(v);
   wfFind(v);
 }
@@ -5921,70 +6017,46 @@ function wfMsg(){const W=S.wf;return (W.msg?`<div class="note ok" style="margin:
 function wfLines(o){const m=new Map();lines(o).forEach(i=>{const e=m.get(i.sku);if(e)e.qty+=i.qty;else m.set(i.sku,{sku:i.sku,qty:i.qty})});return [...m.values()]}
 function packValPage(o){
   const L=wfLines(o);const done=scannedOf(o),tot=totalQty(o);
-  const rows=L.map(i=>{const p=prod(i.sku);const n=Math.min(o.scanned[i.sku]||0,i.qty);const ok=n>=i.qty;
-    return `<tr class="${ok?'pdone':''}"><td><span class="wfimg">${ico('image')}</span></td><td>${p.unmapped?unlIc(o,i.sku):''}${esc(p.name)}</td><td class="mono">${p.unmapped?'<span class="sub">-</span>':p.sku}</td><td class="mono">${esc(p.loc||'')}</td><td>${esc(p.colour||'')}</td><td>${esc(p.size||'')}</td><td class="center">${i.qty}</td>
-    <td class="center"><span class="pbadge ${ok?'ok':'bad'}">${n} of ${i.qty}</span><span class="stepper"><button data-act="wfInc" data-v="${p.sku}" aria-label="Pack one more ${esc(p.sku)}">${ico('up')}</button><button data-act="wfDec" data-v="${p.sku}" aria-label="Pack one less ${esc(p.sku)}">${ico('down')}</button></span></td>
-    <td class="center"><div class="row2" style="justify-content:center;flex-wrap:nowrap"><button class="btn" data-act="wfRowPack" data-v="${p.sku}" ${ok?'disabled':''}>Mark as packed</button><button class="iconbtn undo" data-act="wfRowUndo" data-v="${p.sku}" aria-label="Undo ${esc(p.sku)}" title="Reset">${ico('undo')}</button></div></td></tr>`}).join('');
-  return `<div class="wfwrap"><div class="wfpack"><p class="wfdesc">Scan the barcode or enter the SKU of each item to verify it has been packed. Once packing is complete, you will be taken to the order details to select the packaging and print the shipping label.</p>
-   <div class="sub" style="margin-top:14px">Channel: ${esc(o.channel||'')}</div><h2 class="wford">ORDER # ${o.no.replace(/^SO-/,'')}</h2>
-   <div class="row2" style="margin:6px 0 14px"><span class="sub">Tags:</span>${o.tags.length?o.tags.map(t=>`<span class="chip small">${esc(t)}</span>`).join(' '):'<span class="sub">None</span>'}</div>
+  const rows=L.map(i=>{const p=prod(i.sku);const n=Math.min(o.scanned[i.sku]||0,i.qty);const ok=n>=i.qty;const bc=p.unmapped?[]:codesOf(p);
+    return `<tr class="${ok?'pdone':''}"><td><span class="wfimg">${ico('image')}</span></td><td>${p.unmapped?unlIc(o,i.sku):''}${esc(p.name)}</td><td>${p.unmapped?'<span class="sub">-</span>':esc(p.sku)}</td><td>${bc.length?esc(bc.join(', ')):'<span class="sub">-</span>'}</td><td>${p.loc?esc(p.loc):'<span class="sub">-</span>'}</td><td>${i.qty}</td>
+    <td><span class="pbadge ${ok?'ok':'bad'}">${n} of ${i.qty}</span><span class="stepper"><button data-act="wfInc" data-v="${p.sku}" aria-label="Pack one more ${esc(p.sku)}">${ico('up')}</button><button data-act="wfDec" data-v="${p.sku}" aria-label="Pack one less ${esc(p.sku)}">${ico('down')}</button></span></td>
+    <td class="wfpk"><div class="row2" style="flex-wrap:nowrap;gap:8px"><button class="btn" data-act="wfRowPack" data-v="${p.sku}" ${ok?'disabled':''}>Mark as packed</button><button class="iconbtn undo" data-act="wfRowUndo" data-v="${p.sku}" aria-label="Undo ${esc(p.sku)}" title="Reset">${ico('undo')}</button></div></td></tr>`}).join('');
+  const st=stateOf(o);const otl=o.no+' - '+o.customer+' - '+(o.delivery==='pickup'?'Pickup':(st?st+', ':'')+'Australia');
+  const meta=`<span>Source: ${esc(o.channel||'-')}</span>`;
+  return `<div class="wfwrap"><div class="wfpack"><p class="wfdesc">Scan the barcode or enter the SKU of each item to verify it has been packed. When packing is complete, the order opens so you can check and dispatch.</p>
+   <div class="wfo"><h2 class="wfono">${esc(otl)}</h2><div class="wfometa">${meta}</div></div>
    ${wfMsg()}
    <form id="scanform" class="wfscan" autocomplete="off"><span class="wfsi">${ico('search')}<input class="field" id="scan" placeholder="Scan barcode or search by SKU" aria-label="Scan barcode or search by SKU" autocomplete="off"></span><button class="btn primary" type="submit">Pack</button></form>
-   <div class="card" style="margin-top:14px"><div class="tbl-wrap"><table class="wftbl" style="min-width:860px"><thead><tr><th>Item image</th><th>Item name</th><th>SKU</th><th>Bin location</th><th>Colour</th><th>Size</th><th class="center">Qty ordered</th><th class="center">Qty packed</th><th class="center">Pack</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>
+   <div class="card"><div class="tbl-wrap"><table class="wftbl" style="min-width:860px"><thead><tr><th>Item image</th><th>Item name</th><th>SKU</th><th>Barcode</th><th>Bin location</th><th>To ship</th><th>Qty packed</th><th class="wfpk"><span class="sr-only">Pack</span></th></tr></thead><tbody>${rows}</tbody></table></div></div></div>
    <div class="wffoot"><span class="sub" style="margin-right:auto">${done} of ${tot} packed</span><button class="btn" data-act="wfResetAll">Reset all</button><button class="btn" data-act="wfPackAll">Pack all</button><button class="btn primary" data-act="wfComplete" ${done?'':'disabled'}>Complete packing</button></div></div>`;
 }
 function workflowsPage(){
   const W=S.wf;
+  if(W.step==='info')wfReset();
   let ob=W.id?ord(W.id):null;
   if(ob&&ob.status!=='new'&&ob.status!=='printed')ob=null;
   if(!ob){W.id=null;W.step='find'}
-  if(W.step==='find'){
-    const picks=openOrders().filter(x=>x.status==='new').slice(0,3);
-    const bar=`<div class="card" style="padding:16px"><form id="scanform" class="wfbar" autocomplete="off">
-      <label class="wfl">Workflow<select class="select wfsel" data-in="wfMode" aria-label="Workflow">${Object.entries(WF_L).map(([k,l])=>`<option value="${k}" ${W.mode===k?'selected':''}>${l}</option>`).join('')}</select></label>
-      <label class="wfl grow">Order number<input class="field" id="scan" autocomplete="off" aria-label="Order number"></label>
-      <button class="btn primary wfgo" type="submit">Find shipment</button></form>
-      <p class="note" style="margin:10px 0 0">${W.mode==='verify'?'Confirm the packed quantities item by item, then set the package, choose a carrier and print the label.':'Skips the packing check and goes straight to the package, carrier and label. Use Split order if part of the order cannot ship.'} Matches order number or label tracking number.</p></div>`;
-    return `<div class="stack" style="max-width:1040px">${bar}${holdBanner()}${wfMsg()}<div class="card empty"><b>Find a shipment</b>Enter an order number or label tracking number.<br><span class="sub">Tap an order to simulate a scan</span><div class="sim" style="justify-content:center;margin-top:10px">${picks.map(x=>`<button class="btn sm" data-act="wfFind" data-v="${x.no}"><span class="mono">${x.no}</span></button>`).join('')}</div></div></div>`;
-  }
   if(W.step==='pack')return packValPage(ob);
-  // order info step
-  const lock=purchased(ob);
-  const head=`<div class="row2" style="justify-content:space-between"><div>${ochip(ob)} ${lock?'<span class="chip ok">Label printed</span>':W.mode==='verify'?'<span class="chip ok">Packing verified</span>':'<span class="chip warn">Packing check skipped</span>'}</div></div>`;
-  const items=`<table class="mini" style="margin-top:12px"><thead><tr><th>Item</th><th class="right">Qty</th></tr></thead><tbody>${wfLines(ob).map(i=>`<tr><td>${esc(prod(i.sku).name)}<div class="sub mono">${i.sku}</div></td><td class="right"><b>${i.qty}</b></td></tr>`).join('')}</tbody></table>`;
-  const tags=ob.tags.length?`<div class="row2" style="margin-top:12px"><span class="sub">Tags:</span>${ob.tags.map(t=>`<span class="chip ${tagCls(t)}">${esc(t)}</span>`).join(' ')}</div>`:'';
-  const split=!lock&&W.mode==='print'?`<div class="row2" style="margin-top:14px"><button class="btn" data-act="wfSplitOpen" ${totalQty(ob)>1?'':'disabled title="An order with one item cannot be split"'}>Split order</button><span class="note" style="margin:0">Moves part of the order into a new order and goes back to Scan to Verify & Print.</span></div>`:'';
-  const ad=addrOf(ob);
-  const cust=`<div class="wfcust"><h3>Customer</h3><dl class="kv" style="grid-template-columns:90px 1fr"><dt>Name</dt><dd>${esc(ob.customer)}</dd><dt>Phone</dt><dd>${esc(ob.phone||'-')}</dd><dt>Email</dt><dd>${esc(ob.email||'-')}</dd><dt>Address</dt><dd>${ob.delivery==='pickup'?'Customer collects from the warehouse':esc(addrLine(ad))}</dd></dl></div>`;
-  const left=`<div class="stack">${wfMsg()}<div class="card" style="padding:16px">${head}${cust}${items}${tags}${split}</div></div>`;
-  const noPkg=ob.delivery==='pickup';const kind=wfKind(ob);const eff=wfEff(ob);const pk=eff.pkg;
-  let pkgCard;
-  if(noPkg)pkgCard=`<div class="sec"><h3>Package</h3><div class="sec-b"><p class="note" style="margin:0">No package needed for pickup.</p></div></div>`;
-  else if(kind==='small')pkgCard=`<div class="sec"><h3>Package ${ob.pkg?'':'<span class="chip warn">Suggested</span>'}</h3><div class="sec-b stack">
-    <div class="fgrid"><label>Box<select class="select" data-in="pkgBox" ${lock?'disabled':''}>${BOXES.map(b=>`<option value="${esc(b.n)}" ${pk.box===b.n?'selected':''}>${esc(boxLbl(b))}</option>`).join('')}<option ${pk.box==='Custom'?'selected':''}>Custom</option></select></label>
-    <label>L (cm)<input class="field" type="number" data-in="pkgField" data-f="l" value="${pk.l}" ${lock?'disabled':''}></label><label>W (cm)<input class="field" type="number" data-in="pkgField" data-f="w" value="${pk.w}" ${lock?'disabled':''}></label><label>H (cm)<input class="field" type="number" data-in="pkgField" data-f="h" value="${pk.h}" ${lock?'disabled':''}></label><label>WGT (kg)<input class="field" type="number" step="0.1" data-in="pkgField" data-f="kg" value="${pk.kg}" ${lock?'disabled':''}></label><label>Cubic weight (kg)<input class="field" type="number" value="${cubKg(pk.l,pk.w,pk.h)}" disabled></label></div>
-    ${ob.pkg||lock?'':`<div class="row2"><button class="btn sm" data-act="confirmPkg">Confirm suggested box</button><span class="note">The box algorithm picked this from item sizes.</span></div>`}
-    ${lock?'<p class="note" style="margin:0">Delete the label to change the package.</p>':''}</div></div>`;
-  else{const ps=pkgSummary(ob);pkgCard=`<div class="sec"><h3>Package</h3><div class="sec-b stack"><div><b>${ps.a}</b><div class="sub">${ps.b}</div></div>${lock?'<p class="note" style="margin:0">Delete the label to change the package.</p>':`<button class="btn sm" style="align-self:flex-start" data-act="pkgOpen" data-id="${ob.id}">Edit packages</button>`}</div></div>`}
-  let quote;
-  if(lock)quote=`<div class="sec"><h3>Label</h3><div class="sec-b">${labelCard(ob)}</div></div>`;
-  else if(noPkg)quote=`<div class="sec"><h3>Label</h3><div class="sec-b stack"><p class="note" style="margin:0">A plain label is printed for handover. No carrier is booked.</p><button class="btn primary wfprint" data-act="wfPrint" ${ob.flow?'':'disabled'}>Print plain label</button></div></div>`;
-  else{
-    const cid=ob.carrier&&CARR[ob.carrier]&&ob.carrier!=='pickup'?ob.carrier:cheapest(eff).id;
-    const fresh=W.rk===quoteKey(ob);const stale=W.rk!=null&&!fresh;
-    const rates=S.carriers.filter(c=>c.on&&CARR[c.id]&&c.id!=='pickup'&&!carrOk(eff,c.id)).map(c=>c.id).map(k=>({id:k,p:priceFor(eff,k)})).sort((a,b)=>a.p-b.p);
-    quote=`<div class="sec"><h3>Carrier and quote</h3><div class="sec-b stack">
-      <div class="row2"><span class="carrier"><span class="cdot" style="background:${CARR[cid].color}">${CARR[cid].name[0]}</span><b>${esc(CARR[cid].name)}</b></span><span>Estimated <b>${money(priceFor(eff,cid))}</b></span>${stale?'<span class="chip warn">Package changed</span>':''}</div>
-      <div class="row2"><button class="btn sm" data-act="wfQuote">Get new quote</button><span class="note" style="margin:0">${stale?'The package changed after the last quote. Get a new quote.':'Rates are recalculated from the current package.'}</span></div>
-      ${fresh?`<div class="stack" role="radiogroup" aria-label="Carrier rates">${rates.map((r,ix)=>{const row=`<button class="line rate ${r.id===cid?'on':''}" data-act="wfCarrier" data-v="${r.id}" role="radio" aria-checked="${r.id===cid}"><span class="cdot" style="background:${CARR[r.id].color}">${CARR[r.id].name[0]}</span><div style="flex:1;text-align:left">${esc(CARR[r.id].name)}<div class="sub">${CARR[r.id].svc}${selTag(r.id===cid)}</div></div>${lowTag(ix===0)}<b class="mono">${money(r.p)}</b></button>`;if(!CARR[r.id].bd)return row;const key='w:'+ob.id+':'+r.id;return `<div class="crw wf">${row}${bdToggle(key,r.id)}${bdPanel(key,r.id,itemsOf(eff),freightFor(eff,r.id),addrType(ob)==='business'?'biz':'home',stateOf(ob))}</div>`}).join('')}</div>`:''}
-      <p class="note" style="margin:0">The carrier is booked when you print.</p>
-      <button class="btn primary wfprint" data-act="wfPrint" ${ob.flow?'':'disabled'}>Print label</button>${ob.flow?'':'<p class="note" style="margin:0">Choose a carrier first.</p>'}</div></div>`}
-  const canPrint=!lock&&ob.flow;
-  const why=lock?'':!ob.flow?'Choose a carrier first.':'';
-  const printCard=lock?'':`<div class="sec"><h3>Print</h3><div class="sec-b stack"><button class="btn primary" style="height:44px;justify-content:center" data-act="wfPrint" ${canPrint?'':'disabled'}>${noPkg?'Print plain label':'Print label'}</button>${why?`<p class="note" style="margin:0">${why}</p>`:''}</div></div>`;
-  const printed=ob.status==='printed';
-  const foot=`<button class="btn" data-act="wfClose">Close</button><button class="btn" data-act="packOne" data-id="${ob.id}">Print packing slip</button><button class="btn primary" data-act="wfDisp" data-id="${ob.id}" ${printed?'':'disabled title="Print the label first"'}>Dispatch orders</button>`;
-  return `<div class="dispatch" style="max-width:1180px">${left}<div class="stack">${pkgCard}${quote}</div></div><div class="ofoot">${foot}</div>`;
+  const fk=wfKey(),by=fk==='pbarcode'||fk==='pkeyword'?'product':fk;
+  let picks=[];
+  const cnt=p=>openOrders().filter(x=>lines(x).some(i=>i.sku===p.sku)).length;
+  if(fk==='order')picks=openOrders().filter(x=>x.status==='new').slice(0,3).map(x=>x.no);
+  else if(fk==='label')picks=openOrders().filter(x=>purchased(x)&&x.label.tracking).slice(0,3).map(x=>trackAll(x)[0]);
+  else if(fk==='pbarcode'){const ps=S.products.filter(p=>!p.bundle&&codesOf(p).length);const one=ps.find(p=>cnt(p)===1),many=ps.find(p=>cnt(p)>1);picks=[one,many].filter(Boolean).map(p=>codesOf(p)[0])}
+  else{const ws=[...new Set(S.products.filter(p=>!p.bundle).flatMap(p=>p.name.split(/\s+/)).filter(w=>/^[A-Za-z]{4,}$/.test(w)))];const one=ws.find(w=>{const h=wfKwHits(w);return h.length===1&&cnt(h[0])>0}),many=ws.find(w=>wfKwHits(w).length>2);picks=[one,many].filter(Boolean)}
+  const sel=`<select class="select wfsel wfby" data-in="wfBy" aria-label="Scan by"><option value="order" ${fk==='order'?'selected':''}>Order number</option><option value="label" ${fk==='label'?'selected':''}>Label number</option><optgroup label="Product"><option value="pbarcode" ${fk==='pbarcode'?'selected':''}>Product barcode</option><option value="pkeyword" ${fk==='pkeyword'?'selected':''}>Product keyword</option></optgroup></select>`;
+  const panel=`<div class="card wffind1"><form id="scanform" class="wfbar" autocomplete="off">
+      <label class="wfl">Workflow<select class="select wfsel" data-in="wfMode" aria-label="Workflow">${Object.entries(WF_L).map(([k,l])=>`<option value="${k}" ${W.mode===k?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label class="wfl">Scan by${sel}</label>
+      <div class="wfl grow"><label for="scan">${WF_FL[fk]}</label><div class="wfkw"><input class="field ${fk==='pkeyword'?'wfkwf':''}" id="scan" placeholder="${WF_PH[fk]}" autocomplete="off" aria-label="${WF_FL[fk]}" ${fk==='pkeyword'?`value="${esc(W.kwq||'')}" aria-autocomplete="list" aria-controls="wfkw-res"`:''}>${fk==='pkeyword'?`<div class="itres pop menu wfkw-res" id="wfkw-res" role="listbox" ${W.kwOpen&&W.kwq?'':'hidden'}>${W.kwOpen&&W.kwq?wfKwList(W.kwq):''}</div>`:''}</div></div>
+      <button class="btn primary wfgo" type="submit">Find</button></form>
+      <p class="wff-n">${WF_D[W.mode]} ${fk==='order'?'Opens the order in New or Printed with this order number.':fk==='label'?'Opens the order in New or Printed with this label tracking number.':fk==='pbarcode'?'Finds every order in New and Printed that contains the product with this barcode.':'Type part of the product name or SKU and choose the product to find its orders in New and Printed.'}</p></div>`;
+  const C=W.cands?W.cands.ids.map(ord).filter(x=>x&&(x.status==='new'||x.status==='printed')):[];
+  let body;
+  if(C.length){const cp=prod(W.cands.sku);const its=x=>{const L=wfLines(x);const f=L.slice(0,2).map(i=>esc(prod(i.sku).name)+' × '+i.qty).join(', ');return f+(L.length>2?' +'+(L.length-2)+' more':'')};
+    body=`<div class="card wfcands"><div class="wfcands-h"><b>Choose an order</b><span class="sub">${C.length} orders have ${esc(cp?cp.name:W.cands.sku)} (${esc(W.cands.sku)}). Oldest first.</span></div><div class="tbl-wrap"><table class="mini wfct"><thead><tr><th>Order #</th><th>Status</th><th>Order date</th><th>Items</th><th>Pick job</th></tr></thead><tbody>${C.map(x=>`<tr data-act="wfPick" data-id="${x.id}" tabindex="0"><td>${esc(x.no)}</td><td>${esc(STAT[x.status])}</td><td><span class="nofix">${odFmt(x.date)}</span></td><td>${its(x)}</td><td>${x.pj?esc(x.pj):'<span class="sub">-</span>'}</td></tr>`).join('')}</tbody></table></div></div>`}
+  else body=`<div class="card empty wfempty"><span class="wfempty-i">${ico('scan')}</span><b>${fk==='pkeyword'?'Ready to search':'Ready to scan'}</b>${fk==='order'?'Scan or enter an order number.':fk==='label'?'Scan or enter a label number.':fk==='pbarcode'?'Scan a product barcode.':'Search for a product by name or SKU.'}<span class="sub">${fk==='pkeyword'?'Tap a keyword to try the search':'Tap a value to simulate a scan'}</span><div class="sim" style="justify-content:center">${picks.map(x=>`<button class="btn sm" data-act="wfFind" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;
+  return `<div class="stack wffindp">${panel}${holdBanner()}${wfMsg()}${body}</div>`;
 }
 
 /* ---------- manifests, products, search ---------- */
@@ -8678,7 +8750,7 @@ function dwScope(b){const ds=b.closest('[data-dwscope]');if(ds)return ds;const m
 function dwSig(sc){return [...sc.querySelectorAll('input,select,textarea')].filter(x=>x.type!=='file'&&x.type!=='button'&&x.type!=='submit'&&!x.closest('[data-dwskip]')).map(x=>x.type==='checkbox'||x.type==='radio'?(x.checked?1:0):x.value).join('\u0001')}
 function dwSync(){const seen={};document.querySelectorAll('[data-dw]').forEach(b=>{const k=b.dataset.dw,sc=dwScope(b);if(!sc)return;seen[k]=1;const sig=dwSig(sc);if(!DW[k]||DW[k].k!==b.dataset.dwk)DW[k]={k:b.dataset.dwk,s:sig};b.disabled=b.hasAttribute('data-dwx')||sig===DW[k].s});for(const k in DW)if(!seen[k])delete DW[k]}
 document.addEventListener('input',()=>dwSync());document.addEventListener('change',()=>dwSync());document.addEventListener('click',()=>setTimeout(dwSync,40));
-function render(){if(!S.modal)S.wnOpen={};if(S.route!=='order')S.carV=null;if(S.itE&&!(S.route==='order'&&S.orderId===S.itE))secEnd('items');if(S.pkE&&!(S.route==='order'&&S.orderId===S.pkE))secEnd('pack');if(S.oed&&!(S.route==='order'&&S.orderId===S.oed.id))S.oed=null;if(S.noteOpen&&!(S.route==='order'&&S.noteOpen===S.orderId))S.noteOpen=null;if(S.noteEdit&&!(S.route==='order'&&S.noteEdit===S.orderId))S.noteEdit=null;if(S.docZone&&!(S.route==='order'&&S.docZone===S.orderId))S.docZone=null;if(S.otg&&!(S.route==='order'&&S.otg===S.orderId))S.otg=null;if(S.itAdd&&!(S.route==='order'&&S.itAdd===S.orderId))S.itAdd=null;if(S.nd&&!(S.route==='order'&&S.nd[S.orderId]!==undefined)){S.nd=null}if(isSubUser()&&S.setTab==='users'){S.setTab='account';S.uf=null}if(S.draft&&!(S.route==='order'&&S.orderId==='DRAFT')&&!(S.modal&&S.modal.create))S.draft=null;const _sv=scrollSave();document.documentElement.style.setProperty('--z',S.zoom/100);expireHolds();holdRemind();holdSweep();holdTagSync();slipGuard();pmGuard();amGuard();if(S.uf&&!(S.route==='settings'&&S.setTab==='users'))S.uf=null;renderApp();fillSetTitle();const _hd=!!document.querySelector('#overlay .drawer');renderOverlay();if(_hd)document.querySelectorAll('#overlay .scrim').forEach(x=>{if(x.querySelector('.drawer'))x.classList.add('still')});if((S.pop==='cdate'||S.pop==='pfm')&&S.cdKeep!=null){const l=$('.cd-list');if(l)l.scrollTop=S.cdKeep;S.cdKeep=null}if(S.pop==='gsearch'){const g=$('#gq');if(g){g.focus({preventScroll:true});const n=g.value.length;try{g.setSelectionRange(n,n)}catch(_){}}}if(S.route==='workflows'){const s=$('#scan');if(s&&!(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName)))s.focus({preventScroll:true})}dwSync();scrollRestore(_sv)}
+function render(){if(!S.modal)S.wnOpen={};if(S.route!=='order')S.carV=null;if(S.itE&&!(S.route==='order'&&S.orderId===S.itE))secEnd('items');if(S.oscan&&!(S.route==='order'&&S.orderId===S.oscan))S.oscan=null;if(S.wf&&S.wf.from&&!(S.oscan||(S.route==='workflows'&&S.wf.step==='pack')))S.wf.from=null;if(S.pkE&&!(S.route==='order'&&S.orderId===S.pkE))secEnd('pack');if(S.oed&&!(S.route==='order'&&S.orderId===S.oed.id))S.oed=null;if(S.noteOpen&&!(S.route==='order'&&S.noteOpen===S.orderId))S.noteOpen=null;if(S.noteEdit&&!(S.route==='order'&&S.noteEdit===S.orderId))S.noteEdit=null;if(S.docZone&&!(S.route==='order'&&S.docZone===S.orderId))S.docZone=null;if(S.otg&&!(S.route==='order'&&S.otg===S.orderId))S.otg=null;if(S.itAdd&&!(S.route==='order'&&S.itAdd===S.orderId))S.itAdd=null;if(S.nd&&!(S.route==='order'&&S.nd[S.orderId]!==undefined)){S.nd=null}if(isSubUser()&&S.setTab==='users'){S.setTab='account';S.uf=null}if(S.draft&&!(S.route==='order'&&S.orderId==='DRAFT')&&!(S.modal&&S.modal.create))S.draft=null;const _sv=scrollSave();document.documentElement.style.setProperty('--z',S.zoom/100);expireHolds();holdRemind();holdSweep();holdTagSync();slipGuard();pmGuard();amGuard();if(S.uf&&!(S.route==='settings'&&S.setTab==='users'))S.uf=null;renderApp();fillSetTitle();const _hd=!!document.querySelector('#overlay .drawer');renderOverlay();if(_hd)document.querySelectorAll('#overlay .scrim').forEach(x=>{if(x.querySelector('.drawer'))x.classList.add('still')});if((S.pop==='cdate'||S.pop==='pfm')&&S.cdKeep!=null){const l=$('.cd-list');if(l)l.scrollTop=S.cdKeep;S.cdKeep=null}if(S.pop==='gsearch'){const g=$('#gq');if(g){g.focus({preventScroll:true});const n=g.value.length;try{g.setSelectionRange(n,n)}catch(_){}}}if(S.route==='workflows'){const s=$('#scan');if(s&&!(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName)))s.focus({preventScroll:true})}dwSync();scrollRestore(_sv)}
 const dispDlg=(ids,after)=>{const os=ids.map(ord).filter(Boolean);const mOk=os.some(o=>o.delivery!=='pickup'&&purchased(o));const wOk=os.some(o=>{const t=storeOf(o);return t&&!wbOf(t).off&&!o.wb});return {type:'dispcfm',ids,man:mOk,manOk:mOk,wb:wOk,wbOk:wOk,deduct:!!S.inv.tracking,after:after||''}};
 function selIds(){return [...S.sel].filter(id=>ord(id))}
 function newDate(){const d=new Date();return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
@@ -9057,7 +9129,7 @@ document.addEventListener('click',e=>{
     case 'dispDeduct':{if(S.modal&&S.modal.type==='dispcfm'&&S.inv.tracking)S.modal.deduct=!S.modal.deduct;break}
     case 'dispManTog':{if(S.modal&&S.modal.type==='dispcfm'&&S.modal.manOk)S.modal.man=!S.modal.man;break}
     case 'dispWbTog':{if(S.modal&&S.modal.type==='dispcfm'&&S.modal.wbOk)S.modal.wb=!S.modal.wb;break}
-    case 'dispGo':{const m=S.modal;if(!m||m.type!=='dispcfm')return;S.modal=null;const ids=m.ids.filter(i=>{const x=ord(i);return x&&x.status==='printed'});if(!ids.length)return;if(m.man)dispatchManifest(ids,m.deduct,m.wb);else shipMany(ids,m.deduct,m.wb);if(m.after==='order'&&S.route==='order')S.route='orders';if(m.after==='wf'){wfReset();S.wf.msg=(ord(ids[0])||{}).no+(m.man?' dispatched and added to a manifest.':' dispatched and moved to Shipped.')}break}
+    case 'dispGo':{const m=S.modal;if(!m||m.type!=='dispcfm')return;S.modal=null;const ids=m.ids.filter(i=>{const x=ord(i);return x&&x.status==='printed'});if(!ids.length)return;if(m.man)dispatchManifest(ids,m.deduct,m.wb);else shipMany(ids,m.deduct,m.wb);if(m.after==='order'&&S.route==='order')S.route='orders';if(m.after==='wf'&&S.wf.from){wfHome()}else if(m.after==='wf'){wfLeave();wfReset();S.wf.msg=(ord(ids[0])||{}).no+(m.man?' dispatched and added to a manifest.':' dispatched and moved to Shipped.')}break}
     case 'amCarTog':{const E=S.amEd,i=E.carriers.indexOf(v);if(i>=0)E.carriers.splice(i,1);else E.carriers.push(v);break}
     case 'amCarAll':{const E=S.amEd,ids=S.carriers.filter(c=>c.on).map(c=>c.id);E.carriers=ids.every(x=>E.carriers.includes(x))?[]:ids;break}
     case 'amHour':{const E=S.amEd,h=parseInt(v,10),i=E.hours.indexOf(h);if(i>=0)E.hours.splice(i,1);else E.hours.push(h);break}
@@ -9501,11 +9573,18 @@ document.addEventListener('click',e=>{
     case 'dispHoldClear':S.dispHold=null;break;
     case 'rtab':S.rtab=v;break;
     case 'exportDemo':toast('CSV export is not part of this demo');return;
-    case 'dispatchOpen':{{const t0=id?ord(id):null;if(t0&&(t0.status==='new'||t0.status==='printed')&&t0.delivery!=='pickup'&&!purchased(t0)){const pr=addrProblems(t0);if(pr.length){S.pop=null;toast(t0.no+' has an invalid address. '+pr[0].replace(/[.\s]+$/,'')+'. Fix the address before packing.');break}}}S.route='workflows';S.wf.mode='verify';S.wf.err='';S.wf.msg='';S.dispHold=null;const t=id?ord(id):null;S.wf.fixId=null;if(t&&(t.status==='new'||t.status==='printed')){if(wfAddrBlock(t))wfReset();else wfLoad(t)}else wfReset();S.pop=null;S.drawer=null;S.modal=null;break}
-    case 'wfBack':{const x=ord(S.wf.id);if(S.wf.step==='info'&&S.wf.mode==='verify'&&x&&!purchased(x))S.wf.step='pack';else wfReset();S.wf.err='';break}
+    case 'dispatchOpen':{{const t0=id?ord(id):null;if(t0&&(t0.status==='new'||t0.status==='printed')&&t0.delivery!=='pickup'&&!purchased(t0)){const pr=addrProblems(t0);if(pr.length){S.pop=null;toast(t0.no+' has an invalid address. '+pr[0].replace(/[.\s]+$/,'')+'. Fix the address before packing.');break}}}S.wf.from={route:S.route==='order'?'order':'orders',orderId:S.orderId};S.oscan=null;S.route='workflows';S.wf.mode='verify';S.wf.err='';S.wf.msg='';S.dispHold=null;S.wf.cands=null;const t=id?ord(id):null;S.wf.fixId=null;if(t&&(t.status==='new'||t.status==='printed')){if(wfAddrBlock(t))wfReset();else wfLoad(t)}else wfReset();S.pop=null;S.drawer=null;S.modal=null;break}
+    case 'wfBack':{if(S.wf.from){wfHome();break}wfReset();S.wf.err='';break}
     case 'wfFind':wfFind(v);break;
+    case 'wfPick':{const x=ord(id);if(!x||!(x.status==='new'||x.status==='printed'))return;const sku=S.wf.cands&&S.wf.cands.scan?S.wf.cands.sku:null;S.wf.err='';S.wf.msg='';wfOpen(x,sku);break}
+    case 'wfRefresh':toast('Rates refreshed');break;
     case 'wfFixAddr':{const t=ord(id);if(!t)return;S.wf.err='';S.wf.fixId=null;S.route='order';S.orderId=id;break}
-    case 'wfClose':S.pop=null;wfReset();S.wf.err='';S.wf.msg='';break;
+    case 'wfClose':S.pop=null;wfHome();S.wf.msg='';break;
+    case 'wfVBack':{const x=ord(S.oscan);wfLeave();if(S.wf.mode==='verify'&&x&&(x.status==='new'||x.status==='printed')){S.wf.id=x.id;S.wf.step='pack'}else wfReset();S.wf.err='';S.wf.msg='';break}
+    case 'wfModeSet':S.wf.mode=v==='print'?'print':'verify';S.wf.err='';S.wf.msg='';break;
+    case 'wfBySet':S.wf.by=v;S.wf.err='';S.wf.msg='';S.wf.cands=null;S.dispHold=null;S.wf.kwq='';S.wf.kwOpen=false;break;
+    case 'wfPbySet':S.wf.pby=v==='keyword'?'keyword':'barcode';S.wf.err='';S.wf.msg='';S.wf.cands=null;S.wf.kwq='';S.wf.kwOpen=false;break;
+    case 'wfKwPick':{const p=prod(v);if(!p)return;S.wf.kwOpen=false;S.wf.kwq='';S.wf.err='';S.wf.msg='';S.wf.cands=null;S.dispHold=null;wfProdFind(p,false);break}
     case 'wfDisp':{S.pop=null;const t=ord(id);if(!t||t.status!=='printed')return;S.modal=dispDlg([id],'wf');break}
     case 'confirmPkg':{const x=ord(S.wf.id);x.pkg=suggestBox(x);hist(x,'Package confirmed: '+x.pkg.box);break}
     case 'wfQuote':{const x=ord(S.wf.id);S.wf.rk=quoteKey(x);break}
@@ -9518,10 +9597,10 @@ document.addEventListener('click',e=>{
     case 'wfResetAll':{const x=ord(S.wf.id);x.scanned={};S.wf.msg='';break}
     case 'wfComplete':{
       const x=ord(S.wf.id);if(!x||!scannedOf(x))return;
-      if(scannedOf(x)>=totalQty(x)){S.wf.step='info';S.wf.msg='';break}
+      if(scannedOf(x)>=totalQty(x)){S.wf.msg='';wfVerified(x.id);break}
       if(purchased(x)){toast('Confirm every item first. An order with a printed label cannot be split.');return}
       S.modal={type:'wfsplit',id:x.id};break}
-    case 'wfNoSplit':{S.modal=null;S.wf.step='info';S.wf.msg='';break}
+    case 'wfNoSplit':{S.modal=null;S.wf.msg='';wfVerified(S.wf.id);break}
     case 'wfSplitGo':{
       const x=ord(S.modal.id);S.modal=null;if(!x)return;
       const r=splitOrder(x,missingTake(x));
@@ -9545,11 +9624,11 @@ document.addEventListener('click',e=>{
       if(mv<1){toast('Choose at least one item to move');return}
       if(mv>=tot){toast('Leave at least one item on this order');return}
       const r=splitOrder(x,m.take);S.modal=null;S.wf.mode='verify';S.wf.step='pack';S.wf.rk=null;
-      S.wf.msg='Split order '+r.no+' created with '+r.units+(r.units===1?' item':' items')+' ('+(r.held?'in Hold':'in New')+'). Back in Scan to Verify & Print for '+x.no+'.';
+      S.wf.msg='Split order '+r.no+' created with '+r.units+(r.units===1?' item':' items')+' ('+(r.held?'in Hold':'in New')+'). Back in Scan to verify & print for '+x.no+'.';
       toast('Split order '+r.no+' created');break}
     case 'wfPrint':{
       const x=ord(S.wf.id);if(!x||!x.carrier)return;
-      buyLabel(x);S.wf.step='info';S.wf.rk=null;S.wf.msg=x.no+': label printed and sent to the printer. Order moved to Printed.';toast('Label purchased and sent to the printer');break}
+      if(S.pkE===x.id)secEnd('pack');buyLabel(x);wfVerified(x.id);S.wf.rk=null;S.wf.msg=x.no+': label printed and sent to the printer. Order moved to Printed.';toast('Label purchased and sent to the printer');break}
     case 'dispRelease':{const h=ord(S.dispHold);if(h&&holdBlocked(h))break;if(h){forceRelease(h);wfLoad(h);S.wf.msg='Released '+h.no+' to New and loaded it'}S.dispHold=null;break}
     case 'printerTest':S.printerOk=true;toast('Test label and pick list sent to the printer');break;
     default:return;
@@ -9672,6 +9751,7 @@ document.addEventListener('change',e=>{
   else if(k==='edFx'){const G=edGrid(edC());const c=G.cells[S.edSel]=G.cells[S.edSel]||{v:''};c.v=val;const td=document.querySelector('td[data-v="'+S.edSel+'"]');if(td)td.textContent=val;slipBarRefresh();return}
   else if(k==='edLogo'){const f=e.target.files&&e.target.files[0];edC().logoName=f?f.name:''}
   else if(k==='wfMode'){S.wf.mode=val;S.wf.err='';S.wf.msg=''}
+  else if(k==='wfBy'){if(val==='pbarcode'||val==='pkeyword'){S.wf.by='product';S.wf.pby=val.slice(1)}else S.wf.by=val;S.wf.err='';S.wf.msg='';S.wf.cands=null;S.dispHold=null;S.wf.kwq='';S.wf.kwOpen=false}
   else if(k==='spStay'){if(S.modal&&S.modal.type==='split'){splitSet(S.modal,+e.target.dataset.i,'stay',Math.max(1,parseInt(val,10)||1));render()}return}
   else if(k==='tagRows'){S.tagRows=parseInt(val,10)||10;S.tagPage=1}
   else if(k==='mCarrier')S.modal.carrier=val;
@@ -9759,6 +9839,7 @@ document.addEventListener('focusout',e=>{if(e.target.id==='repq')setTimeout(()=>
 document.addEventListener('mousedown',e=>{if(e.target.closest&&(e.target.closest('#qtsug')||e.target.closest('#repsug')||e.target.closest('#abasug')))e.preventDefault()});
 document.addEventListener('submit',e=>{
   if(e.target.id==='scanform'){e.preventDefault();const inp=$('#scan');const v=inp.value;inp.value='';wfSubmit(v);render()}
+  /* product keyword search on the Scan find page: results update while typing */
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='newcode'){e.preventDefault();const p=prod(e.target.dataset.sku),c=(e.target.value||'').trim();if(!p||!c)return;codesOf(p).push(c);toast('Barcode added to '+p.sku);render();const n=$('#newcode');if(n)n.focus();return}
 if(e.key==='Enter'&&e.target&&e.target.id==='gq'){const f=gsMatches()[0];if(f){S.route='order';S.orderId=f.id;S.pop=null;S.pdrawer=null;S.modal=null;render()}return}
@@ -10065,6 +10146,9 @@ syncClassViews();render();authRender();
     requestAnimationFrame(()=>{const n=(i.isConnected?i:(id&&document.getElementById(id)));if(n){n.focus();sync(n)}sched()})},true);
   sched();
 })();
+
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='scan'&&S.route==='workflows'&&S.wf.step==='find'&&wfKey()==='pkeyword'){S.wf.kwq=t.value;wfKwShow()}});
+document.addEventListener('click',e=>{if(!S.wf||!S.wf.kwOpen)return;if(e.target.closest&&e.target.closest('.wfkw'))return;const r=document.getElementById('wfkw-res');if(r)r.hidden=true;S.wf.kwOpen=false},true);
 </script>
 
 </body></html>
