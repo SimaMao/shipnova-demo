@@ -2995,6 +2995,13 @@ body:has(:is(.main.ordp,.main.ordl,.main.chn)) #overlay .modal:has(.cropd){width
 /* v1021: the reorder handle is a small helper icon: 14px icon in a 20px box */
 .vrow .vgrip{width:20px!important;height:20px!important}
 .vrow .vgrip .i{width:14px!important;height:14px!important}
+
+/* v1059 email verification by link: demo-only row that stands in for clicking the link in the email */
+.lkdemo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 12px;border:1px dashed var(--line-strong);border-radius:4px;font:400 12px/16px var(--ui);color:var(--muted);max-width:520px;box-sizing:border-box}
+.lkdemo button{padding:0;border:0;background:none;font:500 12px/16px var(--ui);color:var(--amber-text);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.au-vf .lkdemo{max-width:none}
+#content .lkdemo button{color:var(--blue-text);text-decoration:none;font-weight:600}
+#content .lkdemo button:hover{text-decoration:underline}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -4359,9 +4366,9 @@ const AU_CTY=[['AU','Australia'],['NZ','New Zealand'],['US','United States'],['G
 const AC=()=>S.ac||(S.ac={ce:{n:'',c:'',h:'idle',t:false,sent:''},cp:{u:'',n:'',c:'',t:false},
  co:{ed:false,t:false,d:null,v:{name:'ANZ EIZ',abn:'',a1:'1 Warehouse Way',a2:'',sub:'Alexandria',city:'Sydney',st:'NSW',pc:'2015',cty:'AU',ph:'0466123456'}},
  sa:{ed:null,list:[{id:'sa1',name:'ANZ EIZ',ph:'0466123456',em:'dispatch@example.com',co:'ANZ EIZ',a1:'1 Warehouse Way',a2:'',sub:'Alexandria',st:'NSW',pc:'2015',cty:'AU',def:true},{id:'sa2',name:'Melbourne warehouse',ph:'0466123457',em:'melbourne@example.com',co:'ANZ EIZ',a1:'12 Sample Rd',a2:'',sub:'Heatherton',st:'VIC',pc:'3202',cty:'AU',def:false}]}});
-/* resend countdown for the email change code: updates the button only, so typing is not interrupted */
-function ceTimer(){const c=AC().ce;clearInterval(c.iv);c.left=39;c.iv=setInterval(()=>{c.left=Math.max(0,c.left-1);if(!c.left)clearInterval(c.iv);const b=document.querySelector('[data-act=ceResend]');if(b){b.disabled=c.left>0;b.textContent=c.left>0?'Resend in '+c.left+'s':'Resend code'}},1000)}
-function acRead(){const a=S.ac;if(!a)return;const g=id=>{const e=document.getElementById(id);return e?e.value:null};let v;if((v=g('ce-code'))!==null)a.ce.code=v.trim();
+/* resend countdown for the email change verification link: updates the button only, so typing is not interrupted */
+function ceTimer(){const c=AC().ce;clearInterval(c.iv);c.left=39;c.iv=setInterval(()=>{c.left=Math.max(0,c.left-1);if(!c.left)clearInterval(c.iv);const b=document.querySelector('[data-act=ceResend]');if(b){b.disabled=c.left>0;b.textContent=c.left>0?'Resend in '+c.left+'s':'Resend email'}},1000)}
+function acRead(){const a=S.ac;if(!a)return;const g=id=>{const e=document.getElementById(id);return e?e.value:null};let v;
   if((v=g('ce-n'))!==null)a.ce.n=v.trim();if((v=g('ce-p'))!==null)a.ce.p=v;if((v=g('ce-c'))!==null)a.ce.c=v.trim();
   if((v=g('cp-u'))!==null)a.cp.u=v;if((v=g('cp-n'))!==null)a.cp.n=v;if((v=g('cp-c'))!==null)a.cp.c=v;
   if(a.co&&a.co.ed&&a.co.d){[['name','co-name'],['abn','co-abn'],['a1','co-a1'],['a2','co-a2'],['sub','co-sub'],['city','co-city'],['st','co-st'],['pc','co-pc'],['cty','co-cty'],['ph','co-ph']].forEach(([k,id])=>{if((v=g(id))!==null)a.co.d[k]=v})}
@@ -4399,14 +4406,14 @@ function accountPage(){
   const hum=ce.h==='checking'?'<span class="au-spin"></span>':ce.h==='done'?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#17855A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':'';
   const fld=(lab,id,val,ph,type,err,ro)=>`<label class="slipfield" style="gap:6px;max-width:520px"><span><b>${lab}</b></span><input class="field${err?' bad':''}" id="${id}" type="${type||'text'}" value="${esc(val)}" placeholder="${ph||''}" autocomplete="off" ${ro?'readonly':''} ${err?'aria-invalid="true"':''}>${er(err)}</label>`;
   const mask=e=>{const m=String(e||'').match(/^(.)[^@]*@(.+)$/);return m?m[1]+'•••@'+m[2]:e};
-  const ceCode=ce.step==='code'?`<p class="acp">Enter the six-digit code sent to <b>${esc(mask(ce.to))}</b>. It expires in 10 minutes. After your email changes, you’ll be logged out and need to log in again with the new email.</p>
-   <label class="slipfield" style="gap:6px;max-width:520px"><span><b>Verification code</b></span><input class="field${ce.ct&&!/^\d{6}$/.test(ce.code||'')?' bad':''}" id="ce-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="${esc(ce.code||'')}" placeholder="6-digit code">${er(ce.ct&&!/^\d{6}$/.test(ce.code||'')?'Please enter the six-digit code':'')}</label>
-   ${ce.resent?`<div class="acok">${ICO}We’ve sent a new code to <b>${esc(mask(ce.to))}</b>.</div>`:''}
-   <div class="row2"><button class="btn primary" data-act="ceVerify">Verify and update</button><button class="btn" data-act="ceResend" ${ce.left>0?'disabled':''}>${ce.left>0?'Resend in '+ce.left+'s':'Resend code'}</button><button class="linkbtn" data-act="ceBack">Change email address</button></div>`:'';
-  const emailCard=slipCard('Change email','<p>Update the email address associated with your account. We’ll send a six-digit code to the new address to verify it before the change takes effect.</p>',
-   ce.step==='code'?`${fld('Current email','ce-cur',AUE(),'','text','',1)}${ceCode}`:`${fld('Current email','ce-cur',AUE(),'','text','',1)}${fld('New email','ce-n',ce.n,'new@example.com','text',ee.n)}${fld('Confirm new email','ce-c',ce.c,'new@example.com','text',ee.c)}${fld('Current password','ce-p',ce.p||'','Enter your current password','password',ee.p)}
+  const ceCode=ce.step==='link'?`<p class="acp">We’ve sent a verification link to <b>${esc(mask(ce.to))}</b>. Click the link in the email to confirm your new address. The link expires in 24 hours. Your email won’t change until you confirm it. After it changes, you’ll be logged out and need to log in again with the new email.</p>
+   <div class="lkdemo"><span>Demo:</span><button type="button" data-act="ceLink" data-v="ok">Open verification link</button><button type="button" data-act="ceLink" data-v="exp">Open expired link</button></div>
+   ${ce.exp?er('This link has expired. Resend the email to get a new link.'):ce.resent?`<div class="acok">${ICO}<span>We’ve sent a new email to <b>${esc(mask(ce.to))}</b>.</span></div>`:''}
+   <div class="row2"><button class="btn" data-act="ceResend" ${ce.left>0?'disabled':''}>${ce.left>0?'Resend in '+ce.left+'s':'Resend email'}</button><button class="linkbtn" data-act="ceBack">Change email address</button></div>`:'';
+  const emailCard=slipCard('Change email','<p>Update the email address associated with your account. We’ll send a verification link to the new address. The change takes effect after you confirm it.</p>',
+   ce.step==='link'?`${fld('Current email','ce-cur',AUE(),'','text','',1)}${ceCode}`:`${fld('Current email','ce-cur',AUE(),'','text','',1)}${fld('New email','ce-n',ce.n,'new@example.com','text',ee.n)}${fld('Confirm new email','ce-c',ce.c,'new@example.com','text',ee.c)}${fld('Current password','ce-p',ce.p||'','Enter your current password','password',ee.p)}
    <div class="slipfield" style="gap:6px;max-width:520px"><span><b>reCAPTCHA verification</b></span><div class="au-human${ee.h?' err':''}"><button type="button" class="au-hbtn" data-act="ceHuman" aria-label="Verify that you are human">${hum}</button><span style="flex:1">I'm not a robot</span><span class="au-hs">${AI.shield}reCAPTCHA</span></div>${er(ee.h)}</div>
-   <div class="row2"><button class="btn primary" data-act="ceSend">Send code</button></div>`);
+   <div class="row2"><button class="btn primary" data-act="ceSend">Send verification email</button></div>`);
   const pwCard=slipCard('Change password','<p>Update your password to keep your account secure. Use a strong password with a mix of letters, numbers, and symbols. After you update it, you’ll be logged out and need to log in again.</p>',
    `${fld('Current password','cp-u',cp.u,'Enter current password','password',pe.u)}${fld('New password','cp-n',cp.n,'Enter new password','password',pe.n)}${pwRulesHtml(cp.n,cp.t,'cp-n')}${fld('Confirm new password','cp-c',cp.c,'Confirm new password','password',pe.c)}
    <div class="row2"><button class="btn primary" data-act="cpSave">Update password</button></div>`);
@@ -9428,10 +9435,10 @@ document.addEventListener('click',e=>{
     case 'resyncOneGo':{const oid=S.modal&&S.modal.oid;S.modal=null;const o=ord(oid);if(!o)break;const r=resyncRun([oid]);toast(resyncToast(r));break}
     case 'usLeft':S.usCollapse=!S.usCollapse;break;
     case 'ceHuman':{acRead();const c=AC().ce;if(c.h!=='idle')return;c.h='checking';setTimeout(()=>{c.h='done';if(S.route==='settings'&&S.setTab==='security'){acRead();render()}},900);break}
-    case 'ceSend':{acRead();const c=AC().ce;c.t=true;c.pwBad=!!(c.p&&c.p.length<8);if(c.pwBad)c.p='';if(!Object.keys(ceErrs()).length){c.p='';c.pwBad=false;c.step='code';c.to=c.n;c.code='';c.ct=false;c.resent=false;ceTimer();setTimeout(()=>{const n=document.getElementById('ce-code');if(n)n.focus()},0)}break}
-    case 'ceResend':{const c=AC().ce;if(c.left>0)return;c.code='';c.ct=false;c.resent=true;ceTimer();break}
-    case 'ceBack':{const c=AC().ce;clearInterval(c.iv);c.step='';c.p='';c.pwBad=false;c.t=false;c.code='';c.ct=false;c.resent=false;c.h='idle';break}
-    case 'ceVerify':{const c=AC().ce;const n=document.getElementById('ce-code');c.code=n?n.value.trim():c.code;c.ct=true;if(!/^\d{6}$/.test(c.code))break;clearInterval(c.iv);const was=AUE(),to=c.to;const u=S.users.find(x=>(x.email||'').toLowerCase()===was.toLowerCase());if(u)u.email=to;S.ac=null;auOut();AU.lg.email=to;AU.note='Your email has been changed to '+to+'. Log in with your new email.';authRender();return}
+    case 'ceSend':{acRead();const c=AC().ce;c.t=true;c.pwBad=!!(c.p&&c.p.length<8);if(c.pwBad)c.p='';if(!Object.keys(ceErrs()).length){c.p='';c.pwBad=false;c.step='link';c.to=c.n;c.exp=false;c.resent=false;ceTimer()}break}
+    case 'ceResend':{const c=AC().ce;if(c.left>0)return;c.exp=false;c.resent=true;ceTimer();break}
+    case 'ceBack':{const c=AC().ce;clearInterval(c.iv);c.step='';c.p='';c.pwBad=false;c.t=false;c.exp=false;c.resent=false;c.h='idle';break}
+    case 'ceLink':{const c=AC().ce;if(c.step!=='link')return;if(v==='exp'){c.exp=true;c.resent=false;break}clearInterval(c.iv);const was=AUE(),to=c.to;const u=S.users.find(x=>(x.email||'').toLowerCase()===was.toLowerCase());if(u)u.email=to;S.ac=null;auOut();AU.lg.email=to;auDone('email',to);return}
     case 'payTab':S.payTab=v;break;
     case 'coEdit':{if(isSubUser())break;const c=AC().co;c.ed=true;c.t=false;c.d=Object.assign({},c.v);break}
     case 'coCancel':{acRead();const c=AC().co;c.ed=false;c.t=false;c.d=null;break}
@@ -9448,7 +9455,7 @@ document.addEventListener('click',e=>{
       A.sa.ed=null;toast(i>=0?'Sender address saved':'Sender address added');break}
     case 'saDelAsk':{const a=AC().sa.list.find(x=>x.id===id);if(a&&AC().sa.list.length>1)S.modal={type:'confirm',title:'Delete sender address?',body:'Delete <b>'+esc(a.name)+'</b>? Orders already shipped keep their original ship-from address.',ok:'Delete',danger:true,act:'saDelGo',sid:id};break}
     case 'saDelGo':{const sid=S.modal&&S.modal.sid;const A=AC();S.modal=null;const a=A.sa.list.find(x=>x.id===sid);if(a&&A.sa.list.length>1){A.sa.list=A.sa.list.filter(x=>x.id!==sid);if(!A.sa.list.some(x=>x.def))A.sa.list[0].def=true;toast('Sender address deleted')}break}
-    case 'cpSave':{acRead();const A=AC();A.cp.t=true;if(!Object.keys(cpErrs()).length){const em=AUE();S.ac=null;auOut();AU.lg.email=em;AU.note='Your password has been changed. Log in with your new password.';authRender();return}break}
+    case 'cpSave':{acRead();const A=AC();A.cp.t=true;if(!Object.keys(cpErrs()).length){const em=AUE();S.ac=null;auOut();AU.lg.email=em;auDone('pw',em);return}break}
     case 'uAdd':{if(S.users.length>=U_MAX){toast('You can configure at most '+U_MAX+' user accounts');return}S.uf={id:null,name:'',pw:'',pw2:'',email:'',human:false,role:'',touched:false,perms:{analytics:'none'},acc:'none'};S.uf.o=ufSnap(S.uf);break}
     case 'uEdit':{const u=S.users.find(x=>x.id===id);S.uf={id:u.id,name:u.name,email:u.email,pn:'',pc:'',pt:false,en:'',ec:'',et:false,human:true,role:u.role,touched:false,perms:Object.assign({},u.perms),acc:u.acc};S.uf.o=ufSnap(S.uf);break}
     case 'ufBack':S.uf=null;if(el.dataset.k==='settings'){S.setTab='account'}break;
@@ -10020,9 +10027,9 @@ S.stores=[{id:'st1',channel:'Shopify',name:'shipnova-home.myshopify.com',conn:'1
 reeval();runRules(ORDERS.find(x=>x.no==='SO-20452'));ORDERS.concat(SYNCQ).forEach(o=>{S.rules.filter(r=>r.active&&r.acts.some(a=>a.t==='pkgmethod')&&ruleMatch(r,o)).forEach(r=>r.acts.filter(a=>a.t==='pkgmethod').forEach(a=>applyAct(o,a,r)))});S.orders.filter(o=>o.status==='short'&&o.holdWhy!=='manual').forEach((o,i)=>{o.heldAt=hNow()-(i%3)*864e5-36e5})})();
 S.orders.forEach(o=>{if(o.carrier==='allied'&&o.label&&o.label.kind==='purchased')o.label.price=priceFor(o,'allied')});
 /* ShipNova sign-in flow: Log in, Create an account, Verify your email. Renders into #auth; the app stays hidden until the user gets in. */
-const AU={page:'login',pw:false,sub:false,open:'',qC:'',qP:'',qH:'',code:'',tried:false,verified:false,sent:false,left:39,iv:null,email:'',f:null,lg:null};
+const AU={page:'login',pw:false,sub:false,open:'',qC:'',qP:'',qH:'',lk:'',sent:false,left:39,iv:null,email:'',f:null,lg:null};
 function AUE(){return AU.email||'demo@example.com'}
-function auReset(){AU.f={first:'',last:'',company:'',postcode:'',email:'',pw:'',phone:'',ship:'',hear:'',hOther:'',couriers:[],platforms:[],cOther:'',pOther:'',agree:false,human:'idle'};AU.lg={email:'',pw:'',tried:false};AU.fp={email:'',tried:false,sent:false};AU.sub=false;AU.open='';AU.qC='';AU.qP='';AU.qH='';AU.pw=false;AU.code='';AU.tried=false;AU.verified=false;AU.sent=false}
+function auReset(){AU.f={first:'',last:'',company:'',postcode:'',email:'',pw:'',phone:'',ship:'',hear:'',hOther:'',couriers:[],platforms:[],cOther:'',pOther:'',agree:false,human:'idle'};AU.lg={email:'',pw:'',tried:false};AU.fp={email:'',tried:false,sent:false};AU.sub=false;AU.open='';AU.qC='';AU.qP='';AU.qH='';AU.pw=false;AU.lk='';AU.sent=false}
 auReset();
 const AU_HEAR=["Google","Instagram","Facebook","ChatGPT","Linkedin","Existing Customer","Other"];
 const AU_SHIP=["I only need to ship one package","≤30 shipments","31–250 shipments","251–1,000 shipments","1,001–3,000 shipments",">3,000 shipments","My business is not live yet"];
@@ -10134,16 +10141,29 @@ function forgotPage(){
    <div style="margin-top:4px"><a href="#" data-au="go" data-v="login" class="au-lnk">Return to login</a></div>
   </div></div></div>`}
 function verifyPage(){
-  const bad=AU.tried&&!/^\d{6}$/.test(AU.code),ver=AU.verified&&!bad;
+  const exp=AU.lk==='exp';
   return `<div class="au-page">${auLogo()}<div class="au-wrap"><div class="au-card au-vf">
-   <h1 class="au-h2">Verify your email</h1>
-   <p class="au-p">Enter the six-digit code sent to <b>${esc(auMask())}</b>. It expires in 10 minutes.</p>
-   <p class="au-p mu">Email verification is required. You can correct your email address or request another code. If you cannot receive the email, contact ShipNova <a href="#" data-au="noop" class="au-lnk u">Support</a> to request an exception.</p>
-   <div class="au-fg" style="margin-top:4px"><label class="au-lbl" for="au-code">Verification code</label><div class="au-fld code${bad?' err':''}"><input id="au-code" data-ai="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="${esc(AU.code)}"></div>${bad?auMsg('Please enter the six-digit code'):''}${ver?`<div class="au-okm">${AI.ok}Email verified</div>`:''}</div>
-   <button type="button" class="au-go" data-au="vfy">Verify and continue</button>
-   <div class="au-sp2"><button type="button" class="au-sec" data-au="resend" ${AU.left>0?'disabled':''}>${AU.left>0?'Resend in '+AU.left+'s':'Resend code'}</button><a href="#" data-au="go" data-v="signup" class="au-lnk b">Change email address</a></div>
-   ${AU.sent?`<div class="au-okm" style="margin-top:-8px">${AI.ok}We've sent a new code.</div>`:''}
-   <div style="margin-top:4px"><a href="#" data-au="go" data-v="login" class="au-lnk u">Log in</a></div>
+   <h1 class="au-h2">Check your email</h1>
+   <p class="au-p">We’ve sent a verification link to <b>${esc(auMask())}</b>. Click the link in the email to verify your address. The link expires in 24 hours.</p>
+   <p class="au-p mu">Email verification is required. You can correct your email address or resend the email. If you cannot receive the email, contact ShipNova <a href="#" data-au="noop" class="au-lnk u">Support</a> to request an exception.</p>
+   <div class="lkdemo"><span>Demo:</span><button type="button" data-au="lkok">Open verification link</button><button type="button" data-au="lkexp">Open expired link</button></div>
+   ${exp?auMsg('This link has expired. Resend the email to get a new link.'):''}${AU.sent&&!AU.lk?`<div class="au-okm">${AI.ok}We’ve sent a new email.</div>`:''}
+   <div class="au-sp2"><button type="button" class="au-sec" data-au="resend" ${AU.left>0?'disabled':''}>${AU.left>0?'Resend in '+AU.left+'s':'Resend email'}</button><a href="#" data-au="go" data-v="signup" class="au-lnk b">Change email address</a></div>
+   <div><a href="#" data-au="go" data-v="login" class="au-lnk u">Log in</a></div>
+  </div></div></div>`}
+
+/* Result pages after a verification link, a password change or an email change (v1060): same card as Check your email, with a text link instead of a button */
+function auDone(k,em){AU.page='done';AU.dn={k,em};AU.note='';AU.pw=false;AU.open='';clearInterval(AU.iv);authRender();window.scrollTo(0,0)}
+function donePage(){
+  const d=AU.dn||{k:'pw',em:''},sup=`If you didn’t make this change, contact ShipNova <a href="#" data-au="noop" class="au-lnk u">Support</a> right away.`;
+  const C={email:['Email changed',`Your email has been changed to <b>${esc(d.em)}</b>. Log in again with your new email.`,sup,'dnLogin','Log in'],
+   pw:['Password changed','Your password has been changed. Log in again with your new password.',sup,'dnLogin','Log in'],
+   ver:['Email verified',`<b>${esc(d.em)}</b> has been verified. Your ShipNova account is ready.`,'Follow the Getting started steps to set up your account and start shipping.','dnStart','Get started']}[d.k];
+  return `<div class="au-page">${auLogo()}<div class="au-wrap"><div class="au-card au-vf">
+   <h1 class="au-h2">${C[0]}</h1>
+   <p class="au-p">${C[1]}</p>
+   <p class="au-p mu">${C[2]}</p>
+   <div><a href="#" data-au="${C[3]}" class="au-lnk u">${C[4]}</a></div>
   </div></div></div>`}
 
 function authRender(){
@@ -10151,10 +10171,10 @@ function authRender(){
   const ae=document.activeElement;let key=null,ss=null,se=null;
   if(ae&&root.contains(ae)&&ae.dataset&&ae.dataset.ai){key=ae.dataset.ai;try{ss=ae.selectionStart;se=ae.selectionEnd}catch(_){}}
   const ol=root.querySelector('.au-list'),st=ol?ol.scrollTop:0;
-  root.innerHTML=AU.page==='login'?loginPage():AU.page==='signup'?signupPage():AU.page==='forgot'?forgotPage():verifyPage();
+  root.innerHTML=AU.page==='login'?loginPage():AU.page==='signup'?signupPage():AU.page==='forgot'?forgotPage():AU.page==='done'?donePage():verifyPage();
   if(key){const n=root.querySelector('[data-ai="'+key+'"]');if(n){n.focus({preventScroll:true});try{if(ss!=null)n.setSelectionRange(ss,se);else{const L=n.value.length;n.setSelectionRange(L,L)}}catch(_){}}}
   const nl=root.querySelector('.au-list');if(nl)nl.scrollTop=st}
-function auGo(p){AU.page=p;AU.pw=false;AU.open='';AU.sub=false;if(p==='forgot')AU.fp={email:(AU.lg&&AU.lg.email||'').trim(),tried:false,sent:false};if(p==='verify'){AU.code='';AU.tried=false;AU.verified=false;AU.sent=false;auStart()}else clearInterval(AU.iv);authRender();window.scrollTo(0,0)}
+function auGo(p){AU.page=p;AU.pw=false;AU.open='';AU.sub=false;if(p==='forgot')AU.fp={email:(AU.lg&&AU.lg.email||'').trim(),tried:false,sent:false};if(p==='verify'){AU.lk='';AU.sent=false;auStart()}else clearInterval(AU.iv);authRender();window.scrollTo(0,0)}
 function auStart(){clearInterval(AU.iv);AU.left=39;AU.iv=setInterval(()=>{if(AU.page!=='verify'){clearInterval(AU.iv);return}AU.left=Math.max(0,AU.left-1);if(AU.left===0)clearInterval(AU.iv);authRender()},1000)}
 function auEnter(route){clearInterval(AU.iv);document.body.removeAttribute('data-auth');if(route){S.route=route;S.pop=null;S.sel.clear();S.drawer=null;S.modal=null}render();window.scrollTo(0,0)}
 function auOut(){auReset();AU.note='';AU.page='login';AU.email='';document.body.setAttribute('data-auth','1');authRender();window.scrollTo(0,0)}
@@ -10173,8 +10193,11 @@ document.addEventListener('click',e=>{
     case 'rm':{const w=v.slice(0,1),l=v.slice(2),key=w==='c'?'couriers':'platforms';f[key]=f[key].filter(x=>x!==l);break}
     case 'human':if(f.human!=='idle')return;f.human='checking';setTimeout(()=>{if(AU.f.human==='checking'){AU.f.human='done';if(AU.page==='signup')authRender()}},900);break;
     case 'submit':AU.sub=true;if(auValid()){AU.email=f.email.trim().toLowerCase();auGo('verify');return}break;
-    case 'vfy':AU.tried=true;AU.sent=false;AU.verified=/^\d{6}$/.test(AU.code);if(AU.verified){authRender();setTimeout(()=>{if(AU.page==='verify'&&AU.verified)auEnter('start')},700);return}break;
-    case 'resend':if(AU.left>0)return;AU.sent=true;AU.code='';AU.tried=false;AU.verified=false;auStart();break;
+    case 'lkok':AU.lk='';AU.sent=false;clearInterval(AU.iv);auDone('ver',AU.email);return;
+    case 'dnLogin':auGo('login');{const n=document.getElementById(AU.lg.email?'au-lpw':'au-lem');if(n)n.focus()}return;
+    case 'dnStart':auEnter('start');return;
+    case 'lkexp':AU.lk='exp';AU.sent=false;break;
+    case 'resend':if(AU.left>0)return;AU.sent=true;AU.lk='';auStart();break;
     case 'forgot':{const q=AU.fp;q.tried=true;q.sent=AU_EMRE.test(q.email.trim());break}
     case 'noop':return;
   }
@@ -10182,7 +10205,6 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
   const t=e.target,k=t.dataset&&t.dataset.ai;if(!k||!t.closest||!t.closest('#auth'))return;let v=t.value;
   if(k==='fem'){AU.fp.email=v;AU.fp.sent=false}else if(k==='lem')AU.lg.email=v;else if(k==='lpw')AU.lg.pw=v;else if(k==='qC')AU.qC=v;else if(k==='qP')AU.qP=v;else if(k==='qH')AU.qH=v;else if(k==='hOther')AU.f.hOther=v;
-  else if(k==='code'){v=v.replace(/\D/g,'').slice(0,6);AU.code=v;AU.verified=false}
   else if(k==='postcode'){AU.f.postcode=v.replace(/\D/g,'').slice(0,4)}
   else AU.f[k]=v;
   authRender()});
@@ -10194,7 +10216,7 @@ document.addEventListener('change',e=>{
   authRender()});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.isComposing)return;const t=e.target;if(!t||!t.closest||!t.closest('#auth')||!t.dataset||!t.dataset.ai)return;
-  const b=AU.page==='login'?'login':AU.page==='verify'&&t.dataset.ai==='code'?'vfy':AU.page==='forgot'&&t.dataset.ai==='fem'?'forgot':null;if(!b)return;
+  const b=AU.page==='login'?'login':AU.page==='forgot'&&t.dataset.ai==='fem'?'forgot':null;if(!b)return;
   e.preventDefault();const btn=document.querySelector('#auth [data-au="'+b+'"]');if(btn)btn.click()});
 /* Look up results: contacts come from the address book, addresses from saved and recent ones */
 function lkFind(mode,q){q=(q||'').trim().toLowerCase();
