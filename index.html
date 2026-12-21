@@ -2894,6 +2894,107 @@ details.note.warn.pkw>summary{list-style:none}details.note.warn.pkw>summary::-we
 #content .wfempty .btn.sm{font-weight:500;color:var(--fg)}
 #content .wfwrap .pbadge{height:22px;display:inline-flex;align-items:center;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;box-sizing:border-box}
 #content .wfwrap .wffoot{height:64px;box-sizing:border-box;padding-top:0;padding-bottom:0}
+/* Order page Carrier module (v998): Options column on the right (Signature required / Authority to leave exclude each other); chosen options follow the rate in the collapsed summary */
+.main.ordp #content .crgrid.cropg{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:0;align-items:stretch}
+.main.ordp #content .crright.cropt{padding:20px 20px 16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.main.ordp #content .crright.cropt h3{margin:0;font-size:12px;font-weight:600;color:var(--fg);line-height:20px}
+.cropt-l{display:flex;flex-direction:column;gap:10px}
+.cropt-l label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:400;color:var(--fg);line-height:20px;cursor:pointer}
+.cropt-l input{margin:0;flex:none}
+@media (max-width:900px){.main.ordp #content .crgrid.cropg{grid-template-columns:1fr}.main.ordp #content .crright.cropt{border-left:0;border-top:1px solid var(--line)}}
+.main.ordp #content .oc.crc .crgrid.cropg .crow.gr.cr2.c3{grid-template-columns:32px minmax(0,.6fr) minmax(0,1.6fr) 104px 32px!important}
+/* Select carrier dialog (v999): Options column on the right, same four options as the order page; saved with Save */
+body:has(:is(.main.ordp,.main.ordl,.main.chn)) #overlay .modal:has(.cropd){width:min(840px,calc(100vw - 32px))}
+#overlay .courgrid.cropd{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:0;align-items:stretch}
+#overlay .courgrid.cropd .crow.gr.cr2.c3{grid-template-columns:32px minmax(0,.6fr) minmax(0,1.6fr) 104px 32px!important}
+#overlay .crright.cropd-o{padding:12px 0 0 20px;margin-left:16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+#overlay .crright.cropd-o h3{margin:0;font-size:12px;font-weight:600;color:var(--fg);line-height:20px}
+@media (max-width:760px){#overlay .courgrid.cropd{grid-template-columns:1fr}#overlay .crright.cropd-o{margin:12px 0 0;padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}}
+/* Order page Tags panel (v1003): rows 32px, 12px/500, 0 12px, 16px check box before the name; "Add" row only when the search finds nothing */
+.otags .otgp .tg-dd .tg-opt{height:32px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;gap:8px;box-sizing:border-box}
+.otags .otgp .tg-dd .tg-ck{cursor:pointer}
+.otags .otgp .tg-dd .tg-ck input{margin:0;flex:none}
+.otags .otgp .tg-dd .tg-ck span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.otags .otgp .tgnone{padding:8px 12px;font-size:12px;line-height:18px}
+.otags .oc-row:has(.otgp){position:relative}.otags .oc-row .otgp{top:calc(100% - 6px)!important;right:12px}
+.otags .oc-row .otgp{width:min(240px,calc(100% - 24px))!important}
+/* Tags panel search (v366): same as the search in the Orders filter Field dropdown: 6px padding round it, divider under it, 28px box with a 14px search icon, 4px radius */
+.otags .otgp .otgq{position:relative;padding:6px;border-bottom:1px solid var(--line)}
+.otags .otgp .otgq .field{height:28px;min-height:28px;width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:4px;padding-left:30px;font-size:12px}
+.otags .otgp .otgq .field:focus{outline-offset:0}
+.otags .otgp .otgq .ficon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex;pointer-events:none}.otags .otgp .otgq .ficon .i{width:14px;height:14px}
+.otags .otgp .tg-dd{border-top:0!important}
+/* Order page (v1007): Carrier module Discard / Save at the bottom right; Tags loading; draft Order # with pencil */
+.main.ordp #content .oc.crc .carfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px 16px;border-top:0}
+.main.ordp #content .oc.crc .carfoot .btn{height:32px;min-height:32px}
+.tgspin{display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid var(--line-strong);border-top-color:var(--fg);border-radius:50%;animation:rspin .8s linear infinite;vertical-align:-2px}
+.otags .otgp.busy .tg-dd{opacity:.5;pointer-events:none}
+.dl dd.dnov{display:block;min-width:0}
+.dnorow{display:flex;align-items:center;gap:8px;min-width:0}
+.dnorow .dnot{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dnorow .dnoed{margin-left:auto;flex:none;width:20px;height:20px;min-height:20px;padding:0}
+.dnorow .dno-f{flex:1;min-width:0;height:28px}
+.dnorow .ivact{display:inline-flex;gap:4px;flex:none}
+/* v1008: Tags panel rows are plain picks (one at a time); draft Order # check / cross match the Products list row buttons */
+.otags .otgp .tg-dd .tg-opt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.main.ordp #content .dnorow .dno-f{height:28px;min-height:28px;box-sizing:border-box}
+.main.ordp #content .dnorow .ivact{display:inline-flex;gap:4px}
+.main.ordp #content .dnorow .ivic{width:26px;height:26px;min-height:26px;display:inline-grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2,#3a3a3a);cursor:pointer;box-shadow:none}
+.main.ordp #content .dnorow .ivic.ok{color:var(--fg)}
+.main.ordp #content .dnorow .ivic:hover{background:var(--surface-2);color:var(--fg)}
+.main.ordp #content .dnorow .ivic .i{width:14px;height:14px;stroke-width:2}
+/* Carrier module (v1009): row lines stop 18px short of the module's left and right edges; the Options divider stops 16px short of the top and bottom */
+.main.ordp #content .oc.crc .crgrid.cropg .crow.gr.cr2.c3.hd.ct2,.main.ordp #content .oc.crc .crgrid.cropg #carrows .crow{border-bottom:0!important;position:relative}
+.main.ordp #content .oc.crc .crgrid.cropg .crow.gr.cr2.c3.hd.ct2::after,.main.ordp #content .oc.crc .crgrid.cropg #carrows .crow:not(:last-child)::after{content:'';position:absolute;left:18px;right:18px;bottom:0;height:1px;background:var(--line);pointer-events:none}
+.main.ordp #content .crright.cropt{position:relative;border-left:0}
+.main.ordp #content .crright.cropt::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:1px;background:var(--line)}
+@media (max-width:900px){.main.ordp #content .crright.cropt::before{display:none}.main.ordp #content .crright.cropt{border-top:1px solid var(--line)}}
+/* Carrier module (v1010): selected and hover tints are as wide as the row lines (18px in on both sides, no accent bar); no empty space under the table and the Options divider when Discard / Save follow */
+.main.ordp #content .oc.crc .crgrid.cropg #carrows .crow.on{background:linear-gradient(var(--amber-soft),var(--amber-soft)) 18px 0/calc(100% - 36px) 100% no-repeat!important;box-shadow:none!important}
+.main.ordp #content .oc.crc .crgrid.cropg #carrows .crow:not(.on):not(.na):hover{background:linear-gradient(var(--surface-2),var(--surface-2)) 18px 0/calc(100% - 36px) 100% no-repeat!important}
+.main.ordp #content .oc.crc .crgrid.cropg:has(+ .carfoot) .crleft{padding-bottom:0!important}
+.main.ordp #content .oc.crc .crgrid.cropg:has(+ .carfoot) .crright.cropt{padding-bottom:0}
+.main.ordp #content .oc.crc .crgrid.cropg:has(+ .carfoot) .crright.cropt::before{bottom:0}
+/* Carrier module (v1011): like the Select carrier dialog, the selected row keeps the 3px orange bar at the left end of its tint (18px in), and the logos and the Carrier column label start 6px after that line start (24px in) */
+.main.ordp #content .oc.crc .crgrid.cropg #carrows .crow,.main.ordp #content .oc.crc .crgrid.cropg .crow.gr.cr2.c3.hd.ct2{padding-left:24px!important}
+.main.ordp #content .oc.crc .crgrid.cropg #carrows .crow.on{background:linear-gradient(var(--amber),var(--amber)) 18px 0/3px 100% no-repeat,linear-gradient(var(--amber-soft),var(--amber-soft)) 18px 0/calc(100% - 36px) 100% no-repeat!important}
+/* Toast (v1016): one component for all short feedback. Same dark pill for every kind; only the icon and its colour change */
+.toast{position:fixed!important;top:auto!important;bottom:24px;left:50%;z-index:1000!important;display:flex!important;align-items:flex-start;gap:10px;width:max-content;max-width:min(420px,calc(100vw - 32px))!important;box-sizing:border-box;background:#26292F!important;color:#FFFFFF!important;border:0!important;border-radius:8px!important;padding:12px 16px!important;font-family:var(--ui)!important;font-size:14px!important;font-weight:400!important;line-height:20px!important;text-align:left;box-shadow:0 6px 20px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.12)!important;opacity:0;transform:translate(-50%,8px)!important;transform-origin:center bottom!important;transition:opacity .15s ease,transform .15s ease;pointer-events:auto;outline:none}
+.toast[hidden]{display:none!important}
+.toast.on{opacity:1;transform:translate(-50%,0)!important}
+.toast .tst-i{width:18px;height:18px;flex:none;margin-top:1px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast .tst-t{min-width:0;overflow-wrap:anywhere}
+.toast.tk-info .tst-i{stroke:#AFD6FF}.toast.tk-success .tst-i{stroke:#81E4B4}.toast.tk-warning .tst-i{stroke:#FFCD79}.toast.tk-error .tst-i{stroke:#FF9C99}
+:root[data-theme="dark"] .toast{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.45)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toast{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.45)!important}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+/* Toast (v1017): more compact, same 14px text and 8px radius: 8px 12px padding, 16px icon, 8px gap, max 360px, lighter shadow */
+.toast{gap:8px!important;padding:8px 12px!important;max-width:min(360px,calc(100vw - 32px))!important;box-shadow:0 4px 12px rgba(0,0,0,.14)!important}
+.toast .tst-i{width:16px!important;height:16px!important;margin-top:2px!important}
+:root[data-theme="dark"] .toast{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.4)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toast{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.4)!important}}
+/* Select view list (v1018): an up/down arrows handle first, drag to reorder; no pin stars */
+.vrow{gap:6px}
+.vrow[draggable="true"]{cursor:grab}
+.vrow .vgrip{display:grid;place-items:center;width:20px;height:20px;flex:none;color:var(--muted)}
+.vrow .vgrip .i{width:14px;height:14px}
+.vrow .vgrip.off{opacity:.35}
+.vrow.drag{opacity:.5}
+.vrow.dropa{box-shadow:inset 0 2px 0 var(--amber)}
+.vrow.dropb{box-shadow:inset 0 -2px 0 var(--amber)}
+/* v1019: the reorder handle is the down/up arrows icon, same size as the delete icon (30px hit area, 18px icon) */
+.vrow .vgrip{width:30px!important;height:30px!important}
+.vrow .vgrip .i{width:18px!important;height:18px!important;stroke-width:1.7}
+/* v1020: lighter reorder handle so it sits quietly next to the names: thin 1.5 stroke, soft grey that darkens on row hover, centred on the text line */
+.vrow .vgrip{color:color-mix(in srgb,var(--muted) 55%,var(--surface))!important;transition:color .12s}
+.vrow .vgrip .i{stroke-width:1.5!important}
+.vrow:hover .vgrip:not(.off){color:var(--muted)!important}
+.vrow[draggable="true"] .vgrip{cursor:grab}
+.vrow.drag .vgrip{cursor:grabbing}
+.vrow .vgrip.off{opacity:.5}
+/* v1021: the reorder handle is a small helper icon: 14px icon in a 20px box */
+.vrow .vgrip{width:20px!important;height:20px!important}
+.vrow .vgrip .i{width:14px!important;height:14px!important}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -2953,6 +3054,10 @@ IC.minus='<path d="M5 12h14"/>';IC.chk2='<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 IC.plusc='<circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/>';IC.pen='<path d="M16.5 3.8a2.1 2.1 0 013 3L8 18.3l-4.2 1 1-4.2z"/><path d="M14.5 5.8l3.7 3.7"/>';
 IC.addrok='<circle cx="12" cy="12" r="9.5"/><path d="M8 12.4l2.7 2.7L16 9.6"/>';IC.addrbad='<circle cx="12" cy="12" r="9.5"/><path d="M12 7.2v5.6M12 16.4h.01"/>';
 IC.pkok='<path d="M12 21.2L4 17V7l8-4.2L20 7v5.5"/><path d="M4.4 7.2L12 11.4l7.6-4.2M12 11.4v9.6"/><path d="M15.5 18.5l2 2 4-4"/>';
+/* delivery options on the order page Carrier module; Signature required and Authority to leave exclude each other */
+const OPTS=[['sig','Signature required'],['atl','Authority to leave'],['sat','Saturday delivery'],['dg','Dangerous goods']];
+const optList=o=>OPTS.filter(([k])=>o&&o.opts&&o.opts[k]).map(x=>x[1]);
+IC.updown='<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/>';
 const ico=(k)=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 
 /* ---------- reference data ---------- */
@@ -3058,8 +3163,7 @@ const VIEWS=[
  {id:'h-unl',name:'Listing not linked',star:false,sys:true,tabs:['new'],flt:{inc:{tag:['Listing not linked']},exc:{}}},
  {id:'v-pl',name:'With a pick job',star:false,sys:true,tabs:['new','printed'],flt:{inc:{},exc:{},rules:[{f:'pj',op:'nempty',v:''}]}},
  {id:'v-nopl',name:'Without a pick job',star:false,tabs:['new','printed'],flt:{inc:{},exc:{},rules:[{f:'pj',op:'empty',v:''}]}},
- {id:'v-pickup',name:'Pickup',star:false,tabs:['new','printed'],flt:{inc:{class:['Pickup']},exc:{}}},
- {id:'v-nom',name:'Not manifested',star:false,sys:true,tabs:['shipped'],flt:{inc:{manifest:['Not manifested']},exc:{}}}
+ {id:'v-nom',name:'Not manifested',star:false,tabs:['shipped'],flt:{inc:{manifest:['Not manifested']},exc:{}}}
 ];
 const S={route:'orders',orderId:null,pop:null,flt:FE(),fdraft:FE(),view:'all',vq:'',sec:{carrH:false,items:true,pack:true,hist:false,snd:false,rcv:false,carr:true},views:VIEWS,tab:'new',sel:new Set(),q:'',fClass:'all',fCarrier:'all',fTag:'all',drawer:null,modal:null,
  bdOpen:{},products:PRODUCTS,orders:ORDERS,manifests:MANIFESTS,q2:'',printerOk:false,dispId:null,dispMsg:'',wf:{mode:'verify',id:null,step:'find',rk:null,msg:'',err:''},nextNo:20457,mNo:1003,autoMan:{carriers:[],hours:[]},amEd:null,carriers:[{id:'allied',acc:'AE-204881',on:true},{id:'aramex',acc:'AX-902114',on:true}],archSub:'unshipped',pdrawer:null,ledger:[],shortView:'order',slaDays:2,dispHold:null,rtab:'onhand',lowOnly:false,count:{aisle:'all',counted:{}}};
@@ -3073,7 +3177,7 @@ S.rules=[
  {id:'au-sys4',name:'Orders with only standard items use recommended packaging',active:true,sys:true,mod:'14/10/2026',cond:{type:'criteria',filter:'',rows:[{f:'itemsize',op:'all',v:'S'}]},acts:[{t:'pkgmethod',v:'recommended'}]}];
 S.tagList=null;S.tagQ='';S.tagRows=10;S.tagPage=1;S.slipSub='piece';S.edSel='A1';S.edQ='';
 S.ps={mode:'piece',
- piece:{tpl:'a4',bin:true,colour:false,size_:false,barcode:true,delivery:false,split:false,multi:true,itembc:false,itemimg:false,auto:false,orders:true,size:'a4p',preset:'',start:'A1',end:'E14',logoName:'',sort:'loc',dir:'asc',grid:null},
+ piece:{tpl:'a4',bin:true,colour:false,size_:false,barcode:true,delivery:false,split:false,multi:false,itembc:false,itemimg:false,auto:false,orders:true,size:'a4p',preset:'',start:'A1',end:'E14',logoName:'',sort:'loc',dir:'asc',grid:null},
  bulk:{tpl:'a4',bin:true,colour:false,size_:false,barcode:true,delivery:false,split:false,multi:false,auto:false,size:'a4p',preset:'',start:'A1',end:'E14',logoName:'',sort:'loc',dir:'asc',grid:null,orders:true,itembc:false,itemimg:false}};
 S.ps.bulk=S.ps.piece;S.notes=[];S.clockOff=0;S.holdDef={days:2,app:true,email:true,rel:true};
 S.pk={tpl:'a4',itemimg:false,from:true,auto:false,size:'a4p',preset:'',start:'A1',end:'E14',logoName:'',grids:{}};
@@ -3160,9 +3264,9 @@ function classBasis(p,R){
   return unk?'U':null}
 /* one Orders view per size class, so the Orders page follows whatever classes the customer has made */
 function syncClassViews(){
-  const mk=c=>({id:'v-c-'+c.id,name:c.name,star:false,sys:true,cview:true,tabs:['new','printed'],flt:{inc:{class:[c.name]},exc:{}}});
+  const mk=c=>({id:'v-c-'+c.id,name:c.name,star:false,cview:true,tabs:['new','printed'],flt:{inc:{class:[c.name]},exc:{}}});
   const old=Object.fromEntries(S.views.filter(v=>v.cview).map(v=>[v.id,v]));
-  const fresh=clsList().map(c=>{const v=mk(c);if(old[v.id])v.star=old[v.id].star;return v});
+  const gone=S.cvGone||new Set();const fresh=clsList().filter(c=>!gone.has('v-c-'+c.id)).map(c=>{const v=mk(c);if(old[v.id]){v.star=old[v.id].star;if(old[v.id].tabs)v.tabs=old[v.id].tabs.slice()}return v});
   const at=S.views.findIndex(v=>v.cview);const rest=S.views.filter(v=>!v.cview);
   const pos=at>=0?at:Math.max(0,rest.findIndex(v=>!v.hidden));
   S.views=rest.slice(0,pos).concat(fresh,rest.slice(pos));
@@ -3336,7 +3440,9 @@ const LOW_IC='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4
 const selTag=on=>on?`<span class="ctag ctag-sel">${ico('check')}Selected</span>`:'';
 const lowTag=on=>on?`<span class="ctag ctag-low">Lowest</span>`:'';
 function wNote(k,t,items){items=(items||[]).filter(Boolean);const ic=`<span class="pkw-ic">${ico('info')}</span>`;if(!items.length)return `<div class="note warn pkw pkw-s"><div class="pkw-h">${ic}<span class="pkw-t">${t}</span></div></div>`;const op=S.wnOpen&&S.wnOpen[k];return `<details class="note warn pkw" data-wn="${k}" ${op?'open':''}><summary class="pkw-h">${ic}<span class="pkw-t">${t}</span><span class="pkw-cv">${ico('down')}</span></summary><div class="pkw-b">${items.map(x=>`<div>${x}</div>`).join('')}</div></details>`}
-document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='d-no'&&S.draft){S.draft.dno=t.value}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='d-no'&&S.draft){S.dnoV=t.value}});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t||t.id!=='d-no')return;if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-act=dnoOk]');if(b)b.click()}else if(e.key==='Escape'){const b=document.querySelector('[data-act=dnoX]');if(b)b.click()}});
+function dnoCheck(v){const no=String(v||'').trim();return !no?'Enter an order number.':S.orders.some(x=>String(x.no).toLowerCase()===no.toLowerCase())?'This order number is already used. Enter a different one.':''}
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.wn){S.wnOpen=S.wnOpen||{};S.wnOpen[d.dataset.wn]=d.open}},true);
 const pjOs=j=>j?(j.snap||j.ids.map(ord).filter(Boolean)):[];
 function pjDrop(o,why){if(!o||!o.pj)return;const id=o.pj;o.pj=null;hist(o,'Removed from pick job '+id+' ('+why+')')}
@@ -3509,10 +3615,17 @@ function automationPage(top){
 const ORD_TRK=['sender','customer','email','phone','company','building','street','suburb','city','st','pc','place','items','parcels','pkg','instr'];
 function oedTouch(o){if(!o||o.draft||S.route!=='order'||S.orderId!==o.id)return;if(!S.oed||S.oed.id!==o.id)S.oed={id:o.id,snap:clone(o)}}
 function oedSig(o){return JSON.stringify(ORD_TRK.map(k=>o[k]===undefined?null:o[k]))}
-function orderDirty(){if(S.route!=='order')return false;const o=ord(S.orderId);if(!o||o.draft)return false;if(S.nd&&S.nd[o.id]!==undefined&&S.nd[o.id]!==(o.note||''))return true;const e=S.oed;return !!(e&&e.id===o.id&&oedSig(e.snap)!==oedSig(o))}
+/* Carrier module edits are kept on the order while you choose, and committed with the module's Save (or put back with Discard) */
+const CAR_K=['carrier','manual','flow','opts','pkg','parcels'];
+function carSnap(o){if(!S.carSn||S.carSn.id!==o.id)S.carSn={id:o.id,snap:clone(Object.fromEntries(CAR_K.map(k=>[k,o[k]===undefined?null:o[k]])))}}
+const carSig=x=>JSON.stringify([x.carrier||null,x.opts?OPTS.filter(([k])=>x.opts[k]).map(a=>a[0]):[]]);
+function carDirty(o){const c=S.carSn;return !!(o&&c&&c.id===o.id&&carSig(c.snap)!==carSig(o))}
+function carSaveNow(o){const c=S.carSn;if(!o||!c||c.id!==o.id)return;if(c.snap.carrier!==o.carrier&&o.carrier&&CARR[o.carrier])hist(o,'Carrier set to '+CARR[o.carrier].name);const a=carSig(c.snap),b=carSig(o);if(JSON.parse(a)[1].join()!==JSON.parse(b)[1].join())hist(o,'Options: '+(optList(o).join(', ')||'none'));S.carSn=null}
+function carDiscardNow(o){const c=S.carSn;if(!c)return;const x=o&&o.id===c.id?o:ord(c.id);if(x)CAR_K.forEach(k=>{if(c.snap[k]===null)delete x[k];else x[k]=clone(c.snap[k])});S.carSn=null}
+function orderDirty(){if(S.route!=='order')return false;const o=ord(S.orderId);if(!o||o.draft)return false;if(carDirty(o))return true;if(S.nd&&S.nd[o.id]!==undefined&&S.nd[o.id]!==(o.note||''))return true;const e=S.oed;return !!(e&&e.id===o.id&&oedSig(e.snap)!==oedSig(o))}
 function oedEnd(commit){const e=S.oed;if(!e)return;S.oed=null;if(!commit){const o=ord(e.id);if(o){Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,clone(e.snap))}}}
-function orderSaveAll(){const o=ord(S.orderId);if(!o)return;if(S.nd&&S.nd[o.id]!==undefined){o.note=S.nd[o.id];delete S.nd[o.id]}S.oed=null;S.noteOpen=null}
-function orderDiscardAll(){const o=ord(S.orderId);oedEnd(false);if(S.nd&&o)delete S.nd[o.id];S.noteOpen=null}
+function orderSaveAll(){const o=ord(S.orderId);if(!o)return;carSaveNow(o);if(S.nd&&S.nd[o.id]!==undefined){o.note=S.nd[o.id];delete S.nd[o.id]}S.oed=null;S.noteOpen=null}
+function orderDiscardAll(){const o=ord(S.orderId);carDiscardNow(o);oedEnd(false);if(S.nd&&o)delete S.nd[o.id];S.noteOpen=null}
 function placeOrder(o){
   if(isMan(o))return true;
   o.status='new';o.heldAt=null;o.holdWhy=null;refresh(o);return false}
@@ -3674,7 +3787,32 @@ document.addEventListener('keydown',e=>{
   const t=e.target;if(t&&t.tagName==='SELECT'&&!t.disabled&&(e.key===' '||(e.altKey&&e.key==='ArrowDown')||e.key==='F4')){e.preventDefault();selOpen(t)}},true);
 window.addEventListener('scroll',e=>{if(SELM&&!(e.target&&e.target.closest&&e.target.closest('.selmenu')))selClose()},true);
 window.addEventListener('resize',selClose);
-function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
+/* ---------- Toast: one global component for short, non-blocking feedback (v1016) ----------
+   toast(message[, kind]) — kind is info | success | warning | error; without it the kind is worked out from the wording.
+   Dark #26292F pill, white 14px text, 18px icon in the kind colour; bottom centre of the content area, 24px up (above a fixed bottom bar);
+   one at a time: a new message replaces the current one and restarts the 3s timer, the same message only restarts it; hover pauses. */
+const TST_IC={info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',success:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',warning:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',error:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>'};
+function toastKind(m){m=String(m||'').trim();
+ if(/couldn['’]t|could not|failed|\berror\b|unable to/i.test(m))return 'error';
+ if(/demo only|not part of this demo|^nothing has moved|no changes since|is up to date|queued|no order was created/i.test(m))return 'info';
+ if(/skipped|\bfirst\b|at least|^(enter|choose|select|keep|leave|fix|fill in|link the|confirm every|authorise|apply a filter|add a |add at|name the|match|search and|give )|can['’]t|cannot|not found|already|must |is not |are not |invalid|only .* can|no .* to |not enough|out of stock|isn['’]t|aren['’]t|needs? |required|up to \d|at most|have \d digits|is empty|^none of|^nothing |not recognised|not available|^no (held|valid|orders)/i.test(m))return 'warning';
+ if(/created|saved|updated|deleted|removed|added|copied|sent|printed|dispatched|released|merged|split|archived|restored|imported|exported|linked|connected|authori[sz]ed|tagged|refreshed|set to|marked|moved|purchased|written back|applied|cleared|downloaded|uploaded|changed|renamed|reset|completed|turned (on|off)|discarded|cancelled|is off|is on|enabled|disabled|follows|is always|resynced|reprinted|recorded|processed|synced|duplicated|^done/i.test(m))return 'success';
+ return 'info'}
+
+function toastPos(t){try{const m=document.querySelector('.main');const W=window.innerWidth,H=window.innerHeight;let cx=W/2;if(m){const r=m.getBoundingClientRect();if(r.width>0)cx=r.left+r.width/2}const tw=t.offsetWidth||0;cx=Math.min(Math.max(cx,tw/2+16),W-tw/2-16);t.style.setProperty('left',cx+'px','important');
+  let top=H;document.querySelectorAll('.ofoot,.wffoot,.pff,.md-foot').forEach(b=>{if(!b.offsetParent&&getComputedStyle(b).position!=='fixed')return;const r=b.getBoundingClientRect();if(r.height&&r.bottom>=H-4&&r.top<H&&r.top<top)top=r.top});
+  t.style.setProperty('bottom',(top<H?(H-top+12):24)+'px','important')}catch(_){}}
+function toastArm(){const T=toast;clearTimeout(T.h);T.t0=Date.now();T.h=setTimeout(toastHide,Math.max(300,T.left||3000))}
+function toastHide(){const t=$('#toast');if(!t)return;clearTimeout(toast.h);toast.h=null;toast.cur=null;t.classList.remove('on');clearTimeout(toast.h2);toast.h2=setTimeout(()=>{if(!t.classList.contains('on'))t.hidden=true},160)}
+function toast(msg,kind){const t=$('#toast');if(!t)return;msg=String(msg==null?'':msg).trim();if(!msg)return;kind=TST_IC[kind]?kind:toastKind(msg);const key=kind+'|'+msg;const T=toast;
+  if(!(T.cur===key&&t.classList.contains('on'))){t.className='toast tk-'+kind;t.setAttribute('role',kind==='error'||kind==='warning'?'alert':'status');t.innerHTML=`<svg class="tst-i" viewBox="0 0 24 24" aria-hidden="true">${TST_IC[kind]}</svg><span class="tst-t">${esc(msg)}</span>`;
+    clearTimeout(T.h2);const was=!t.hidden&&T.cur;t.hidden=false;toastPos(t);if(was)t.classList.add('on');else{t.classList.remove('on');requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('on')))}}
+  else toastPos(t);
+  T.cur=key;T.left=3000;if(!T.hover)toastArm();else clearTimeout(T.h)}
+(function(){const t=document.getElementById('toast');if(!t)return;t.setAttribute('aria-live','polite');t.setAttribute('aria-atomic','true');t.tabIndex=-1;
+  t.addEventListener('mouseenter',()=>{toast.hover=true;if(toast.h){clearTimeout(toast.h);toast.h=null;toast.left=Math.max(300,(toast.left||3000)-(Date.now()-(toast.t0||Date.now())))}});
+  t.addEventListener('mouseleave',()=>{toast.hover=false;if(toast.cur)toastArm()});
+  window.addEventListener('resize',()=>{if(!t.hidden)toastPos(t)})})();
 const statusOf=t=>S.orders.filter(o=>o.status===t);
 /* Unshipped = archived from New (never had a label); Shipped = archived from any other status */
 const shipCols=()=>S.tab==='shipped'||(S.tab==='archived'&&S.archSub==='shipped');
@@ -4397,7 +4535,7 @@ function tplPreview(g,tpl){
   let inner;
   if(tpl==='editor'){inner=gridHtml(C,os[0])}
   else if(bulk&&tpl!=='editor'){inner=bulkPages(os,Object.assign({},C,{tpl}),C.sort).map(h=>`<div class="pg">${h}</div>`).join('')}
-  else if(!bulk&&tpl!=='editor'){const multi=C.multi&&tpl==='a4';const cc=Object.assign({},C,{tpl});const all=slipsFor(os,cc);inner=(multi?all.slice(0,3):[all[0]]).map(x=>multi?pickSlipHtml(x.o,cc,C.sort,x.pk):`<div class="pg">${pickSlipHtml(x.o,cc,C.sort,x.pk)}</div>`).join('')}
+  else if(!bulk&&tpl!=='editor'){const multi=false;/* piece pick: one order per sheet */const cc=Object.assign({},C,{tpl});const all=slipsFor(os,cc);inner=(multi?all.slice(0,3):[all[0]]).map(x=>multi?pickSlipHtml(x.o,cc,C.sort,x.pk):`<div class="pg">${pickSlipHtml(x.o,cc,C.sort,x.pk)}</div>`).join('')}
   else inner=(bulk?`<h4>Bulk pick list · ${os.length} orders (sample)</h4>${paperRows(pickRowsFor(os,'bulk',C.sort),true)}`:`<h4>Pick list · ${os[0].no} (sample)</h4>${paperRows(pickRowsFor([os[0]],'piece',C.sort),false)}`);
   C.tpl=save;
   const w=size==='label'?'100mm':size==='a5'?'148mm':C.size==='a4l'&&tpl==='editor'?'297mm':'210mm';
@@ -4480,7 +4618,7 @@ function packagingSettings(){
   const card=`<div class="slipcard ${S.pmCollapse?'pmcol':''}"><div class="slipl"><div class="row2" style="justify-content:space-between;align-items:flex-start"><h3>Packaging settings</h3><button class="pmtog" data-act="pmLeft" aria-label="${S.pmCollapse?'Show':'Hide'} help panel" title="${S.pmCollapse?'Show':'Hide'} help panel">${S.pmCollapse?'»':'«'}</button></div>${S.pmCollapse?'':left}</div><div class="slipr">${right}</div></div>`;
   return settingsHead('Packaging','')+`<div style="max-width:1200px">${card}</div><div class="savebar"><span class="sub">${d?'You have unsaved changes.':'No unsaved changes.'}</span><button class="btn" data-act="pmDiscard" ${d?'':'disabled'}>Discard</button><button class="btn primary" data-act="pmSave" ${d?'':'disabled'}>Save</button></div>`}
 function tagSync(){
-  const first=!S.tagList;if(first)S.tagList=[];
+  const first=!S.tagList;if(first){S.tagList=[];/* demo tags created earlier in Settings > Tags */['Fragile','Gift wrap','Shipping today','VIP customer'].forEach(n=>S.tagList.push({n,c:'15/10/26 09:00',m:'15/10/26 09:00'}))}
   const have=new Set(S.tagList.map(t=>t.n));
   S.orders.forEach(o=>o.tags.forEach(t=>{if(!have.has(t)){have.add(t);const d=first?o.date:newDate();S.tagList.push({n:t,c:d,m:d})}}));
 }
@@ -4582,7 +4720,8 @@ const monthOf=o=>{const m=parseInt(o.date.slice(3,5),10);return ['Jan','Feb','Ma
 const editable=o=>(o.status==='new'||o.status==='short')&&!purchased(o);
 const clone=x=>JSON.parse(JSON.stringify(x));
 const manState=o=>o.manifest?'Manifested':'Not manifested';
-const wbState=o=>{if(o.wb)return 'Written back';const t=storeOf(o);return t?(wbOf(t).off?'Disabled for store':'Not written back'):'No source store'};
+/* Writeback filter values: written back, not written back, or the writeback failed */
+const wbState=o=>o.wb?'Written back':o.wbErr?'Writeback failed':'Not written back';
 function hasPkgInfo(o){if(o.pkg||o.parcels||o.delivery==='pickup')return true;const us=shipUnits(o);return us.length>0&&us.every(u=>{const p=u.p;if(p&&p.unmapped&&pmOf(o)==='preset')return true;if(!p||p.unmapped||p.unknown)return false;const pk=shipPk(p);return pk.length>0&&pk.every(k=>k.kg>0&&k.l>0&&k.w>0&&k.h>0)})}
 const FGROUPS=[
  ['class','Class',()=>clsList().map(c=>c.name).concat(['Unclassified']),o=>ocids(o).map(clsLabelOf)],
@@ -4592,7 +4731,7 @@ const FGROUPS=[
  ['state','State',()=>[...new Set(S.orders.map(stateOf).filter(Boolean))].sort(),o=>stateOf(o)],
  ['date','Date',()=>[...new Set(S.orders.map(monthOf))],o=>monthOf(o)],
  ['manifest','Manifest',()=>['Manifested','Not manifested'],o=>manState(o)],
- ['wb','Writeback',()=>['Written back','Not written back','Disabled for store'].concat(S.orders.some(o=>wbState(o)==='No source store')?['No source store']:[]),o=>wbState(o)],
+ ['wb','Writeback',()=>['Written back','Not written back','Writeback failed'],o=>wbState(o)],
  ['sku','SKU',()=>[...new Set(S.orders.flatMap(o=>o.items.map(i=>i.sku)))],o=>o.items.map(i=>i.sku)],
  ['weight','Weight',()=>['Under 10 kg','10 kg and over'],o=>kgOf(o)<10?'Under 10 kg':'10 kg and over']
 ];
@@ -4637,7 +4776,7 @@ const FFIELDS=[
  ['note','Order note','text',o=>[o.note||'']],
  ['pj','Pick job','pres',o=>o.pj?[o.pj]:[]],
  ['manifest','Manifest','opt',o=>[manState(o)].filter(Boolean),()=>['Manifested','Not manifested']],
- ['wb','Writeback','opt',o=>[wbState(o)].filter(Boolean),()=>['Written back','Not written back','Disabled for store'].concat(S.orders.some(o=>wbState(o)==='No source store')?['No source store']:[])]
+ ['wb','Writeback','opt',o=>[wbState(o)].filter(Boolean),()=>['Written back','Not written back','Writeback failed']]
 ];
 const ffDef=k=>FFIELDS.find(x=>x[0]===k);
 const FGRP=[['Order',['no','date','source','tag','note','pj']],['Receiver',['street','suburb','city','state','pc','country']],['Items',['pname','sku','iqty','size']],['Packages',['pqty','pkg','pl','pw','ph','pdim','tkg','tcub']],['Shipping',['carrier','manifest','wb']]];
@@ -4710,10 +4849,11 @@ function filterPanel(){
   setTimeout(fitFrp,0);
   return `<div class="pop fpanel frp"><div class="fr-list">${d.rules.map(row).join('')}</div><div class="fp-foot"><button type="button" class="btn" data-act="frAdd">${ico('plus')}Add a filter</button><button type="button" class="btn" data-act="fsaveOpen">Save as new view</button><span style="flex:1"></span><button class="btn" data-act="fclear">Clear</button><button class="btn primary" data-act="fapply">Apply</button></div></div>`;
 }
-function vTabList(){const base=S.views.filter(v=>!v.hidden&&(v.hold?S.tab==='short':v.tabs?v.tabs.includes(S.tab):true));const pin=base.filter(v=>v.star).sort((a,b)=>(a.starAt||0)-(b.starAt||0));return pin.concat(base.filter(v=>!v.star))}
+/* views in Select view: order per tab, changed by dragging the row handle (no pins) */
+function vTabList(){const base=S.views.filter(v=>!v.hidden&&(v.hold?S.tab==='short':v.tabs?v.tabs.includes(S.tab):true));const ord=(S.vord||{})[S.tab]||[];const ix=v=>{const i=ord.indexOf(v.id);return i<0?1e6+(v.sys?0:1e4)+base.indexOf(v):i};/* by default the views that can't be deleted come first */return base.slice().sort((a,b)=>ix(a)-ix(b))}
 function viewsList(){
-  const q=S.vq.trim().toLowerCase();const tabVs=vTabList();const pins=tabVs.filter(v=>v.star).length;const vs=tabVs.filter(v=>!q||v.name.toLowerCase().includes(q));
-  return vs.map(v=>{const dis=!v.star&&pins>=3;return `<div class="vrow ${S.view===v.id?'on':''}"><button class="star ${v.star?'on':''}" data-act="vstar" data-id="${v.id}" aria-label="${v.star?'Unpin view':'Pin view'}" ${dis?'disabled title="You can pin up to 3 views"':`title="${v.star?'Unpin':'Pin to top'}"`}>${ico('star')}</button><button class="vname" data-act="vpick" data-id="${v.id}">${esc(v.name)}</button>${v.sys?'':`<button class="vdel" data-act="vdel" data-id="${v.id}" aria-label="Delete view">${ico('trash')}</button>`}</div>`}).join('');
+  const q=S.vq.trim().toLowerCase();const tabVs=vTabList();const vs=tabVs.filter(v=>!q||v.name.toLowerCase().includes(q));const dr=!q&&vs.length>1;
+  return vs.map(v=>`<div class="vrow ${S.view===v.id?'on':''}" data-vid="${v.id}" ${dr?'draggable="true"':''}><span class="vgrip${dr?'':' off'}" aria-hidden="true" title="${dr?'Drag to reorder':''}">${ico('updown')}</span><button class="vname" data-act="vpick" data-id="${v.id}">${esc(v.name)}</button>${v.sys?'':`<button class="vdel" data-act="vdel" data-id="${v.id}" aria-label="Delete view">${ico('trash')}</button>`}</div>`).join('');
 }
 function viewsPop(){
   return `<div class="pop vpop"><input class="field" data-in="vq" placeholder="Search views..." value="${esc(S.vq)}" aria-label="Search views"><div id="vlist">${viewsList()}</div></div>`;
@@ -5172,10 +5312,12 @@ function orderPage(){
   const crow=id=>{const cc=CARR[id];const why=kind==='pickup'?'':carrOk(o,id);const pr=priceFor(o,id);return `<button class="crow gr ${o.carrier===id?'on':''} ${why?'na':''}" data-act="pickCarrier" data-id="${o.id}" data-v="${id}" ${ed&&!why?'':'disabled'}><span class="cdot" style="background:${cc.color}">${cc.name[0]}</span><span><span class="row2" style="gap:8px"><b>${esc(cc.name)}</b>${!why&&low!==null&&pr===low?'<span class="chip ok">Lowest</span>':''}</span><div class="sub">${why?esc(why):cc.svc}</div></span><b class="mono rate">${kind==='pickup'||noRate?'-':why?'':money(pr)}</b></button>`};
   const chead=!pk?`<div class="crow gr hd"><span></span><span>Carrier name</span><span class="rate">Rate (incl. GST)</span></div>`:'';
   const opt=(k,l)=>`<label class="row2" style="gap:8px"><input type="checkbox" data-act="optToggle" data-id="${o.id}" data-v="${k}" ${o.opts&&o.opts[k]?'checked':''} ${ed?'':'disabled'}> ${l}</label>`;
-  const total=purchased(o)?o.label.price:(o.carrier&&CARR[o.carrier]&&o.carrier!=='pickup'&&o.delivery!=='pickup'?priceFor(o,o.carrier):(o.label&&o.label.kind==='draft'?o.label.price:0));
+  /* drafts never choose a carrier here; a draft made from a quote shows the quote's carrier */
+  const noCar=!!o.draft&&!o.qtSel,qd=o.draft&&o.qtSel?o.qtSel:null;
+  const total=noCar?0:qd?qd.price:purchased(o)?o.label.price:(o.carrier&&CARR[o.carrier]&&o.carrier!=='pickup'&&o.delivery!=='pickup'?priceFor(o,o.carrier):(o.label&&o.label.kind==='draft'?o.label.price:0));
   const totInc=total;
-  const cc0=o.carrier&&CARR[o.carrier]&&o.carrier!=='pickup'?CARR[o.carrier]:null;
-  const cSum=cc0?`<span class="cdot" style="background:${cc0.color};width:22px;height:22px;font-size:12px">${cc0.name[0]}</span>${esc(cc0.name)} | ${cc0.svc}${noRate?'':` | ${money(totInc)} AUD`}${o.manifest?' | <span class="cman">Manifested</span>':''}`:(pk?'Plain pickup label':'Not chosen yet');
+  const cc0=!noCar&&o.carrier&&CARR[o.carrier]&&o.carrier!=='pickup'?CARR[o.carrier]:null;
+  const cSum=cc0?`<span class="cdot" style="background:${cc0.color};width:22px;height:22px;font-size:12px">${cc0.name[0]}</span>${esc(cc0.name)} | ${qd?esc(qd.svc):cc0.svc}${noRate&&!qd?'':` | ${money(totInc)} AUD`}${optList(o).length?' | '+esc(optList(o).join(', ')):''}${o.manifest?' | <span class="cman">Manifested</span>':''}`:(pk?'Plain pickup label':'Not chosen yet');
   const cTrk=(()=>{if(!purchased(o)||!o.label.tracking)return '';const tr=trackAll(o);return `<span class="trkl">${tr.map(t=>`<span class="trkw"><span class="trkv">${esc(t)}</span><button class="pxcp trkcp" data-act="pxCopy" data-v="${esc(t)}" aria-label="Copy tracking number ${esc(t)}" title="Copy tracking number">${ico('copy')}</button></span>`).join('')}</span>`})();
   const carQ=(S.carQ||'').trim().toLowerCase();
   const cvis=carQ?cids.filter(id=>(CARR[id].name+' '+CARR[id].svc).toLowerCase().includes(carQ)):cids;
@@ -5183,7 +5325,7 @@ function orderPage(){
   const crowR=id=>{const cc=CARR[id];const why=kind==='pickup'?'':carrOk(o,id);const pr=priceFor(o,id);return `<button class="crow gr cr2 c3 ${o.carrier===id?'on':''} ${why?'na':''}" data-act="pickCarrier" data-id="${o.id}" data-v="${id}" ${ed&&!why?'':'disabled'}><span class="cdot" style="background:${cc.color}">${cc.name[0]}</span><span class="cr2n"><span class="row2" style="gap:8px"><b>${esc(cc.name)}</b></span></span><span class="csv${why?' sub':''}">${why?esc(why):`<span class="csvt">${cc.svc}</span>${selTag(o.carrier===id)}<span class="csvg"></span>${lowTag(low!==null&&pr===low)}`}</span><b class="mono rate">${kind==='pickup'||noRate?'-':why?'':arate(id)}</b><span></span></button>`};
   const carK=o.status==='short'?'carrH':'carr';
   /* Carrier module: collapsed on every visit; locked after the label step; opens only once the rates were refreshed on this page */
-  const carLock=!(o.draft||o.status==='new'||o.status==='short');
+  const carLock=!!o.draft||!(o.status==='new'||o.status==='short');
   const carSig=()=>{try{return JSON.stringify([o.items,o.parcels,o.pkg,o.delivery,o.flow,addrOf(o)])}catch(_){return ''}};
   if(!S.carV||S.carV.id!==S.orderId){S.carV={id:S.orderId,fresh:false,open:false,sig:carSig()}}
   const CV=S.carV;if(CV.sig===null)CV.sig=carSig();
@@ -5191,9 +5333,10 @@ function orderPage(){
   const carCan=!carLock&&(kind==='pickup'||CV.fresh);CV.can=carCan;CV.lock=carLock;
   const carOpen=carCan&&!!CV.open;
   const carHead=carOpen?`<div class="crow gr cr2 hd ct1"><button class="itx-tog" data-act="carTog" aria-expanded="true" aria-label="Carrier">${ico('up')}</button><span class="cr2h"><span>Carrier</span></span><span></span><button class="iconbtn" data-act="carRefresh" aria-label="Refresh rates">${ico('refresh')}</button></div><div class="crow gr cr2 c3 hd ct2"><span></span><span class="cr2h">${S.carSearch?`<span class="cr2sw"><input class="field itx-i cr2q" data-in="carQ" data-noclr="1" value="${esc(S.carQ||'')}" placeholder="Search carriers" autocomplete="off" aria-label="Search carriers"><button type="button" class="sxc" data-act="carSearch" aria-label="Close search" title="Close">${ico('close')}</button></span>`:`<span>Carrier</span><button class="iconbtn" data-act="carSearch" aria-label="Search carriers">${ico('search')}</button>`}</span><span class="csv">Service</span><span class="rate">Rate (incl. GST)</span><span></span></div>`:`<div class="crow gr cr2 hd colp">${carLock?`<span class="itx-tog" aria-hidden="true" style="visibility:hidden">${ico('down')}</span>`:`<button class="itx-tog" data-act="carTog" aria-expanded="false" aria-label="Carrier" ${carCan?'':'disabled title="Refresh the rates first"'}>${ico('down')}</button>`}<span class="cr2h"><span>Carrier</span></span><span class="sum csum" style="grid-column:3/-1"><span class="row2" style="gap:8px;justify-content:flex-start">${cSum}</span>${cTrk}</span>${carLock||kind==='pickup'?'':`<button class="iconbtn colp-r" data-act="carRefresh" aria-label="Refresh rates" title="Refresh rates">${ico('refresh')}</button>`}</div>`;
-  const carrierCard=`<div class="oc crc">${carOpen?`<div class="crgrid one"><div class="crleft">${carHead}<div id="carrows">${cvis.map(crowR).join('')||'<p class="sub" style="padding:12px 16px;margin:0">No carriers match.</p>'}</div>
+  const carrierCard=`<div class="oc crc">${carOpen?`<div class="crgrid cropg"><div class="crleft">${carHead}<div id="carrows">${cvis.map(crowR).join('')||'<p class="sub" style="padding:12px 16px;margin:0">No carriers match.</p>'}</div>
     ${noRate?'<p class="note warn" style="margin:8px 16px 0">Rates need the size and weight of every item. Add them on the product, or set the package above.</p>':''}</div>
-</div>
+<div class="crright cropt"><h3>Options</h3><div class="cropt-l">${OPTS.map(([k,l])=>`<label><input type="checkbox" data-act="optToggle" data-id="${o.id}" data-v="${k}" ${o.opts&&o.opts[k]?'checked':''} ${ed?'':'disabled'}>${l}</label>`).join('')}</div></div>
+</div>${ed&&!o.draft?`<div class="carfoot"><button type="button" class="btn" data-act="carDiscard">Discard</button><button type="button" class="btn primary" data-act="carSave" ${carDirty(o)?'':'disabled'}>Save</button></div>`:''}
     ${purchased(o)&&o.status!=='printed'&&o.status!=='shipped'?`<div class="osec"><h3>Label</h3>${labelCard(o)}</div>`:''}`:carHead}</div>`;
   carRestore(o,_cbk);
   const histBody=`<ul class="hist">${o.hist.slice().reverse().map(h=>`<li><time>${h.t}</time><span>${esc(h.x)}</span></li>`).join('')}</ul>`;
@@ -5205,13 +5348,13 @@ function orderPage(){
   const tlCard=false?`<div class="oc tlc"><div class="tl-h"><b style="font-size:15px">Transit timeline</b><button class="iconbtn" data-act="sec" data-v="tlC" aria-expanded="${tlOpen}" aria-label="${tlOpen?'Collapse':'Expand'} transit timeline">${ico(tlOpen?'up':'down')}</button></div>${tlOpen?`<ol class="tl">${tlSt.map((x,i)=>`<li class="${i<tlCur?'todo':i===tlCur?'cur':'done'}"><span class="tl-dot"></span><span class="tl-n">${x}</span>${i===tlCur?`<span class="tl-t">Last updated: <span class="nofix">${tlWhen}</span></span>`:''}</li>`).join('')}</ol><button class="linkbtn tl-r" data-act="tlRefresh">${ico('refresh')}Refresh</button>`:''}</div>`:'';
   const nDraft=S.nd&&S.nd[o.id]!==undefined?S.nd[o.id]:(o.note||'');const nDirty=nDraft!==(o.note||'');const noteShow=!!(o.note||nDraft)||S.noteEdit===o.id;
   const docs=o.docs||[];const fsz=n=>n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':(Math.round(n/10485.76)/100)+' MB';
-  const docsSec=true?`<div class="osec odocs"><div class="odh"><h3>Documents</h3><button class="iconbtn odadd" data-act="docZone" aria-label="Upload documents" title="Upload documents" aria-expanded="${S.docZone===o.id}">${ico(S.docZone===o.id?'close':'plus')}</button><input type="file" id="odoc" multiple hidden></div>${S.docZone===o.id?`<label class="bsu-dz odz" for="odoc" data-dz4="1"><span class="bsu-dzi">${ico('upload')}</span><span>Drop files here or <span class="linkbtn">choose files</span></span></label>`:''}${docs.length?`<ul class="odl">${docs.map((d,i)=>`<li><span class="odn" title="${esc(d.name)}">${esc(d.name)}</span><span class="sub">${fsz(d.size||0)}</span><button class="iconbtn" data-act="docDel" data-v="${i}" aria-label="Remove ${esc(d.name)}">${ico('close')}</button></li>`).join('')}</ul>`:''}</div>`:'';
+  const docsSec=true?`<div class="osec odocs"><div class="odh"><h3>Documents</h3><button class="iconbtn odadd" data-act="docZone" aria-label="Upload documents" title="Upload documents" aria-expanded="${S.docZone===o.id}">${ico(S.docZone===o.id?'close':'plus')}</button><input type="file" id="odoc" multiple hidden></div>${S.docZone===o.id?`<label class="bsu-dz odz" for="odoc" data-dz4="1"><span class="bsu-dzi">${ico('upload')}</span><span>Drop files here or <span class="linkbtn">choose files</span></span></label>`:''}${docs.length?`<ul class="odl">${docs.map((d,i)=>`<li><span class="odn" title="${esc(d.name)}">${esc(d.name)}</span><span class="sub">${fsz(d.size||0)}</span><button class="iconbtn" data-act="docDelAsk" data-v="${i}" aria-label="Remove ${esc(d.name)}">${ico('close')}</button></li>`).join('')}</ul>`:''}</div>`:'';
   const right=`<div class="stack">
    ${tlCard}<div class="oc"><div class="oc-row" style="border:0"><b style="font-size:15px">Order details</b></div>
-    <dl class="dl"><dt>Size class</dt><dd>${ochip(o)}</dd><dt>Order #${o.draft?' <span class="req">*</span>':''}</dt><dd>${o.draft?`<input class="field dno-f${o.dnoErr?' bad':''}" id="d-no" value="${esc(o.dno||'')}" maxlength="40" autocomplete="off" aria-label="Order number" ${o.dnoErr?'aria-invalid="true"':''}>${o.dnoErr?`<span class="acerr dno-e">${ico('info')}${esc(o.dnoErr)}</span>`:''}`:o.no}</dd><dt>Platform</dt><dd>${esc(o.channel||'-')}</dd><dt>Order date</dt><dd class="mono"><span class="nofix">${odFmt(o.date)}</span></dd><dt>Last updated</dt><dd class="mono"><span class="nofix">${lastUpd(o)}</span></dd>${o.draft?'':`<dt>Pick job</dt><dd>${o.pj?`<button class="linkbtn" data-act="pjOpen" data-v="${o.pj}">${o.pj}</button>`:''}</dd>`}${!o.draft&&storeOf(o)?`<dt>Writeback</dt><dd>${o.wb?`Written back ${fmtDT(o.wb.t)}`:o.wbErr?`<span class="chip bad">Failed</span> <span class="sub">${esc(o.wbErr)}</span>`:wbOf(storeOf(o)).off?'<span class="sub">Disabled for this store</span>':'<span class="sub">Not written back</span>'}</dd>`:''}</dl>
+    <dl class="dl"><dt>Size class</dt><dd>${ochip(o)}</dd><dt>Order #${o.draft?' <span class="req">*</span>':''}</dt><dd${o.draft?' class="dnov"':''}>${o.draft?(S.dnoE?`<span class="dnorow"><input class="field dno-f${o.dnoErr?' bad':''}" id="d-no" value="${esc(S.dnoV==null?(o.dno||''):S.dnoV)}" maxlength="40" autocomplete="off" aria-label="Order number" ${o.dnoErr?'aria-invalid="true"':''}><span class="ivact"><button type="button" class="ivic ok" data-act="dnoOk" aria-label="Save order number" title="Save">${ico('check')}</button><button type="button" class="ivic" data-act="dnoX" aria-label="Discard changes to the order number" title="Discard changes">${ico('close')}</button></span></span>`:`<span class="dnorow"><span class="dnot">${esc(o.dno||'')}</span><button type="button" class="iconbtn dnoed" data-act="dnoEdit" aria-label="Edit order number" title="Edit order number">${ico('edit')}</button></span>`)+(o.dnoErr?`<span class="acerr dno-e">${ico('info')}${esc(o.dnoErr)}</span>`:''):o.no}</dd><dt>Platform</dt><dd>${esc(o.channel||'-')}</dd><dt>Order date</dt><dd class="mono"><span class="nofix">${odFmt(o.date)}</span></dd><dt>Last updated</dt><dd class="mono"><span class="nofix">${lastUpd(o)}</span></dd>${o.draft?'':`<dt>Pick job</dt><dd>${o.pj?`<button class="linkbtn" data-act="pjOpen" data-v="${o.pj}">${o.pj}</button>`:''}</dd>`}${!o.draft&&storeOf(o)?`<dt>Writeback</dt><dd>${o.wb?`Written back ${fmtDT(o.wb.t)}`:o.wbErr?`<span class="chip bad">Failed</span> <span class="sub">${esc(o.wbErr)}</span>`:wbOf(storeOf(o)).off?'<span class="sub">Disabled for this store</span>':'<span class="sub">Not written back</span>'}</dd>`:''}</dl>
     <div class="osec onotesec"><div class="odh"><h3>Notes</h3>${noteShow||o.status==='archived'?'':`<button class="iconbtn odadd" data-act="noteAdd" aria-label="Add note" title="Add note">${ico('plus')}</button>`}</div>${noteShow?`<textarea class="field" id="o-note" data-in="note" rows="3" style="height:auto;padding:8px 12px;width:100%;margin-top:8px" placeholder="Add a note" ${o.status==='archived'?'disabled':''}>${esc(nDraft)}</textarea><div class="oed-foot" id="o-note-foot" ${nDirty||S.noteOpen===o.id?'':'hidden'}><button class="btn sm" data-act="noteCancel">Discard</button><button class="btn sm primary" data-act="noteSave" data-dw="noteInl" data-dwk="${(o.note||'').length}_${(o.hist||[]).length}" disabled>Save</button></div>`:o.status==='archived'?'<span class="sub">No notes</span>':''}</div>
-    <div class="osec"><h3>Shipping breakdown</h3>${shipBreak(o,a,total)}</div></div>
-   <div class="oc otags">${docsSec}<div class="oc-row" style="border:0"><b style="font-size:15px">Tags</b><button class="iconbtn" style="margin-left:auto" data-act="tagsOne" data-id="${o.id}" aria-label="Add tag" aria-expanded="${S.otg===o.id}">${ico(S.otg===o.id?'close':'plus')}</button></div>${S.otg===o.id?`<div class="otgp"><input class="field" id="otg-q" placeholder="Search for or create a new tag" autocomplete="off" value="${esc(S.otgq||'')}" aria-label="Search tags"><div class="tg-dd" id="otg-dd" hidden></div></div>`:''}<div class="otg">${tags||'<span class="sub">No tags</span>'}</div></div></div>`;
+    <div class="osec"><h3>Shipping breakdown</h3>${shipBreak(noCar||qd?Object.assign({},o,{carrier:null}):o,a,total)}</div></div>
+   <div class="oc otags">${docsSec}<div class="oc-row" style="border:0"><b style="font-size:15px">Tags</b>${S.tgBusy?'<span class="tgspin" role="status" aria-label="Updating tags"></span>':''}<button class="iconbtn" style="margin-left:auto" data-act="tagsOne" data-id="${o.id}" aria-label="Add tag" aria-expanded="${S.otg===o.id}">${ico(S.otg===o.id?'close':'plus')}</button>${S.otg===o.id?`<div class="otgp${S.tgBusy?' busy':''}"><div class="otgq"><span class="ficon">${ico('search')}</span><input class="field" id="otg-q" data-noclr="1" placeholder="Search or add tags" autocomplete="off" value="${esc(S.otgq||'')}" aria-label="Search tags"></div><div class="tg-dd" id="otg-dd" hidden></div></div>`:''}</div><div class="otg">${tags||'<span class="sub">No tags</span>'}</div></div></div>`;
   const dNote=(()=>{if(!o.draft)return '';const av=availMap(),nd=needOf(o);const sh=Object.keys(nd).filter(k=>{const q=prod(k);return q&&!q.unmapped&&!q.unknown&&(av[k]||0)<nd[k]});
     return sh.length?`<div class="note warn"><div class="hrt">Right now there is not enough stock for ${sh.map(k=>esc(prod(k).name)).join(', ')}, so the order would be created with an out of stock warning.</div></div>`:''})();
   const main=`<div class="stack">
@@ -5219,7 +5362,7 @@ function orderPage(){
    ${itemsCard(o,ed&&S.oscan!==o.id)}
    ${pk?sec('pack','Packages','No package',pkgBody,''):packCard(o,ed)}
    ${carrierCard}
-   ${sec('hist','History',o.hist.length+' events',histBody)}
+   ${sec('hist','History','',histBody)}
   </div>`;
   const held=o.status==='short';
   let foot;
@@ -5230,9 +5373,8 @@ function orderPage(){
   else if(o.status==='printed')foot=`<button class="btn" data-act="reprintOne" data-id="${o.id}">Reprint label</button><button class="btn primary" data-act="dispOne" data-id="${o.id}">Dispatch</button>`;
   else if(o.status==='shipped')foot=`${purchased(o)?`<button class="btn" data-act="reprintOne" data-id="${o.id}">Reprint label</button>`:''}`;
   else foot='';
-  if(foot&&!o.draft&&o.status!=='archived')foot=`<button class="btn" data-act="orderSave" data-id="${o.id}">Save</button>`+foot;
-  if(S.oscan===o.id){const lb=purchased(o);foot=`<button class="btn" data-act="wfClose">Close</button><button class="btn" data-act="packOne" data-id="${o.id}">Print packing slip</button>${lb?`<button class="btn" data-act="reprintOne" data-id="${o.id}">Reprint label</button>`:`<button class="btn primary" data-act="orderPrint" data-id="${o.id}" data-v="stay" ${o.carrier?'':'disabled title="Choose a carrier first"'}>${pk?'Print plain label':'Print label'}</button>`}<button class="btn ${lb?'primary':''}" data-act="wfDisp" data-id="${o.id}" ${o.status==='printed'?'':'disabled title="Print the label first"'}>Dispatch</button>`}
-  else if(!foot&&!o.draft&&o.status==='shipped')foot=`<button class="btn" data-act="orderSave" data-id="${o.id}">Save</button>`;
+    if(S.oscan===o.id){const lb=purchased(o);foot=`<button class="btn" data-act="wfClose">Close</button><button class="btn" data-act="packOne" data-id="${o.id}">Print packing slip</button>${lb?`<button class="btn" data-act="reprintOne" data-id="${o.id}">Reprint label</button>`:`<button class="btn primary" data-act="orderPrint" data-id="${o.id}" data-v="stay" ${o.carrier?'':'disabled title="Choose a carrier first"'}>${pk?'Print plain label':'Print label'}</button>`}<button class="btn ${lb?'primary':''}" data-act="wfDisp" data-id="${o.id}" ${o.status==='printed'?'':'disabled title="Print the label first"'}>Dispatch</button>`}
+  
   const topNotes=[o.status==='archived'?`<div class="alertbar" role="alert">${ico('info')}<span>This order is <b>${o.deleted?'deleted':'archived'}</b>.</span></div>`:'',dNote].filter(Boolean).join('');
   return `${topNotes?`<div class="onotes">${topNotes}</div>`:''}<div class="ogrid">${main}${right}</div>${foot?`<div class="ofoot">${foot}</div>`:''}`;
 }
@@ -5375,9 +5517,10 @@ function modalNew(m){
     const head=`<div class="crow gr cr2 c3 hd"><span></span><span class="cr2h">${m.cs?`<span class="cr2sw"><input class="field itx-i cr2q" data-in="courQ" data-noclr="1" value="${esc(m.cq||'')}" placeholder="Search carriers" autocomplete="off" aria-label="Search carriers"><button type="button" class="sxc" data-act="courSearch" aria-label="Close search" title="Close">${ico('close')}</button></span>`:`<span>Carrier</span><button class="iconbtn" data-act="courSearch" aria-label="Search carriers">${ico('search')}</button>`}</span><span class="csv">Service</span><span class="rate">Rate (incl. GST)</span><button class="iconbtn" data-act="carRefresh" aria-label="Refresh rates">${ico('refresh')}</button></div>`;
     const rows=vis.map(id=>{const cc=CARR[id];const why=pk?'':carrOk(o,id);const pr=priceFor(o,id);return `<button class="crow gr cr2 c3 ${m.sel===id?'on':''} ${why?'na':''}" data-act="courierPick" data-v="${id}" ${ed&&!why?'':'disabled'}><span class="cdot" style="background:${cc.color}">${cc.name[0]}</span><span class="cr2n"><span class="row2" style="gap:8px"><b>${esc(cc.name)}</b></span></span><span class="csv${why?' sub':''}">${why?esc(why):`<span class="csvt">${cc.svc}</span>${selTag(m.sel===id)}<span class="csvg"></span>${lowTag(!pk&&!noRate&&low!==null&&pr===low)}`}</span><b class="mono rate">${pk||noRate||why?'-':money(pr).replace('$','')+' AUD'}</b><span></span></button>`}).join('')||'<p class="sub" style="padding:12px 16px;margin:0">No carriers match.</p>';
     const sc=m.sel&&CARR[m.sel]?CARR[m.sel]:null;
-    const opt=(k,l)=>`<label class="row2" style="gap:8px"><input type="checkbox" data-act="optToggle" data-id="${o.id}" data-v="${k}" ${o.opts&&o.opts[k]?'checked':''} ${ed?'':'disabled'}> ${l}</label>`;
+    if(!m.opts)m.opts=Object.assign({},o.opts||{});
+    const opts=`<div class="crright cropt cropd-o"><h3>Options</h3><div class="cropt-l">${OPTS.map(([k,l])=>`<label><input type="checkbox" data-act="courOpt" data-v="${k}" ${m.opts[k]?'checked':''} ${ed?'':'disabled'}>${l}</label>`).join('')}</div></div>`;
     return modalShell(`<div class="md-head"><div><h2>Select carrier</h2><div class="sub">Select a carrier for order ${o.no}</div></div>${X}</div><div class="md-body">
-     <div class="crgrid one courgrid"><div class="crleft">${head}${rows}${noRate?'<p class="note warn" style="margin:12px 16px">Rates need the size and weight of every item. Add them on the product, or edit the package.</p>':''}</div>
+     <div class="crgrid courgrid cropd"><div class="crleft">${head}${rows}${noRate?'<p class="note warn" style="margin:12px 16px">Rates need the size and weight of every item. Add them on the product, or edit the package.</p>':''}</div>${pk?'':opts}
 </div>
      ${ed?'':`<p class="note warn" style="margin:0">${purchased(o)?'The label is already purchased. Delete it to change the carrier.':'This order can no longer be changed.'}</p>`}</div>
      <div class="md-foot"><button class="btn" data-act="closeModal">Discard</button><button class="btn primary" data-act="courierGo" ${ed&&!pk&&m.sel&&m.sel!=='pickup'?'':'disabled'}>Save</button></div>`);
@@ -5416,7 +5559,7 @@ function modalNew(m){
     return modalShell(`<div class="md-head tg-head"><div><h2>Edit tags</h2><div class="sub">Add or remove tags from the order <b>${o.no}</b></div></div>${X}</div><div class="md-body tg-body">
      <div><label class="tg-l" for="tg-q-x">Applied tags</label><div class="tg-box">${m.cur.length?m.cur.map(t=>`<span class="chip tag tgrm"><span class="tgl">${esc(t)}</span><button class="tgx" data-act="tagDrop" data-v="${esc(t)}" aria-label="Remove tag ${esc(t)}" title="Remove tag">${ico('close')}</button></span>`).join(''):'<span class="sub">No tags applied</span>'}</div></div>
      <div class="tg-find"><label class="tg-l" for="tg-q">Add tags</label><input class="field" id="tg-q" placeholder="Search for or create a new tag" autocomplete="off" value="${esc(m.q||'')}"><div class="tg-dd" id="tg-dd" hidden></div></div></div>
-     <div class="md-foot">${changed?'<button class="btn" data-act="tagDiscard">Discard changes</button>':''}<button class="btn primary" data-act="tagSave" ${changed?'':'disabled'}>Save</button></div>`,true)}
+     <div class="md-foot"><button class="btn" data-act="closeModal">Discard</button><button class="btn primary" data-act="tagSave" ${changed?'':'disabled'}>Save</button></div>`,true)}
   if(m.type==='tags'){
     const os=m.ids.map(ord).filter(Boolean);const have=[...new Set(os.flatMap(o=>o.tags))];
     const all=[...new Set(S.orders.flatMap(o=>o.tags))];const sugg=all.filter(t=>!m.add.includes(t)&&!have.includes(t));
@@ -5522,7 +5665,7 @@ function pvwBuild(v){
   if(bulk&&C.tpl!=='editor'){slips=1;pages=bulkPages(os,C,v.sort||C.sort)}
   else if(bulk){slips=1;pages=[`<div class="paper pvl"><h4><span>Bulk pick list · ${os.length} ${os.length===1?'order':'orders'}</span><span class="stk">Sorted by ${SORT_L[v.sort||C.sort].toLowerCase()}, ${C.dir==='desc'?'descending':'ascending'}</span></h4>${paperRows(pickRowsFor(os,'bulk',v.sort||C.sort),true)}<div class="stk" style="font-size:12px">Quantities are totals across the selected orders. Orders are matched at scan dispatch.</div></div>`]}
   else if(C.tpl==='editor'){slips=os.length;const per=C.multi?3:1;for(let k=0;k<os.length;k+=per)pages.push(os.slice(k,k+per).map(o=>`<div class="paper pvl">${gridHtml(C,o)}</div>`).join(''))}
-  else{const all=slipsFor(os,C);slips=all.length;const per=(C.multi&&C.tpl==='a4')?3:1;const so=v.psort||C.sort;for(let k=0;k<all.length;k+=per)pages.push(all.slice(k,k+per).map(x=>pickSlipHtml(x.o,C,so,x.pk)).join(''))}
+  else{const all=slipsFor(os,C);slips=all.length;const per=1;/* piece pick: one order per sheet */const so=v.psort||C.sort;for(let k=0;k<all.length;k+=per)pages.push(all.slice(k,k+per).map(x=>pickSlipHtml(x.o,C,so,x.pk)).join(''))}
   return {pages,slips,key,w:PV_DIM[key][0],h:PV_DIM[key][1],C,bulk,os};
 }
 function pvwHtml(){
@@ -5596,7 +5739,7 @@ function pickSlipHtml(o,C,sort,pk){
   const no7=String(parseInt(String(o.no).replace(/\D/g,''),10)||0).padStart(7,'0');
   const right=[['ORDER ID:',o.no],['ORDER DATE:',slipDate(o)]];const PX=PJCTX||{id:'PJ-'+S.pjSeq,ref:'',picker:'',at:pjNow()};
   if(pick)right.push(['Shipping Method:','Pickup']);
-  else if(car){right.push(['Shipping Method:',car]);right.push(['Shipping Desc.:',o.flow==='large'?'Bulky item freight':'Standard package'])}
+  else if(car){right.push(['Shipping Method:',car])}
   if(pk){right.push(['PACKAGE:',pk.i+' of '+pk.n]);if(pk.ref)right.push(['PACKAGE REF:',pk.ref])}
   if(C.delivery&&o.delInstr)right.push(['Instructions:',o.delInstr]);
   return `<div class="psl${C.tpl==='label'?' sm':''}"><div class="pst pjh"><span class="pjh-r"><span>Pick job ID: ${esc(PX.id)}</span><span class="pjh-t nofix">${esc(odFmt(PX.at))}</span></span><span class="pst-sub"><span>Reference: ${esc(PX.ref||'')}</span><span>Picker: ${esc(PX.picker||'')}</span></span></div><div class="psh"><div class="pss"><span class="psl-l">Ship to:</span><span>${ship.map(esc).join('<br>')}</span></div><div class="pso">${right.map(([l,v])=>`<span class="psl-l">${l}</span><span>${esc(v)}</span>`).join('')}</div></div>
@@ -5770,12 +5913,12 @@ function modalHtml0(m){
     return modalShell(`<div class="md-head"><div><h2>Update status</h2><div class="sub">${os.length} ${os.length===1?'order':'orders'}</div></div><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body stack"><p style="margin:0">Move ${os.length===1?esc(os[0].no):os.length+' orders'} to another tab by hand. Currently in <b>${cnt}</b>.</p><label class="lbl" for="st-to" style="font-weight:600">Move to</label><select class="select" id="st-to" data-in="stTo" style="width:100%">${opts.map(x=>`<option value="${x}" ${x===to?'selected':''}>${STAT[x]}</option>`).join('')}</select><p class="note" style="margin:0">${note}</p>${warn}${lbl}</div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="statusGo">Update status</button></div>`,true);
   }
   if(m.type==='pick'){
-    const os=m.ids.map(ord).filter(Boolean);const inJ=os.filter(o=>o.pj),ok=os.filter(o=>!o.pj);const bulk=m.mode==='bulk';
-    return modalShell(`<div class="md-head"><div><h2>Create pick job</h2><div class="sub">${os.length} ${os.length===1?'order':'orders'} selected${inJ.length?' · '+ok.length+' included':''}</div></div><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body stack">
-      <div class="pkm"><div class="pkm-l">Picking method</div><div class="pkm-r"><div class="pkm-o" role="radiogroup" aria-label="Picking method"><label><input type="radio" name="pkm" data-act="pickMode" data-v="piece" ${!bulk?'checked':''}>Piece pick</label><label><input type="radio" name="pkm" data-act="pickMode" data-v="bulk" ${bulk?'checked':''}>Bulk pick</label></div><div class="pkm-h">${bulk?'Combine quantities by SKU into a single pick list.':'Generate a separate pick list for each order.'}</div></div></div>
+    const os=m.ids.map(ord).filter(Boolean);const inJ=os.filter(o=>o.pj),noIt=os.filter(o=>!o.pj&&!(o.items||[]).length),ok=os.filter(o=>!o.pj&&(o.items||[]).length);const skip=inJ.length+noIt.length;
+    return modalShell(`<div class="md-head"><div><h2>Create pick job</h2><div class="sub">${os.length} ${os.length===1?'order':'orders'} selected${skip?' · '+ok.length+' included':''}</div></div><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body stack">
       <div class="pkf"><label class="pkf-f"><span class="pkf-l">Reference <span class="pkf-o">(optional)</span></span><input class="field" data-pj="ref" value="${esc(m.ref||'')}" placeholder="Enter a reference" autocomplete="off"></label><label class="pkf-f"><span class="pkf-l">Picker <span class="pkf-o">(optional)</span></span><input class="field" data-pj="picker" value="${esc(m.picker||'')}" placeholder="Enter the picker's name" autocomplete="off"></label></div>
-      ${inJ.length?wNote('pick',ok.length?`${inJ.length} ${inJ.length===1?'order is':'orders are'} already in a pick job and will be skipped.`:'All selected orders are already in a pick job.',inJ.map(o=>esc(o.no)+' · '+o.pj)):''}
-      </div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pickGo" ${ok.length?'':'disabled'}>Create &amp; print</button></div>`);
+      ${inJ.length?wNote('pick',inJ.length===os.length?'All selected orders are already in a pick job.':`${inJ.length} ${inJ.length===1?'order is':'orders are'} already in a pick job and will be skipped.`,inJ.map(o=>esc(o.no)+' · '+o.pj)):''}
+      ${noIt.length?wNote('pickni',noIt.length===os.length?'None of the selected orders have items.':`${noIt.length} ${noIt.length===1?'order has':'orders have'} no items and will be skipped.`,noIt.map(o=>esc(o.no))):''}
+      </div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="pickGo" ${ok.length?'':'disabled'}>Create</button></div>`);
   }
   if(m.type==='pjprint'){
     const jb=pjOf(m.v);if(!jb)return '';const bulk=m.mode==='bulk';
@@ -6263,7 +6406,7 @@ function shdHtml(sku){const p=stockPool().find(x=>x.sku===sku)||prod(sku);if(!p)
   const actM=f.menu==='act'?`<div class="shdmenu shdam" role="menu" aria-label="Activity">${SHD_ACTS.length>8?`<div class="shdaq selq"><span class="ficon">${ico('search')}</span><input class="field" data-shdq="1" data-noclr="1" placeholder="Search" value="${esc(f.aq||'')}" autocomplete="off" aria-label="Search activities"></div>`:''}<div class="shdal">${aL.length?aL.map(x=>`<label class="shdopt"><input type="checkbox" data-act="shdAct" data-v="${x}" ${f.acts.includes(x)?'checked':''}><span>${x}</span></label>`).join(''):'<div class="sub" style="padding:8px">No matching activity</div>'}</div></div>`:'';
   const tmM=f.menu==='tm'?`<div class="shdmenu" role="menu">${SHD_TM.map(([k,l])=>`<button type="button" class="shdopt ${f.tm===k?'on':''}" data-act="shdTm" data-v="${k}"><span>${l}</span>${f.tm===k?ico('check'):''}</button>`).join('')}${f.tm==='custom'?`<div class="shdrg"><label>From<input type="date" class="field" data-shd="from" value="${esc(f.from)}"></label><label>To<input type="date" class="field" data-shd="to" value="${esc(f.to)}"></label>${f.from&&f.to&&f.from>f.to?'<span class="shderr">The start date must be before the end date</span>':''}</div>`:''}</div>`:'';
   const sgn=d=>(d>0?'+':'')+d;
-  const body=rows.length?`<div class="shd-tw"><table class="mini shd-t"><thead><tr><th>Datetime</th><th>Bin location</th><th>Activity</th><th>Stock type</th><th>Qty change</th><th>Before → After</th><th>Reference</th><th>Operator</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(shdFmt(x.k))}</td><td class="mono">${x.loc?esc(x.loc):'<span class="sub">-</span>'}</td><td>${esc(x.a)}</td><td>${x.q}</td><td class="mono ${x.d<0?'neg':''}">${sgn(x.d)}</td><td class="mono">${x.before} → ${x.after}</td><td class="mono">${x.ref?esc(x.ref):'<span class="sub">-</span>'}</td><td>${esc(x.op)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="sub" style="margin:12px 8px">${all.length?'No movements match these filters.':'No inventory movements yet.'}</p>`;
+  const body=rows.length?`<div class="shd-tw"><table class="mini shd-t"><thead><tr><th>Datetime</th><th>Activity</th><th>Stock type</th><th>Qty change</th><th>Before → After</th><th>Reference</th><th>Operator</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(shdFmt(x.k))}</td><td>${esc(x.a)}</td><td>${x.q}</td><td class="mono ${x.d<0?'neg':''}">${sgn(x.d)}</td><td class="mono">${x.before} → ${x.after}</td><td class="mono">${x.ref?esc(x.ref):'<span class="sub">-</span>'}</td><td>${esc(x.op)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="sub" style="margin:12px 8px">${all.length?'No movements match these filters.':'No inventory movements yet.'}</p>`;
   const pg=pages>1?`<div class="shd-pg"><button class="btn sm" data-act="shdPg" data-v="-1" ${f.pg<=1?'disabled':''}>Previous</button><span class="sub">Page ${f.pg} of ${pages}</span><button class="btn sm" data-act="shdPg" data-v="1" ${f.pg>=pages?'disabled':''}>Next</button></div>`:'';
   return `<div class="scrim" data-act="scrimShd"><div class="drawer pxsd shd ${f.wide?'shdw':''}" role="dialog" aria-label="Stock history"><div class="dr-head"><div style="flex:1;min-width:0"><h2>Stock history</h2><div class="sub" style="margin-top:4px"><span class="mono">${esc(sku)}</span> · ${esc(p.name||'')}</div></div><button class="x" data-act="shdClose" aria-label="Close">${ico('close')}</button></div>
   <div class="dr-body"><div class="shd-main"><div class="shd-tb"><div class="shdmw"><button type="button" class="btn shdb" data-act="shdMenu" data-v="act" aria-haspopup="menu" aria-expanded="${f.menu==='act'}">${actL}${ico(f.menu==='act'?'up':'down')}</button>${actM}</div><div class="shdmw"><button type="button" class="btn shdb" data-act="shdMenu" data-v="tm" aria-haspopup="menu" aria-expanded="${f.menu==='tm'}">${tmL}${ico(f.menu==='tm'?'up':'down')}</button>${tmM}</div>${f.acts.length||f.tm!=='all'?'<button type="button" class="linkbtn shdclr" data-act="shdFClr">Clear filters</button>':''}</div>${f.acts.length||tmC?`<div class="shd-chips">${f.acts.length?`<span class="fchx fgr">Activity: ${esc(f.acts.length>2?f.acts.slice(0,2).join(', ')+' +'+(f.acts.length-2):f.acts.join(', '))}<button type="button" class="fcx" data-act="shdActClr" aria-label="Remove filter Activity">${ico('close')}</button></span>`:''}${tmC?`<span class="fchx fgr">${esc(tmC)}<button type="button" class="fcx" data-act="shdTmClr" aria-label="Remove filter Time">${ico('close')}</button></span>`:''}</div>`:''}${body}${pg}</div></div>
@@ -7271,7 +7414,7 @@ function pxLinkItem(it,links){
       S.products.push({sku,name:it.title,cat:'Bundles',created:DEMO_TODAY,mod:nowMod(),cls:'L',bundle:links.map(l=>[l[0],l[1]]),l:0,w:0,h:0,kg:0,loc:'',onHand:0,bc:null,rp:0,aliases:[it.lid]});try{applyRules()}catch(_){}}
     try{afterLink(was)}catch(_){}try{reeval()}catch(_){}}
 }
-function pxToastAct(msg,label,act,data){const t=$('#toast');t.innerHTML=esc(msg)+` <button class="linkbtn" style="color:inherit;text-decoration:underline;margin-left:8px" data-act="${act}" data-sku="${esc(data)}">${esc(label)}</button>`;t.style.pointerEvents='auto';t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true;t.style.pointerEvents=''},4200)}
+function pxToastAct(msg,label,act,data){toast(msg,'success')}
 function pxExportCsv(skus){const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
   const rows=skus.map(findP).filter(Boolean).map(p=>[p.sku,p.name,p.short||'',p.bc||'',p.kg||'',p.l||'',p.w||'',p.h||'',p.cat||'',p.brand||'',p.cost!=null?p.cost:'']);
   const csv=[PX_CSV_HEAD].concat(rows).map(r=>r.map(q).join(',')).join('\n');
@@ -8750,7 +8893,7 @@ function dwScope(b){const ds=b.closest('[data-dwscope]');if(ds)return ds;const m
 function dwSig(sc){return [...sc.querySelectorAll('input,select,textarea')].filter(x=>x.type!=='file'&&x.type!=='button'&&x.type!=='submit'&&!x.closest('[data-dwskip]')).map(x=>x.type==='checkbox'||x.type==='radio'?(x.checked?1:0):x.value).join('\u0001')}
 function dwSync(){const seen={};document.querySelectorAll('[data-dw]').forEach(b=>{const k=b.dataset.dw,sc=dwScope(b);if(!sc)return;seen[k]=1;const sig=dwSig(sc);if(!DW[k]||DW[k].k!==b.dataset.dwk)DW[k]={k:b.dataset.dwk,s:sig};b.disabled=b.hasAttribute('data-dwx')||sig===DW[k].s});for(const k in DW)if(!seen[k])delete DW[k]}
 document.addEventListener('input',()=>dwSync());document.addEventListener('change',()=>dwSync());document.addEventListener('click',()=>setTimeout(dwSync,40));
-function render(){if(!S.modal)S.wnOpen={};if(S.route!=='order')S.carV=null;if(S.itE&&!(S.route==='order'&&S.orderId===S.itE))secEnd('items');if(S.oscan&&!(S.route==='order'&&S.orderId===S.oscan))S.oscan=null;if(S.wf&&S.wf.from&&!(S.oscan||(S.route==='workflows'&&S.wf.step==='pack')))S.wf.from=null;if(S.pkE&&!(S.route==='order'&&S.orderId===S.pkE))secEnd('pack');if(S.oed&&!(S.route==='order'&&S.orderId===S.oed.id))S.oed=null;if(S.noteOpen&&!(S.route==='order'&&S.noteOpen===S.orderId))S.noteOpen=null;if(S.noteEdit&&!(S.route==='order'&&S.noteEdit===S.orderId))S.noteEdit=null;if(S.docZone&&!(S.route==='order'&&S.docZone===S.orderId))S.docZone=null;if(S.otg&&!(S.route==='order'&&S.otg===S.orderId))S.otg=null;if(S.itAdd&&!(S.route==='order'&&S.itAdd===S.orderId))S.itAdd=null;if(S.nd&&!(S.route==='order'&&S.nd[S.orderId]!==undefined)){S.nd=null}if(isSubUser()&&S.setTab==='users'){S.setTab='account';S.uf=null}if(S.draft&&!(S.route==='order'&&S.orderId==='DRAFT')&&!(S.modal&&S.modal.create))S.draft=null;const _sv=scrollSave();document.documentElement.style.setProperty('--z',S.zoom/100);expireHolds();holdRemind();holdSweep();holdTagSync();slipGuard();pmGuard();amGuard();if(S.uf&&!(S.route==='settings'&&S.setTab==='users'))S.uf=null;renderApp();fillSetTitle();const _hd=!!document.querySelector('#overlay .drawer');renderOverlay();if(_hd)document.querySelectorAll('#overlay .scrim').forEach(x=>{if(x.querySelector('.drawer'))x.classList.add('still')});if((S.pop==='cdate'||S.pop==='pfm')&&S.cdKeep!=null){const l=$('.cd-list');if(l)l.scrollTop=S.cdKeep;S.cdKeep=null}if(S.pop==='gsearch'){const g=$('#gq');if(g){g.focus({preventScroll:true});const n=g.value.length;try{g.setSelectionRange(n,n)}catch(_){}}}if(S.route==='workflows'){const s=$('#scan');if(s&&!(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName)))s.focus({preventScroll:true})}dwSync();scrollRestore(_sv)}
+function render(){if(!S.modal)S.wnOpen={};if(S.route!=='order')S.carV=null;if(S.itE&&!(S.route==='order'&&S.orderId===S.itE))secEnd('items');if(S.oscan&&!(S.route==='order'&&S.orderId===S.oscan))S.oscan=null;if(S.carSn&&!(S.route==='order'&&S.orderId===S.carSn.id))carDiscardNow(null);if(S.dnoE&&!(S.route==='order'&&S.orderId==='DRAFT')){S.dnoE=false;S.dnoV=null}if(S.wf&&S.wf.from&&!(S.oscan||(S.route==='workflows'&&S.wf.step==='pack')))S.wf.from=null;if(S.pkE&&!(S.route==='order'&&S.orderId===S.pkE))secEnd('pack');if(S.oed&&!(S.route==='order'&&S.orderId===S.oed.id))S.oed=null;if(S.noteOpen&&!(S.route==='order'&&S.noteOpen===S.orderId))S.noteOpen=null;if(S.noteEdit&&!(S.route==='order'&&S.noteEdit===S.orderId))S.noteEdit=null;if(S.docZone&&!(S.route==='order'&&S.docZone===S.orderId))S.docZone=null;if(S.otg&&!(S.route==='order'&&S.otg===S.orderId))S.otg=null;if(S.itAdd&&!(S.route==='order'&&S.itAdd===S.orderId))S.itAdd=null;if(S.nd&&!(S.route==='order'&&S.nd[S.orderId]!==undefined)){S.nd=null}if(isSubUser()&&S.setTab==='users'){S.setTab='account';S.uf=null}if(S.draft&&!(S.route==='order'&&S.orderId==='DRAFT')&&!(S.modal&&S.modal.create))S.draft=null;const _sv=scrollSave();document.documentElement.style.setProperty('--z',S.zoom/100);expireHolds();holdRemind();holdSweep();holdTagSync();slipGuard();pmGuard();amGuard();if(S.uf&&!(S.route==='settings'&&S.setTab==='users'))S.uf=null;renderApp();fillSetTitle();const _hd=!!document.querySelector('#overlay .drawer');renderOverlay();if(_hd)document.querySelectorAll('#overlay .scrim').forEach(x=>{if(x.querySelector('.drawer'))x.classList.add('still')});if((S.pop==='cdate'||S.pop==='pfm')&&S.cdKeep!=null){const l=$('.cd-list');if(l)l.scrollTop=S.cdKeep;S.cdKeep=null}if(S.pop==='gsearch'){const g=$('#gq');if(g){g.focus({preventScroll:true});const n=g.value.length;try{g.setSelectionRange(n,n)}catch(_){}}}if(S.route==='workflows'){const s=$('#scan');if(s&&!(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName)))s.focus({preventScroll:true})}dwSync();scrollRestore(_sv)}
 const dispDlg=(ids,after)=>{const os=ids.map(ord).filter(Boolean);const mOk=os.some(o=>o.delivery!=='pickup'&&purchased(o));const wOk=os.some(o=>{const t=storeOf(o);return t&&!wbOf(t).off&&!o.wb});return {type:'dispcfm',ids,man:mOk,manOk:mOk,wb:wOk,wbOk:wOk,deduct:!!S.inv.tracking,after:after||''}};
 function selIds(){return [...S.sel].filter(id=>ord(id))}
 function newDate(){const d=new Date();return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
@@ -8842,7 +8985,7 @@ document.addEventListener('click',e=>{
       const name=q.mode==='contact'&&q.dq?q.dq:'Walk-in customer',place=[d.suburb,d.state,d.pc].filter(Boolean).join(' ')||d.street;
       const n=mk('DRAFT',newDate(),'Manual',name,place,[],{no:'New order',draft:true,delivery:'ship',street:d.street,suburb:d.suburb,st:d.state,pc:d.pc,country:d.country||'Australia'});
       n.dno='SO-'+S.nextNo;n.qtHist='Created from a quote ('+CARR[r.c].name+' · '+r.svc+')';n.hist=[{t:nowStr(),x:n.qtHist}];
-      n.flow=CARR[r.c].kind==='large'?'large':'small';n.manual=true;n.carrier=r.c;
+      n.flow=CARR[r.c].kind==='large'?'large':'small';n.manual=true;n.carrier=r.c;n.qtSel={c:r.c,svc:r.svc,price:r.price};
       refresh(n);checkAddr(n);checkClass(n);
       try{pkApply(n,q.pk.map(p=>({l:+p.l,w:+p.w,h:+p.h,kg:+p.kg,qty:+p.qty||1})),'Packages set from the quote')}catch(_){}
       S.draft=n;S.draftFrom='new';S.draftRoute='quotes';S.route='order';S.orderId='DRAFT';S.sel.clear();break}
@@ -8926,7 +9069,7 @@ document.addEventListener('click',e=>{
     case 'fsaveOpen':{const d=S.fdraft;frRead();const R0=(d.rules||[]).filter(r=>r.f);d.tried=true;S.fms=null;if(!R0.length){toast('Add a filter first');break}if(R0.some(fRuleErr))break;S.modal={type:'saveview',name:'',rules:R0.map(r=>{const x={f:r.f,op:r.op,v:fNeedsV(r)?r.v:''};if(r.v==='custom'){x.from=r.from;x.to=r.to}return x})};break}
     case 'saveViewGo':{const m=S.modal;const nm=(($('#sv-name')||{}).value||'').trim();m.name=nm;if(!nm){m.err='Enter a view name.';break}if(S.views.some(v=>v.name.toLowerCase()===nm.toLowerCase()&&!v.hidden)){m.err='A view with this name already exists.';break}const vw={id:'v'+Date.now(),name:nm,star:false,tabs:[S.tab],flt:{inc:{},exc:{},rules:clone(m.rules)}};S.views.push(vw);S.view=vw.id;S.flt=clone(vw.flt);S.fdraft={rules:clone(m.rules)};S.sel.clear();S.modal=null;S.pop=null;toast('View saved');break}
     case 'vstar':{const vw=S.views.find(x=>x.id===id);if(!vw)break;if(!vw.star&&vTabList().filter(v=>v.star).length>=3){toast('You can pin up to 3 views');break}vw.star=!vw.star;if(vw.star)vw.starAt=Date.now();else delete vw.starAt;break}
-    case 'vdel':{const vw=S.views.find(x=>x.id===id);if(!vw||vw.sys)return;if(vw.tabs&&vw.tabs.length>1){vw.tabs=vw.tabs.filter(t=>t!==S.tab)}else S.views=S.views.filter(x=>x.id!==id);if(S.view===id)S.view='all';break}
+    case 'vdel':{const vw=S.views.find(x=>x.id===id);if(!vw||vw.sys)return;if(vw.tabs&&vw.tabs.length>1){vw.tabs=vw.tabs.filter(t=>t!==S.tab)}else{S.views=S.views.filter(x=>x.id!==id);if(vw.cview){S.cvGone=S.cvGone||new Set();S.cvGone.add(vw.id)}}if(S.view===id)S.view='all';break}
     case 'vsave':{const nm=($('#vname').value||'').trim();if(!nm){toast('Name the view first');return}if(!nFilters(S.flt)){toast('Apply a filter first, then save it as a view');return}const vw={id:'v'+Date.now(),name:nm,star:false,flt:clone(S.flt)};S.views.push(vw);S.view=vw.id;S.pop=null;toast('View saved');break}
     case 'csvOrders':S.pop=null;S.modal={type:'csvord',step:1};break;
     case 'csvOrdClear':S.modal={type:'csvord',step:1};break;
@@ -8944,6 +9087,8 @@ document.addEventListener('click',e=>{
     case 'noteCancel':{if(S.nd)delete S.nd[S.orderId];S.noteOpen=null;S.noteEdit=null;break}
     case 'noteAdd':{S.noteEdit=S.orderId;S.noteOpen=S.orderId;setTimeout(()=>{const t=document.getElementById('o-note');if(t)t.focus()},0);break}
     case 'docZone':S.docZone=S.docZone===S.orderId?null:S.orderId;break;
+    case 'docDelAsk':{const x=ord(S.orderId);const d=x&&x.docs&&x.docs[+v];if(!d)break;S.modal={type:'confirm',title:'Delete document',body:`<b>${esc(d.name)}</b> will be removed from this order. This can't be undone.`,ok:'Delete',danger:true,act:'docDelGo',di:+v};break}
+    case 'docDelGo':{const m=S.modal;S.modal=null;const x=ord(S.orderId);if(x&&x.docs&&m){const d=x.docs.splice(m.di,1)[0];if(d){hist(x,'Document removed: '+d.name);toast('Document deleted')}}break}
     case 'docDel':{const x=ord(S.orderId);if(x&&x.docs){const d=x.docs.splice(+v,1)[0];if(d){hist(x,'Document removed: '+d.name);toast('Document removed')}}break}
     case 'tlRefresh':toast('Transit timeline is up to date.');break;
     case 'itCol':{const on=icOn();on[v]=on[v]?0:1;break}
@@ -8996,9 +9141,12 @@ document.addEventListener('click',e=>{
     case 'batchGo':{const m=S.modal;const cc=CARR[m.sel];if(!cc)return;let n=0,sk=0;m.ids.map(ord).filter(Boolean).forEach(x=>{if(editable(x)&&x.delivery!=='pickup'&&!purchased(x)&&!carrOk(x,m.sel)){x.carrier=m.sel;x.manual=true;refresh(x);hist(x,'Carrier set to '+cc.name);n++}else sk++});S.modal=null;S.sel.clear();toast('Carrier set to '+cc.name+' on '+n+(n===1?' order':' orders')+(sk?', '+sk+' skipped':''));break}
     case 'courierOpen':{const x=ord(id);S.modal={type:'courier',id,sel:x.carrier,instr:x.delInstr||''};break}
     case 'courierPick':S.modal.sel=v;break;
-    case 'courierGo':{const m=S.modal;const x=ord(m.id);if(!m.sel){toast('Pick a carrier first');return}x.carrier=m.sel;x.manual=true;x.delInstr=m.instr;refresh(x);hist(x,'Carrier set to '+CARR[x.carrier].name);S.modal=null;toast('Carrier set to '+CARR[x.carrier].name);break}
-    case 'pickCarrier':{if(!editable(o))return;o.carrier=v;o.manual=true;refresh(o);hist(o,'Carrier set to '+CARR[v].name);break}
-    case 'optToggle':{o.opts=o.opts||{};o.opts[v]=!o.opts[v];return}
+    case 'courOpt':{const m=S.modal;if(!m||m.type!=='courier')return;const x=ord(m.id);if(!x||!editable(x))return;m.opts=m.opts||{};m.opts[v]=!m.opts[v];if(m.opts[v]&&(v==='sig'||v==='atl'))m.opts[v==='sig'?'atl':'sig']=false;break}
+    case 'courierGo':{const m=S.modal;const x=ord(m.id);if(!m.sel){toast('Pick a carrier first');return}x.carrier=m.sel;x.manual=true;x.delInstr=m.instr;if(m.opts)x.opts=Object.assign({},m.opts);refresh(x);hist(x,'Carrier set to '+CARR[x.carrier].name);S.modal=null;toast('Carrier set to '+CARR[x.carrier].name);break}
+    case 'pickCarrier':{if(!editable(o)||o.draft)return;carSnap(o);o.carrier=v;o.manual=true;refresh(o);break}
+    case 'carSave':{const x=ord(S.orderId);if(!x||!carDirty(x))break;carSaveNow(x);toast('Carrier saved');break}
+    case 'carDiscard':{const x=ord(S.orderId);carDiscardNow(x);break}
+    case 'optToggle':{if(!o||!editable(o))return;carSnap(o);o.opts=o.opts||{};o.opts[v]=!o.opts[v];if(o.opts[v]&&(v==='sig'||v==='atl'))o.opts[v==='sig'?'atl':'sig']=false;break}
     case 'pkgOpen':{const x=ord(id);S.modal={type:'pkgs',ids:[id],draft:defaultParcels(x)};break}
     case 'pkgBulk':{if(!S.sel.size)return;S.modal={type:'pkgs',ids:selIds(),draft:[{l:(BOXES[1]||BOXES[0]).l,w:(BOXES[1]||BOXES[0]).w,h:(BOXES[1]||BOXES[0]).h,kg:3}]};break}
     case 'pkgAdd':S.modal.draft.push({l:30,w:25,h:12,kg:1,qty:1});break;
@@ -9019,7 +9167,8 @@ document.addEventListener('click',e=>{
     case 'orderSave':S.pop=null;toast('Order saved');break;
     case 'orderDownload':{const o2=ord(id),n=o2&&o2.label&&o2.label.kind==='purchased'?labelSet(o2).length:1;toast(n>1?n+' labels downloaded':'Label downloaded');break}
     case 'tagsOne':{S.otg=S.otg===id?null:id;S.otgq='';if(S.otg)setTimeout(()=>{const i=document.getElementById('otg-q');if(i){i.focus();otgShow()}},0);break}
-    case 'otgPick':{const x=ord(S.orderId);const t=(v||'').trim();if(!x||!t||x.tags.includes(t)||TAG_LOCK.includes(t))break;x.tags.push(t);hist(x,'Tags edited. Added: '+t);tagSync();S.otgq='';toast('Tag added');setTimeout(()=>{const i=document.getElementById('otg-q');if(i){i.focus();otgShow()}},0);break}
+    case 'otgTog':{const x=ord(S.orderId);const t=(v||'').trim();if(S.tgBusy||!x||!t||TAG_LOCK.includes(t)||SYS_TAGS.includes(t))break;if(x.tags.includes(t)){x.tags=x.tags.filter(n=>n!==t);hist(x,'Tag removed: '+t)}else{x.tags.push(t);hist(x,'Tags edited. Added: '+t)}tagSync();tagBusy();break}
+    case 'otgPick':{const x=ord(S.orderId);const t=(v||'').trim();if(S.tgBusy||!x||!t||x.tags.includes(t)||TAG_LOCK.includes(t))break;x.tags.push(t);hist(x,'Tags edited. Added: '+t);tagSync();S.otgq='';S.otg=null;tagBusy();break}
     case 'tagEdit':{if(!o)return;const cur=o.tags.filter(t=>!TAG_LOCK.includes(t));S.modal={type:'tagEdit',id:o.id,base:cur.slice(),cur:cur.slice(),q:''};break}
     case 'noteEdit':{if(!o||o.status==='archived')return;S.modal={type:'note',id:o.id,v:o.note||''};break}
     case 'noteSave':{const x=ord(S.modal.id);const ta=document.getElementById('note-ta');if(x&&ta){x.note=ta.value.trim();hist(x,x.note?'Note updated':'Note removed')}S.modal=null;toast('Note saved');break}
@@ -9039,7 +9188,7 @@ document.addEventListener('click',e=>{
     case 'tagAdd':{const t=($('#tg-new').value||'').trim();if(t&&!S.modal.add.includes(t))S.modal.add.push(t);break}
     case 'tagSugg':if(!S.modal.add.includes(v))S.modal.add.push(v);break;
     case 'tagUnadd':S.modal.add=S.modal.add.filter(t=>t!==v);break;
-    case 'tagDel':if(v==='Hold')break;o.tags=o.tags.filter(t=>t!==v);hist(o,'Tag removed: '+v);break;
+    case 'tagDel':if(v==='Hold'||S.tgBusy)break;o.tags=o.tags.filter(t=>t!==v);hist(o,'Tag removed: '+v);if(S.route==='order')tagBusy();break;
     case 'tagsSave':{const m=S.modal;const pend=($('#tg-new').value||'').trim();if(pend&&!m.add.includes(pend))m.add.push(pend);
       m.ids.map(ord).forEach(x=>{if(!x)return;m.add.forEach(t=>{if(!x.tags.includes(t))x.tags.push(t)});x.tags=x.tags.filter(t=>!m.rem.includes(t));if(m.add.length||m.rem.length)hist(x,'Tags edited')});
       if(m.ids.length>1)S.sel.clear();S.modal=null;toast('Tags updated');break}
@@ -9078,7 +9227,9 @@ document.addEventListener('click',e=>{
       const r=el.getBoundingClientRect(),z=S.zoom/100;const oo=ord(id);const h=Math.round((rowMenuItems(oo).split('</button>').length)*38+20);
       const up=r.bottom+h+16>window.innerHeight&&r.top>h;
       S.rm={id,right:Math.max(8,Math.round((window.innerWidth-r.right)/z)),top:Math.round(r.bottom/z+4),bottom:Math.round((window.innerHeight-r.top)/z+4),up};S.pop='orow';break}
-    case 'pickGo':{const m=S.modal;const ok=m.ids.map(ord).filter(o=>o&&!o.pj);if(!ok.length)return;const pk=(document.querySelector('[data-pj=picker]')||{}).value,rf=(document.querySelector('[data-pj=ref]')||{}).value;S.pvw={ids:ok.map(o=>o.id),mode:m.mode,sort:m.sort,psort:m.psort,z:null,pjNew:true,picker:pk==null?(m.picker||''):pk,ref:rf==null?(m.ref||''):rf};S.modal=null;break}
+    case 'pickGo':{const m=S.modal;const ok=m.ids.map(ord).filter(o=>o&&!o.pj&&(o.items||[]).length);if(!ok.length)return;const pk=(document.querySelector('[data-pj=picker]')||{}).value,rf=(document.querySelector('[data-pj=ref]')||{}).value;
+      /* Create only makes the pick job; pick lists are printed later from Pick jobs */
+      const jid=pjCreate(ok.map(o=>o.id),pk==null?(m.picker||''):pk,rf==null?(m.ref||''):rf);S.modal=null;S.pvw=null;S.sel.clear();S.route='orders';toast('Pick job '+jid+' created.');break}
     case 'pjOpenO':{const x=ord(id);S.pop=null;if(x&&x.pj)S.pjd=x.pj;break}
     case 'pjList':S.pop=null;S.pjl=true;break;
     case 'pjGrp':{S.pjc=S.pjc||{};S.pjc[v]=!S.pjc[v];break}
@@ -9144,7 +9295,10 @@ document.addEventListener('click',e=>{
       ['phone','email','company','instr'].forEach(k=>{if(src[k])n[k]=src[k]});
       n.dno='SO-'+S.nextNo;n.hist=[{t:nowStr(),x:'Cloned from '+src.no}];refresh(n);checkAddr(n,true);checkClass(n);S.draft=n;S.draftFrom=S.tab;S.route='order';S.orderId='DRAFT';S.sel.clear();S.sec.items=true;S.sec.pack=true;break}
     case 'cloneCancel':{const c=S.draft&&S.draft.cloneOf;S.draft=null;if(S.draftRoute==='quotes'){S.draftRoute=null;S.route='quotes';toast('No order was created.');break}S.route='orders';S.tab=S.draftFrom||'new';toast(c?'Clone cancelled. No order was created.':'No order was created.');break}
-    case 'cloneCreate':{const n=S.draft;if(!n)break;const no=String(n.dno||'').trim();n.dnoErr=!no?'Enter an order number.':S.orders.some(x=>String(x.no).toLowerCase()===no.toLowerCase())?'This order number is already used. Enter a different one.':'';if(n.dnoErr)break;
+    case 'dnoEdit':{const n=S.draft;if(!n)break;S.dnoE=true;S.dnoV=n.dno||'';n.dnoErr='';setTimeout(()=>{const i=document.getElementById('d-no');if(i){i.focus();i.select()}},0);break}
+    case 'dnoOk':{const n=S.draft;if(!n)break;const val=S.dnoV==null?n.dno:S.dnoV;n.dnoErr=dnoCheck(val);if(n.dnoErr){setTimeout(()=>{const i=document.getElementById('d-no');if(i)i.focus()},0);break}n.dno=String(val).trim();S.dnoE=false;S.dnoV=null;break}
+    case 'dnoX':{const n=S.draft;S.dnoE=false;S.dnoV=null;if(n)n.dnoErr='';break}
+    case 'cloneCreate':{const n=S.draft;if(!n)break;if(S.dnoE){n.dno=String(S.dnoV==null?n.dno:S.dnoV).trim();S.dnoE=false;S.dnoV=null}const no=String(n.dno||'').trim();n.dnoErr=dnoCheck(no);if(n.dnoErr){S.dnoE=true;S.dnoV=n.dno||'';break}
       const src=n.cloneOf?ord_by_no(n.cloneOf):null;if(no==='SO-'+S.nextNo)S.nextNo++;n.id=no;n.no=no;n.date=newDate();delete n.draft;delete n.dno;delete n.dnoErr;
       n.hist=[{t:nowStr(),x:n.cloneOf?'Created by cloning '+n.cloneOf:n.qtHist||'Created manually'}].concat(n.cloneOf||n.qtHist?n.hist.slice(1):[]);const fromQt=!!n.qtHist;delete n.qtHist;if(fromQt){S.qt=qtNew();S.draftRoute=null}S.draft=null;refresh(n);checkAddr(n);checkClass(n);S.orders.push(n);const held=intake(n);if(src)hist(src,'Cloned as '+no);
       S.tab=held?'short':'new';S.route='order';S.orderId=no;toast(no+(n.cloneOf?' created from '+n.cloneOf+'. ':fromQt?' created from the quote. ':' created. ')+(held?'A listing is not linked, so it is in Hold.':'It is in New.'));break}
@@ -9700,14 +9854,16 @@ function itAddHits(){const q=(S.itAddQ||'').trim().toLowerCase();return S.produc
 function itAddShow(){const r=document.getElementById('itadd-res');if(!r)return;const h=itAddHits();r.innerHTML=h.length?h.map(p=>`<button type="button" data-act="itAddPick" data-v="${esc(p.sku)}" role="option">${esc(p.name)}<span class="sub mono" style="margin-left:auto">${esc(p.sku)}</span></button>`).join(''):'<div class="sub itnone">No products match.</div>';r.hidden=false}
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='itadd-q'){S.itAddQ=t.value;itAddShow()}});
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.id==='itadd-q'&&!window.__itq)itAddShow();if(t&&t.id==='o-note'){S.noteOpen=S.orderId;const f=document.getElementById('o-note-foot');if(f)f.hidden=false}});
-document.addEventListener('keydown',e=>{const t=e.target;if(!t)return;if(t.id==='itadd-q'){if(e.key==='Escape'){S.itAdd=null;S.itAddQ='';render()}else if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('#itadd-res button');if(b)b.click()}}if(t.id==='otg-q'){if(e.key==='Escape'){S.otg=null;render()}else if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('#otg-dd .tg-opt');if(b)b.click()}}});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t)return;if(t.id==='itadd-q'){if(e.key==='Escape'){S.itAdd=null;S.itAddQ='';render()}else if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('#itadd-res button');if(b)b.click()}}if(t.id==='otg-q'){if(e.key==='Escape'){S.otg=null;render()}else if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('#otg-dd [data-act]');if(b)b.click()}}});
 document.addEventListener('click',e=>{if(S.itAdd){const r=document.getElementById('itadd-res');if(e.target.id==='itadd-q')itAddShow();else if(!(e.target.closest&&e.target.closest('.itadd'))){if(r&&!r.hidden)r.hidden=true;if(!(S.itAddQ||'').trim()&&!(e.target.closest&&e.target.closest('[data-act=itAddRow]'))){S.itAdd=null;S.itAddQ='';render()}}}if(S.otg&&!(e.target.closest&&e.target.closest('.otags'))){S.otg=null;if(!e.target.closest('[data-act]'))render()}},true);
-function otgOpts(o,q){tagSync();q=(q||'').trim();const ql=q.toLowerCase();const names=S.tagList.map(t=>t.n).filter(n=>!TAG_LOCK.includes(n));
-  const list=names.filter(n=>!o.tags.includes(n)&&(!ql||n.toLowerCase().includes(ql))).sort((a,b)=>a.toLowerCase().localeCompare(b.toLowerCase())).slice(0,8);
-  const exact=names.concat(o.tags).some(n=>n.toLowerCase()===ql)||TAG_LOCK.some(n=>n.toLowerCase()===ql);
-  let h=list.map(n=>`<button type="button" class="tg-opt" data-act="otgPick" data-v="${esc(n)}">${esc(n)}</button>`).join('');
-  if(q&&!exact)h+=`<button type="button" class="tg-opt tg-new" data-act="otgPick" data-v="${esc(q)}">${ico('plusc')}<span>Add "${esc(q)}"</span></button>`;
-  return h||'<div class="sub" style="padding:6px 8px">No tags to add.</div>'}
+/* Tags panel on the order page: pick one tag at a time; the panel closes after the pick. Tags already on the order are not listed; "Add" appears only when nothing matches */
+function otgOpts(o,q){tagSync();q=(q||'').trim();const ql=q.toLowerCase();const names=[...new Set(S.tagList.map(t=>t.n))].filter(n=>!TAG_LOCK.includes(n)&&!SYS_TAGS.includes(n));
+  const list=names.filter(n=>!o.tags.includes(n)&&(!ql||n.toLowerCase().includes(ql))).sort((a,b)=>a.toLowerCase().localeCompare(b.toLowerCase()));
+  let h=list.map(n=>`<button type="button" class="tg-opt" data-act="otgPick" data-v="${esc(n)}"><span>${esc(n)}</span></button>`).join('');
+  if(!list.length&&q){const onIt=o.tags.some(n=>n.toLowerCase()===ql),res=TAG_LOCK.concat(SYS_TAGS).some(n=>n.toLowerCase()===ql);h=onIt?`<div class="sub tgnone">"${esc(q)}" is already on this order.</div>`:res?`<div class="sub tgnone">"${esc(q)}" is a system tag and can't be added here.</div>`:`<button type="button" class="tg-opt tg-new" data-act="otgPick" data-v="${esc(q)}">${ico('plusc')}<span>Add "${esc(q)}"</span></button>`}
+  return h||`<div class="sub tgnone">${names.length?'All tags are already on this order. Type a name to add a new one.':'No tags yet. Type a name to add one.'}</div>`}
+/* order page tag change: a short loading state on the Tags card, then a confirmation */
+function tagBusy(){S.tgBusy=true;setTimeout(()=>{if(S.otg)otgShow()},0);setTimeout(()=>{S.tgBusy=false;render();toast('Tags updated');const i=document.getElementById('otg-q');if(i){i.focus();otgShow()}},700)}
 function otgShow(){const o=ord(S.orderId),d=document.getElementById('otg-dd');if(!o||!d)return;d.innerHTML=otgOpts(o,S.otgq);d.hidden=false}
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='otg-q'){S.otgq=t.value;otgShow()}});
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.id==='otg-q')otgShow()});
@@ -10149,6 +10305,15 @@ syncClassViews();render();authRender();
 
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='scan'&&S.route==='workflows'&&S.wf.step==='find'&&wfKey()==='pkeyword'){S.wf.kwq=t.value;wfKwShow()}});
 document.addEventListener('click',e=>{if(!S.wf||!S.wf.kwOpen)return;if(e.target.closest&&e.target.closest('.wfkw'))return;const r=document.getElementById('wfkw-res');if(r)r.hidden=true;S.wf.kwOpen=false},true);
+
+/* Select view: drag a row (by its arrows handle or the row) to reorder the views of this tab */
+(function(){let dragId=null;
+  document.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('.vrow[draggable="true"]');if(!r)return;dragId=r.dataset.vid;r.classList.add('drag');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+  document.addEventListener('dragover',e=>{if(!dragId)return;const r=e.target.closest&&e.target.closest('#vlist .vrow');if(!r)return;e.preventDefault();document.querySelectorAll('#vlist .vrow').forEach(x=>x.classList.remove('dropa','dropb'));if(r.dataset.vid===dragId)return;const b=r.getBoundingClientRect();r.classList.add(e.clientY<b.top+b.height/2?'dropa':'dropb')});
+  document.addEventListener('drop',e=>{if(!dragId)return;const r=e.target.closest&&e.target.closest('#vlist .vrow');if(!r){return}e.preventDefault();const to=r.dataset.vid;const b=r.getBoundingClientRect();const after=e.clientY>=b.top+b.height/2;
+    const ids=vTabList().map(v=>v.id).filter(x=>x!==dragId);let i=ids.indexOf(to);if(i<0)return;if(after)i++;ids.splice(i,0,dragId);S.vord=S.vord||{};S.vord[S.tab]=ids;dragId=null;const l=document.getElementById('vlist');if(l)l.innerHTML=viewsList()});
+  document.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('#vlist .vrow').forEach(x=>x.classList.remove('drag','dropa','dropb'))});
+})();
 </script>
 
 </body></html>
