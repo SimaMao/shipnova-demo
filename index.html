@@ -5446,6 +5446,8 @@ function fitFrp(){const el=document.querySelector('.frp');if(!el)return;el.style
 addEventListener('resize',()=>fitFrp());
 /* the × in the order filter box shows only while there is typed text */
 function fqX(){const box=document.querySelector('.main.ordl .fbox');if(!box)return;const qi=document.getElementById('q');if(qi)qi.classList.toggle('hasq',!!S.q);setTimeout(fchsFade,0);const x=box.querySelector('.fclr');if(S.q&&!x)box.insertAdjacentHTML('beforeend',`<button type="button" class="fclr" data-act="fqclr" aria-label="Clear text">${ico('close')}</button>`);else if(!S.q&&x)x.remove()}
+/* v1111 in a saved view the filter panel offers Update view instead of Save as new view; it stays offered after Apply until the view or filters are cleared */
+function fUpdView(){const id=S.view==='custom'?S.vfrom:S.view;return id&&id!=='all'&&id!=='custom'?S.views.find(v=>v.id===id&&!v.hidden)||null:null}
 function filterPanel(){
   const d=S.fdraft;if(!d.rules)d.rules=fltRules(d);if(!d.rules.length)d.rules.push({f:'',op:'',v:''});
   const used=d.rules.map(r=>r.f);
@@ -5464,7 +5466,7 @@ function filterPanel(){
     const cust=df&&t==='date'&&r.v==='custom'?`<div class="fr-cust"><label>From<input type="date" class="field ${err&&!r.from?'bad':''}" data-fr="from" data-i="${i}" value="${esc(r.from||'')}"></label><label>To<input type="date" class="field ${err&&!r.to?'bad':''}" data-fr="to" data-i="${i}" value="${esc(r.to||'')}"></label></div>`:'';
     return `<div class="fr"><div class="fr-row">${fsel}${osel}${val}<button type="button" class="btn sm" data-act="frRm" data-i="${i}" aria-label="Remove filter">Remove</button></div>${cust}${err?`<div class="pxerr show fr-err">${esc(err)}</div>`:''}</div>`};
   setTimeout(fitFrp,0);
-  return `<div class="pop fpanel frp"><div class="fr-list">${d.rules.map(row).join('')}</div><div class="fp-foot"><button type="button" class="btn" data-act="frAdd">${ico('plus')}Add a filter</button><button type="button" class="btn" data-act="fsaveOpen">Save as new view</button><span style="flex:1"></span><button class="btn" data-act="fclear">Clear</button><button class="btn primary" data-act="fapply">Apply</button></div></div>`;
+  return `<div class="pop fpanel frp"><div class="fr-list">${d.rules.map(row).join('')}</div><div class="fp-foot"><button type="button" class="btn" data-act="frAdd">${ico('plus')}Add a filter</button>${fUpdView()?'<button type="button" class="btn" data-act="fupdView">Update view</button>':'<button type="button" class="btn" data-act="fsaveOpen">Save as new view</button>'}<span style="flex:1"></span><button class="btn" data-act="fclear">Clear</button><button class="btn primary" data-act="fapply">Apply</button></div></div>`;
 }
 /* views in Select view: order per tab, changed by dragging the row handle (no pins) */
 function vTabList(){const base=S.views.filter(v=>!v.hidden&&(v.hold?S.tab==='short':v.tabs?v.tabs.includes(S.tab):true));const ord=(S.vord||{})[S.tab]||[];const ix=v=>{const i=ord.indexOf(v.id);return i<0?1e6+(v.sys?0:1e4)+base.indexOf(v):i};/* by default the views that can't be deleted come first */return base.slice().sort((a,b)=>ix(a)-ix(b))}
@@ -9762,13 +9764,16 @@ document.addEventListener('click',e=>{
     case 'frRm':{const d=S.fdraft;d.rules.splice(+el.dataset.i,1);S.fms=null;break}
     case 'frMs':{const i=+el.dataset.i;S.fms=S.fms===i?null:i;S.fmsq='';break}
     case 'frMsTog':{const r=S.fdraft.rules[+el.dataset.i];r.v=Array.isArray(r.v)?r.v:[];const k=r.v.indexOf(v);if(k>=0)r.v.splice(k,1);else r.v.push(v);break}
-    case 'fapply':{const d=S.fdraft;frRead();const R=(d.rules||[]).filter(r=>r.f);d.tried=true;S.fms=null;if(R.some(fRuleErr))break;S.flt={inc:{},exc:{},rules:R.map(r=>{const x={f:r.f,op:r.op,v:fNeedsV(r)?r.v:''};if(r.v==='custom'){x.from=r.from;x.to=r.to}return x})};S.fdraft={rules:clone(S.flt.rules)};S.view=nFilters(S.flt)?'custom':'all';S.sel.clear();S.pop=null;break}
-    case 'fdel':{const R=fltRules(S.flt);R.splice(+el.dataset.i,1);S.flt={inc:{},exc:{},rules:R};S.fdraft={rules:clone(R)};S.view=nFilters(S.flt)?'custom':'all';S.sel.clear();S.pop=null;break}
+    case 'fapply':{const d=S.fdraft;frRead();const R=(d.rules||[]).filter(r=>r.f);d.tried=true;S.fms=null;if(R.some(fRuleErr))break;S.vfrom=fUpdView()?fUpdView().id:null;S.flt={inc:{},exc:{},rules:R.map(r=>{const x={f:r.f,op:r.op,v:fNeedsV(r)?r.v:''};if(r.v==='custom'){x.from=r.from;x.to=r.to}return x})};S.fdraft={rules:clone(S.flt.rules)};S.view=nFilters(S.flt)?'custom':'all';S.sel.clear();S.pop=null;break}
+    case 'fdel':{S.vfrom=fUpdView()?fUpdView().id:null;const R=fltRules(S.flt);R.splice(+el.dataset.i,1);S.flt={inc:{},exc:{},rules:R};S.fdraft={rules:clone(R)};S.view=nFilters(S.flt)?'custom':'all';S.sel.clear();S.pop=null;break}
     case 'fqclr':S.q='';S.sel.clear();S.pop=null;break;
     case 'fclrF':S.flt=FE();S.fdraft=FE();S.view='all';S.sel.clear();S.pop=null;break;
     case 'fclearAll':S.flt=FE();S.fdraft=FE();S.view='all';S.q='';S.sel.clear();S.pop=null;break;
     case 'fclear':S.flt=FE();S.fdraft={rules:[]};S.fms=null;S.view='all';S.sel.clear();break;
-    case 'vpick':{const vw=S.views.find(x=>x.id===id);if(vw){S.view=vw.id;S.flt=clone(vw.flt);S.fdraft=clone(vw.flt)}S.sel.clear();break}
+    case 'vpick':{const vw=S.views.find(x=>x.id===id);if(vw){S.view=vw.id;S.flt=clone(vw.flt);S.fdraft=clone(vw.flt)}S.vfrom=null;S.sel.clear();break}
+    case 'fupdView':{const vw=fUpdView();if(!vw)break;const d=S.fdraft;frRead();const R0=(d.rules||[]).filter(r=>r.f);d.tried=true;S.fms=null;if(!R0.length){toast('Add a filter first');break}if(R0.some(fRuleErr))break;
+      const R=R0.map(r=>{const x={f:r.f,op:r.op,v:fNeedsV(r)?r.v:''};if(r.v==='custom'){x.from=r.from;x.to=r.to}return x});
+      vw.flt={inc:{},exc:{},rules:R};S.flt=clone(vw.flt);S.fdraft={rules:clone(R)};S.view=vw.id;S.vfrom=null;S.sel.clear();S.pop=null;toast(vw.name+' view updated');break}
     case 'fsaveOpen':{const d=S.fdraft;frRead();const R0=(d.rules||[]).filter(r=>r.f);d.tried=true;S.fms=null;if(!R0.length){toast('Add a filter first');break}if(R0.some(fRuleErr))break;S.modal={type:'saveview',name:'',rules:R0.map(r=>{const x={f:r.f,op:r.op,v:fNeedsV(r)?r.v:''};if(r.v==='custom'){x.from=r.from;x.to=r.to}return x})};break}
     case 'saveViewGo':{const m=S.modal;const nm=(($('#sv-name')||{}).value||'').trim();m.name=nm;if(!nm){m.err='Enter a view name.';break}if(S.views.some(v=>v.name.toLowerCase()===nm.toLowerCase()&&!v.hidden)){m.err='A view with this name already exists.';break}const vw={id:'v'+Date.now(),name:nm,star:false,tabs:[S.tab],flt:{inc:{},exc:{},rules:clone(m.rules)}};S.views.push(vw);S.view=vw.id;S.flt=clone(vw.flt);S.fdraft={rules:clone(m.rules)};S.sel.clear();S.modal=null;S.pop=null;toast('View saved');break}
     case 'vstar':{const vw=S.views.find(x=>x.id===id);if(!vw)break;if(!vw.star&&vTabList().filter(v=>v.star).length>=3){toast('You can pin up to 3 views');break}vw.star=!vw.star;if(vw.star)vw.starAt=Date.now();else delete vw.starAt;break}
