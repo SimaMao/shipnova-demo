@@ -233,15 +233,12 @@ tr:last-child td{border-bottom:0}
 .repbar{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}.repbar .rc{position:relative;flex:1 1 360px;max-width:560px}.repbar .rc .field{width:100%;padding-left:38px;padding-right:64px;height:36px}.repbar .rc .ficon{top:9px}.repbar .rc .rcx{position:absolute;right:34px;top:5px;border:0;background:none;color:var(--muted);padding:4px;display:flex}.repbar .rc .rcd{position:absolute;right:10px;top:9px;color:var(--blue-text);pointer-events:none}.repopt{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:35;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--shadow);padding:6px;max-height:460px;overflow:auto}.repopt[hidden]{display:none}.repopt button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font-size:12px;font-weight:500;white-space:nowrap}.repopt button:hover,.repopt button.on{background:var(--surface-2)}
 .rps{font-weight:600;display:inline-flex;align-items:center;gap:6px}.rps.ready{color:var(--ok)}.rps.proc{color:var(--amber-text)}.rps .spin{width:12px;height:12px;border:2px solid var(--amber-line);border-top-color:var(--amber-text);border-radius:50%;animation:rspin .8s linear infinite}@keyframes rspin{to{transform:rotate(360deg)}}
 .repw{display:flex;flex-direction:column;gap:18px}.repw label.rf{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}.repw .field,.repw .select{width:100%;max-width:420px}.rchk{display:flex;gap:12px;align-items:flex-start;font-weight:600}.rchk input{margin-top:4px}.rchk .sub{display:block;font-weight:400;font-size:13px;margin-top:2px}.modal:has(.repw){width:min(780px,94vw)}.repft{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
-.qtgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:1000px){.qtgrid{grid-template-columns:1fr}}
 .qtcard{padding:24px}.qtcard label.qf{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}.qtcard .field,.qtcard .select{width:100%}
 .qtsend{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:0 6px 0 14px;min-height:40px;background:var(--surface)}.qtsend span{flex:1}.qtsend input{flex:1;border:0;outline:0;background:none;height:38px}.qtsend button{border:0;background:none;color:var(--blue-text);padding:6px;display:flex}
 .lkw{position:relative;flex:1;min-width:200px}.lkw>.field{width:100%}.qtsug[hidden]{display:none}.qtsug{left:0;right:0;max-height:260px;overflow:auto;padding:6px}.qtsug button{display:flex;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;flex-direction:column;gap:2px}.qtsug button:hover{background:var(--surface-2)}
 .qtpk{width:100%;border-collapse:collapse;min-width:0;border:1px solid var(--line)}.qtpk th,.qtpk td{padding:8px 10px;text-align:left;font-weight:600}.qtpk th{background:var(--surface-2);font-size:13px}.qtpk td .field,.qtpk td .select{height:36px}.qtpk tfoot td{background:var(--surface-2)}
 .qtdim{display:flex;gap:6px}.qtdim .field{width:64px}.qttr{border:0;background:none;color:var(--danger);padding:6px;display:flex}.qttr:disabled{opacity:.35}
-.qtrate{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;margin-bottom:8px}.qtrate:hover{border-color:var(--line-strong)}.qtrate.on{border-color:var(--blue-text);box-shadow:0 0 0 1px var(--blue-text)}.qtrate .px{margin-left:auto;font-weight:600;font-size:16px}
 .qtft{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.split>.btn.primary.scaret{border-left:1px solid rgba(0,0,0,.2)}
-.qtempty{border:1.5px dashed var(--line-strong);border-radius:10px;padding:48px 24px;text-align:center;color:var(--muted)}.qtempty b{display:block;color:var(--fg);font-size:16px;margin:10px 0 4px}
 .qterr{color:var(--danger);font-size:12.5px;font-weight:500}
 .trkbox{padding:16px;margin-bottom:14px}.trktbl td{white-space:nowrap}.trktbl th,.trktbl td{padding-left:8px;padding-right:8px}.trktbl td.wrapok{white-space:normal;min-width:140px}.trkr{display:flex;gap:10px;align-items:flex-start}.trkr textarea{flex:1;height:auto;min-height:64px;padding:8px 12px;resize:vertical}.trkr .tb{display:flex;flex-direction:column;gap:8px}.trkres{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.trkres .tbl-wrap{border:1px solid var(--line);border-radius:8px}.hist li.ex b{color:var(--amber-text)}
 .hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
@@ -526,11 +523,6 @@ select.select{appearance:none;-webkit-appearance:none;background-image:url("data
 .bdtog{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0 14px 10px 58px;margin-top:-4px;font:inherit;font-size:13px;font-weight:600;color:var(--blue-text);cursor:pointer}
 .bdtog .i{width:14px;height:14px}
 .bdtog:hover{text-decoration:underline}
-.qtrw{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--surface)}
-.qtrw:hover{border-color:var(--line-strong)}
-.qtrw.on{border-color:var(--blue-text);box-shadow:0 0 0 1px var(--blue-text)}
-.qtrw .qtrate{border:0;margin:0;box-shadow:none;background:none;border-radius:10px 10px 0 0}
-.qtrw .bdp{margin:0 14px 14px 58px}
 .crw{border-bottom:1px solid var(--line)}
 .crw .crow{border-bottom:0}
 .crw .bdtog{padding-left:56px;padding-bottom:10px;margin-top:-2px}
@@ -779,17 +771,6 @@ select.select{appearance:none;-webkit-appearance:none;background-image:url("data
 .main.quo #content .qtpk td input[type=number]{-moz-appearance:textfield}
 
 .main.quo #content .qtpk tfoot td{font-weight:600;background:var(--surface-2)}
-.main.quo #content .qtempty{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.qttbl{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
-.qth{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:38px;background:var(--surface-2);border-bottom:1px solid var(--line);font-weight:600}
-.qtsort{display:flex;align-items:center;gap:6px;border:0;background:none;font-weight:600;color:var(--fg);padding:0}
-.qtsort svg{width:14px;height:14px;color:var(--blue-text)}
-.qttbl .qtrate{border:0;border-radius:0;margin:0;border-bottom:1px solid var(--line);padding:12px 16px;box-shadow:none}
-.qttbl>.qtrate:last-child,.qttbl>.qtrw:last-child{border-bottom:0}
-.qttbl .qtrate.on,.qttbl .qtrw.on{background:var(--amber-soft);box-shadow:none}
-.qttbl .qtrw{border:0;border-radius:0;margin:0;border-bottom:1px solid var(--line)}
-.qttbl .qtrw .qtrate{border-bottom:0;background:none}
-.qttbl .qtrw .bdp{margin:0 16px 14px 62px}
 .qtbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px -24px -24px;padding:16px 24px;border-top:1px solid var(--line);background:var(--surface-2);border-radius:0 0 12px 12px}
 .qtbb{display:flex;gap:10px;align-items:center}
 .qtchip{background:var(--amber-soft);color:var(--amber-text);font-weight:600}
@@ -3005,6 +2986,225 @@ body:has(:is(.main.ordp,.main.ordl,.main.chn)) #overlay .modal:has(.cropd){width
 
 /* v1061-1062 Edit user: Discard / Save sit at the bottom right of the Edit user card (like the sender address form) instead of a page save bar */
 .ufbtns{align-items:center;flex-wrap:wrap;justify-content:flex-end}
+
+/* v1066 Quote: one address search per end, with room for the service comparison. */
+.main.quo #content{container-type:inline-size}
+.main.quo #content .qtg2{grid-template-columns:590px minmax(0,1fr)}
+@container (max-width:1000px){
+  .main.quo #content .qtg2{grid-template-columns:minmax(0,1fr)}
+}
+.qtg2>.qtleft,.qtg2>.qtrm{min-width:0;container-type:inline-size}
+.qtg2 .i{width:14px;height:14px;stroke-width:1.7}
+.qtsr{padding:16px 18px}
+.qsr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:12px;line-height:18px}
+.qsr .lbl{font-weight:500}
+.qt-search{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}
+/* Let a saved address wrap inside the search box on small screens. */
+.qt-search::after,.qt-search>input{grid-area:1/1}
+.qt-search[data-address]::after{content:attr(data-address);position:relative;pointer-events:none;overflow-wrap:anywhere;padding:7px 32px;visibility:hidden}
+.qt-search[data-address]:not(:focus-within)::after{visibility:visible}
+.main.quo #content .qt-search[data-address] input.field{min-height:32px;height:100%}
+.main.quo #content .qt-search[data-address]:not(:focus-within) input.field{color:transparent}
+.qt-search .clrx{top:50%!important;transform:translateY(-50%)}
+.qt-search>.i{position:absolute;top:50%;transform:translateY(-50%);left:10px;color:var(--muted);pointer-events:none}
+.main.quo #content .qt-search input.field{width:100%;height:32px;padding-left:32px;box-sizing:border-box}
+.qsr-er{color:var(--danger-text);font-size:12px;line-height:16px}
+.qt-search+.qsr-er{grid-column:2}
+.qsr-gap{grid-column:1/-1;height:0}
+.main.quo #content .qt-search .qtsug{padding:6px;border-radius:6px;max-height:150px;overflow-y:auto}
+.qt-search .qtsug button,.qt-search .qtsug .sub{font:400 12px/18px var(--ui);padding:8px 10px;border-radius:4px;overflow-wrap:anywhere}
+.qt-search .qtsug button[aria-selected=true]{background:var(--surface-2)}
+.qtpkc .itx-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qtpkc [data-act=qtRates]{margin-left:auto}
+.qtpk-scroll{overflow-x:auto}
+.main.ordp #content .qtpkc .itx-t .itx-h1 th.itx-c1{overflow:visible;text-overflow:clip}
+.main.ordp #content .qtpkc .itx-t.pkt{min-width:480px}
+.main.ordp #content .qtpkc .itx-t.pkt th.itx-c1{width:auto}
+.main.ordp #content .qtpkc .itx-t.pkt th:nth-child(7){width:11%}
+.main.ordp #content .qtpkc .itx-t.pkt th.itx-a{width:88px}
+@container (max-width:560px){
+  .main.ordp #content .qtpkc .itx-t.pkt :is(th,td):not(.itx-c1,.itx-a){padding-inline:4px}
+  .main.ordp #content .qtpkc .itx-t.pkt.ed-on td input.itx-i:not(#_){padding-inline:4px}
+  .qtpkc .itx-h2 .qt-unit{display:block}
+}
+@container (min-width:561px){
+  .main.ordp #content .qtpkc .itx-t.pkt th:nth-child(7){width:92px}
+}
+.qtrm{padding:0 18px 16px}
+.main.quo #content .qtrm h2.qt-ch{display:flex;align-items:center;height:46px;padding:12px 0 0;margin:0}
+.qt-hint{margin:0;color:var(--muted);line-height:18px}
+.qt-hint.stale{display:flex;align-items:center;gap:6px;color:var(--o-tw-fg);margin-bottom:8px}
+.qth,.qtrate{display:grid;grid-template-columns:minmax(118px,1fr) minmax(0,1.6fr) 110px;gap:8px;align-items:center;padding-inline:6px}
+.qth{min-height:35px;font-weight:500;border-bottom:1px solid var(--line)}
+.qtsort{display:inline-flex;align-items:center;justify-self:end;gap:4px;border:0;background:none;font:inherit;color:inherit;padding:0;text-align:right}
+.qtsort .i{color:var(--blue-text);flex:none}
+.qtrw{border-bottom:1px solid var(--line)}
+.qtrate{border:0;text-align:left;width:100%;background:none;min-height:45px;padding-block:6px;font:400 12px/16px var(--ui);color:inherit;cursor:pointer}
+.qtrate:enabled:hover{background:var(--surface-2)}
+.qtrate.on,.qtrate.on:hover{background:var(--amber-soft);box-shadow:inset 3px 0 0 var(--amber)}
+.qtrate:disabled,.qtrate.na{color:var(--muted);cursor:default}
+.qt-car,.qt-service,.qt-price,.qtcar-f{display:flex;align-items:center;gap:8px}
+.qt-car{font-weight:600;overflow-wrap:anywhere}
+.qt-service,.qt-price{flex-wrap:wrap;row-gap:4px;overflow-wrap:anywhere}
+.qt-price{justify-content:flex-end;text-align:right;font-variant-numeric:tabular-nums}
+.qtrate .ctag{margin:0}
+@container (max-width:480px){
+  .qtrate{padding-block:4px}
+  .qt-service{row-gap:0}
+}
+.qtrw .bdtog{margin:0;padding:0 0 8px 36px;line-height:16px;font-weight:500}
+.qtrw .bdp{margin:0 6px 8px 36px}
+.qtrw .bdr.bdtot{font-weight:600}
+.qtcar-f{justify-content:flex-end;padding-top:16px}
+@container (max-width:480px){
+  .qsr{grid-template-columns:minmax(0,1fr)}
+  .qt-search+.qsr-er{grid-column:1}
+  .qtpkc .itx-foot{flex-wrap:wrap}
+}
+@container (max-width:390px){
+  .qth,.qtrate{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 78px}
+  .qth{min-height:44px}
+  .qtsort .qt-unit{display:block}
+  .qt-car{flex-wrap:wrap;row-gap:4px}
+  .qtrw .bdtog{padding-left:6px}
+  .qtrw .bdp{margin-left:6px}
+}
+@media (max-width:480px){
+  .main.quo #content{padding-inline:0}
+  .qtsr,.qtrm{padding-inline:12px}
+}
+@container (max-width:300px){
+  .qt-car .cdot{display:none}
+  .qth,.qtrate{padding-inline:4px;gap:4px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 80px}
+}
+@container (max-width:240px){
+  .qth,.qtrate{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 64px}
+  .qtrate .qt-car,.qtrate .qt-service{overflow-wrap:normal}
+}
+@media (max-width:560px){
+  .main.quo .gbar .usr-em{display:none}
+  .main.quo .gbar .user{width:32px;justify-content:center;padding:0}
+}
+
+/* v1067 Quote: Packages title sits where the Carrier rates title sits; empty Carrier rates keeps a dashed placeholder as tall as the left column */
+.main.quo #content .qtpkc .itx-t .itx-h1 th.itx-c1 h2.qtpk-t{margin:-3px 0 0}
+.main.quo #content .qtg2:has(.qtrm-empty){align-items:start}
+.qtrm.qtrm-empty{display:flex;flex-direction:column}
+.qtrm-empty #qt-results{flex:1;display:flex;flex-direction:column}
+.qtempty2{flex:1;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--line-strong);border-radius:6px;padding:16px;text-align:center;color:var(--muted);font:400 12px/18px var(--ui)}
+.qtempty2 b{color:var(--fg);font-weight:600;font-size:15px;line-height:20px}
+.qtempty2 .wfempty-i .i{width:20px;height:20px;stroke-width:1.7;color:var(--muted)}
+/* narrow left column: unit on a second line, the label itself never breaks */
+.main.ordp #content .qtpkc .itx-t.pkt th.itx-c1{width:112px}
+.main.ordp #content .qtpkc .itx-t.pkt th:nth-child(2){width:50px}
+.main.ordp #content .qtpkc .itx-t.pkt th:nth-child(3){width:66px}
+.main.ordp #content .qtpkc .itx-t.pkt :is(th:nth-child(4),th:nth-child(5),th:nth-child(6)){width:56px}
+.main.quo #content .qtpkc .itx-h2 th .qt-l{white-space:nowrap}
+
+/* v1068 Recent quotes module (order page module and Items table look; title like Packages) */
+.main.ordp #content .qtrec .itx-t{table-layout:fixed;width:100%}
+.main.ordp #content .qtrec .itx-t th.itx-c1{width:120px;overflow:visible}
+.main.ordp #content .qtrec .itx-t th.itx-c1{width:108px}
+.main.ordp #content .qtrec .itx-t th:nth-child(4){width:64px}
+.main.ordp #content .qtrec .itx-t th:nth-child(5){width:75px}
+.main.ordp #content .qtrec .itx-t :is(th,td).itx-c1{padding-right:4px}
+.main.ordp #content .qtrec .itx-t :is(th,td){white-space:nowrap}
+.main.ordp #content .qtrec .itx-t :is(th,td):not(.itx-c1):not(.itx-a){padding-left:4px;padding-right:4px}
+.main.ordp #content .qtrec .itx-t th.itx-a{width:74px}
+.main.ordp #content .qtrec .itx-t :is(th,td).itx-a{padding-right:18px!important}
+.main.ordp #content .qtrec .itx-t tbody td{height:40px}
+.main.ordp #content .qtrec .itx-t td.itx-a{text-align:right!important}
+.main.ordp #content .qtrec .itx-t td.itx-c1.sub{color:var(--muted)}
+.main.quo #content .qtrec .itx-t .itx-h1 th.itx-c1 h2.qtpk-t{margin:-3px 0 0;white-space:nowrap}
+.main.ordp #content .qtrec:has(.itx-h1.op){padding-bottom:16px}
+
+/* v1076 Tracking list and drawer */
+.ost.bad{background:var(--danger-soft);color:var(--danger-text)}
+.trktbl td.trkad{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.trktbl th .ivhd{font-weight:inherit}
+.trkfl .ivfbox{width:460px}
+.trktbl th.lk,.trktbl td.lk{position:sticky;left:0;z-index:2}
+.trktbl td.lk{background:var(--surface)}
+.trktbl tbody tr:hover td.lk{background:var(--surface-2)}
+.trktbl th.rt,.trktbl td.rt{position:sticky;z-index:2;right:0;width:44px;min-width:44px;text-align:center;padding-left:6px;padding-right:6px}
+.trktbl td.rt{background:var(--surface)}
+.trktbl tbody tr:hover td.rt{background:var(--surface-2)}
+.trkfpop .pxfdt.trkfdt0{border-top:0;margin-top:0;padding-top:12px}
+.trkfl .actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.trkdt{display:flex;align-items:center;gap:8px}
+.trkdh h2{font-size:15px;font-weight:600;font-family:var(--ui);margin:0}
+.trktl{list-style:none;margin:0;padding:0}
+.trktl li{position:relative;display:flex;gap:12px;padding-bottom:16px}
+.trktl li:last-child{padding-bottom:0}
+.trktl li:not(:last-child)::before{content:"";position:absolute;left:4px;top:14px;bottom:-2px;width:1px;background:var(--line-strong)}
+.trktl-d{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--surface);border:1.5px solid var(--line-strong);box-sizing:border-box;position:relative;z-index:1}
+.trktl li.now .trktl-d{background:var(--fg);border-color:var(--fg)}
+.trktl-c{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.trktl-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.trktl-h time{font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}
+.trktl-c b{font-size:12px;font-weight:500;color:var(--fg)}
+.trktl-c .sub{font-size:12px;font-weight:400}
+
+/* v1077 Tracking */
+.trktbl th.lk,.trktbl td.lk{box-shadow:inset -1px 0 0 var(--line)}
+.ost.trkost{font-weight:400}
+.main.ordl #content #tblcard.hvhold .trktbl tbody td:nth-child(2){text-decoration:none}
+.trkdr .trkmeta{display:flex;align-items:center;gap:8px}
+.trkdr .note{margin:0}
+.trkdr .note b{font-weight:600}
+.trkev{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.trkev-h{height:38px;display:flex;align-items:center;padding:0 10px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:12px;font-weight:600}
+.trkev .trktl{padding:14px 10px}
+.trkfpop .pxfdt input[type=number]{-moz-appearance:textfield}
+
+
+
+
+
+/* v1084 Quote: top / bottom layout, fixed-height Carrier rates list, Reference column, Use product pack */
+.main.quo #content .qtA{display:flex;flex-direction:column;gap:16px}
+.main.quo #content .qtA .i{width:14px;height:14px;stroke-width:1.7}
+.main.quo #content .qtship{padding:0;overflow:visible}
+.main.quo #content .qtship>.oc{border:0;border-radius:0;box-shadow:none;margin:0;background:transparent}
+.main.quo #content .qtship>.qtpkc{border-top:1px solid var(--line)}
+.qsr4{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px 16px;align-items:start}
+.qsr4 .qsr{grid-template-columns:36px minmax(0,1fr)}
+.qsr4 .qtswap{margin-top:2px;width:28px;height:28px;border-radius:4px;display:inline-grid;place-items:center;color:var(--blue-text)}
+.qsr4 .qtswap:hover{background:var(--blue-soft)}
+.qsr4 .qtswap .i{transform:rotate(90deg)}
+@container (max-width:720px){.qsr4{grid-template-columns:minmax(0,1fr)}.qsr4 .qtswap{justify-self:end;margin:0}.qsr4 .qtswap .i{transform:none}}
+.main.quo #content .qtA{min-height:calc(100vh - 85px)}
+.main.quo #content .qtfix{flex:1 1 auto;display:flex;flex-direction:column;min-height:300px}
+.main.quo #content .qtrm.qtfix.qtrm-empty{display:flex}
+.main.quo #content .qtfix #qt-results{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.main.quo #content .qtfix .qtlist{flex:1 1 0;min-height:160px;overflow-y:auto;overscroll-behavior:contain}
+.main.quo #content .qtfix .qtlist .qth{position:sticky;top:0;z-index:1;background:var(--surface)}
+.main.quo #content .qtfix :is(.qth,.qtrate){grid-template-columns:minmax(118px,1fr) minmax(0,1.6fr) 180px}
+.main.quo #content .qtfix .qtlist-e{display:flex;flex-direction:column}
+.main.quo #content .qtfix .qtempty2{flex:1;min-height:0}
+.main.quo #content .qtfix .qtempty2 .wfempty-i .i{width:20px;height:20px}
+.main.quo #content .qtrm.qtrm-empty{display:block}
+.qtrm-empty #qt-results{display:block}
+.main.quo #content .qtA .qtpkc .itx-t.pkt{min-width:980px}
+.main.quo #content .qtA .qtpkc .itx-t.pkt th.itx-c1{width:150px}
+.main.quo #content .qtA .qtpkc .itx-t.pkt th:nth-child(2){width:64px}
+.main.quo #content .qtA .qtpkc .itx-t.pkt th:nth-child(3){width:84px}
+.main.quo #content .qtA .qtpkc .itx-t.pkt :is(th:nth-child(4),th:nth-child(5),th:nth-child(6)){width:76px}
+.main.quo #content .qtA .qtpkc .itx-t.pkt th:nth-child(7){width:150px}
+.main.quo #content .qtA .qtpkc .itx-t.pkt th:nth-child(8){width:100px}
+.main.quo #content .qtA .qtpkc .itx-t.pkt th.itx-a{width:212px}
+.main.quo #content .qtA .qtpkc .itx-h2 .qt-unit{display:inline}
+.main.quo #content .qtA .qtpk-scroll{overflow-x:auto}
+.qtpk-acts{display:inline-flex;gap:8px;justify-content:flex-end;width:100%}
+.main.quo #content .qtpkc td input.qtref{width:100%}
+.qtpp{position:fixed;z-index:70;width:380px;padding:4px;border:1px solid var(--line);border-radius:4px;background:var(--surface);box-shadow:var(--shadow)}
+.qtpp-q{position:relative;padding:4px 4px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.qtpp-q .i{position:absolute;left:14px;top:13px;width:14px;height:14px;color:var(--muted)}
+.qtpp-q .field{width:100%;height:32px;padding-left:32px;box-sizing:border-box;font-size:12px}
+.qtpp-l button{display:flex;align-items:center;gap:12px;width:100%;height:32px;min-height:32px;padding:0 12px;border:0;border-radius:4px;background:none;text-align:left;cursor:pointer;font:500 12px/20px var(--ui);color:var(--fg)}
+.qtpp-l button:hover,.qtpp-l button:focus-visible{background:var(--surface-2)}
+.qtpp-l button .sub{font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}
+.qtpp-l .itnone{padding:0 12px;line-height:32px;font-size:12px}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -3016,6 +3216,7 @@ body:has(:is(.main.ordp,.main.ordl,.main.chn)) #overlay .modal:has(.cropd){width
 "use strict";
 /* ---------- icons ---------- */
 const IC={
+ swap:'<path d="M7 4v16M3.5 7.5L7 4l3.5 3.5M17 20V4M13.5 16.5L17 20l3.5-3.5"/>',
  pausec:'<circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7M14 8.5v7"/>',
  upload:'<path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19.5h14"/>',csvfile:'<path d="M6 2.8h8l5 5V20a1.2 1.2 0 01-1.2 1.2H6A1.2 1.2 0 014.8 20V4A1.2 1.2 0 016 2.8zM14 2.8v5h5"/>',
  start:'<path d="M5 12.5l4.5 4.5L19 7.5"/><circle cx="12" cy="12" r="9.5"/>',
@@ -3183,7 +3384,7 @@ S.psel=new Set();S.pexp=new Set();S.pq='';S.pf=null;S.invf={q:'',level:'all',cda
 S.setTab='account';S.backRoute='orders';S.slipTab='pick';
 S.holdRsn='all';S.pm={method:'each',combine:'sum',boxes:[{id:'b1',name:'Small',l:30,w:25,h:12,kg:1,pw:0,min:null,max:3,unit:'Box',def:false},{id:'b2',name:'Medium',l:45,w:35,h:25,kg:3,pw:0,min:null,max:12,unit:'Box',def:true},{id:'b3',name:'Large',l:60,w:45,h:35,kg:6,pw:0,min:null,max:25,unit:'Box',def:false}]};S.pmEd=null;S.pmForm=null;S.pmOpen={};S.users=[{id:'100246',created:'2026-08-03T09:15',last:'2026-10-20T08:42',active:true,name:'manager',email:'manager@example.com',status:'Active',role:'manager',perms:PRESETS_U().manager,acc:'full'},{id:'100247',created:'2026-09-14T14:40',last:'2026-10-19T16:05',active:true,name:'packer',email:'packer@example.com',status:'Active',role:'packer',perms:PRESETS_U().packer,acc:'none'},{id:'100248',created:'2026-10-19T11:05',last:'',active:true,name:'newhire',email:'newhire@example.com',status:'Active',role:'support',perms:PRESETS_U().support,acc:'none'}];S.userQ='';S.uf=null;S.usCollapse=false;S.pmCollapse=false;syncBoxes();S.auInactive=false;S.auEd=null;S.auDrag=null;
 S.rules=[
- {id:'au-sys2',name:'Add a note to orders with unclassified items',active:true,sys:true,mod:'12/10/2026',cond:{type:'criteria',filter:'',rows:[{f:'tags',op:'inc',v:'Unclassified item'}]},acts:[{t:'note',v:'Classify the item (size, weight) before shipping.'}]},
+ {id:'au-sys2',name:'Add a note to orders with unclassified items',active:true,sys:true,mod:'12/10/2026',cond:{type:'criteria',filter:'',rows:[{f:'itemsize',op:'any',v:'Unclassified'}]},acts:[{t:'note',v:'Classify the item (size, weight) before shipping.'}]},
  {id:'au-sys4',name:'Orders with only standard items use recommended packaging',active:true,sys:true,mod:'14/10/2026',cond:{type:'criteria',filter:'',rows:[{f:'itemsize',op:'all',v:'S'}]},acts:[{t:'pkgmethod',v:'recommended'}]}];
 S.tagList=null;S.tagQ='';S.tagRows=10;S.tagPage=1;S.slipSub='piece';S.edSel='A1';S.edQ='';
 S.ps={mode:'piece',
@@ -3298,8 +3499,8 @@ function whyClass(p){
 const clsLabelOf=id=>id==='U'?'Unclassified':id==='pickup'?'Pickup':(clsDef(id)||{name:'No class'}).name;
 const schip=id=>!id||id==='U'||id==='unknown'?'<span class="chip unknown">Unclassified</span>':id==='pickup'?'<span class="chip pickup">Pickup</span>':`<span class="chip ${(clsDef(id)||{color:'small'}).color}">${esc(clsLabelOf(id))}</span>`;
 const pchip=p=>schip(p.cls);
-function checkClass(o){const T='Unclassified item';const bad=o.delivery!=='pickup'&&classUnits(o).some(u=>u.p.cls==='U');const has=o.tags.includes(T);
-  if(bad&&!has)o.tags.push(T);if(!bad&&has)o.tags=o.tags.filter(t=>t!==T)}
+/* v1080 the Unclassified item tag is gone: unclassified orders are found by Size class = Unclassified; this only clears the old tag */
+function checkClass(o){if(o.tags.includes('Unclassified item'))o.tags=o.tags.filter(t=>t!=='Unclassified item')}
 function reclass(fn){const before={};S.orders.forEach(o=>before[o.id]={t:cls(o),c:ocid(o),l:olabel(o)});fn();applyRules();let n=0;
   S.orders.forEach(o=>{const t=cls(o),c=ocid(o),b=before[o.id];if(b.c!==c&&o.delivery!=='pickup'&&editable(o)){if(b.t!==t){o.flow=null;o.parcels=null;o.pkg=null;o.manual=false;o.carrier=null;o.label=null;refresh(o)}hist(o,'Size class changed from '+b.l+' to '+olabel(o));n++}checkClass(o)});return n}
 const cls=o=>{if(o.delivery==='pickup')return'pickup';const U=shipUnits(o);if(U.some(u=>u.p.cls==='U'))return'unknown';const L=U.filter(u=>tierP(u.p)==='L').length;const T=U.length;return L===T?'large':L===0?'small':'mixed'};
@@ -3423,7 +3624,7 @@ function auRowMatch(row,o){const v=row.v;switch(row.f){
   case 'weight':{const k=kgOf(o),n=parseFloat(v);return row.op==='gt'?k>n:k<n}
   case 'sku':return o.items.some(i=>i.sku===v)===(row.op==='inc');
   case 'delivery':return o.delivery===v;
-  case 'itemsize':{const U=classUnits(o);if(!U.length)return false;const w=(clsList().find(c=>c.id===v||c.name===v)||{id:v==='Small'||v==='Standard'?'S':'L'}).id;return row.op==='all'?U.every(u=>u.p.cls===w):U.some(u=>u.p.cls===w)}
+  case 'itemsize':{const U=classUnits(o);if(!U.length)return false;const w=v==='Unclassified'||v==='U'?'U':(clsList().find(c=>c.id===v||c.name===v)||{id:v==='Small'||v==='Standard'?'S':'L'}).id;return row.op==='all'?U.every(u=>u.p.cls===w):U.some(u=>u.p.cls===w)}
   case 'category':return o.items.some(i=>((prod(i.sku)||{}).cat||'')===v)===(row.op==='inc');
   case 'package':{const multi=o.delivery!=='pickup'&&parcelsOf(o)>1;return v==='Multi-Package'?multi:!multi}}
   return false}
@@ -3579,7 +3780,7 @@ function auValCtl(row,i){
   if(row.f==='source'){const ch=[...new Set(S.orders.map(o=>o.channel).concat(['Manual']))].sort();return sel(ch.map(x=>[x,x]),'Select…')}
   if(row.f==='tags'){tagSync();const t=S.tagList.map(x=>x.n).sort();if(row.v&&!t.includes(row.v))t.push(row.v);return sel(t.map(x=>[x,x]),'Select…')}
   if(row.f==='sku')return sel(S.products.map(p=>[p.sku,p.sku+' · '+p.name]),'Select…');
-  if(row.f==='itemsize')return sel(clsList().map(c=>[c.id,c.name]),'Select…');
+  if(row.f==='itemsize')return sel(clsList().map(c=>[c.id,c.name]).concat([['Unclassified','Unclassified']]),'Select…');
   if(row.f==='category')return sel([...new Set(S.products.map(p=>p.cat).filter(Boolean))].sort().map(x=>[x,x]),'Select…');
   if(row.f==='delivery')return sel([['ship','Ship'],['pickup','Pickup']],'Select…');
   return sel([['Multi-Package','Multi-Package'],['Single package','Single package']],'Select…')}
@@ -3824,9 +4025,9 @@ function toast(msg,kind){const t=$('#toast');if(!t)return;msg=String(msg==null?'
   t.addEventListener('mouseleave',()=>{toast.hover=false;if(toast.cur)toastArm()});
   window.addEventListener('resize',()=>{if(!t.hidden)toastPos(t)})})();
 const statusOf=t=>S.orders.filter(o=>o.status===t);
-/* Unshipped = archived from New (never had a label); Shipped = archived from any other status */
+/* Unshipped = archived from Hold or New (never had a label); Shipped = archived from any other status */
 const shipCols=()=>S.tab==='shipped'||(S.tab==='archived'&&S.archSub==='shipped');
-const archKind=o=>o.deleted?'deleted':o.prev==='new'?'unshipped':'shipped';
+const archKind=o=>o.deleted?'deleted':(o.prev==='new'||o.prev==='short')?'unshipped':'shipped';
 function softDelete(x){if(x.status==='new'||x.status==='printed'){x.delC=true;x.delAt=nowStr()}if(x.status!=='archived'){x.prev=x.status;x.status='archived'}x.deleted=true;hist(x,'Deleted');S.sel.delete(x.id)}
 function visibleOrders(){
   const q=S.q.trim().toLowerCase();
@@ -3864,19 +4065,20 @@ function topTools(){
   return gs+bellHtml()+hs+ac}
 function renderApp(){
   const active=S.route==='order'?(S.oscan?'workflows':'orders'):S.route==='asn'?'inbound':S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?(S.pfFrom==='inventory'?'inventory':'products'):S.route;
-  const mini=!!S.navMini;$('#app').classList.toggle('mini',mini);
+  const mini=S.route==='quotes'&&qtCompact.matches?(S.qt.mini??true):!!S.navMini;$('#app').classList.toggle('mini',mini);
   $('#app').innerHTML=`<aside class="side">
     <button type="button" class="brand brandbtn" data-act="navToggle" aria-label="${mini?'Expand menu':'Collapse menu'}" title="${mini?'Expand menu':'Collapse menu'}">${logoImgs()}</button>
     ${S.route==='settings'?settingsNav():`<nav class="nav">${NAVG.map(([g,ks])=>(g?`<div class="nav-label">${g}</div>`:'')+ks.map(k=>{const [,l,i]=NAV.find(x=>x[0]===k);return `<button class="${active===k?'on':''}" data-act="nav" data-k="${k}"${mini?` title="${l}"`:''}>${ico(i)}<span>${l}</span></button>`}).join('')).join('')}</nav>`}
  <div class="side-foot">${S.route==='settings'?'':`<nav class="nav foot-nav"><button class="${active==='billing'?'on':''}" data-act="nav" data-k="billing"${mini?' title="Billing"':''}>${ico('card')}<span>Billing</span></button><button data-act="settingsOpen" data-v="account"${mini?' title="Settings"':''}>${ico('gear')}<span>Settings</span></button></nav>`}</div>
   </aside>
-  <section class="main ${S.route==='settings'?'set':''} ${S.route==='settings'&&['channels','account','security','payment','users','slips','packaging'].includes(S.setTab)?'chn':''} ${S.route==='order'||(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find')?'ordp':''} ${S.route==='orders'?'ordl':''} ${S.route==='inventory'||S.route==='inbound'?'ordl inv':''} ${S.route==='manifests'||S.route==='tracking'?'ordl mnf':''} ${S.route==='quotes'?'quo':''} ${S.route==='analytics'?'ana':''} ${S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'||S.route==='asn'?'prd':''} ${S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?'pxdp':''} ${S.route==='products'?'lst ordl prl':S.route==='address'?'lst':''}">${topbar()}<div class="content" id="content">${page()}</div></section>`;
+  <section class="main ${S.route==='settings'?'set':''} ${S.route==='settings'&&['channels','account','security','payment','users','slips','packaging'].includes(S.setTab)?'chn':''} ${S.route==='order'||S.route==='quotes'||(S.route==='workflows'&&S.wf.id&&S.wf.step!=='find')?'ordp':''} ${S.route==='orders'?'ordl':''} ${S.route==='inventory'||S.route==='inbound'?'ordl inv':''} ${S.route==='manifests'||S.route==='tracking'?'ordl mnf':''} ${S.route==='quotes'?'quo':''} ${S.route==='analytics'?'ana':''} ${S.route==='product'||S.route==='pxd'||S.route==='pxb'||S.route==='pxs'||S.route==='asn'?'prd':''} ${S.route==='pxd'||S.route==='pxb'||S.route==='pxs'?'pxdp':''} ${S.route==='products'?'lst ordl prl':S.route==='address'?'lst':''}">${topbar()}<div class="content" id="content">${page()}</div></section>`;
 }
 function gbar(name,mid){return `<div class="topbar gbar"><h1>${name}</h1>${mid||''}<div class="top-right">${topTools()}</div></div>`}
 function subbar(inner){return `<div class="topbar subbar">${inner}</div>`}
 function topbar(){
   if(S.route==='order'){const oo=ord(S.orderId);return gbar(S.oscan?'Scan':'Orders')+orderHead()}
-  if(S.route==='manifests'){const tb=(k,l,n)=>`<button class="tab ${S.mtab===k?'on':''}" data-act="mtab" data-k="${k}">${l}${n!=null?`<span class="count">${n}</span>`:''}</button>`;return gbar('Manifests',`<div class="tabs">${tb('open','Open consignments',openCons().length)}${tb('manifest','Manifest',S.manifests.length)}</div>`)}
+  /* v1073: Open consignments is paused until the next version (see the project doc "ShipNova Open consignments：下个版本"); Manifests shows only the manifest list, with no tab bar */
+  if(S.route==='manifests')return gbar('Manifests');
   if(S.route==='tracking')return gbar('Tracking');
   if(S.route==='products')return gbar('Products',pxTabs());
   if(S.route==='analytics'){const tb=(k,l)=>`<button class="tab ${(S.atab||'ship')===k?'on':''}" data-act="atab" data-k="${k}">${l}</button>`;return gbar('Analytics',`<div class="tabs">${[['ship','Shipments overview'],['orders','Orders overview'],['sales','Sales & customers'],['products','Products']].map(([k,l])=>tb(k,l)).join('')}</div>`)}
@@ -3919,18 +4121,98 @@ function page(){
   }
 }
 /* ---------- quote ---------- */
+// The full navigation, page gutters and package table use 200 + 48 + 562 px.
+const qtCompact=matchMedia('(max-width:809px)');
+qtCompact.addEventListener('change',()=>{if(S.route==='quotes')render()});
 const QT_ADDR=[{street:'12 George St',suburb:'Sydney',state:'NSW',pc:'2000'},{street:'88 Collins St',suburb:'Melbourne',state:'VIC',pc:'3000'},{street:'45 Queen St',suburb:'Brisbane',state:'QLD',pc:'4000'},{street:'21 Rundle Mall',suburb:'Adelaide',state:'SA',pc:'5000'},{street:'150 St Georges Tce',suburb:'Perth',state:'WA',pc:'6000'},{street:'9 Elizabeth St',suburb:'Hobart',state:'TAS',pc:'7000'},{street:'30 Mitchell St',suburb:'Darwin',state:'NT',pc:'0800'},{street:'4 London Circuit',suburb:'Canberra',state:'ACT',pc:'2601'},{street:'7 Hunter St',suburb:'Newcastle',state:'NSW',pc:'2300'},{street:'18 Surfers Paradise Blvd',suburb:'Gold Coast',state:'QLD',pc:'4217'}];
 const QT_SV=[{c:'aramex',svc:'Standard Parcel',m:1,d:[2,5]},{c:'aramex',svc:'Express Parcel',m:1.55,d:[1,3]},{c:'allied',svc:'Freight - Standard',m:1,d:[3,6]}];
-const QT_SENDER='1 Warehouse Way, Alexandria NSW 2015';
-const qtNew=()=>({from:QT_SENDER,fromD:{street:'1 Warehouse Way',pc:'2015',country:'Australia',suburb:'Alexandria',city:'',state:'NSW'},sd:null,editSender:false,mode:'contact',dq:'',sug:false,dest:{street:'',suburb:'',state:'',pc:'',country:'Australia'},more:false,pk:[{pre:'',qty:1,kg:0.5,l:5,w:5,h:5}],err:{},rates:null,sel:null,stale:false});
-function qtSugList(){const q=S.qt.dq.trim().toLowerCase();
-  if(S.qt.mode==='contact'){return S.ab.map(c=>({label:c.name,sub:c.street+', '+c.suburb+' '+c.state+' '+c.pc+(c.code?' · '+c.code:''),street:c.street,suburb:c.suburb,state:c.state,pc:c.pc,atype:c.company?'business':'home',code:c.code})).filter(x=>!q||(x.label+' '+x.sub).toLowerCase().includes(q)).slice(0,6)}
-  return QT_ADDR.map(a=>({label:a.street,sub:a.suburb+' '+a.state+' '+a.pc,street:a.street,suburb:a.suburb,state:a.state,pc:a.pc,atype:'business'})).filter(x=>!q||(x.label+' '+x.sub).toLowerCase().includes(q)).slice(0,6)}
-function qtSugHtml(){const l=qtSugList();S.qt.sugL=l;return l.length?l.map((x,i)=>`<button type="button" data-act="qtPick" data-v="${i}"><b>${esc(x.label)}</b><span class="sub">${esc(x.sub)}</span></button>`).join(''):'<div class="sub" style="padding:8px 10px">No matches. You can still type a full address.</div>'}
-const qtTrash='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>';
-const qtTruck='<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue-text)" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>';
-function qtTotals(){const p=S.qt.pk;return {n:p.reduce((a,x)=>a+(+x.qty||0),0),kg:Math.round(p.reduce((a,x)=>a+(+x.qty||0)*(+x.kg||0),0)*100)/100}}
-function bdToggle(key,cid){const on=S.bdOpen[key]!==false;return `<button type="button" class="bdtog" data-act="bdTog" data-v="${key}" aria-expanded="${on}">Price details ${ico(on?'up':'down')}</button>`}
+const qtNew=()=>({fromD:qtDefSender(),dest:{street:'',suburb:'',state:'',pc:'',country:'Australia'},pk:[{pre:'',qty:1,kg:0.5,l:5,w:5,h:5,ref:''}],err:{},rates:null,sel:null,stale:false});
+/* v1063 one-line address text for every address / contact search dropdown: 12 George St, Sydney NSW, Australia (suburb-only results keep the postcode: Brandon Park VIC 3150, Australia) */
+function sugAddr(st,sub,state,pc){st=String(st||'').trim();const loc=[sub,state].filter(Boolean).join(' ');return st?st+', '+loc+', Australia':[loc,pc].filter(Boolean).join(' ')+', Australia'}
+/* Quote uses the address itself as the field value. Keep partial input separate from a valid quote destination. */
+const qtSender=a=>({name:a.name||'',company:a.co||'',street:a.a1||'',suburb:a.sub||'',state:a.st||'',pc:a.pc||'',country:a.cty==='AU'||!a.cty?'Australia':a.cty});
+function qtDefSender(){let a=null;try{const l=AC().sa.list;a=l.find(x=>x.def)||l[0]}catch(_){}
+  return a?qtSender(a):{name:'ANZ EIZ',company:'ANZ EIZ',street:'1 Warehouse Way',suburb:'Alexandria',state:'NSW',pc:'2015',country:'Australia'}}
+/* v1067 dropdown text matches every other address search: 12 Church St, Parramatta NSW, Australia / Newcastle NSW 2300, Australia (the box keeps the postcode after a pick) */
+const qtSugText=a=>a.country&&a.country!=='Australia'?[a.street,[a.suburb,a.state,a.pc].filter(Boolean).join(' '),a.country].filter(Boolean).join(', '):sugAddr(a.street,a.suburb,a.state,a.pc);
+const qtAddress=a=>[a.street,[a.suburb,a.state,a.pc].filter(Boolean).join(' '),a.country&&a.country!=='Australia'?a.country:''].filter(Boolean).join(', ');
+const qtKey=s=>s.toLowerCase().replace(/[,.\s]+/g,' ').trim();
+const qtSide=el=>el.dataset.in==='qtS'?'fromD':'dest';
+function qtMatches(value){
+  const key=qtKey(value.replace(/,?\s+Australia$/i,'')),words=key.split(' '),seen=new Set(),out=[];
+  const add=a=>{
+    const k=qtKey(qtAddress(a));
+    if(!a.pc||seen.has(k)||!words.every(word=>k.includes(word)))return;
+    seen.add(k);out.push(a)
+  };
+  const senders=AC().sa.list.map(qtSender);
+  const addresses=[...senders,...S.ab.map(a=>({street:a.street,suburb:a.suburb,state:a.state,pc:a.pc,atype:a.company?'business':'home'})),
+    ...QT_ADDR,...SA_SUGG.map(qtSender),
+    ...S.orders.filter(o=>o.delivery!=='pickup'&&o.street&&o.pc).map(o=>({...addrOf(o),country:o.country||'Australia'}))];
+  const au=addresses.filter(a=>(a.country||'Australia')==='Australia'&&a.suburb&&a.state&&/^\d{4}$/.test(a.pc));
+  // A postcode can represent multiple suburbs. Never fill in a street from a postcode alone.
+  const suburbs=[{suburb:'Brandon Park',state:'VIC',pc:'3150'},...au];
+  suburbs.forEach(a=>add({street:'',suburb:a.suburb,state:a.state,pc:a.pc,country:'Australia'}));
+  addresses.forEach(a=>{if(a.street&&a.suburb&&a.pc)add({country:'Australia',atype:'business',...a})});
+  return out.sort((a,b)=>Number(qtKey(qtAddress(b)).startsWith(key))-Number(qtKey(qtAddress(a)).startsWith(key))).slice(0,6)
+}
+function qtTypedAddress(raw,options){
+  const text=raw.trim().replace(/,?\s+Australia$/i,''),key=qtKey(text);
+  const match=options.find(a=>qtKey(qtAddress(a))===key);
+  if(match)return match;
+  const a={street:'',suburb:'',state:'',pc:'',country:'Australia'};
+  if(/^\d{4}$/.test(text)){a.pc=text;return a}
+  const au=text.match(/^(?:(.+),\s*)?([^,]+?)\s+(ACT|NSW|NT|QLD|SA|TAS|VIC|WA)\s+(\d{4})$/i);
+  if(au)return {...a,street:(au[1]||'').trim(),suburb:au[2].trim(),state:au[3].toUpperCase(),pc:au[4]};
+  // Keep international quotes available by accepting the country at the end of the address.
+  const country=['New Zealand','United States','United Kingdom','Singapore'].find(c=>text.toLowerCase().endsWith(c.toLowerCase()));
+  if(country){
+    const local=text.slice(0,-country.length).replace(/[,\s]+$/,'');
+    const code=local.match(/(?:^|\s)([A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}|\d{4,6}(?:-\d{4})?)$/i);
+    if(code){const parts=local.slice(0,code.index).trim().split(/,\s*/);
+      return {...a,country,pc:code[1],suburb:parts.pop(),street:parts.join(', ')}}
+  }
+  return a
+}
+function qtDropdown(el,options){
+  const pop=el.parentElement.querySelector('.qtsug');
+  pop.hidden=!options;el.setAttribute('aria-expanded',String(!!options));el.removeAttribute('aria-activedescendant');
+  if(!options)return;
+  pop._options=options;
+  pop.innerHTML=options.length?options.map((a,i)=>`<button type="button" role="option" aria-selected="false" tabindex="-1" id="${el.id}-opt-${i}" data-act="qtPick" data-v="${i}">${esc(qtSugText(a))}</button>`).join(''):
+    '<div class="sub">No matching addresses. Enter a full address or a 4-digit postcode.</div>'
+}
+function qtChoose(btn){
+  const pop=btn.closest('.qtsug'),el=pop.parentElement.querySelector('input'),a=pop._options[+btn.dataset.v];
+  el.value=qtAddress(a);
+  qtInput(el,a);
+  el.blur();
+}
+document.addEventListener('keydown',e=>{
+  const el=e.target;if(!el.matches?.('.qt-search input')||e.isComposing)return;
+  const pop=el.parentElement.querySelector('.qtsug');
+  if(e.key==='Escape'&&!pop.hidden){e.preventDefault();e.stopPropagation();qtDropdown(el,null);return}
+  const arrow=e.key==='ArrowDown'||e.key==='ArrowUp';
+  if(!arrow&&e.key!=='Enter')return;
+  if(pop.hidden){if(!arrow)return;qtDropdown(el,qtMatches(el.value))}
+  const opts=Array.from(pop.querySelectorAll('[role=option]'));
+  if(!opts.length)return;
+  e.preventDefault();e.stopPropagation();
+  const i=opts.findIndex(b=>b.getAttribute('aria-selected')==='true');
+  if(e.key==='Enter'){
+    if(i<0&&/^\d{4}$/.test(el.value.trim()))qtDropdown(el,null);
+    else qtChoose(opts[Math.max(0,i)]);
+    return
+  }
+  const next=opts[e.key==='ArrowDown'?(i+1)%opts.length:(i<=0?opts.length:i)-1];
+  opts.forEach(b=>b.setAttribute('aria-selected',String(b===next)));
+  el.setAttribute('aria-activedescendant',next.id);next.scrollIntoView({block:'nearest'})
+},true);
+function qtTotals(){
+  const p=S.qt.pk,round=n=>Math.round(n*100)/100;
+  return {n:p.reduce((a,x)=>a+(+x.qty||0),0),
+    kg:round(p.reduce((a,x)=>a+x.qty*x.kg,0)),
+    cubic:round(p.reduce((a,x)=>a+x.qty*cubKg(x.l,x.w,x.h),0))}}
 function bdBody(cid,items,fr,typ,st){
   const r=aeCalc(items,typ),tot=Math.round((fr+r.total)*100)/100,tp=t=>String(t).replace(/"/g,'&quot;');
   const row=(k,tip,a,cls)=>`<div class="bdr ${cls||''}" tabindex="0" data-tip="${tp(tip)}"><span class="bdk">${k}</span><span class="bda">${a}</span></div>`;
@@ -3954,11 +4236,8 @@ function shipBreak(o,a,total){
    +(rem?row('Onforwarding:','TBC','May apply to this regional or remote destination. Allied Express confirms it at booking.'):'')
    +row('Calculated GST:',money(gst))
    +row('Total:',money(inc)+' AUD',c.bd?'Fuel surcharge is confirmed on the invoice and is not included.'+(rem?'':' Onforwarding applies only to regional and remote destinations.'):'','tot')}
-function bdPanel(key,cid,items,fr,typ,st){
-  if(!CARR[cid].bd||S.bdOpen[key]===false)return '';
-  return `<div class="bdp">${bdBody(cid,items,fr,typ,st)}</div>`}
 const qtType=q=>q.dest.atype==='business'?'biz':'home';
-function qtCalc(){const q=S.qt,pc=q.dest.pc,sd=parseInt(QT_SENDER.match(/\b(\d{4})\b/)[1][0],10),dd=parseInt(pc[0],10),zone=Math.min(3,Math.abs(sd-dd)),intl=q.dest.country!=='Australia';
+function qtCalc(){const q=S.qt,pc=q.dest.pc,sd=parseInt(String((q.fromD&&q.fromD.pc)||'2')[0],10)||2,dd=parseInt(String(pc).match(/\d/)?.[0]||2,10),zone=Math.min(3,Math.abs(sd-dd)),intl=q.dest.country!=='Australia';
   const maxKg=Math.max(...q.pk.map(x=>+x.kg||0)),maxL=Math.max(...q.pk.map(x=>Math.max(+x.l||0,+x.w||0,+x.h||0)));
   const ok=[],na=[];
   QT_SV.forEach(v=>{const c=CARR[v.c];let why='';
@@ -3972,35 +4251,104 @@ function qtCalc(){const q=S.qt,pc=q.dest.pc,sd=parseInt(QT_SENDER.match(/\b(\d{4
     const d=intl?[6,12]:[v.d[0]+Math.floor(zone/2),v.d[1]+zone];
     ok.push({c:v.c,svc:v.svc,price,fr,d})});
   ok.sort((a,b)=>a.price-b.price);return {ok,na}}
+/* v1068 Recent quotes: the last 5 quotes, newest first; Use again fills Sender, Receiver and Packages back in */
+/* v1082 Recent quotes removed */
+const qtPlain=a=>{const o={};['name','company','street','suburb','state','pc','country','atype'].forEach(k=>{if(a&&a[k]!=null)o[k]=a[k]});return o};
+function qtRatesPanel(q){
+  const R=q.rates;
+  if(!R)return `<div class="qtlist qtlist-e"><div class="qtempty2"><span class="wfempty-i">${ico('truck')}</span><b>Carrier rates will appear here</b><span>Enter From, To and the packages, then select Get rates.</span></div></div>`;
+  const order=R.ok.map((_,i)=>i),min=Math.min(...R.ok.map(x=>x.price));
+  if(q.desc)order.reverse();
+  const logo=c=>`<span class="cdot" style="background:${c.color}" aria-hidden="true">${c.name[0]}</span>`;
+  const available=order.map(i=>{
+    const x=R.ok[i],c=CARR[x.c],key='q:'+x.c,expanded=!!S.bdOpen[key];
+    const details=c.bd&&!q.stale?`<button class="bdtog" type="button" data-act="bdTog" data-v="${key}" aria-expanded="${expanded}">Price details ${ico(expanded?'up':'down')}</button>
+      ${expanded?`<div class="bdp flat">${bdBody(x.c,q.pk,x.fr,qtType(q),q.dest.state||stateFromPc(q.dest.pc))}</div>`:''}`:'';
+    const selected=!q.stale&&q.sel===i;
+    return `<div class="qtrw"><button type="button" class="qtrate${selected?' on':''}" data-act="qtSel" data-v="${i}" aria-pressed="${selected}" ${q.stale?'disabled':''}>
+       <span class="qt-car">${logo(c)}<span>${esc(c.name)}</span></span>
+       <span class="qt-service"><span>${esc(x.svc)}</span>${selTag(selected)}</span>
+       <span class="qt-price">${lowTag(x.price===min)}<span>${money(x.price)}</span></span>
+     </button>${details}</div>`
+  }).join('');
+  const unavailable=R.na.map(x=>{
+    const c=CARR[x.c];
+    return `<div class="qtrw"><div class="qtrate na"><span class="qt-car">${logo(c)}<span>${esc(c.name)}</span></span><span>${esc(x.why)}</span><span class="qt-price">Not available</span></div></div>`
+  }).join('');
+  const ready=!q.stale&&!!R.ok[q.sel];
+  return `${q.stale?`<p class="qt-hint stale" role="status">${ico('alert')}Details changed. Select Get rates again.</p>`:''}
+    ${!R.ok.length?'<p class="qt-hint">No services available for these details.</p>':''}
+    <div class="qtlist"><div class="qth"><span>Carrier</span><span>Service</span><button type="button" class="qtsort" data-act="qtSort" aria-label="Sort by rate ${q.desc?'ascending':'descending'}" ${R.ok.length<2?'disabled':''}><span>Rate <span class="qt-unit">(incl. GST)</span></span> ${ico(q.desc?'down':'up')}</button></div>
+    ${available}${unavailable}</div>
+    <div class="qtcar-f"><button class="btn${ready?' primary':''}" data-act="qtCreateOrder" ${ready?'':'disabled'}>Continue to order</button></div>`
+}
 function quotesPage(){
   const q=S.qt,d=q.dest,E=q.err,t=qtTotals(),pre=S.pm.boxes;
-  const fe=k=>E[k]?`<div class="qterr">${E[k]}</div>`:'';
-  const sender=`<div class="qtsend"><span>${esc(q.from)}</span><button type="button" data-act="qtEditSender" aria-label="${q.editSender?'Close sender form':'Edit sender'}">${ico('edit')}</button></div>`;
-  const sd=q.sd||q.fromD;const sdf=(f,l,ex)=>`<label class="qf"><span>${l}</span>${ex||`<input class="field" data-in="qtSd" data-f="${f}" value="${esc(sd[f]||'')}" autocomplete="off">`}</label>`;
-  const sdPanel=q.editSender?`<div class="qtsdp"><div class="qtsdg1">${sdf('street','Street')}</div><div class="qtsdg2">${sdf('pc','Postcode')}${sdf('country','Country',`<select class="select" data-in="qtSd" data-f="country">${['Australia','New Zealand','United States','United Kingdom','Singapore'].map(x=>`<option ${sd.country===x?'selected':''}>${x}</option>`).join('')}</select>`)}${sdf('suburb','Suburb')}${sdf('city','City')}</div><div class="qtsdg1">${sdf('state','State')}</div><div class="row2" style="gap:12px;flex-wrap:wrap"><button type="button" class="btn primary" data-act="qtSdUpdate">Update sender</button><button type="button" class="btn" data-act="qtEditSender">Cancel</button><span class="sub">These changes apply to this quote only. Your saved pickup address won't change.</span></div></div>`:'';
-  const qin=(f,i,v,lab,st)=>`<input class="field" type="number" min="${f==='qty'?1:0}" step="${f==='kg'?'any':1}" data-in="qtP" data-f="${f}" data-i="${i}" value="${v}" aria-label="${lab}">`;
-  const rows=q.pk.map((p,i)=>`<tr><td><select class="select" data-in="qtPre" data-i="${i}" aria-label="Packaging"><option value="">Custom</option>${pre.map(b=>`<option value="${b.id}" ${p.pre===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></td><td>${qin('qty',i,p.qty,'Quantity')}</td><td>${qin('l',i,p.l,'Length')}</td><td>${qin('w',i,p.w,'Width')}</td><td>${qin('h',i,p.h,'Height')}</td><td>${qin('kg',i,p.kg,'Weight in kilograms')}</td><td class="qtcub" data-cubw>${cubKg(p.l,p.w,p.h)}</td><td><button class="qttr" data-act="qtDel" data-v="${i}" ${q.pk.length<2?'disabled':''} aria-label="Remove package">${qtTrash}</button></td></tr>`).join('');
-  const more=q.more?`<div class="fgrid" style="margin-top:10px"><label class="qf">Suburb<input class="field" data-in="qtD" data-f="suburb" value="${esc(d.suburb)}"></label><label class="qf">State<select class="select" data-in="qtD" data-f="state"><option value="">Select</option>${Object.keys(STATEPC).map(x=>`<option ${d.state===x?'selected':''}>${x}</option>`).join('')}</select></label></div>`:'';
-  const left=`<div class="card qtcard stack" style="gap:18px">
-    <div class="stack" style="gap:10px"><label class="qf"><span>Sender</span>${sender}</label>${sdPanel}</div>
-    <div><div class="seg seg2" role="group" aria-label="Lookup type"><button class="${q.mode==='contact'?'on':''}" data-act="qtMode" data-v="contact">Look up contact</button><button class="${q.mode==='address'?'on':''}" data-act="qtMode" data-v="address">Look up address</button></div></div>
-${q.mode==='contact'?`<div><label class="qf" for="qtdest"><span>Contact name</span></label><div class="pw fw" style="max-width:none;margin-top:6px"><input class="field" id="qtdest" data-in="qtdq" placeholder="Enter name or code to search the address book" value="${esc(q.dq)}" autocomplete="off" style="width:100%"><div class="pop qtsug" id="qtsug" ${q.sug?'':'hidden'}>${q.sug?qtSugHtml():''}</div></div></div>
-    <div><label class="qf" for="qtstreet"><span>Destination address <span class="req">*</span></span></label><div class="pw fw" style="max-width:none;margin-top:6px"><span class="ficon" style="top:12px">${ico('search')}</span><input class="field search finput" id="qtstreet" data-in="qtD" data-f="street" placeholder="Street address" value="${esc(d.street||'')}" autocomplete="off" style="${E.dest?'border-color:var(--danger)':''}"></div>${fe('dest')}</div>`:`    <div><label class="qf" for="qtdest"><span>Destination address <span class="req">*</span></span></label><div class="pw fw" style="max-width:none;margin-top:6px"><span class="ficon" style="top:12px">${ico('search')}</span><input class="field search finput" id="qtdest" data-in="qtdq" placeholder="${q.mode==='contact'?'Search the address book by name':'Start typing an address'}" value="${esc(q.dq)}" autocomplete="off" style="${E.dest?'border-color:var(--danger)':''}"><div class="pop qtsug" id="qtsug" ${q.sug?'':'hidden'}>${q.sug?qtSugHtml():''}</div></div>${fe('dest')}</div>`}
-    <div class="fgrid" style="grid-template-columns:1fr 2fr"><label class="qf"><span>Postcode <span class="req">*</span></span><input class="field" data-in="qtD" data-f="pc" value="${esc(d.pc)}" placeholder="2000" inputmode="numeric" style="${E.pc?'border-color:var(--danger)':''}">${fe('pc')}</label><label class="qf"><span>Country <span class="req">*</span></span><select class="select" data-in="qtD" data-f="country">${['Australia','New Zealand','United States','United Kingdom','Singapore'].map(x=>`<option ${d.country===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
-    <div><button class="linkbtn" data-act="qtMore" style="font-weight:500;font-size:13px">More address details ${ico('down')}</button>${more}</div>
-    <div><h3 class="qt-ph" style="margin:0 0 10px">Packages</h3><div class="tbl-wrap"><table class="qtpk"><thead><tr><th>Packaging</th><th>Qty</th><th>L (cm)</th><th>W (cm)</th><th>H (cm)</th><th>WGT (kg)</th><th>Cubic wt (kg)</th><th></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total</td><td>${t.n}</td><td></td><td></td><td></td><td>${t.kg}</td><td class="qtcub">${Math.round(q.pk.reduce((a,p)=>a+(+p.qty||0)*cubKg(p.l,p.w,p.h),0)*10)/10}</td><td></td></tr></tfoot></table></div>${fe('pk')}<div style="margin-top:12px"><button class="btn" data-act="qtAdd">Add package</button></div></div>
-    <button class="btn ${q.rates&&!q.stale&&!q.label?'':'primary'}" style="width:100%;height:44px;font-size:12px" data-act="qtRates">Get rates ${ico('left').replace('<svg','<svg style="transform:rotate(180deg)"')}</button>
-  </div>`;
+  const search=(id,label,a,key)=>`<label class="lbl" for="${id}">${label}</label>
+    <div class="qt-search" ${a.pc?`data-address="${esc(qtAddress(a))}"`:''}>${ico('search')}<input class="field${E[key]?' bad':''}" id="${id}" data-in="${id}" value="${esc(a.query??qtAddress(a))}" placeholder="Search by suburb or postcode" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-options" aria-required="true" ${E[key]?`aria-invalid="true" aria-describedby="${id}-error"`:''}>
+      <div class="pop qtsug" role="listbox" aria-label="${label} addresses" id="${id}-options" hidden></div></div>
+    ${E[key]?`<div class="qsr-er" id="${id}-error" data-qt-err="${key}" role="alert">${esc(E[key])}</div>`:''}`;
+  const srCard=`<div class="oc qtsr"><div class="qsr4"><div class="qsr">
+    ${search('qtS','From',q.fromD,'spc')}
+  </div><button type="button" class="iconbtn qtswap" data-act="qtSwap" aria-label="Swap From and To" title="Swap From and To">${ico('swap')}</button><div class="qsr">
+    ${search('qtD','To',d,'pc')}
+  </div></div></div>`;
+  const pkOpen=true;
+  const qin=(f,i,v,lab)=>`<input class="field itx-i" type="number" min="${f==='qty'?1:0}" step="${f==='qty'?1:'any'}" data-in="qtP" data-f="${f}" data-i="${i}" value="${v}" aria-label="${lab}, package ${i+1}">`;
+  const rows=q.pk.map((p,i)=>`<tr><td class="itx-c1"><select class="select" data-in="qtPre" data-i="${i}" aria-label="Packaging, package ${i+1}"><option value="">Custom</option>${pre.map(b=>`<option value="${b.id}" ${p.pre===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></td><td>${qin('qty',i,p.qty,'Qty')}</td><td>${qin('kg',i,p.kg,'Weight')}</td><td>${qin('l',i,p.l,'Length')}</td><td>${qin('w',i,p.w,'Width')}</td><td>${qin('h',i,p.h,'Height')}</td><td><input class="field itx-i qtref" type="text" data-in="qtP" data-f="ref" data-i="${i}" value="${esc(p.ref||'')}" aria-label="Reference, package ${i+1}"></td><td data-cubw>${cubKg(p.l,p.w,p.h)}</td><td class="itx-a"><span class="qtpk-acts"><button class="btn sm" data-act="qtPP" data-v="${i}" data-popbtn aria-haspopup="dialog" aria-expanded="${S.pop==='qtpp'&&S.qtPP&&S.qtPP.i===i}">Use product pack</button><button class="btn sm" data-act="qtDel" data-v="${i}" ${q.pk.length>1?'':'disabled'}>Remove</button></span></td></tr>`).join('');
+  const pkCard=`<div class="oc itx pkc qtpkc">
+    <div class="qtpk-scroll"><table class="itx-t pkt ed-on"><thead>
+      <tr class="itx-h1${pkOpen?' op':''}"><th class="itx-c1"><h2 class="qt-ch qtpk-t">Packages</h2></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th class="itx-a"></th></tr>
+      ${pkOpen?`<tr class="itx-h2"><th class="itx-c1">Packaging</th><th>Qty</th><th>WGT <span class="qt-unit">(kg)</span></th><th>L <span class="qt-unit">(cm)</span></th><th>W <span class="qt-unit">(cm)</span></th><th>H <span class="qt-unit">(cm)</span></th><th>Reference</th><th><span class="qt-l">Cubic wt</span> <span class="qt-unit">(kg)</span></th><th class="itx-a"></th></tr>`:''}</thead>
+      ${pkOpen?`<tbody>${rows}<tr class="itx-tot"><td class="itx-c1">Total</td><td data-qt-total="n">${t.n}</td><td data-qt-total="kg">${t.kg}</td><td></td><td></td><td></td><td></td><td data-qt-total="cubic">${t.cubic}</td><td class="itx-a"></td></tr></tbody>`:''}
+    </table></div>
+    ${E.pk?`<div class="itx-notes" data-qt-err="pk"><div class="qsr-er" role="alert">${esc(E.pk)}</div></div>`:''}
+    <div class="itx-foot">
+      ${pkOpen?`<button class="btn" data-act="qtAdd">${ico('plus')}Add package</button>`:''}
+      <button class="btn${q.rates&&!q.stale&&!q.label?'':' primary'}" data-act="qtRates">Get rates</button>
+    </div></div>`;
   let right;
-  if(q.label){const L=q.label,c=CARR[L.c];right=`<div class="card" style="padding:16px;border-color:var(--ok)"><div class="row2" style="gap:10px"><span class="chip ok">Label created</span><span class="sub">${L.printed?'Sent to the printer':'Not printed yet'}</span></div><div class="row2" style="gap:12px;margin-top:14px"><span class="cdot" style="background:${c.color}">${c.name[0]}</span><div><b>${esc(c.name)}</b><div class="sub">${esc(L.svc)} · ${money(L.price)}</div></div></div><dl class="kv" style="margin-top:14px"><dt>Tracking</dt><dd class="mono"><b>${L.tn}</b></dd><dt>From</dt><dd>${esc(q.from)}</dd><dt>To</dt><dd>${esc([d.street,[d.suburb,d.state,d.pc].filter(Boolean).join(' ')].filter(Boolean).join(', '))}</dd><dt>Packages</dt><dd>${L.n} · ${L.kg} kg</dd></dl></div><div class="qtft">${L.printed?'':'<button class="btn primary" data-act="qtPrint">Print label</button>'}<button class="btn" data-act="qtNew">New quote</button></div>`}
-  else if(!q.rates)right=`<div class="qtempty">${qtTruck}<b>Carrier rates will appear here</b>Add a destination and package details, then select Get rates.</div>`;
-  else{const R=q.rates,min=Math.min(...R.ok.map(x=>x.price));
-    const ordr=R.ok.map((_,i)=>i);if(q.desc)ordr.reverse();
-    const sel=q.sel!=null&&R.ok[q.sel]?R.ok[q.sel]:null;
-    right=(q.stale?'<div class="note warn" style="margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>The details changed after these rates. Select Get rates again.</span></div>':'')+`<div class="qttbl"><div class="qth"><span>Carrier and service</span><button type="button" class="qtsort" data-act="qtSort" aria-label="Sort by rate">Rate ${ico(q.desc?'down':'up')}</button></div>`+ordr.map(i=>{const x=R.ok[i],c=CARR[x.c];const row=`<button class="qtrate ${q.sel===i?'on':''}" data-act="qtSel" data-v="${i}"><span class="cdot" style="background:${c.color}">${c.name[0]}</span><span style="min-width:0"><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${esc(c.name)}</b></span><div class="sub">${esc(x.svc)}${selTag(q.sel===i)}</div></span><span style="margin-left:auto"></span>${lowTag(x.price===min)}<span class="px" style="margin-left:8px">${money(x.price)}</span></button>`;if(!c.bd)return row;const key='q:'+x.c;return `<div class="qtrw ${q.sel===i?'on':''}">${row}${bdToggle(key,x.c)}${bdPanel(key,x.c,q.pk,x.fr,qtType(q),d.state||stateFromPc(d.pc))}</div>`}).join('')+`</div>`
-    +(R.na.length?`<div class="sub" style="margin-top:14px"><b>Not available</b>${R.na.map(x=>`<div>${esc(CARR[x.c].name)}: ${esc(x.why)}</div>`).join('')}</div>`:'')
-    +`<div class="qtbar"><div class="qtbl">${sel?`<b>${esc(CARR[sel.c].name)} · ${esc(sel.svc)}</b><div class="sub">Selected rate <span class="chip qtchip" title="Incl. GST, estimate only">${money(sel.price)}</span></div>`:`<b>No service selected</b><div class="sub">Select a service above to continue.</div>`}</div><div class="qtbb">${sel&&!q.stale?`<button class="btn primary" data-act="qtCreateOrder">Create order ${ico('left').replace('<svg','<svg style="transform:rotate(180deg)"')}</button>`:`<button class="btn primary" disabled>Create order</button>`}</div></div>`}
-  return `<p class="note" style="margin:0 0 16px;font-size:14px">Compare carrier rates before you create an order.</p><div class="qtgrid">${left}<div class="card qtcard"><h2 class="qt-ch" style="margin:0 0 4px">Choose a carrier</h2>${q.rates&&!q.label?'<p class="sub" style="margin:0 0 16px">Compare available services and select one</p>':'<div style="height:12px"></div>'}${right}</div></div>`}
+  if(q.label){const L=q.label,c=CARR[L.c];right=`<div class="card" style="padding:16px;border-color:var(--ok)"><div class="row2" style="gap:10px"><span class="chip ok">Label created</span><span class="sub">${L.printed?'Sent to the printer':'Not printed yet'}</span></div><div class="row2" style="gap:12px;margin-top:14px"><span class="cdot" style="background:${c.color}">${c.name[0]}</span><div><b>${esc(c.name)}</b><div class="sub">${esc(L.svc)} · ${money(L.price)}</div></div></div><dl class="kv" style="margin-top:14px"><dt>Tracking</dt><dd class="mono"><b>${L.tn}</b></dd><dt>From</dt><dd>${esc(qtAddress(q.fromD))}</dd><dt>To</dt><dd>${esc(qtAddress(d))}</dd><dt>Packages</dt><dd>${L.n} · ${L.kg} kg</dd></dl></div><div class="qtft">${L.printed?'':'<button class="btn primary" data-act="qtPrint">Print label</button>'}<button class="btn" data-act="qtNew">New quote</button></div>`}
+  else right=qtRatesPanel(q);
+  /* v1084 top / bottom: one full-width card (From / To on one row, Packages under it); Carrier rates below with a fixed-height list that scrolls */
+  return `<div class="stack qtA"><div class="oc qtship">${srCard}${pkCard}</div>
+    <section class="oc qtrm qtfix${q.rates||q.label?'':' qtrm-empty'}" aria-label="Carrier rates"><h2 class="qt-ch">Carrier rates</h2><div id="qt-results">${right}</div></section></div>`}
+/* v1084 Use product pack (Quote): search the products and copy the chosen product's packaging into the package row */
+const qtPPList=()=>S.products.filter(p=>!p.deleted&&!p.unmapped).filter(p=>{const k=shipPk(p);return k.length&&k.every(x=>x.l>0&&x.w>0&&x.h>0&&x.kg>0)});
+function qtPPItems(){const m=S.qtPP,t=String(m&&m.q||'').trim().toLowerCase();const L=qtPPList().filter(p=>!t||(p.name+' '+p.sku+' '+(p.bc||'')).toLowerCase().includes(t)).slice(0,6);
+  if(!L.length)return '<div class="sub itnone">No products match.</div>';
+  return L.map(p=>`<button type="button" data-act="qtPPPick" data-v="${esc(p.sku)}" role="option">${esc(p.name)}<span class="sub mono" style="margin-left:auto">${esc(p.sku)}</span></button>`).join('')}
+function qtPPHtml(){const m=S.qtPP;if(S.pop!=='qtpp'||!m||S.route!=='quotes')return '';
+  return `<div class="pop qtpp" role="dialog" aria-label="Use product pack" style="top:${m.top}px;left:${m.left}px"><div class="qtpp-q">${ico('search')}<input class="field" id="qtpp-q" placeholder="Search by product name or SKU" autocomplete="off" value="${esc(m.q||'')}" aria-label="Search products"></div><div class="qtpp-l" id="qtpp-l" role="listbox" aria-label="Products">${qtPPItems()}</div></div>`}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='qtpp-q'&&S.qtPP){S.qtPP.q=e.target.value;const l=document.getElementById('qtpp-l');if(l)l.innerHTML=qtPPItems()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.pop==='qtpp'){S.pop=null;render()}});
+
+/* Update Quote inputs in place: rendering on blur would remove the next click target. */
+function qtInput(el,picked){
+  const q=S.qt,{in:k,f,i}=el.dataset,err=k==='qtP'?'pk':k==='qtS'?'spc':'pc';
+  if(k==='qtP'){
+    if(f==='ref'){q.pk[+i].ref=el.value;return}
+    q.pk[+i][f]=parseFloat(el.value)||0;
+    const totals=qtTotals();
+    document.querySelectorAll('[data-qt-total]').forEach(td=>td.textContent=totals[td.dataset.qtTotal]);
+  }else{
+    const options=!picked&&el.value.trim()?qtMatches(el.value):[];
+    const a=picked||qtTypedAddress(el.value,options);
+    q[qtSide(el)]=picked||{...a,query:el.value};
+    qtDropdown(el,!picked&&el.value.trim()&&(options.length||!a.pc)?options:null);
+    if(a.pc)el.parentElement.dataset.address=qtAddress(a);
+    else delete el.parentElement.dataset.address;
+  }
+  if(q.err[err]){
+    delete q.err[err];el.classList.remove('bad');el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');
+    document.querySelector(`[data-qt-err="${err}"]`)?.remove();
+  }
+  if(q.rates&&!q.stale&&!q.label){
+    q.stale=true;
+    document.querySelector('[data-act=qtRates]').classList.add('primary');
+    document.getElementById('qt-results').innerHTML=qtRatesPanel(q);
+  }
+}
 /* ---------- analytics ---------- */
 const AN_END=new Date(2026,9,21),AN_N=90;
 const anFmtD=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
@@ -4169,7 +4517,7 @@ function addressPage(){
 function abAddrList(q){q=(q||'').trim().toLowerCase();const seen=new Set(),out=[];
   S.ab.forEach(c=>out.push({street:c.street,suburb:c.suburb,state:c.state,pc:c.pc}));S.orders.forEach(o=>{if(o.delivery==='pickup')return;try{const a=addrOf(o);out.push({street:a.street,suburb:a.suburb,state:a.state,pc:a.pc})}catch(_){}});QT_ADDR.forEach(a=>out.push(a));
   return out.filter(a=>a.street&&a.state&&!seen.has(a.street+a.pc)&&seen.add(a.street+a.pc)).filter(a=>!q||(a.street+' '+a.suburb+' '+a.state+' '+a.pc).toLowerCase().includes(q)).slice(0,6)}
-function abSugHtml(){const m=S.modal,l=abAddrList(m&&m.as);if(m)m.sugL=l;return l.length?l.map((x,i)=>`<button type="button" data-act="abAsPick" data-v="${i}"><b>${esc(x.street)}</b><span class="sub">${esc(x.suburb+' '+x.state+' '+x.pc)}</span></button>`).join(''):'<div class="sub" style="padding:8px 10px">No matches. Enter the address by hand below.</div>'}
+function abSugHtml(){const m=S.modal,l=abAddrList(m&&m.as);if(m)m.sugL=l;return l.length?l.map((x,i)=>`<button type="button" data-act="abAsPick" data-v="${i}"><span>${esc(sugAddr(x.street,x.suburb,x.state,x.pc))}</span></button>`).join(''):'<div class="sub" style="padding:8px 10px">No matches. Enter the address by hand below.</div>'}
 function abModal(m){
   const f=m.f,E=m.err||{};const AU=['NSW','VIC','QLD','SA','WA','TAS','NT','ACT'];
   const inp=(k,extra)=>`<div><input class="field" id="ab-${k}" data-in="abF" data-f="${k}" value="${esc(f[k]||'')}" autocomplete="off" ${extra||''} style="${E[k]?'border-color:var(--danger)':''}">${E[k]?`<div class="qterr">${E[k]}</div>`:''}</div>`;
@@ -4381,7 +4729,7 @@ function coErrs(){const d=AC().co.d||{},e={};if(!String(d.name||'').trim())e.nam
   if(String(d.pc||'').trim()&&!/^\d{4}$/.test(String(d.pc).trim()))e.pc='Enter a 4-digit postcode.';return e}
 const SA_SUGG=[{a1:'1 Martin Place',sub:'Sydney',st:'NSW',pc:'2000'},{a1:'200 Collins Street',sub:'Melbourne',st:'VIC',pc:'3000'},{a1:'180 Ann Street',sub:'Brisbane City',st:'QLD',pc:'4000'},{a1:'1 King William Street',sub:'Adelaide',st:'SA',pc:'5000'},{a1:'140 St Georges Terrace',sub:'Perth',st:'WA',pc:'6000'},{a1:'22 Chisholm Crescent',sub:'Narre Warren',st:'VIC',pc:'3805'},{a1:'1 Warehouse Way',sub:'Alexandria',st:'NSW',pc:'2015'}];
 function saSuggHtml(q){q=(q||'').trim().toLowerCase();if(q.length<2)return '';const r=SA_SUGG.map((a,i)=>[a,i]).filter(([a])=>(a.a1+' '+a.sub+' '+a.st+' '+a.pc).toLowerCase().includes(q));
-  return r.length?r.map(([a,i])=>`<button type="button" class="fs-opt" data-act="saPickAddr" data-v="${i}">${esc(a.a1+', '+a.sub+' '+a.st+' '+a.pc)}</button>`).join(''):'<div class="sub" style="padding:6px 8px">No matching addresses. Enter the address manually below.</div>'}
+  return r.length?r.map(([a,i])=>`<button type="button" class="fs-opt" data-act="saPickAddr" data-v="${i}">${esc(sugAddr(a.a1,a.sub,a.st,a.pc))}</button>`).join(''):'<div class="sub" style="padding:6px 8px">No matching addresses. Enter the address manually below.</div>'}
 function saErrs(){const d=AC().sa.ed||{},e={};const t=k=>String(d[k]||'').trim();
   if(!t('name'))e.name='Enter a name for this address.';
   if(!t('ph'))e.ph='Enter a phone number.';else if(!/^[+\d][\d\s()-]{7,}$/.test(t('ph')))e.ph='Enter a valid phone number.';
@@ -4724,7 +5072,7 @@ function checkAddr(o,quiet){const T='Invalid address';const has=o.tags.includes(
   if(!pr.length&&has){o.tags=o.tags.filter(t=>t!==T);if(!quiet)hist(o,'Address check passed. Invalid address tag removed')}
   return pr}
 const addrStat=pr=>pr.length?`<span class="chip bad">Invalid address</span><div class="addrwhy"><ul>${pr.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`:'<span class="chip ok">Valid address</span>';
-const tagCls=t=>t==='Hold'?'warn':SYS_TAGS.includes(t)?'bad':t==='Unclassified item'?'warn':'tag';
+const tagCls=t=>t==='Hold'?'warn':SYS_TAGS.includes(t)?'bad':'tag';
 const addrLine=o=>{if(o.delivery==='pickup')return 'Collect from warehouse';const a=addrOf(o);return [a.street,a.suburb,(a.state+' '+a.pc).trim(),'Australia'].filter(x=>x&&String(x).trim()).join(', ')};
 const monthOf=o=>{const m=parseInt(o.date.slice(3,5),10);return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' 20'+o.date.slice(6,8)};
 const editable=o=>(o.status==='new'||o.status==='short')&&!purchased(o);
@@ -4772,7 +5120,7 @@ const FFIELDS=[
  ['source','Source','opt',o=>[o.channel].filter(Boolean),()=>uq(S.orders.map(o=>o.channel))],
  ['carrier','Carrier','opt',o=>o.carrier?[CARR[o.carrier].name]:[],()=>uq(S.orders.map(o=>o.carrier?CARR[o.carrier].name:''))],
  ['tag','Tag','opt',o=>hasPkgInfo(o)?o.tags.concat('Has package info'):o.tags,()=>uq(S.orders.flatMap(o=>o.tags)).concat(['Has package info'])],
- ['size','Size class','opt',o=>ocids(o).map(clsLabelOf),()=>clsList().map(c=>c.name).concat(['Pickup','Unclassified'])],
+ ['size','Size class','opt',o=>ocids(o).map(clsLabelOf),()=>clsList().map(c=>c.name).concat(['Unclassified'])],
  ['date','Order date','date',o=>oIso(o)],
  ['iqty','Item qty','num',o=>[o.items.reduce((a,i)=>a+(+i.qty||0),0)]],
  ['pqty','Package qty','num',o=>[oPk(o).length]],
@@ -4905,7 +5253,7 @@ function ordersPage(){
    </div>
    <div class="actions">
     ${S.tab==='short'?`<button class="btn" data-act="releaseAll" ${sortedOrders().length?'':'disabled'}>Release all</button>`:''}
-    ${S.tab==='printed'?`<button class="btn" data-act="dispAll" ${dispatchable().length?'':'disabled'}>Dispatch all</button>`:(S.tab==='shipped'||S.tab==='archived'||S.tab==='short')?'':`<button class="btn" data-act="suggestModal">Suggested merges</button>`}<button class="btn" data-act="pjList">View pick jobs</button>
+    ${S.tab==='printed'?'':(S.tab==='shipped'||S.tab==='archived'||S.tab==='short')?'':`<button class="btn" data-act="suggestModal">Suggested merges</button>`}<button class="btn" data-act="pjList">View pick jobs</button>
     <div class="pw"><button class="btn" data-act="pop" data-v="import" data-popbtn aria-haspopup="menu">Import orders${ico('down')}</button>${S.pop==='import'?`<div class="pop menu right slim"><button data-act="syncOpen">From integration</button><button data-act="csvOrders">From CSV</button></div>`:''}</div>
     <button class="btn primary" data-act="createModal">${ico('plus')}Create order</button>
    </div>
@@ -4926,7 +5274,7 @@ function selBar(){
   if(t==='new')b=`<button class="btn sm primary" data-act="labelsModal">Print labels</button>${bu}${ps}`+more(mi('packModal','Print packing slip')+mi('holdSel','Put on hold')+mi('pkgBulk','Update packages')+mi('tagsSel','Edit tags')+hr+mi('mergeSel','Merge orders')+hr+mi('archiveSel','Archive orders')+mi('deleteSelAsk','Delete orders','danger'));
   if(t==='short')b=`<button class="btn sm primary" data-act="releaseSel">Release to new</button>${bu}`+more(mi('pkgBulk','Update packages')+mi('tagsSel','Edit tags')+hr+mi('archiveSel','Archive orders')+mi('deleteSelAsk','Delete orders','danger'));
   if(t==='printed')b=`<button class="btn sm primary" data-act="dispSel">Dispatch orders</button><button class="btn sm" data-act="archiveSel">Archive orders</button>`+more(mi('wbSel','Writeback to source')+mi('reprintModal','Reprint label')+mi('pickModal','Create pick job')+mi('packModal','Print packing slip')+mi('tagsSel','Edit tags')+hr+mi('dropLabelSelAsk','Delete label','danger'));
-  if(t==='shipped'){const mn=shippedManifestable(selIds()).length;b=`<button class="btn sm primary" data-act="manifestSel" ${mn?'':'disabled title="The selected orders are already on a manifest or have no purchased label"'}>Manifest orders</button><button class="btn sm" data-act="archiveSel">Archive orders</button>`+more(mi('wbSel','Writeback to source')+mi('reprintModal','Reprint labels')+mi('packModal','Print packing slip'))}
+  if(t==='shipped'){const mn=shippedManifestable(selIds()).length;b=`<button class="btn sm primary" data-act="manifestSel" ${mn?'':'disabled title="The selected orders are already on a manifest or have no purchased label"'}>Submit manifest</button><button class="btn sm" data-act="archiveSel">Archive orders</button>`+more(mi('wbSel','Writeback to source')+mi('reprintModal','Reprint labels')+mi('packModal','Print packing slip'))}
   if(t==='archived')b=`<button class="btn sm" data-act="restoreSel">Restore orders</button>${S.archSub==='unshipped'?`<button class="btn sm danger" data-act="deleteSelAsk">Delete orders</button>`:''}`;
   return `<div class="selbar"><b>${n} selected</b>${b}<button class="linkbtn" data-act="clearSel" style="margin-left:auto">Clear</button></div>`;
 }
@@ -4935,7 +5283,9 @@ function hintLine(){return ''}
 const ordCt=()=>'orders-'+S.tab+(S.tab==='archived'?'-'+S.archSub:'');
 function ordDef(){const k=S.tab==='archived'?(S.archSub==='shipped'?'shipped':'new'):S.tab;const pjOn=S.tab==='new'||S.tab==='printed';
   const base=['Order date','Pick job','Source','Customer','Items','Packages','Carrier'];
-  if(k==='printed'||k==='shipped')return {o:base.concat(['Manifest','Writeback','Order note','Tags']).join(','),h:'Source,Packages'+(pjOn?'':',Pick job')};
+  /* v1081 Printed has no Manifest column until Open consignments comes back */
+  if(k==='printed')return {o:base.concat(['Writeback','Order note','Tags']).join(','),h:'Source,Packages'+(pjOn?'':',Pick job')};
+  if(k==='shipped')return {o:base.concat(['Manifest','Writeback','Order note','Tags']).join(','),h:'Source,Packages'+(pjOn?'':',Pick job')};
   return {o:base.concat(['Order note','Tags']).join(','),h:'Source'+(pjOn?'':',Pick job')}}
 function tableBlock(){
   const isShort=S.tab==='short';
@@ -4943,7 +5293,7 @@ function tableBlock(){
   let strip='';
   let bar;if(S.tab==='short')bar=(S.sel.size?selBar():'');else bar=S.sel.size?selBar():strip;
   if(!rows.length)return bar+hvEmpty();
-  return bar+`<div class="tbl-wrap"><table class="otbl" data-ct="${ordCt()}" data-deforder="${ordDef().o}" data-defhide="${ordDef().h}"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" data-act="toggleAll" ${all?'checked':''} aria-label="Select all"></th>${sth('orders','no','Order #','lk lk2')}${sth('orders','date','Order date')}${sth('orders','channel','Source')}${sth('orders','customer','Customer')}<th>Items</th>${isShort?sth('orders','carrier','Carrier')+'<th>Packages</th>':sth('orders','carrier','Carrier')+'<th>Packages</th>'}${S.tab==='printed'||shipCols()?'<th>Manifest</th><th>Writeback</th>':''}<th>Tags</th><th>Order note</th><th>Pick job</th>${S.tab==='new'||S.tab==='short'||S.tab==='printed'?'<th class="rt rtp">Actions</th>':''}<th class="rt rtt"></th></tr></thead><tbody>${rows.map(isShort?holdRowHtml:newRowHtml).join('')}</tbody></table></div>`;
+  return bar+`<div class="tbl-wrap"><table class="otbl" data-ct="${ordCt()}" data-deforder="${ordDef().o}" data-defhide="${ordDef().h}"><thead><tr><th class="lk lk1" style="width:36px"><input type="checkbox" data-act="toggleAll" ${all?'checked':''} aria-label="Select all"></th>${sth('orders','no','Order #','lk lk2')}${sth('orders','date','Order date')}${sth('orders','channel','Source')}${sth('orders','customer','Customer')}<th>Items</th>${isShort?sth('orders','carrier','Carrier')+'<th>Packages</th>':sth('orders','carrier','Carrier')+'<th>Packages</th>'}${shipCols()?'<th>Manifest</th>':''}${S.tab==='printed'||shipCols()?'<th>Writeback</th>':''}<th>Tags</th><th>Order note</th><th>Pick job</th>${S.tab==='new'||S.tab==='short'||S.tab==='printed'?'<th class="rt rtp">Actions</th>':''}<th class="rt rtt"></th></tr></thead><tbody>${rows.map(isShort?holdRowHtml:newRowHtml).join('')}</tbody></table></div>`;
 }
 function carrierCell(o){
   if(o.delivery==='pickup'&&o.flow)return `<div class="carrier"><span class="cdot" style="background:${CARR.pickup.color}">P</span><div>Pickup<div class="sub">${purchased(o)?'Plain label printed':'Plain label'}</div></div></div>`;
@@ -5058,7 +5408,7 @@ function odShort(d){const t=odFmt(d);return t===d?d:'<span class="nofix">'+t+'</
 /* ---------- Hold page, ShipNova design style: two-line cells, icon + text for problems, only the order number opens the order ---------- */
 const HV_TONE={stock:'danger',unmapped:'danger',address:'warning',manual:'neutral'};
 const hvPlain=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-const TAG_LOCK=['Invalid address','Out of stock','Listing not linked','Hold','Unclassified item'];
+const TAG_LOCK=['Invalid address','Out of stock','Listing not linked','Hold'];
 const noteCell=o=>{const t=`<span class="hv-l1 hv-clip hv-note" title="${esc(o.note||'')}">${o.note?esc(o.note):'&nbsp;'}</span>`;return o.status==='archived'?`<td>${t}</td>`:`<td><button class="cell" data-act="noteEdit" data-id="${o.id}" title="Edit order note">${t}</button></td>`};
 const fcell=(o,act,title,inner)=>(o.status==='new'||o.status==='short')?`<button class="cell" data-act="${act}" data-id="${o.id}" title="${title}">${inner}</button>`:inner;
 function hvTagCell(o,shown,warn){
@@ -5154,7 +5504,7 @@ function newRowHtml(o){
    <td>${fcell(o,'itemsEdit',esc(items),`<span class="hv-l1 hv-clip">${unlIc(o)}${oosIc(o)}${esc(items)}</span>`)}</td>
    ${hvCarrierCell(o)}
    <td>${fcell(o,'pkgOpen','Edit packages · '+esc(ps.b),`<span class="hv-l1">${pkgList(o)||'&nbsp;'}</span>`)}</td>
-   ${S.tab==='printed'||shipCols()?hvManCell(o)+hvWbCell(o):''}${hvTagCell(o,tags,warnChips(o))}
+   ${shipCols()?hvManCell(o):''}${S.tab==='printed'||shipCols()?hvWbCell(o):''}${hvTagCell(o,tags,warnChips(o))}
    ${noteCell(o)}${pjCell(o)}
    ${S.tab==='new'||S.tab==='printed'?`<td class="rt rtp rtsh">${actionCell(o)}</td>`:''}<td class="rt rtt ${S.tab==='new'||S.tab==='printed'?'':'rtsh'}"><button class="iconsq sm" data-act="rowMenu" data-id="${o.id}" data-popbtn aria-haspopup="menu" aria-label="More actions for ${o.no}" title="More actions">${ico('dots')}</button></td></tr>`}
 function hvEmpty(){const f=nFilters(S.flt)||S.q||(S.holdRsn&&S.holdRsn!=='all');
@@ -5358,10 +5708,10 @@ function orderPage(){
   const tlCard=false?`<div class="oc tlc"><div class="tl-h"><b style="font-size:15px">Transit timeline</b><button class="iconbtn" data-act="sec" data-v="tlC" aria-expanded="${tlOpen}" aria-label="${tlOpen?'Collapse':'Expand'} transit timeline">${ico(tlOpen?'up':'down')}</button></div>${tlOpen?`<ol class="tl">${tlSt.map((x,i)=>`<li class="${i<tlCur?'todo':i===tlCur?'cur':'done'}"><span class="tl-dot"></span><span class="tl-n">${x}</span>${i===tlCur?`<span class="tl-t">Last updated: <span class="nofix">${tlWhen}</span></span>`:''}</li>`).join('')}</ol><button class="linkbtn tl-r" data-act="tlRefresh">${ico('refresh')}Refresh</button>`:''}</div>`:'';
   const nDraft=S.nd&&S.nd[o.id]!==undefined?S.nd[o.id]:(o.note||'');const nDirty=nDraft!==(o.note||'');const noteShow=!!(o.note||nDraft)||S.noteEdit===o.id;
   const docs=o.docs||[];const fsz=n=>n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':(Math.round(n/10485.76)/100)+' MB';
-  const docsSec=true?`<div class="osec odocs"><div class="odh"><h3>Documents</h3><button class="iconbtn odadd" data-act="docZone" aria-label="Upload documents" title="Upload documents" aria-expanded="${S.docZone===o.id}">${ico(S.docZone===o.id?'close':'plus')}</button><input type="file" id="odoc" multiple hidden></div>${S.docZone===o.id?`<label class="bsu-dz odz" for="odoc" data-dz4="1"><span class="bsu-dzi">${ico('upload')}</span><span>Drop files here or <span class="linkbtn">choose files</span></span></label>`:''}${docs.length?`<ul class="odl">${docs.map((d,i)=>`<li><span class="odn" title="${esc(d.name)}">${esc(d.name)}</span><span class="sub">${fsz(d.size||0)}</span><button class="iconbtn" data-act="docDelAsk" data-v="${i}" aria-label="Remove ${esc(d.name)}">${ico('close')}</button></li>`).join('')}</ul>`:''}</div>`:'';
+  const docsSec=!o.draft?`<div class="osec odocs"><div class="odh"><h3>Documents</h3><button class="iconbtn odadd" data-act="docZone" aria-label="Upload documents" title="Upload documents" aria-expanded="${S.docZone===o.id}">${ico(S.docZone===o.id?'close':'plus')}</button><input type="file" id="odoc" multiple hidden></div>${S.docZone===o.id?`<label class="bsu-dz odz" for="odoc" data-dz4="1"><span class="bsu-dzi">${ico('upload')}</span><span>Drop files here or <span class="linkbtn">choose files</span></span></label>`:''}${docs.length?`<ul class="odl">${docs.map((d,i)=>`<li><span class="odn" title="${esc(d.name)}">${esc(d.name)}</span><span class="sub">${fsz(d.size||0)}</span><button class="iconbtn" data-act="docDelAsk" data-v="${i}" aria-label="Remove ${esc(d.name)}">${ico('close')}</button></li>`).join('')}</ul>`:''}</div>`:'';
   const right=`<div class="stack">
    ${tlCard}<div class="oc"><div class="oc-row" style="border:0"><b style="font-size:15px">Order details</b></div>
-    <dl class="dl"><dt>Size class</dt><dd>${ochip(o)}</dd><dt>Order #${o.draft?' <span class="req">*</span>':''}</dt><dd${o.draft?' class="dnov"':''}>${o.draft?(S.dnoE?`<span class="dnorow"><input class="field dno-f${o.dnoErr?' bad':''}" id="d-no" value="${esc(S.dnoV==null?(o.dno||''):S.dnoV)}" maxlength="40" autocomplete="off" aria-label="Order number" ${o.dnoErr?'aria-invalid="true"':''}><span class="ivact"><button type="button" class="ivic ok" data-act="dnoOk" aria-label="Save order number" title="Save">${ico('check')}</button><button type="button" class="ivic" data-act="dnoX" aria-label="Discard changes to the order number" title="Discard changes">${ico('close')}</button></span></span>`:`<span class="dnorow"><span class="dnot">${esc(o.dno||'')}</span><button type="button" class="iconbtn dnoed" data-act="dnoEdit" aria-label="Edit order number" title="Edit order number">${ico('edit')}</button></span>`)+(o.dnoErr?`<span class="acerr dno-e">${ico('info')}${esc(o.dnoErr)}</span>`:''):o.no}</dd><dt>Platform</dt><dd>${esc(o.channel||'-')}</dd><dt>Order date</dt><dd class="mono"><span class="nofix">${odFmt(o.date)}</span></dd><dt>Last updated</dt><dd class="mono"><span class="nofix">${lastUpd(o)}</span></dd>${o.draft?'':`<dt>Pick job</dt><dd>${o.pj?`<button class="linkbtn" data-act="pjOpen" data-v="${o.pj}">${o.pj}</button>`:''}</dd>`}${!o.draft&&storeOf(o)?`<dt>Writeback</dt><dd>${o.wb?`Written back ${fmtDT(o.wb.t)}`:o.wbErr?`<span class="chip bad">Failed</span> <span class="sub">${esc(o.wbErr)}</span>`:wbOf(storeOf(o)).off?'<span class="sub">Disabled for this store</span>':'<span class="sub">Not written back</span>'}</dd>`:''}</dl>
+    <dl class="dl"><dt>Size class</dt><dd>${ochip(o)}</dd><dt>Order #${o.draft?' <span class="req">*</span>':''}</dt><dd${o.draft?' class="dnov"':''}>${o.draft?(S.dnoE?`<span class="dnorow"><input class="field dno-f${o.dnoErr?' bad':''}" id="d-no" value="${esc(S.dnoV==null?(o.dno||''):S.dnoV)}" maxlength="40" autocomplete="off" aria-label="Order number" ${o.dnoErr?'aria-invalid="true"':''}><span class="ivact"><button type="button" class="ivic ok" data-act="dnoOk" aria-label="Save order number" title="Save">${ico('check')}</button><button type="button" class="ivic" data-act="dnoX" aria-label="Discard changes to the order number" title="Discard changes">${ico('close')}</button></span></span>`:`<span class="dnorow"><span class="dnot">${esc(o.dno||'')}</span><button type="button" class="iconbtn dnoed" data-act="dnoEdit" aria-label="Edit order number" title="Edit order number">${ico('edit')}</button></span>`)+(o.dnoErr?`<span class="acerr dno-e">${ico('info')}${esc(o.dnoErr)}</span>`:''):o.no}</dd><dt>Source</dt><dd>${esc(o.channel||'-')}</dd>${o.draft?'':`<dt>Order date</dt><dd class="mono"><span class="nofix">${odFmt(o.date)}</span></dd>`}${o.draft?'':`<dt>Last updated</dt><dd class="mono"><span class="nofix">${lastUpd(o)}</span></dd>`}${o.draft?'':`<dt>Pick job</dt><dd>${o.pj?`<button class="linkbtn" data-act="pjOpen" data-v="${o.pj}">${o.pj}</button>`:''}</dd>`}${!o.draft&&storeOf(o)?`<dt>Writeback</dt><dd>${o.wb?`Written back ${fmtDT(o.wb.t)}`:o.wbErr?`<span class="chip bad">Failed</span> <span class="sub">${esc(o.wbErr)}</span>`:wbOf(storeOf(o)).off?'<span class="sub">Disabled for this store</span>':'<span class="sub">Not written back</span>'}</dd>`:''}</dl>
     <div class="osec onotesec"><div class="odh"><h3>Notes</h3>${noteShow||o.status==='archived'?'':`<button class="iconbtn odadd" data-act="noteAdd" aria-label="Add note" title="Add note">${ico('plus')}</button>`}</div>${noteShow?`<textarea class="field" id="o-note" data-in="note" rows="3" style="height:auto;padding:8px 12px;width:100%;margin-top:8px" placeholder="Add a note" ${o.status==='archived'?'disabled':''}>${esc(nDraft)}</textarea><div class="oed-foot" id="o-note-foot" ${nDirty||S.noteOpen===o.id?'':'hidden'}><button class="btn sm" data-act="noteCancel">Discard</button><button class="btn sm primary" data-act="noteSave" data-dw="noteInl" data-dwk="${(o.note||'').length}_${(o.hist||[]).length}" disabled>Save</button></div>`:o.status==='archived'?'<span class="sub">No notes</span>':''}</div>
     <div class="osec"><h3>Shipping breakdown</h3>${shipBreak(noCar||qd?Object.assign({},o,{carrier:null}):o,a,total)}</div></div>
    <div class="oc otags">${docsSec}<div class="oc-row" style="border:0"><b style="font-size:15px">Tags</b>${S.tgBusy?'<span class="tgspin" role="status" aria-label="Updating tags"></span>':''}<button class="iconbtn" style="margin-left:auto" data-act="tagsOne" data-id="${o.id}" aria-label="Add tag" aria-expanded="${S.otg===o.id}">${ico(S.otg===o.id?'close':'plus')}</button>${S.otg===o.id?`<div class="otgp${S.tgBusy?' busy':''}"><div class="otgq"><span class="ficon">${ico('search')}</span><input class="field" id="otg-q" data-noclr="1" placeholder="Search or add tags" autocomplete="off" value="${esc(S.otgq||'')}" aria-label="Search tags"></div><div class="tg-dd" id="otg-dd" hidden></div></div>`:''}</div><div class="otg">${tags||'<span class="sub">No tags</span>'}</div></div></div>`;
@@ -5372,7 +5722,7 @@ function orderPage(){
    ${itemsCard(o,ed&&S.oscan!==o.id)}
    ${pk?sec('pack','Packages','No package',pkgBody,''):packCard(o,ed)}
    ${carrierCard}
-   ${sec('hist','History','',histBody)}
+   ${o.draft?'':sec('hist','History','',histBody)}
   </div>`;
   const held=o.status==='short';
   let foot;
@@ -5878,7 +6228,7 @@ function modalHtml0(m){
     const body=(n===1?`Order <b>${esc(os[0].no)}</b> will`:`<b>${n} orders</b> will`)+' be marked as shipped.';
     const sw=(act,label,on,ok)=>`<div class="dspd"><span>${label}</span><label class="switch"><input type="checkbox" role="switch" data-act="${act}" ${on&&ok?'checked':''} ${ok?'':'disabled'} aria-label="${label}"><span class="track"></span></label></div>`;
     return modalShell(`<div class="md-head"><h2>${title}</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body"><div class="dbody"><p style="margin:0">${body}</p>
-     <div class="dspl">${sw('dispDeduct','Adjust stock',m.deduct,trk)}${sw('dispManTog','Manifest',m.man,m.manOk)}${sw('dispWbTog','Writeback to source',m.wb,m.wbOk)}</div></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="dispGo">Dispatch</button></div>`,true);
+     <div class="dspl">${sw('dispDeduct','Adjust stock',m.deduct,trk)}${sw('dispManTog','Submit manifest',m.man,m.manOk)}${sw('dispWbTog','Writeback to source',m.wb,m.wbOk)}</div></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="dispGo">Dispatch</button></div>`,true);
   }
   if(m.type==='saveview')return modalShell(`<div class="md-head"><div><h2>Save as view</h2><div class="sub">Save selected filter criteria as a view so you can access it later.</div></div><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body stack svw"><label class="svw-f"><span class="svw-l">View name</span><input class="field${m.err?' bad':''}" id="sv-name" value="${esc(m.name||'')}" placeholder="e.g. TOLL to WA" maxlength="60" autocomplete="off">${m.err?`<span class="acerr">${ico('info')}${esc(m.err)}</span>`:''}</label><div class="svw-f"><span class="svw-l">View criteria</span><div class="svw-c">${m.rules.map(r=>`<span class="fchx fgr nox">${esc(fRuleText(r))}</span>`).join('')}</div></div></div><div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="saveViewGo" data-dw="saveViewGo" data-dwk="0" disabled>Save</button></div>`,true);
   if(m.type==='confirm')return modalShell(`<div class="md-head"><h2>${esc(m.title)}</h2><button class="x" data-act="${m.cancel||'closeModal'}" aria-label="Close">${ico('close')}</button></div><div class="md-body"><div class="dbody">${m.body}</div></div><div class="md-foot"><button class="btn" data-act="${m.cancel||'closeModal'}">Cancel</button><button class="btn ${m.danger?'danger':'primary'}" data-act="${m.act}">${esc(m.ok)}</button></div>`,true);
@@ -5977,9 +6327,9 @@ function modalHtml0(m){
       return head+l.map(o=>{const tr=trackAll(o);return `<tr><td><input type="checkbox" data-act="manTog" data-id="${o.id}" ${pick.includes(o.id)?'checked':''} aria-label="Include ${esc(o.no)}"></td><td class="mono" ${tr.length>1?`title="${esc(tr.join(', '))}"`:''}>${esc(tr[0]||'')}${tr.length>1?` <span class="sub">+${tr.length-1} more</span>`:''}</td><td class="mono">${esc(o.no)}</td><td>${parcelsOf(o)}</td></tr>`}).join('')};
     const tbl=`<div class="rs-scroll mfrs"><table class="rs-tbl ocm"><thead><tr><th><input type="checkbox" data-act="manAll" ${pn===el.length?'checked':''} aria-label="Select all consignments"></th><th>Tracking</th><th>Order #</th><th># of packages</th></tr></thead><tbody>${keys.map(grp).join('')}</tbody></table></div>`;
     const oc=m.src==='oc';
-    return modalShell(`<div class="md-head"><h2>${oc?'Create manifest':'Manifest orders'}</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body rsm">
+    return modalShell(`<div class="md-head"><h2>Submit manifest</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body rsm">
      <div class="dbody"><p style="margin:0">Carriers will be notified that these orders are ready for dispatch. This can't be undone. To change a manifest after it is created, contact customer support.</p></div>${!el.length?'<p class="note warn" style="margin:0">Nothing to manifest. The selected orders have no purchased label, or are already in a manifest.</p>':tbl+wbSw}</div>
-     <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="manifestGo" ${pn?'':'disabled'}>${oc?'Create manifest':'Manifest'}</button></div>`);
+     <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="manifestGo" ${pn?'':'disabled'}>Submit manifest</button></div>`);
   }
   if(m.type==='receiveOLD'){
     return modalShell(`<div class="md-head"><h2>Receive stock</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body">
@@ -6058,11 +6408,11 @@ function renderOverlay(){
   if(o)h+=`<div class="scrim" data-act="scrimDrawer"><div class="drawer" role="dialog" aria-label="Order ${o.no}">${drawerHtml(o)}</div></div>`;
   const pr=S.pdrawer?prod(S.pdrawer):null;
   if(pr)h+=`<div class="scrim" data-act="scrimProduct"><div class="drawer" role="dialog" aria-label="${esc(pr.name)}">${productDrawer(pr)}</div></div>`;
-  if(S.trkDr)h+=`<div class="scrim" data-act="scrimTrk"><div class="drawer" role="dialog" aria-label="Tracking">${trkDrawer()}</div></div>`;
+  if(S.trkDr)h+=`<div class="scrim" data-act="scrimTrk"><div class="drawer pjdr trkdr" role="dialog" aria-label="Tracking">${trkDrawer()}</div></div>`;
   if(S.modal)h+=modalHtml(S.modal);
   if(S.pvw)h+=pvwHtml();
   if(S.shd)h+=shdHtml(S.shd);
-  h+=colMenuHtml();h+=pfPopHtml();h+=ivfPopHtml();h+=pxfPopHtml();h+=ivRmHtml();h+=asnRmHtml();h+=asnLmHtml();h+=rowMenuHtml();h+=pxOverlay();
+  h+=colMenuHtml();h+=pfPopHtml();h+=ivfPopHtml();h+=pxfPopHtml();h+=trkfPopHtml();h+=qtPPHtml();h+=ivRmHtml();h+=asnRmHtml();h+=asnLmHtml();h+=rowMenuHtml();h+=pxOverlay();
   $('#overlay').innerHTML=h;pxPost();
 }
 
@@ -6214,7 +6564,7 @@ function workflowsPage(){
 
 /* ---------- manifests, products, search ---------- */
 /* ---------- tracking lookup ---------- */
-const TRK_ST=[['Label created','small'],['Picked up','large'],['In transit','large'],['Out for delivery','large'],['Delivered','ok']];
+const TRK_ST=[['Info received','small'],['Picked up','large'],['In transit','large'],['Out for delivery','large'],['Delivered','ok']];
 const TRK_EXC=['Delivery attempted, nobody was home','Address could not be found','Held at the depot for collection'];
 const TRK_SEED={'SO-20401':{stage:4},'SO-20403':{stage:3,exc:'Delivery attempted, nobody was home'},'SO-20391':{stage:4},
  'SO-20379':{stage:4},'SO-20380':{stage:4},'SO-20381':{stage:4},
@@ -6241,7 +6591,7 @@ function trkRows(terms){const rows=[],seen=new Set(),pool=S.orders.filter(trkBou
   terms.forEach(term=>{const t=term.toLowerCase();let hit=[];
     pool.forEach(o=>trackAll(o).forEach(n=>{if(n.toLowerCase()===t)hit.push({o,tn:n})}));
     if(!hit.length&&t.length>=3)pool.forEach(o=>trackAll(o).forEach(n=>{if(n.toLowerCase().includes(t))hit.push({o,tn:n})}));
-    if(!hit.length&&t.length>=2)S.orders.forEach(o=>{if(o.no.toLowerCase().includes(t)||(o.customer||'').toLowerCase().includes(t)){if(trkBought(o))trackAll(o).forEach(n=>hit.push({o,tn:n}));else hit.push({o,tn:null})}});
+    if(!hit.length&&t.length>=2)S.orders.forEach(o=>{if(o.no.toLowerCase().includes(t)||(o.customer||'').toLowerCase().includes(t)||(trkBought(o)&&trkFromParts(o).sub.toLowerCase().includes(t))){if(trkBought(o))trackAll(o).forEach(n=>hit.push({o,tn:n}));else hit.push({o,tn:null})}});
     if(!hit.length){rows.push({term,none:true});return}
     hit.forEach(h=>{const k=h.o.id+'|'+(h.tn||'');if(seen.has(k))return;seen.add(k);rows.push(h)})});
   return rows}
@@ -6249,49 +6599,89 @@ function trkManCell(o){if(o.manifest)return `<span class="linkbtn" role="link" t
 function trkAllRows(){const rows=[];S.orders.filter(o=>o.manifest&&trkBought(o)).forEach(o=>trackAll(o).forEach(n=>rows.push({o,tn:n})));return rows.sort((a,b)=>trkEvents(b.o)[0].d-trkEvents(a.o)[0].d||String(a.tn).localeCompare(b.tn))}
 const trkIso=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const trkState=o=>String(o.place||'').trim().split(/\s+/).pop();
-const TRK_TABS=['Label created','Picked up','In transit','Out for delivery','Delivered','Exception'];
+const TRK_TABS=['Info received','Picked up','In transit','Out for delivery','Delivered','Exception'];
+/* v1076 Tracking list: header filters (same as Products / Inventory), column settings, Export, Tracking # opens the tracking drawer */
+/* v1078 two status colours: Delivered green, everything else blue; Info received (drawer only) grey */
+const trkStCls=l=>l==='Delivered'?'ok':l==='Info received'?'':'new';
+/* v1079 list and timeline labels are neutral (body text colour); only the drawer title status keeps its colour */
+const trkOst=(l,col)=>`<span class="ost trkost ${col?trkStCls(l):''}">${esc(l)}</span>`;
+const trkSt=s=>String(s||'').trim().split(/\s+/).pop();
+const trkFromSt=o=>trkSt(trkFrom(o));
+/* v1077 Ship from / Ship to show State postcode, country code (NSW 2000, AU); the suburb is in the tooltip */
+function trkFromParts(o){const f=trkFrom(o),st=trkSt(f);return {sub:f.replace(/\s+[A-Z]{2,3}$/,''),st,pc:STATEPC[st]||''}}
+function trkToParts(o){if(!o.place)return null;const a=addrOf(o);return {sub:a.suburb,st:a.state,pc:a.pc}}
+const trkAd=a=>a?a.st+' '+a.pc+', AU':'-';
+const trkAdFull=a=>a?a.sub+' '+a.st+' '+a.pc+', AU':'-';
+const trkFromAddr=o=>trkAd(trkFromParts(o)),trkToAddr=o=>trkAd(trkToParts(o));
+function trkTH(o){const t=trkGet(o);if(t.stage<1)return null;const ev=trkEvents(o).slice().reverse();return Math.max(0,Math.round((ev[ev.length-1].d-ev[1].d)/36e5))}
+/* v1077 transit time in days: calendar days from pickup to the latest event */
+function trkDays(o){const t=trkGet(o);if(t.stage<1)return null;const ev=trkEvents(o).slice().reverse(),a=new Date(ev[1].d),b=new Date(ev[ev.length-1].d);return Math.max(0,Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5))}
+const trkDaysTxt=o=>{const d=trkDays(o);return d==null?'-':String(d)};
+const trkCrD=o=>{const e=trkEvents(o);return e[e.length-1].d};
+const trkLuD=o=>trkEvents(o)[0].d;
+const TRKF={
+ st:{name:'Status',opts:()=>TRK_TABS.map(k=>[k,k]),test:(o,v)=>trkStatus(o).label===v},
+ from:{name:'Ship from',opts:()=>trkStOpts(trkFromSt),test:(o,v)=>trkFromSt(o)===v},
+ to:{name:'Ship to',opts:()=>trkStOpts(trkState),test:(o,v)=>trkState(o)===v},
+ co:{name:'Carrier',opts:()=>[...new Set(trkAllRows().map(r=>r.o.carrier))].sort().map(c=>[c,CARR[c].name]),test:(o,v)=>o.carrier===v},
+ tt:{name:'Transit days',num:true,opts:()=>[]},
+ lu:{name:'Last update',date:true,opts:()=>[],dt:trkLuD},
+ cr:{name:'Created at',date:true,opts:()=>[],dt:trkCrD}};
+const TRK_SO=['NSW','VIC','QLD','SA','WA','TAS','ACT','NT'];
+function trkStOpts(f){const s=new Set(trkAllRows().map(r=>f(r.o)).filter(Boolean));return TRK_SO.filter(x=>s.has(x)).concat([...s].filter(x=>!TRK_SO.includes(x)).sort()).map(x=>[x,x+', AU'])}
+const trkfSel=k=>(S.trk.f||{})[k]||[];
+const trkfRg=k=>(S.trk.r||{})[k]||{from:'',to:''};
+const trkfN=k=>trkfSel(k).length+((trkfRg(k).from!==''||trkfRg(k).to!=='')?1:0);
+const trkfActive=()=>Object.keys(TRKF).some(k=>trkfN(k));
+function trkfBase(o,except){for(const k of Object.keys(TRKF)){if(k===except)continue;const d=TRKF[k],sel=trkfSel(k);if(sel.length&&!sel.some(v=>d.test(o,v)))return false;const r=trkfRg(k);if(d.date&&(r.from||r.to)){const x=trkIso(d.dt(o));if((r.from&&x<r.from)||(r.to&&x>r.to))return false}if(d.num&&(r.from!==''||r.to!=='')){const x=trkDays(o);if(x==null||(r.from!==''&&x<+r.from)||(r.to!==''&&x>+r.to))return false}}return true}
+function trkfChips(){const o=[];
+  Object.keys(TRKF).forEach(k=>{const d=TRKF[k],vs=trkfSel(k);if(vs.length)o.push(colChip(d.name,k,vs,vs.map(v=>(d.opts().find(x=>x[0]===v)||[v,v])[1]),'trkfDel'));const r=trkfRg(k);if(r.from!==''||r.to!==''){const dy=n=>n+(+n===1?' day':' days');const t=d.num?d.name+': '+(r.from!==''&&r.to!==''?(r.from===r.to?dy(r.from):r.from+' to '+dy(r.to)):r.from!==''?dy(r.from)+' or more':'up to '+dy(r.to)):d.name+': '+(r.from?pxFmtD(r.from):'Any')+' to '+(r.to?pxFmtD(r.to):'Any');o.push(`<span class="fchx fgr">${esc(t)}<button type="button" class="fcx" data-act="trkfDel" data-fk="${k}" data-v="range" aria-label="Remove filter ${esc(t)}">${ico('close')}</button></span>`)}});return o.join('')}
+function trkth(k,label,cls){const n=trkfN(k),open=S.pop==='trkf'&&S.trkfm&&S.trkfm.k===k;
+  return `<th class="${cls||''}"><span class="ivhd">${label}<button type="button" class="ivfb ${n?'on':''}" data-act="trkfOpen" data-fk="${k}" data-popbtn aria-haspopup="dialog" aria-expanded="${!!open}" aria-label="Filter by ${label}${n?' ('+n+' selected)':''}" title="Filter by ${label}">${ico('filter')}</button></span></th>`}
+function trkfPopHtml(){const m=S.trkfm;if(S.pop!=='trkf'||!m||S.route!=='tracking')return '';const d=TRKF[m.k],cur=m.draft||[];const pool=trkAllRows().filter(r=>trkfBase(r.o,m.k));
+  const op=d.opts();const dt=d.num?`<div class="pxfdt trkfdt0"><label>From (days)<input type="number" min="0" step="1" inputmode="numeric" class="field" data-px="trkfd" data-w="from" value="${esc(m.from||'')}" placeholder="0"></label><label>To (days)<input type="number" min="0" step="1" inputmode="numeric" class="field" data-px="trkfd" data-w="to" value="${esc(m.to||'')}" placeholder="Any"></label></div>`:d.date?`<div class="pxfdt ${op.length?'':'trkfdt0'}"><label>From<input type="date" class="field" data-px="trkfd" data-w="from" value="${esc(m.from||'')}"></label><label>To<input type="date" class="field" data-px="trkfd" data-w="to" value="${esc(m.to||'')}"></label></div>`:'';
+  return `<div class="pop ivfpop pxfpop trkfpop" role="dialog" aria-label="Filter by ${d.name}" style="top:${m.top}px;left:${m.left}px">${op.length?`<div class="ivf-b">${op.map(([v,l])=>`<label class="ivf-o"><input type="checkbox" data-act="trkfTog" data-fk="${m.k}" data-v="${esc(v)}" ${cur.includes(v)?'checked':''}><span class="ivf-l">${esc(l)}</span></label>`).join('')}</div>`:''}${dt}<div class="ivf-f"><button class="btn sm primary" data-act="trkfSave" data-fk="${m.k}">Apply</button><button class="btn sm" data-act="trkfClr" data-fk="${m.k}" ${cur.length||m.from||m.to?'':'disabled'}>Clear</button></div></div>`}
 function trkModel(){const T=S.trk,base=T.run?trkRows(T.run):trkAllRows();
-  const fil=T.co||T.from||T.to||T.cd;
-  const cr=o=>{const e=trkEvents(o);return e[e.length-1].d};
-  const rng=T.cd?cdRange(T.cd):null;
-  const ok=r=>(!T.co||r.o.carrier===T.co)&&(!T.from||trkFrom(r.o)===T.from)&&(!T.to||trkState(r.o)===T.to)&&(!rng||((!rng[0]||trkIso(cr(r.o))>=rng[0])&&(!rng[1]||trkIso(cr(r.o))<=rng[1])));
+  const fil=trkfActive();
   const foundAll=base.filter(r=>r.tn);
-  const found=foundAll.filter(ok);
+  const found=foundAll.filter(r=>trkfBase(r.o));
   const none=fil?[]:base.filter(r=>r.none),nolab=fil?[]:base.filter(r=>!r.none&&!r.tn);
-  const cnt={};found.forEach(r=>{const l=trkStatus(r.o).label;cnt[l]=(cnt[l]||0)+1});
-  const tab=TRK_TABS.includes(T.tab)?T.tab:'All';
-  const shown=tab==='All'?[...found,...nolab,...none]:found.filter(r=>trkStatus(r.o).label===tab);
-  return {T,fil,foundAll,found,none,nolab,cnt,tab,shown}}
-function trkTable(m){const {T,fil,none,tab,shown}=m;
+  const tab='All',shown=[...found,...nolab,...none];
+  return {T,fil,foundAll,found,none,nolab,tab,shown}}
+const TRK_COLS=['Tracking #','Order #','Status','Ship from','Ship to','Carrier','Transit days','Latest event','Last update','Created at'];
+function trkCells(r){const o=r.o,s=trkStatus(o),c=CARR[o.carrier],ev=trkEvents(o),cre=ev[ev.length-1];
+  return {'Tracking #':r.tn,'Order #':o.no,'Status':s.label,'Ship from':trkFromAddr(o),'Ship to':trkToAddr(o),'Carrier':c.name,'Transit days':trkDaysTxt(o),'Latest event':ev[0].x,'Last update':odFmt(ev[0].t),'Created at':odFmt(cre.t)}}
+function trkTable(m){const {T,fil,none,shown}=m;
   const PGt=pgOf('track',shown);const body=PGt.rows.map(r=>{
-    if(r.none)return `<tr><td class="mono">${esc(r.term)}</td><td colspan="8"><span class="sub">Not found</span></td></tr>`;
+    if(r.none)return `<tr><td colspan="11"><span class="mono">${esc(r.term)}</span><span class="sub" style="margin-left:12px">Not found</span></td></tr>`;
     const o=r.o;
-    if(!r.tn)return `<tr class="row" data-act="trkOrder" data-id="${o.id}"><td class="sub">-</td><td colspan="7"><span class="sub">No label bought yet, so there is nothing to track</span></td><td>${o.no}</td></tr>`;
-    const s=trkStatus(o),c=CARR[o.carrier],ev=trkEvents(o),cre=ev[ev.length-1];
-    return `<tr class="row" data-act="trkOpen" data-id="${o.id}" data-v="${r.tn}"><td class="mono"><b>${r.tn}</b></td><td><span class="chip ${s.cls}">${s.label}</span></td><td>${esc(trkFrom(o))}</td><td>${esc(o.place||'-')}</td><td><span class="carrier"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}</span></td><td>${trkTransit(o)}</td><td class="wrapok" title="${esc(ev[0].x)} · ${ev[0].t}">${esc(ev[0].x)}</td><td title="${cre.t}">${odShort(cre.t)}</td><td>${o.no}</td></tr>`}).join('');
-  return (shown.length?`<div class="tbl-wrap"><table class="trktbl" style="min-width:0"><thead><tr><th>Tracking</th><th>Status</th><th>Ship from</th><th>Ship to</th><th>Carrier</th><th>Transit time</th><th>Latest event</th><th>Created</th><th>Order</th></tr></thead><tbody>${body}</tbody></table></div>`:`<div class="empty"><b>No shipments</b>${fil||tab!=='All'||T.run?'Change or clear the search and filters to see more.':'Nothing at this status yet.'}</div>`)+(none.length&&tab==='All'?'<p class="note trknote">Not found means no order matches that tracking number, order number or customer.</p>':'')}
-function trkBox(){const m=trkModel(),{T,fil,foundAll,tab}=m;
-  const uniq=f=>[...new Set(foundAll.map(r=>f(r.o)))].sort();
-  const sel=(k,all,vals,cur,lab)=>`<select class="select" data-in="${k}" style="width:auto;min-width:118px" aria-label="${lab}"><option value="">${all}</option>${vals.map(([v,l])=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
-  const cds=T.cd?'Created at: '+esc(cdLabel(T.cd)):'Created at';
-  const clr=fil||tab!=='All'||T.q;
-  const tb=`<div class="toolbar hvrad trkfl"><div class="filters" style="flex-wrap:wrap"><div class="pw fw" style="max-width:250px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="trkq" placeholder="Search tracking or order number" value="${esc(T.q)}" aria-label="Search tracking numbers or order numbers" autocomplete="off"></div>
-   ${sel('trkSt','Status',TRK_TABS.map(k=>[k,k]),tab==='All'?'':tab,'Status')}${sel('trkCo','All carriers',uniq(o=>o.carrier).map(c=>[c,CARR[c].name]),T.co,'Carrier')}${sel('trkFrom','All ship from',uniq(trkFrom).map(v=>[v,v]),T.from,'Ship from')}${sel('trkTo','All ship to',uniq(trkState).map(v=>[v,v]),T.to,'Ship to state')}<div class="pw"><button class="btn viewbtn ${T.cd?'on':''}" data-act="pop" data-v="trkcd" data-popbtn aria-haspopup="dialog" style="${T.cd?'border-color:var(--blue-text);color:var(--blue-text)':''}">${cds}${ico('down')}</button>${S.pop==='trkcd'?cdPop():''}</div>${clr?'<button class="linkbtn" data-act="trkFClear">Clear filters</button>':''}</div>
-   <div class="actions" style="margin-left:auto;display:flex;align-items:center;gap:10px"><button class="btn" data-act="trkRefresh" title="Updated ${T.at}">${ico('refresh')}Refresh tracking</button></div></div>`;
+    if(!r.tn)return `<tr><td colspan="11"><span>${o.no}</span><span class="sub" style="margin-left:12px">No label bought yet, so there is nothing to track</span></td></tr>`;
+    const s=trkStatus(o),c=CARR[o.carrier],ev=trkEvents(o),cre=ev[ev.length-1],fp=trkFromParts(o),tp=trkToParts(o),fa=trkAd(fp),ta=trkAd(tp);
+    return `<tr><td class="lk"><span class="pxsku"><button class="linkbtn ordno" data-act="trkOpen" data-id="${o.id}" data-v="${esc(r.tn)}">${esc(r.tn)}</button><button class="pxcp ordcp" data-act="pxCopy" data-v="${esc(r.tn)}" aria-label="Copy tracking number ${esc(r.tn)}" title="Copy tracking number">${ico('copy')}</button></span></td><td>${o.no}</td><td>${trkOst(s.label)}</td><td class="trkad" title="${esc(trkAdFull(fp))}">${esc(fa)}</td><td class="trkad" title="${esc(trkAdFull(tp))}">${esc(ta)}</td><td><span class="carrier"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}</span></td><td>${trkDaysTxt(o)}</td><td class="wrapok" title="${esc(ev[0].x)} · ${ev[0].t}">${esc(ev[0].x)}</td><td>${odShort(ev[0].t)}</td><td>${odShort(cre.t)}</td><td class="rt rtt"></td></tr>`}).join('');
+  return (shown.length?`<div class="tbl-wrap"><table class="trktbl" data-ct="tracking-v3" style="min-width:0"><thead><tr><th class="lk">Tracking #</th><th>Order #</th>${trkth('st','Status')}${trkth('from','Ship from')}${trkth('to','Ship to')}${trkth('co','Carrier')}${trkth('tt','Transit days')}<th>Latest event</th>${trkth('lu','Last update')}${trkth('cr','Created at')}<th class="rt rtt"></th></tr></thead><tbody>${body}</tbody></table></div>`:`<div class="empty"><b>No shipments</b>${fil||T.run?'Change or clear the search and filters to see more.':'Nothing to track yet.'}</div>`)+(none.length?'<p class="note trknote">Not found means no order matches that tracking number, order number or customer.</p>':'')}
+function trkBox(){const m=trkModel(),{T}=m;const fa=trkfActive();
+  const tb=`<div class="toolbar hvrad trkfl"><div class="filters"><div class="pw fw"><label class="fbox ivfbox"><span class="ficon2">${ico('search')}</span>${chipWrap(trkfChips())}<input class="fin ${T.q?'hasq':''}" id="trkq" data-in="trkq" placeholder="${fa?'':'Search by tracking #, order # or from suburb'}" value="${esc(T.q)}" aria-label="Search tracking numbers or order numbers" autocomplete="off"></label></div>${fa?'<button class="linkbtn" data-act="trkfClrAll">Clear filters</button>':''}</div>
+   <div class="actions"><button class="btn" data-act="trkRefresh" title="Updated ${T.at}">${ico('refresh')}Refresh tracking</button><button class="btn" data-act="trkExport">Export</button></div></div>`;
   return tb+`<div class="card hv2 hvhold" id="tblcard">${trkTable(m)}</div><div id="tblcardpg" class="hvrad">${pagerHtml('track')}</div>`}
+function trkExport(){const rows=trkModel().found;if(!rows.length){toast('No shipments to export');return}
+  let cols=TRK_COLS.slice();try{const st=colState('tracking-v3');if(st.order.length){const hid=new Set(st.hidden);cols=['Tracking #'].concat(st.order.filter(l=>!hid.has(l)))}}catch(_){}
+  const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
+  const csv=[cols].concat(rows.map(r=>{const c=trkCells(r);return cols.map(k=>c[k])})).map(r=>r.map(q).join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='tracking.csv';document.body.appendChild(a);a.click();a.remove()}catch(_){}
+  toast('Exported '+rows.length+(rows.length===1?' shipment':' shipments'))}
 function trkDrawer(){const d=S.trkDr,o=d&&ord(d.id);if(!o||!trkBought(o))return '';
-  const all=trackAll(o),tn=d.tn||all[0],i=Math.max(0,all.indexOf(tn)),s=trkStatus(o),t=trkGet(o),c=CARR[o.carrier],ev=trkEvents(o);
-  const warn=t.exc?`<div class="note warn" style="margin-bottom:12px"><b>${esc(t.exc)}.</b> Contact the carrier or the customer to sort out delivery.</div>`:(o.status==='shipped'&&!o.manifest?'<div class="note warn" style="margin-bottom:12px">This order is not on a manifest yet. The carrier is not told to collect it until you add it to one.</div>':'');
-  return `<div class="dr-head"><div><h2 class="mono">${tn}</h2><div class="row2" style="margin-top:6px"><span class="chip ${s.cls}">${s.label}</span>${all.length>1?`<span class="sub">Package ${i+1} of ${all.length}</span>`:''}</div></div><button class="x" data-act="closeTrk" aria-label="Close">${ico('close')}</button></div>
-  <div class="dr-body">${warn}<div class="sec"><h3>Shipment</h3><div class="sec-b"><dl class="kv"><dt>Order</dt><dd><span class="linkbtn" role="link" tabindex="0" data-act="trkOrder" data-id="${o.id}">${o.no}</span></dd><dt>Customer</dt><dd>${esc(o.customer)}</dd><dt>Ship from</dt><dd>${esc(trkFrom(o))}</dd><dt>Deliver to</dt><dd>${esc(o.place||'-')}</dd><dt>Carrier</dt><dd>${esc(c.name)} <span class="sub">${esc(c.svc)}</span></dd><dt>Manifest</dt><dd>${trkManCell(o)}</dd><dt>Packages</dt><dd>${parcelsOf(o)}</dd></dl></div></div>
-  <div class="sec"><h3>Tracking events</h3><div class="sec-b"><ul class="hist">${ev.map(e=>`<li class="${e.ex?'ex':''}"><time>${e.t}</time><span><b>${esc(e.x)}</b><div class="sub">${esc(e.loc)}</div></span></li>`).join('')}</ul></div></div>
-  <div class="sec"><div class="sec-b row2" style="flex-wrap:wrap"><button class="btn sm" data-act="trkRefresh">Refresh tracking</button><button class="btn sm" data-act="trkCarrier">Open on carrier site</button><span class="sub">Updated ${S.trk.at}</span></div></div></div>`}
+  const all=trackAll(o),tn=d.tn||all[0],i=Math.max(0,all.indexOf(tn)),s=trkStatus(o),t=trkGet(o),ev=trkEvents(o),n=ev.length;
+  const warn=t.exc?`<div class="note warn"><b>${esc(t.exc)}.</b> Contact the carrier or the customer to sort out delivery.</div>`:(o.status==='shipped'&&!o.manifest?'<div class="note warn">This order is not on a manifest yet. The carrier is not told to collect it until you add it to one.</div>':'');
+  const evSt=k=>ev[k].ex?'Exception':TRK_ST[n-1-k][0];
+  return `<div class="dr-head"><div class="trkdt" style="flex:1;min-width:0"><h2>${esc(tn)}</h2>${trkOst(s.label,true)}</div><button class="x" data-act="closeTrk" aria-label="Close">${ico('close')}</button></div>
+  <div class="dr-body trkdb">${all.length>1?`<div class="trkmeta"><span class="sub">Package ${i+1} of ${all.length}</span></div>`:''}${warn}
+  <div class="trkev"><div class="trkev-h">Tracking events</div><ol class="trktl">${ev.map((e,k)=>`<li class="${k===0?'now':''} ${e.ex?'ex':''}"><span class="trktl-d" aria-hidden="true"></span><div class="trktl-c"><div class="trktl-h">${trkOst(evSt(k))}<time>${odShort(e.t)}</time></div><b>${esc(e.x)}</b></div></li>`).join('')}</ol></div></div>`}
 const openCons=()=>S.orders.filter(o=>trkBought(o)&&!o.manifest&&(o.status==='printed'||o.status==='shipped'));
 function ocRows(){const f=S.oc,terms=f.q.toLowerCase().split(/[\s,;]+/).filter(Boolean);
   return openCons().filter(o=>(!f.carrier||o.carrier===f.carrier)&&(!terms.length||terms.some(t=>o.no.toLowerCase().includes(t)||trackAll(o).some(n=>n.toLowerCase().includes(t))))).sort((a,b)=>String(a.carrier).localeCompare(String(b.carrier))||String(a.no).localeCompare(String(b.no)))}
 const OCS=()=>S.ocSel||(S.ocSel=new Set());
 function ocBar(){const ids=openCons().map(o=>o.id);const n=[...OCS()].filter(i=>ids.includes(i)).length;if(!n)return '';
-  return `<div class="selbar"><b>${n} selected</b><button class="btn sm primary" data-act="ocMan">Create manifest</button><button class="linkbtn" data-act="ocClearSel" style="margin-left:auto">Clear</button></div>`}
+  return `<div class="selbar"><b>${n} selected</b><button class="btn sm primary" data-act="ocMan">Submit manifest</button><button class="linkbtn" data-act="ocClearSel" style="margin-left:auto">Clear</button></div>`}
 const ocmEligible=ids=>shippedManifestable(ids);
 /* orders listed in the manifest dialog: from the Manifests page every open consignment (Printed or Shipped, label bought, not on a manifest); from the Shipped list the shipped ones that can be manifested */
 const manEl=m=>m.src==='oc'?m.ids.map(ord).filter(o=>o&&trkBought(o)&&!o.manifest&&(o.status==='printed'||o.status==='shipped')):(m.ids?shippedManifestable(m.ids):shippedManifestable());
@@ -6304,7 +6694,7 @@ function ocManModal(m){
   const grp=k=>{const l=g[k],e=l.filter(o=>okIds.includes(o.id)),tk=e.filter(o=>pick.includes(o.id)).length,c=CARR[k];
     const head=`<tr class="rs-g ${e.length?'':'dis'}"><td><input type="checkbox" data-act="ocmGrp" data-v="${k}" ${e.length&&tk===e.length?'checked':''} ${e.length?'':'disabled'} aria-label="Select all ${esc(c.name)} consignments"></td><td colspan="2"><b>${esc(c.name)}</b> <span class="sub">${l.length} ${l.length===1?'consignment':'consignments'}</span></td><td class="rs-gr">${e.length?`<span class="sub">${tk} of ${e.length} ticked</span>`:`<span class="rs-st warn">${ico('alert')}Not dispatched yet</span>`}</td></tr>`;
     return head+l.map(o=>{const r=okIds.includes(o.id),tr=trackAll(o);return `<tr class="${r?'':'dis'}"><td><input type="checkbox" data-act="ocmTog" data-id="${o.id}" ${pick.includes(o.id)?'checked':''} ${r?'':'disabled'} aria-label="Include ${esc(o.no)}"></td><td class="mono" ${tr.length>1?`title="${esc(tr.join(', '))}"`:''}>${esc(tr[0]||'')}${tr.length>1?` <span class="sub">+${tr.length-1} more</span>`:''}</td><td class="mono">${esc(o.no)}</td><td>${parcelsOf(o)}</td></tr>`}).join('')};
-  return modalShell(`<div class="md-head"><h2>Create manifest</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body rsm"><p style="margin:0">You selected ${os.length} ${os.length===1?'consignment':'consignments'} from ${keys.length} ${keys.length===1?'carrier':'carriers'}. One manifest is created for each carrier. Untick any consignment you do not want to include.${skipN?` ${skipN} ${skipN===1?'consignment is':'consignments are'} not dispatched yet and ${skipN===1?'is':'are'} greyed out.`:''}</p>
+  return modalShell(`<div class="md-head"><h2>Submit manifest</h2><button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button></div><div class="md-body rsm"><p style="margin:0">You selected ${os.length} ${os.length===1?'consignment':'consignments'} from ${keys.length} ${keys.length===1?'carrier':'carriers'}. One manifest is created for each carrier. Untick any consignment you do not want to include.${skipN?` ${skipN} ${skipN===1?'consignment is':'consignments are'} not dispatched yet and ${skipN===1?'is':'are'} greyed out.`:''}</p>
    <div class="rs-scroll"><table class="rs-tbl ocm"><thead><tr><th><input type="checkbox" data-act="ocmAll" ${ok.length&&pn===ok.length?'checked':''} ${ok.length?'':'disabled'} aria-label="Select all consignments that can be manifested"></th><th>Tracking</th><th>Order #</th><th># of packages</th></tr></thead><tbody>${keys.map(grp).join('')}</tbody></table></div></div>
    <div class="md-foot"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="ocmGo" ${pn?'':'disabled'}>${pn?'Create '+nc+(nc===1?' manifest':' manifests')+' with '+pn+(pn===1?' consignment':' consignments'):'No consignments ticked'}</button></div>`)}
 function ocTable(){const all0=ocRows();const PGo=pgOf('openc',all0);const all=PGo.rows;
@@ -6312,7 +6702,7 @@ function ocTable(){const all0=ocRows();const PGo=pgOf('openc',all0);const all=PG
   return `<div class="tbl-wrap"><table style="min-width:0"><thead><tr><th class="lk lk1"><input type="checkbox" data-act="ocAll" ${all.length&&all.every(o=>OCS().has(o.id))?'checked':''} aria-label="Select all consignments on this page"></th><th>Carrier</th><th>Tracking</th><th># of packages</th><th>Shipping cost</th><th>Order #</th><th>Order date</th></tr></thead><tbody>${all.map(o=>{const c=CARR[o.carrier];return `<tr class="row" data-act="openMan" data-id="${o.id}"><td class="lk lk1"><input type="checkbox" data-act="ocTog" data-id="${o.id}" ${OCS().has(o.id)?'checked':''} aria-label="Select ${o.no}"></td><td><span class="carrier"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}</span></td><td class="mono" ${trackAll(o).length>1?`title="${trackAll(o).join(', ')}"`:''}>${trackAll(o)[0]}${trackAll(o).length>1?` <span class="sub">+${trackAll(o).length-1} more</span>`:''}</td><td>${parcelsOf(o)}</td><td title="Incl. GST">${o.label&&o.label.price!=null?money(o.label.price):''}</td><td><button class="linkbtn ordno" data-act="openMan" data-id="${o.id}">${o.no}</button></td><td class="odate" title="${o.date}">${odShort(o.date)}</td></tr>`}).join('')}</tbody></table></div>`}
 function openPage(){
   const f=S.oc,n=openCons().length,cs=[...new Set(openCons().map(o=>o.carrier))];
-  const btn=`<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="autoManOpen">Schedule auto manifests</button><button class="btn primary" data-act="manifestModal" ${n?'':'disabled'}>Create manifest</button></div>`;
+  const btn=`<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="autoManOpen">Schedule auto manifests</button><button class="btn primary" data-act="manifestModal" ${n?'':'disabled'}>Submit manifest</button></div>`;
   const tb=`<div class="toolbar hvrad"><div class="filters" style="flex-wrap:wrap"><div class="pw fw" style="max-width:320px"><span class="ficon">${ico('search')}</span><input class="field search finput" data-in="ocq" placeholder="Search tracking number or order number" value="${esc(f.q)}" aria-label="Search tracking number or order number" autocomplete="off"></div>
    <select class="select" data-in="ocCar" style="width:200px" aria-label="Carrier filter"><option value="">All carriers</option>${cs.map(c=>`<option value="${c}" ${f.carrier===c?'selected':''}>${esc(CARR[c].name)}</option>`).join('')}</select>
    ${f.q||f.carrier?'<button class="linkbtn" data-act="ocClear">Clear filters</button>':''}</div>${btn}</div>`;
@@ -6320,11 +6710,13 @@ function openPage(){
 function manPkgs(m){return m.ids.map(ord).filter(Boolean).reduce((a,o)=>a+parcelsOf(o),0)}
 function manifestTable(){
   const PGm=pgOf('manifests',S.manifests.slice().reverse());
-  if(!S.manifests.length)return `<div class="card empty"><b>No manifests yet</b>Create one from the Open consignments tab.</div>`;
-  return `<div class="card hv2 hvhold" id="tblcard"><div class="tbl-wrap"><table style="min-width:0"><thead><tr><th>Carrier</th><th>File name</th><th class="right"># of packages</th><th class="right"># of consignments</th><th>Date</th><th>Report</th></tr></thead><tbody>${PGm.rows.map(m=>{const c=CARR[m.carrier];return `<tr id="man-${m.id}" class="${S.manHi===m.id?'sel':''}"><td style="white-space:nowrap"><span class="carrier"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}</span></td><td class="mono">${m.id}</td><td class="right">${manPkgs(m)}</td><td class="right">${m.ids.length}</td><td>${m.date}</td><td><button class="btn sm" data-act="manDl" data-v="${m.id}">Download</button></td></tr>`}).join('')}</tbody></table></div></div>`}
+  if(!S.manifests.length)return `<div class="card empty"><b>No manifests yet</b>Submit a manifest from the Shipped orders list, or when you dispatch orders.</div>`;
+  return `<div class="card hv2 hvhold" id="tblcard"><div class="tbl-wrap"><table style="min-width:0"><thead><tr><th>Carrier</th><th>File name</th><th class="right"># of packages</th><th class="right"># of consignments</th><th>Created at</th><th>Report</th></tr></thead><tbody>${PGm.rows.map(m=>{const c=CARR[m.carrier];return `<tr id="man-${m.id}" class="${S.manHi===m.id?'sel':''}"><td style="white-space:nowrap"><span class="carrier"><span class="cdot" style="background:${c.color}">${c.name[0]}</span>${esc(c.name)}</span></td><td class="mono">${m.id}</td><td class="right">${manPkgs(m)}</td><td class="right">${m.ids.length}</td><td>${m.date}</td><td><button class="btn sm" data-act="manDl" data-v="${m.id}">Download</button></td></tr>`}).join('')}</tbody></table></div></div>`}
 function manifestsPage(){
-  if(S.mtab==='manifest')return manifestTable()+`<div id="tblcardpg" class="hvrad">${pagerHtml('manifests')}</div>`;
-  return openPage();
+  /* Schedule auto manifests and the page-level Submit manifest moved here from Open consignments, same place (right end of the toolbar row) */
+  const n=openCons().length;
+  const tb=`<div class="toolbar hvrad"><div class="filters"></div><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="autoManOpen">Schedule auto manifests</button><button class="btn primary" data-act="manifestModal" ${n?'':'disabled title="No orders are waiting for a manifest"'}>${ico('plus')}New manifest</button></div></div>`;
+  return tb+manifestTable()+`<div id="tblcardpg" class="hvrad">${pagerHtml('manifests')}</div>`;
 }
 /* ---------- inventory ---------- */
 const fmtD=iso=>iso?iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(2,4):'-';
@@ -6353,7 +6745,7 @@ function ivBase(p,except){const f=S.invf;const q=f.q.trim().toLowerCase();
 function ivth(k,label,cls,fk){const st=S.sort.inventory;const on=st.k===k;const n=(S.ivf[fk]||[]).length;const open=S.pop==='ivf'&&S.ivfm&&S.ivfm.k===fk;
   return `<th class="sortable ${cls||''}" data-act="sort" data-t="inventory" data-k="${k}" aria-sort="${on?(st.dir>0?'ascending':'descending'):'none'}" title="Sort by ${label}"><span class="ivhd">${label}<button type="button" class="ivfb ${n?'on':''}" data-act="ivfOpen" data-fk="${fk}" data-popbtn aria-haspopup="dialog" aria-expanded="${!!open}" aria-label="Filter by ${label}${n?' ('+n+' selected)':''}" title="Filter by ${label}">${ico('filter')}</button></span></th>`}
 function ivfPopHtml(){const m=S.ivfm;if(S.pop!=='ivf'||!m||S.route!=='inventory')return '';const d=IVF[m.k];const cur=m.draft||[];const pool=stockPool().filter(p=>ivBase(p,m.k));
-  return `<div class="pop ivfpop" role="dialog" aria-label="Filter by ${d.name}" style="top:${m.top}px;left:${m.left}px"><div class="ivf-b">${d.opts.map(([v,l])=>`<label class="ivf-o"><input type="checkbox" data-act="ivfTog" data-fk="${m.k}" data-v="${v}" ${cur.includes(v)?'checked':''}><span class="ivf-l">${l}</span><span class="ivf-c">${pool.filter(p=>d.test(p,v)).length}</span></label>`).join('')}</div><div class="ivf-f"><button class="btn sm primary" data-act="ivfSave" data-fk="${m.k}">Apply</button><button class="btn sm" data-act="ivfClr" data-fk="${m.k}" ${cur.length?'':'disabled'}>Clear</button></div></div>`}
+  return `<div class="pop ivfpop" role="dialog" aria-label="Filter by ${d.name}" style="top:${m.top}px;left:${m.left}px"><div class="ivf-b">${d.opts.map(([v,l])=>`<label class="ivf-o"><input type="checkbox" data-act="ivfTog" data-fk="${m.k}" data-v="${v}" ${cur.includes(v)?'checked':''}><span class="ivf-l">${l}</span></label>`).join('')}</div><div class="ivf-f"><button class="btn sm primary" data-act="ivfSave" data-fk="${m.k}">Apply</button><button class="btn sm" data-act="ivfClr" data-fk="${m.k}" ${cur.length?'':'disabled'}>Clear</button></div></div>`}
 const CMPS={'Equal to 0':'= 0','Greater than 0':'> 0','Less than 0':'< 0'};
 function colChip(name,k,vals,labels,act){let t;const L=labels.map(l=>CMPS[l]||l);
   if(vals.length===1&&(vals[0]==='empty'||vals[0]==='has')&&(labels[0]==='Empty'||labels[0]==='Not empty'))t=name+(vals[0]==='empty'?' is empty':' is not empty');
@@ -6824,6 +7216,7 @@ document.addEventListener('mousedown',e=>{
   document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
 },true);
 window.addEventListener('resize',()=>{try{pxFitStores()}catch(_){}});
+document.addEventListener('scroll',e=>{if(Date.now()-(window.__popT||0)<800)return;if(S.pop==='trkf'&&!(e.target.closest&&e.target.closest('.trkfpop'))){S.pop=null;render()}},true);
 document.addEventListener('scroll',e=>{if(Date.now()-(window.__popT||0)<800)return;if(S.pop==='pxf'&&!(e.target.closest&&e.target.closest('.pxfpop'))){S.pop=null;render()}},true);
 document.addEventListener('scroll',e=>{if(Date.now()-(window.__popT||0)<800)return;if(S.pop==='ivf'&&!(e.target.closest&&e.target.closest('.ivfpop'))){S.pop=null;render()}},true);
 const __stTop=new WeakMap();
@@ -7055,7 +7448,7 @@ function pxthf(fk,label,sk,cls){const n=pxfN(fk);const open=S.pop==='pxf'&&S.pxf
   return `<th class="${cls||''}">${inner}</th>`}
 function pxfPopHtml(){const m=S.pxfm;if(S.pop!=='pxf'||!m||S.route!=='products')return '';const d=PXF[m.k];const cur=m.draft||[];const pool=pxReal().filter(p=>(pxDel()?p.deleted:!p.deleted)&&pxfBase(p,m.k));
   const dt=d.date?`<div class="pxfdt"><label>From<input type="date" class="field" data-px="pxfd" data-w="from" value="${esc(m.from||'')}"></label><label>To<input type="date" class="field" data-px="pxfd" data-w="to" value="${esc(m.to||'')}"></label></div>`:'';
-  return `<div class="pop ivfpop pxfpop" role="dialog" aria-label="Filter by ${d.name}" style="top:${m.top}px;left:${m.left}px"><div class="ivf-b">${pxfOpts(m.k).map(([v,l])=>`<label class="ivf-o"><input type="checkbox" data-act="pxfTog" data-fk="${m.k}" data-v="${v}" ${cur.includes(v)?'checked':''}><span class="ivf-l">${l}</span><span class="ivf-c">${pool.filter(p=>d.test(p,v)).length}</span></label>`).join('')}</div>${dt}<div class="ivf-f"><button class="btn sm primary" data-act="pxfSave" data-fk="${m.k}">Apply</button><button class="btn sm" data-act="pxfClr" data-fk="${m.k}" ${cur.length||m.from||m.to?'':'disabled'}>Clear</button></div></div>`}
+  return `<div class="pop ivfpop pxfpop" role="dialog" aria-label="Filter by ${d.name}" style="top:${m.top}px;left:${m.left}px"><div class="ivf-b">${pxfOpts(m.k).map(([v,l])=>`<label class="ivf-o"><input type="checkbox" data-act="pxfTog" data-fk="${m.k}" data-v="${v}" ${cur.includes(v)?'checked':''}><span class="ivf-l">${l}</span></label>`).join('')}</div>${dt}<div class="ivf-f"><button class="btn sm primary" data-act="pxfSave" data-fk="${m.k}">Apply</button><button class="btn sm" data-act="pxfClr" data-fk="${m.k}" ${cur.length||m.from||m.to?'':'disabled'}>Clear</button></div></div>`}
 const pxDel=()=>S.pt==='deleted';
 function pxFiltered(){
   let L=pxReal().filter(p=>pxDel()?p.deleted:!p.deleted);
@@ -7600,6 +7993,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset)return;
   if(k==='pxbq'){S.bq=t.value;S.pgs.pb.p=1;S.bsel.clear();pxKeep();return}
   if(k==='pxuq'){S.uq=t.value;S.pgs.pu.p=1;pxKeep();return}
   if(x==='pxfd'&&S.pxfm){S.pxfm[t.dataset.w]=t.value;return}
+  if(x==='trkfd'&&S.trkfm){S.trkfm[t.dataset.w]=t.value;return}
   if(x==='ef'){const tr=t.closest('tr.row');const sku=tr&&tr.dataset.sku;if(sku){const e=PEM()[sku];if(e){e.d[t.dataset.f]=t.value;pxEdLive(sku)}}return}
   if(x==='lq'&&S.pxp){S.pxp.q=t.value;pxKeep();return}
   if(x==='lkq'&&S.pxlk){S.pxlk.q=t.value;pxKeep();return}
@@ -8489,7 +8883,7 @@ const asnTplMenu=()=>`<div class="pop menu right"><button data-act="asnTemplate"
 const ASN_ADDR=[{a1:'12 Collins Street',suburb:'Melbourne',state:'VIC',pc:'3000'},{a1:'200 George Street',suburb:'Sydney',state:'NSW',pc:'2000'},{a1:'1 Eagle Street',suburb:'Brisbane',state:'QLD',pc:'4000'},{a1:'45 Murray Street',suburb:'Perth',state:'WA',pc:'6000'},{a1:'10 Rundle Mall',suburb:'Adelaide',state:'SA',pc:'5000'},{a1:'33 Elizabeth Street',suburb:'Hobart',state:'TAS',pc:'7000'}];
 const ASN_CTRY=['Australia','New Zealand','China','Denmark','Singapore','United Kingdom','United States'];
 const asnAddrSug=q=>{q=(q||'').trim().toLowerCase();if(!q)return '';const l=ASN_ADDR.map((a,i)=>[a,i]).filter(([a])=>(a.a1+' '+a.suburb+' '+a.state+' '+a.pc).toLowerCase().includes(q));
-  return l.length?l.map(([a,i])=>`<button type="button" role="option" data-act="asnAddrPick" data-i="${i}">${esc(a.a1+', '+a.suburb+' '+a.state+' '+a.pc)}</button>`).join(''):'<div class="asn-supno">No address found</div>'};
+  return l.length?l.map(([a,i])=>`<button type="button" role="option" data-act="asnAddrPick" data-i="${i}">${esc(sugAddr(a.a1,a.suburb,a.state,a.pc))}</button>`).join(''):'<div class="asn-supno">No address found</div>'};
 function asnSupModal(m){
   const X=`<button class="x" data-act="closeModal" aria-label="Close">${ico('close')}</button>`;
   const f=m.f,fe=m.fe||{};
@@ -8905,6 +9299,7 @@ function dwScope(b){const ds=b.closest('[data-dwscope]');if(ds)return ds;const m
 function dwSig(sc){return [...sc.querySelectorAll('input,select,textarea')].filter(x=>x.type!=='file'&&x.type!=='button'&&x.type!=='submit'&&!x.closest('[data-dwskip]')).map(x=>x.type==='checkbox'||x.type==='radio'?(x.checked?1:0):x.value).join('\u0001')}
 function dwSync(){const seen={};document.querySelectorAll('[data-dw]').forEach(b=>{const k=b.dataset.dw,sc=dwScope(b);if(!sc)return;seen[k]=1;const sig=dwSig(sc);if(!DW[k]||DW[k].k!==b.dataset.dwk)DW[k]={k:b.dataset.dwk,s:sig};b.disabled=b.hasAttribute('data-dwx')||sig===DW[k].s});for(const k in DW)if(!seen[k])delete DW[k]}
 document.addEventListener('input',()=>dwSync());document.addEventListener('change',()=>dwSync());document.addEventListener('click',()=>setTimeout(dwSync,40));
+/* v1070 Quote: with no rates yet, the Carrier rates card ends where the collapsed Recent quotes card ends (also when Recent quotes is open) */
 function render(){if(!S.modal)S.wnOpen={};if(S.route!=='order')S.carV=null;if(S.itE&&!(S.route==='order'&&S.orderId===S.itE))secEnd('items');if(S.oscan&&!(S.route==='order'&&S.orderId===S.oscan))S.oscan=null;if(S.carSn&&!(S.route==='order'&&S.orderId===S.carSn.id))carDiscardNow(null);if(S.dnoE&&!(S.route==='order'&&S.orderId==='DRAFT')){S.dnoE=false;S.dnoV=null}if(S.wf&&S.wf.from&&!(S.oscan||(S.route==='workflows'&&S.wf.step==='pack')))S.wf.from=null;if(S.pkE&&!(S.route==='order'&&S.orderId===S.pkE))secEnd('pack');if(S.oed&&!(S.route==='order'&&S.orderId===S.oed.id))S.oed=null;if(S.noteOpen&&!(S.route==='order'&&S.noteOpen===S.orderId))S.noteOpen=null;if(S.noteEdit&&!(S.route==='order'&&S.noteEdit===S.orderId))S.noteEdit=null;if(S.docZone&&!(S.route==='order'&&S.docZone===S.orderId))S.docZone=null;if(S.otg&&!(S.route==='order'&&S.otg===S.orderId))S.otg=null;if(S.itAdd&&!(S.route==='order'&&S.itAdd===S.orderId))S.itAdd=null;if(S.nd&&!(S.route==='order'&&S.nd[S.orderId]!==undefined)){S.nd=null}if(isSubUser()&&S.setTab==='users'){S.setTab='account';S.uf=null}if(S.draft&&!(S.route==='order'&&S.orderId==='DRAFT')&&!(S.modal&&S.modal.create))S.draft=null;const _sv=scrollSave();document.documentElement.style.setProperty('--z',S.zoom/100);expireHolds();holdRemind();holdSweep();holdTagSync();slipGuard();pmGuard();amGuard();if(S.uf&&!(S.route==='settings'&&S.setTab==='users'))S.uf=null;renderApp();fillSetTitle();const _hd=!!document.querySelector('#overlay .drawer');renderOverlay();if(_hd)document.querySelectorAll('#overlay .scrim').forEach(x=>{if(x.querySelector('.drawer'))x.classList.add('still')});if((S.pop==='cdate'||S.pop==='pfm')&&S.cdKeep!=null){const l=$('.cd-list');if(l)l.scrollTop=S.cdKeep;S.cdKeep=null}if(S.pop==='gsearch'){const g=$('#gq');if(g){g.focus({preventScroll:true});const n=g.value.length;try{g.setSelectionRange(n,n)}catch(_){}}}if(S.route==='workflows'){const s=$('#scan');if(s&&!(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName)))s.focus({preventScroll:true})}dwSync();scrollRestore(_sv)}
 const dispDlg=(ids,after)=>{const os=ids.map(ord).filter(Boolean);const mOk=os.some(o=>o.delivery!=='pickup'&&purchased(o));const wOk=os.some(o=>{const t=storeOf(o);return t&&!wbOf(t).off&&!o.wb});return {type:'dispcfm',ids,man:mOk,manOk:mOk,wb:wOk,wbOk:wOk,deduct:!!S.inv.tracking,after:after||''}};
 function selIds(){return [...S.sel].filter(id=>ord(id))}
@@ -8951,7 +9346,7 @@ document.addEventListener('click',e=>{
     case 'pfClearAll':S.pflt={types:[],created:null,mod:null,img:'',bun:''};S.pop=null;break;
     case 'sort':{const t=el.dataset.t,k=el.dataset.k,st=S.sort[t];if(st.k!==k){st.k=k;st.dir=1}else if(st.dir===1)st.dir=-1;else{st.k=null;st.dir=1}break}
     case 'gsAll':S.q2=S.gq||'';S.colMenu=null;S.route='search';S.pop=null;S.sel.clear();S.drawer=null;S.trkDr=null;S.pdrawer=null;S.modal=null;break;
-    case 'navToggle':S.navMini=!S.navMini;break;
+    case 'navToggle':if(S.route==='quotes'&&qtCompact.matches)S.qt.mini=!(S.qt.mini??true);else S.navMini=!S.navMini;break;
     case 'nav':S.shd=null;S.pem={};S.nb=null;S.pxsi=null;S.pxp=null;S.colMenu=null;S.route=el.dataset.k;S.pop=null;S.sel.clear();S.drawer=null;S.trkDr=null;S.pdrawer=null;S.modal=null;break;
     case 'supToggle':S.sup.open=!S.sup.open;S.sup.focus=true;S.pop=null;render();supRender();return;
     case 'supClose':S.sup.open=false;render();supRender();return;
@@ -8974,41 +9369,52 @@ document.addEventListener('click',e=>{
     case 'trkGo':{const ta=document.getElementById('trkq');S.trk.q=ta?ta.value:S.trk.q;const tt=trkTerms(S.trk.q);if(!tt.length){S.trk.run=null;toast('Enter a tracking number, order number or customer');break}S.trk.run=tt;S.trk.tab='all';break}
     case 'trkClear':S.trk.q='';S.trk.run=null;S.trk.tab='All';break;
     case 'trkTab':S.trk.tab=v;break;
-    case 'trkFClear':S.trk.co='';S.trk.from='';S.trk.to='';S.trk.cd=null;S.trk.q='';S.trk.run=null;S.trk.tab='All';S.pop=null;break;
+    case 'trkFClear':S.trk.co='';S.trk.from='';S.trk.to='';S.trk.cd=null;S.trk.q='';S.trk.run=null;S.trk.tab='All';S.trk.f={};S.trk.r={};S.pop=null;break;
+    case 'trkfOpen':{window.__popT=Date.now();const k=el.dataset.fk;if(S.pop==='trkf'&&S.trkfm&&S.trkfm.k===k){S.pop=null;break}const th=el.closest('th')||el;const r=th.getBoundingClientRect(),z=S.zoom/100;const vw=window.innerWidth/z;const rg=trkfRg(k);S.trkfm={k,top:Math.round(r.bottom/z+2),left:Math.max(8,Math.min(Math.round(r.left/z),Math.round(vw-248))),draft:trkfSel(k).slice(),from:rg.from,to:rg.to};S.pop='trkf';break}
+    case 'trkfTog':{const a=S.trkfm.draft,i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);S.pop='trkf';break}
+    case 'trkfClr':{S.trkfm.draft=[];S.trkfm.from='';S.trkfm.to='';S.pop='trkf';break}
+    case 'trkfSave':{const m=S.trkfm;if(TRKF[m.k].num){const cl=x=>{x=String(x==null?'':x).trim();if(x==='')return '';const v=Math.floor(+x);return isFinite(v)&&v>=0?String(v):''};let f=cl(m.from),t2=cl(m.to);if(f!==''&&t2!==''&&+f>+t2){const z=f;f=t2;t2=z}m.from=f;m.to=t2}S.trk.f=S.trk.f||{};S.trk.r=S.trk.r||{};S.trk.f[m.k]=m.draft.slice();S.trk.r[m.k]={from:m.from||'',to:m.to||''};if(S.pgs&&S.pgs.track)S.pgs.track.p=1;S.pop=null;break}
+    case 'trkfDel':{const k=el.dataset.fk;S.trk.f=S.trk.f||{};S.trk.r=S.trk.r||{};if(v==='range')S.trk.r[k]={from:'',to:''};else if(v==='*')S.trk.f[k]=[];else S.trk.f[k]=trkfSel(k).filter(x=>x!==v);if(S.pgs&&S.pgs.track)S.pgs.track.p=1;S.pop=null;break}
+    case 'trkfClrAll':S.trk.f={};S.trk.r={};if(S.pgs&&S.pgs.track)S.pgs.track.p=1;S.pop=null;break;
+    case 'trkExport':trkExport();return;
     case 'trkOpen':S.trkDr={id,tn:v};break;
     case 'trkOrder':S.trkDr=null;S.drawer=id;break;
-    case 'qtMode':S.qt.mode=v;S.qt.dq='';S.qt.sug=false;break;
-    case 'qtPick':{const x=(S.qt.sugL||[])[+v];if(x){S.qt.dest.street=x.street;S.qt.dest.suburb=x.suburb;S.qt.dest.state=x.state;S.qt.dest.pc=x.pc;S.qt.dest.atype=x.atype;S.qt.dest.country='Australia';S.qt.dq=S.qt.mode==='contact'?x.label:x.street+', '+x.suburb+' '+x.state;S.qt.err={};S.qt.stale=!!S.qt.rates}S.qt.sug=false;break}
-    case 'qtEditSender':{const q=S.qt;if(q.editSender)q.editSender=false;else{q.sd=Object.assign({},q.fromD);q.editSender=true}break}
-    case 'qtSdUpdate':{const q=S.qt,n=Object.assign({},q.sd||q.fromD);document.querySelectorAll('[data-in=qtSd]').forEach(e=>{n[e.dataset.f]=String(e.value).trim()});
-      if(!n.street){toast('Enter the sender street');return}
-      if(n.country==='Australia'&&!/^\d{4}$/.test(n.pc)){toast('Australian postcodes have 4 digits');return}
-      q.fromD=n;q.from=[n.street,[n.suburb||n.city,n.state,n.pc].filter(Boolean).join(' ')].filter(Boolean).join(', ')+(n.country&&n.country!=='Australia'?', '+n.country:'');q.editSender=false;q.sd=null;q.stale=!!q.rates;toast('Sender updated for this quote');break}
-    case 'qtMore':S.qt.more=!S.qt.more;break;
-    case 'qtAdd':S.qt.pk.push({pre:'',qty:1,kg:1,l:20,w:20,h:20});S.qt.stale=!!S.qt.rates;break;
+    case 'qtPick':qtChoose(el);return;
+    case 'qtPkTog':S.qt.pkOpen=S.qt.pkOpen===false;break;
+    case 'qtPP':{window.__popT=Date.now();const i=+v;if(S.pop==='qtpp'&&S.qtPP&&S.qtPP.i===i){S.pop=null;break}const r=el.getBoundingClientRect(),z=S.zoom/100,vw=window.innerWidth/z,vh=window.innerHeight/z;const top=Math.round(r.bottom/z+4);S.qtPP={i,q:'',top:top+330>vh?Math.max(8,Math.round(r.top/z-334)):top,left:Math.max(8,Math.min(Math.round(r.right/z-360),Math.round(vw-368)))};S.pop='qtpp';setTimeout(()=>{const f=document.getElementById('qtpp-q');if(f)f.focus()},0);break}
+    case 'qtPPPick':{const q=S.qt,m=S.qtPP,p=findP(v);if(!m||!p||!q.pk[m.i]){S.pop=null;break}const row=q.pk[m.i],n=+row.qty||1;
+      const rows=shipPk(p).map(k=>({pre:'',qty:n*(k.qty||1),kg:k.kg,l:k.l,w:k.w,h:k.h,ref:p.sku+(k.ref?' · '+k.ref:'')}));
+      q.pk.splice(m.i,1,...rows);delete q.err.pk;if(q.rates&&!q.label)q.stale=true;S.pop=null;S.qtPP=null;toast(rows.length>1?esc(p.sku)+' added as '+rows.length+' packages.':'Package size set from '+esc(p.sku)+'.');break}
+    case 'qtSwap':{const q=S.qt,a=q.fromD;q.fromD=q.dest;q.dest=a;q.err={};if(q.rates&&!q.label)q.stale=true;break}
+    case 'qtAdd':S.qt.pk.push({pre:'',qty:1,kg:1,l:20,w:20,h:20,ref:''});S.qt.stale=!!S.qt.rates;break;
     case 'qtDel':if(S.qt.pk.length>1){S.qt.pk.splice(+v,1);S.qt.stale=!!S.qt.rates}break;
     case 'qtLabel':{const q=S.qt,r=q.rates&&q.rates.ok[q.sel];S.pop=null;if(!r||q.stale)break;const pre={allied:'AE',aramex:'AX'}[r.c]||'AX',t=qtTotals();
       q.label={c:r.c,svc:r.svc,price:r.price,tn:pre+String(Math.floor(1e8+Math.random()*9e8)),printed:v==='print',n:t.n,kg:t.kg};toast(v==='print'?'Label created and sent to the printer':'Label created. Print it when you are ready');break}
     case 'qtPrint':{if(S.qt.label){S.qt.label.printed=true;toast('Label sent to the printer')}break}
     case 'qtNew':S.qt=qtNew();break;
-    case 'qtSel':S.qt.sel=+v;break;
+    case 'qtSel':{if(S.qt.stale)return;S.qt.sel=+v;
+      const panel=document.getElementById('qt-results');
+      panel.innerHTML=qtRatesPanel(S.qt);
+      panel.querySelector('.qtrate.on')?.focus({preventScroll:true});return}
     case 'qtCreateOrder':{const q=S.qt,r=q.rates&&q.rates.ok[q.sel];if(!r||q.stale){toast('Select a carrier first');break}
       const d=q.dest;
-      const name=q.mode==='contact'&&q.dq?q.dq:'Walk-in customer',place=[d.suburb,d.state,d.pc].filter(Boolean).join(' ')||d.street;
+      const name=d.name||'Walk-in customer',place=[d.suburb,d.state,d.pc].filter(Boolean).join(' ')||d.street;
       const n=mk('DRAFT',newDate(),'Manual',name,place,[],{no:'New order',draft:true,delivery:'ship',street:d.street,suburb:d.suburb,st:d.state,pc:d.pc,country:d.country||'Australia'});
+      if(q.fromD&&q.fromD.pc)n.sender=Object.assign({},SND0,{name:q.fromD.name||q.fromD.company,company:q.fromD.company,street:q.fromD.street,suburb:q.fromD.suburb,state:q.fromD.state,pc:q.fromD.pc,country:q.fromD.country});
       n.dno='SO-'+S.nextNo;n.qtHist='Created from a quote ('+CARR[r.c].name+' · '+r.svc+')';n.hist=[{t:nowStr(),x:n.qtHist}];
       n.flow=CARR[r.c].kind==='large'?'large':'small';n.manual=true;n.carrier=r.c;n.qtSel={c:r.c,svc:r.svc,price:r.price};
       refresh(n);checkAddr(n);checkClass(n);
       try{pkApply(n,q.pk.map(p=>({l:+p.l,w:+p.w,h:+p.h,kg:+p.kg,qty:+p.qty||1})),'Packages set from the quote')}catch(_){}
       S.draft=n;S.draftFrom='new';S.draftRoute='quotes';S.route='order';S.orderId='DRAFT';S.sel.clear();break}
     case 'qtSort':S.qt.desc=!S.qt.desc;break;
-    case 'bdTog':S.bdOpen[v]=S.bdOpen[v]===false;break;
+    case 'bdTog':S.bdOpen[v]=!S.bdOpen[v];break;
     case 'qtCopy':{const r=S.qt.rates&&S.qt.rates.ok[S.qt.sel];if(r){try{navigator.clipboard&&navigator.clipboard.writeText(CARR[r.c].name+' '+r.svc+' '+money(r.price))}catch(_){}toast('Quote copied')}return}
-    case 'qtRates':{const q=S.qt,e={};if(q.mode!=='contact'&&!q.dest.street&&q.dq.trim())q.dest.street=q.dq.trim();if(!q.dest.street)e.dest='Enter a destination address.';
-      const aus=q.dest.country==='Australia';if(!q.dest.pc)e.pc='Enter a postcode.';else if(aus&&!/^\d{4}$/.test(q.dest.pc))e.pc='Australian postcodes have 4 digits.';
+    case 'qtRates':{const q=S.qt,e={},f0=q.fromD||{};
+      const pcErr=(pc,c)=>!pc?'Select an address or enter a postcode.':c==='Australia'&&!/^\d{4}$/.test(pc)?'Australian postcodes have 4 digits.':'';
+      const s1=pcErr(f0.pc,f0.country||'Australia'),r1=pcErr(q.dest.pc,q.dest.country||'Australia');if(s1)e.spc=s1;if(r1)e.pc=r1;
       if(q.pk.some(p=>!(p.qty>0)||!(p.kg>0)||!(p.l>0)||!(p.w>0)||!(p.h>0)))e.pk='Every package needs a quantity, weight and dimensions above zero.';
       q.err=e;if(Object.keys(e).length){q.rates=null;break}
-      q.rates=qtCalc();q.sel=null;q.label=null;q.stale=false;q.sug=false;break}
+      q.rates=qtCalc();q.rates.ok.forEach(x=>delete S.bdOpen['q:'+x.c]);q.sel=null;q.label=null;q.stale=false;break}
     case 'repPick':S.rep.f=v||'';S.rep.q='';S.rep.page=1;break;
     case 'pgGo':{const [pk,d]=v.split('|');const st=(S.pgs||{})[pk];if(st)st.p+=+d;break}
     case 'repPage':S.rep.page=Math.max(1,S.rep.page+(+v));break;
@@ -9831,6 +10237,7 @@ document.addEventListener('input',e=>{
   if(e.target.dataset&&e.target.dataset.in==='edFx'){const G=edGrid(edC());const c=G.cells[S.edSel]=G.cells[S.edSel]||{v:''};c.v=e.target.value;const td=document.querySelector('td[data-v="'+S.edSel+'"]');if(td)td.textContent=e.target.value;slipBarRefresh();return}
   if(e.target.dataset&&e.target.dataset.in==='slipTxt'){setPath(e.target.dataset.k,e.target.value);slipBarRefresh();return}
   const k=e.target.dataset&&e.target.dataset.in;
+  if(k==='qtP'||k==='qtS'||k==='qtD'){qtInput(e.target);return}
   if(k==='q'){S.q=e.target.value;setTbl('tblcard',tableBlock(),'orders-'+S.tab);fqX()}
   if(k==='q2'){S.q2=e.target.value;$('#sres').innerHTML=searchResults()}
   if(k==='cuf'&&S.modal&&S.modal.type==='customer'){const g=i=>{const e=$('#'+i);return e?e.value.trim():''};if($('#cu-status'))$('#cu-status').innerHTML=addrStat(addrProblems(null,{street:g('cu-street'),suburb:g('cu-suburb'),state:g('cu-state'),pc:g('cu-pc')}))}
@@ -9854,7 +10261,6 @@ document.addEventListener('input',e=>{
   if(k==='asnSupF'){const m=S.modal,f=e.target.dataset.f;if(m&&m.f){m.f[f]=e.target.value;if(m.fe&&m.fe[f]){delete m.fe[f];e.target.classList.remove('bad');const r=e.target.parentElement.querySelector('[data-fe]');if(r)r.hidden=true}}return}
   if(k==='asnAddrQ'){const m=S.modal;if(m){m.q=e.target.value;const b=$('#asn-addrm');if(b){b.innerHTML=asnAddrSug(e.target.value);b.hidden=!e.target.value.trim()}}return}
   if(k==='repq'){S.rep.q=e.target.value;S.rep.f='';const b=document.getElementById('repsug');if(b){b.hidden=false;b.innerHTML=repOpts()}return}
-  if(k==='qtdq'){S.qt.dq=e.target.value;if(S.qt.mode!=='contact'){S.qt.dest.street='';S.qt.dest.atype=null}S.qt.sug=true;const b=document.getElementById('qtsug');if(b){b.hidden=false;b.innerHTML=qtSugHtml()}return}
   if(k==='ocq'){S.oc.q=e.target.value;setTbl('tblcard',ocTable(),'openc');return}
   if(k==='trkq'){S.trk.q=e.target.value;const tt=trkTerms(S.trk.q).filter(x=>x.length>=2);S.trk.run=tt.length?tt:null;setTbl('tblcard',trkTable(trkModel()),'track');return}
   if(k==='ivq'){S.invf.q=e.target.value;setTbl('ivtbl',invTable(),'inventory');return}
@@ -9946,13 +10352,11 @@ document.addEventListener('change',e=>{
   else if(k==='repST'){const t=S.modal.d.types,x=e.target.dataset.v,i=t.indexOf(x);if(e.target.checked&&i<0)t.push(x);if(!e.target.checked&&i>=0)t.splice(i,1);S.modal.d.err=''}
   else if(k==='repSR'){S.modal.d.rec=val;return}
   else if(k==='repSF'){S.modal.d.freq=val}
-  else if(k==='qtSd'){if(S.qt.sd)S.qt.sd[e.target.dataset.f]=val;return}
-  else if(k==='qtdq'||k==='abq'||k==='abAs'){return}
+  else if(k==='abq'||k==='abAs'){return}
   else if(k==='abF'){const m=S.modal;if(m&&m.f){m.f[e.target.dataset.f]=val;if(m.err)delete m.err[e.target.dataset.f];m.chk=null}return}
   else if(k==='abSig'){if(S.modal&&S.modal.f)S.modal.f.sig=e.target.checked;return}
-  else if(k==='qtD'){S.qt.dest[e.target.dataset.f]=val.trim();S.qt.err={};S.qt.stale=!!S.qt.rates}
+  else if(k==='qtP'||k==='qtD'||k==='qtS')return;
   else if(k==='qtPre'){const p=S.qt.pk[+e.target.dataset.i],b=S.pm.boxes.find(x=>x.id===val);p.pre=val;if(b){p.l=b.l;p.w=b.w;p.h=b.h;p.kg=boxKg({kg:b.kg,pw:b.pw},p.kg)}S.qt.stale=!!S.qt.rates}
-  else if(k==='qtP'){const p=S.qt.pk[+e.target.dataset.i];p[e.target.dataset.f]=parseFloat(val)||0;if(e.target.dataset.f!=='qty'&&e.target.dataset.f!=='kg'){p.pre=p.pre}S.qt.err={};S.qt.stale=!!S.qt.rates}
   else if(k==='anr'){S.arng=val;if(val==='custom'&&!S.afrom){S.afrom=isoD(anDay(AN_N-30));S.ato=isoD(AN_END)}}
   else if(k==='anf'){S.afrom=val}
   else if(k==='ant'){S.ato=val}
@@ -10000,12 +10404,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&e.targe
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='sy-q'){e.preventDefault();const b=document.getElementById('sy-go');if(b&&!b.disabled)b.click()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='tg-q'){e.preventDefault();const b=document.querySelector('#tg-dd .tg-opt');if(b)b.click()}});
 document.addEventListener('focusin',e=>{if(e.target.id==='tg-q')tgDdRender();if(e.target.id==='repq'){const b=document.getElementById('repsug');if(b){S.rep.q=S.rep.f?'':S.rep.q;b.hidden=false;b.innerHTML=repOpts()}}
-  if(e.target.id==='qtdest'){S.qt.sug=true;const b=$('#qtsug');if(b){b.hidden=false;b.innerHTML=qtSugHtml()}}
+  if(e.target.matches('.qt-search input')){
+    const el=e.target,a=S.qt[qtSide(el)];
+    if(a.query&&!a.pc)qtDropdown(el,qtMatches(el.value));
+    else if(a.pc)el.select()
+  }
   if(e.target.id==='abas'&&S.modal&&S.modal.f){S.modal.sug=true;const b=$('#abasug');if(b){b.hidden=false;b.innerHTML=abSugHtml()}}});
 document.addEventListener('focusout',e=>{if(e.target.id==='repq')setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='repq')return;const b=document.getElementById('repsug');if(b)b.hidden=true},180);
-  if(e.target.id==='qtdest')setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='qtdest')return;S.qt.sug=false;const b=$('#qtsug');if(b)b.hidden=true},180);
+  if(e.target.matches('.qt-search input')){
+    const el=e.target,a=S.qt[qtSide(el)];
+    qtDropdown(el,null);
+    if(a.pc){delete a.query;el.value=qtAddress(a);el.scrollLeft=0}
+  }
   if(e.target.id==='abas')setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='abas')return;if(S.modal)S.modal.sug=false;const b=$('#abasug');if(b)b.hidden=true},180)});
-document.addEventListener('mousedown',e=>{if(e.target.closest&&(e.target.closest('#qtsug')||e.target.closest('#repsug')||e.target.closest('#abasug')))e.preventDefault()});
+document.addEventListener('mousedown',e=>{if(e.target.closest&&(e.target.closest('.qt-search .qtsug')||e.target.closest('#repsug')||e.target.closest('#abasug')))e.preventDefault()});
 document.addEventListener('submit',e=>{
   if(e.target.id==='scanform'){e.preventDefault();const inp=$('#scan');const v=inp.value;inp.value='';wfSubmit(v);render()}
   /* product keyword search on the Scan find page: results update while typing */
@@ -10028,7 +10440,7 @@ ORDERS.push(mk('SO-20440','21/10/26 12:05','eBay','Kara Nolan','Geelong VIC',[['
  mk('SO-20455','21/10/26 15:52','Manual','Hannah Pike','Brisbane QLD',[['LMP-ARC',2]],{hist:[{t:'21/10/26',x:'Order created by hand'}]}),
  mk('SO-20456','21/10/26 16:05','Manual','Kevin Doyle','Perth WA',[['SOF-OSL3',1]],{status:'short',holdWhy:'manual',holdNote:'Waiting for payment by bank transfer',heldAt:Date.now()-864e5,hist:[{t:'21/10/26',x:'Order created by hand'},{t:'21/10/26',x:'Put on hold: Waiting for payment by bank transfer'}]}));
 SYNCQ.unshift(mk('SO-20441','21/10/26 13:30','eBay','Tom Hsu','Fremantle WA',[['EBAY-LST-88310',1],['TLS-ALLEN',1]]),mk('SO-20442','21/10/26 14:05','Shopify','Mia Chen','Newcastle NSW',[['SHP-LST-5521',1],['DIN-ATL18',1]]),mk('SO-20443','21/10/26 14:40','Amazon AU','Sam Ortiz','Darwin NT',[['AMZ-LST-3090',1],['CSH-LIN45',1]]));
-S.stores=[{id:'st1',channel:'Shopify',name:'shipnova-home.myshopify.com',conn:'14/03/25 10:12',addr:'https://shipnova-home.myshopify.com',per:'30',sync:true,last:'21/10/26 13:30',autoMap:true,mapBy:'sku',autoCreate:true},{id:'st4',channel:'eBay',name:'shipnova_home (eBay)',conn:'02/06/25 09:40',addr:'https://www.ebay.com.au/str/shipnovahome',per:'30',sync:false,last:'21/10/26 13:30',autoMap:false,mapBy:'sku',autoCreate:false},{id:'st5',channel:'Amazon AU',name:'ShipNova Home (Amazon AU)',conn:'19/08/25 15:05',addr:'https://www.amazon.com.au/sp?seller=shipnovahome',per:'30',sync:true,last:'21/10/26 11:55',autoMap:true,mapBy:'sku',autoCreate:true}];S.stEd=null;S.trk={q:'',run:null,tab:'All',co:'',from:'',to:'',cd:null,at:'21/10/26 17:00'};S.trkDr=null;S.manOpen={};S.mtab='open';S.qt=qtNew();S.rep=repInit();S.oc={q:'',carrier:''};
+S.stores=[{id:'st1',channel:'Shopify',name:'shipnova-home.myshopify.com',conn:'14/03/25 10:12',addr:'https://shipnova-home.myshopify.com',per:'30',sync:true,last:'21/10/26 13:30',autoMap:true,mapBy:'sku',autoCreate:true},{id:'st4',channel:'eBay',name:'shipnova_home (eBay)',conn:'02/06/25 09:40',addr:'https://www.ebay.com.au/str/shipnovahome',per:'30',sync:false,last:'21/10/26 13:30',autoMap:false,mapBy:'sku',autoCreate:false},{id:'st5',channel:'Amazon AU',name:'ShipNova Home (Amazon AU)',conn:'19/08/25 15:05',addr:'https://www.amazon.com.au/sp?seller=shipnovahome',per:'30',sync:true,last:'21/10/26 11:55',autoMap:true,mapBy:'sku',autoCreate:true}];S.stEd=null;S.trk={q:'',run:null,tab:'All',co:'',from:'',to:'',cd:null,f:{},r:{},at:'21/10/26 17:00'};S.trkDr=null;S.manOpen={};S.mtab='open';S.qt=qtNew();S.rep=repInit();S.oc={q:'',carrier:''};
 (function(){const f=n=>ORDERS.concat(SYNCQ).find(o=>o.no===n);f('SO-20419').pc='2000';f('SO-20422').street='';f('SO-20426').pc='3000';applyRules();ORDERS.concat(SYNCQ).forEach(o=>{if(cls(o)==='unknown'&&!purchased(o)){o.flow=null;o.pkg=null;o.parcels=null;refresh(o)}checkAddr(o,true);checkClass(o)});S.orders=ORDERS;(function(){const man={'SO-20450':['Waiting for the customer to confirm the delivery date',2],'SO-20451':['Payment is under review',1]};Object.keys(man).forEach(n=>{const o=ORDERS.find(x=>x.no===n);o.status='short';o.holdWhy='manual';o.holdNote=man[n][0];o.heldAt=hNow()-man[n][1]*864e5-36e5;hist(o,'Put on hold: '+man[n][0])})})();(function(){const R={'SO-20419':{addr:{pc:'3220'}},'SO-20422':{addr:{street:'45 Chapel Street'}},'SO-20446':{addr:{st:'QLD'}},'SO-20447':{addr:{pc:'2600'}},'SO-20449':{addr:{street:'8 Kent Street'}},'SO-20418':{items:[['SOF-OSL3',2]]},'SO-20420':{items:[['CSH-LIN45',3],['LMP-ARC',1]]}};Object.keys(R).forEach(n=>{const o=ORDERS.find(x=>x.no===n);if(o)o.remote=R[n]})})();
 reeval();runRules(ORDERS.find(x=>x.no==='SO-20452'));ORDERS.concat(SYNCQ).forEach(o=>{S.rules.filter(r=>r.active&&r.acts.some(a=>a.t==='pkgmethod')&&ruleMatch(r,o)).forEach(r=>r.acts.filter(a=>a.t==='pkgmethod').forEach(a=>applyAct(o,a,r)))});S.orders.filter(o=>o.status==='short'&&o.holdWhy!=='manual').forEach((o,i)=>{o.heldAt=hNow()-(i%3)*864e5-36e5})})();
 S.orders.forEach(o=>{if(o.carrier==='allied'&&o.label&&o.label.kind==='purchased')o.label.price=priceFor(o,'allied')});
@@ -10226,12 +10638,12 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();const btn=document.querySelector('#auth [data-au="'+b+'"]');if(btn)btn.click()});
 /* Look up results: contacts come from the address book, addresses from saved and recent ones */
 function lkFind(mode,q){q=(q||'').trim().toLowerCase();
-  if(mode==='address')return abAddrList(q).map(x=>({kind:'address',rec:x,t:x.street,sub:x.suburb+' '+x.state+' '+x.pc}));
-  return S.ab.filter(c=>!q||[c.name,c.company,c.email,c.code,c.phone,c.street,c.suburb].join(' ').toLowerCase().includes(q)).slice(0,6).map(c=>({kind:'contact',rec:c,t:c.name,sub:[c.code,c.company,c.street+', '+c.suburb+' '+c.state+' '+c.pc].filter(Boolean).join(' \u00b7 ')}))}
+  if(mode==='address')return abAddrList(q).map(x=>({kind:'address',rec:x,t:sugAddr(x.street,x.suburb,x.state,x.pc),sub:''}));
+  return S.ab.filter(c=>!q||[c.name,c.company,c.email,c.code,c.phone,c.street,c.suburb].join(' ').toLowerCase().includes(q)).slice(0,6).map(c=>({kind:'contact',rec:c,t:c.name,sub:sugAddr(c.street,c.suburb,c.state,c.pc)}))}
 function lkShow(inp){const wrap=inp.closest('.lkw'),pop=wrap&&wrap.querySelector('.lkpop');if(!pop)return;
   const on=wrap.parentElement.querySelector('.seg [data-look].on'),mode=on?on.dataset.look:'address';
   const l=lkFind(mode,inp.value);pop._l=l;
-  pop.innerHTML=l.length?l.map((x,i)=>`<button type="button" data-lk="${i}"><b>${esc(x.t)}</b><span class="sub">${esc(x.sub)}</span></button>`).join(''):'<div class="sub" style="padding:8px 10px">'+(mode==='contact'?'No contacts found.':'No matching address. Enter it by hand below.')+'</div>';
+  pop.innerHTML=l.length?l.map((x,i)=>`<button type="button" data-lk="${i}">${x.sub?`<b>${esc(x.t)}</b><span class="sub">${esc(x.sub)}</span>`:`<span>${esc(x.t)}</span>`}</button>`).join(''):'<div class="sub" style="padding:8px 10px">'+(mode==='contact'?'No contacts found.':'No matching address. Enter it by hand below.')+'</div>';
   pop.hidden=false}
 function lkApply(root,item){const rec=item.rec;const fields=item.kind==='contact'?['name','email','phone','company','building','city','street','suburb','state','pc']:['street','suburb','state','pc'];
   if(root.closest&&root.closest('#overlay')){const idOf=f=>root.querySelector('#cu-'+f);fields.forEach(f=>{const el=idOf(f);if(el){el.value=rec[f]||'';el.dispatchEvent(new Event('input',{bubbles:true}))}});return}
@@ -10259,6 +10671,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(w==='modal'){if(S.modal)S.modal.look=mode}else{S.look=S.look||{};S.look[w]=mode}});
 /* demo opens straight on Orders; the sign-in screens are still reachable via Sign out */
 authRender();
+
 syncClassViews();render();authRender();
 
 /* AU display formats: dd/mm/yyyy and 5:00 pm. Stored values stay as they are. */
