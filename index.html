@@ -3421,6 +3421,12 @@ body:has(:is(.main.ordp,.main.ordl,.main.chn)) #overlay .modal:has(.cropd){width
 .pmill .f2{fill:var(--surface-2)}
 .pmill .f3{fill:var(--line)}
 .pmill .hd{stroke:var(--muted);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:2 2;opacity:.6}
+
+/* v1114 order page Items: columns share the width in proportion (like Packages) instead of Product name taking all the spare width:
+   Product name 34%, SKU 21%, To ship / On hand / Available (and Weight, Size, Location when switched on) 15% each, scaled to fit; the gear / Remove column stays 90px */
+.main.ordp #content .itx-t:not(.pkt) :is(th,td).itx-c1{width:34%}
+.main.ordp #content .itx-t:not(.pkt) th.itx-sku{width:21%}
+.main.ordp #content .itx-t:not(.pkt) th:is(.itx-k-ship,.itx-k-onhand,.itx-k-avail,.itx-k-weight,.itx-k-size,.itx-k-loc){width:15%}
 </style>
 </head><body>
 <div class="app" id="app"></div>
