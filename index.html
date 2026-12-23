@@ -5446,8 +5446,9 @@ function fitFrp(){const el=document.querySelector('.frp');if(!el)return;el.style
 addEventListener('resize',()=>fitFrp());
 /* the × in the order filter box shows only while there is typed text */
 function fqX(){const box=document.querySelector('.main.ordl .fbox');if(!box)return;const qi=document.getElementById('q');if(qi)qi.classList.toggle('hasq',!!S.q);setTimeout(fchsFade,0);const x=box.querySelector('.fclr');if(S.q&&!x)box.insertAdjacentHTML('beforeend',`<button type="button" class="fclr" data-act="fqclr" aria-label="Clear text">${ico('close')}</button>`);else if(!S.q&&x)x.remove()}
-/* v1111 in a saved view the filter panel offers Update view instead of Save as new view; it stays offered after Apply until the view or filters are cleared */
-function fUpdView(){const id=S.view==='custom'?S.vfrom:S.view;return id&&id!=='all'&&id!=='custom'?S.views.find(v=>v.id===id&&!v.hidden)||null:null}
+/* v1111 in a saved view the filter panel offers Update view instead of Save as new view; it stays offered after Apply until the view or filters are cleared.
+   v1112 only views that can be deleted (saved by the user, or built-in ones without sys) can be updated; fixed built-in views keep Save as new view */
+function fUpdView(){const id=S.view==='custom'?S.vfrom:S.view;return id&&id!=='all'&&id!=='custom'?S.views.find(v=>v.id===id&&!v.hidden&&!v.sys)||null:null}
 function filterPanel(){
   const d=S.fdraft;if(!d.rules)d.rules=fltRules(d);if(!d.rules.length)d.rules.push({f:'',op:'',v:''});
   const used=d.rules.map(r=>r.f);
@@ -5819,13 +5820,14 @@ function itemsTable(o){const low=new Set(o.status==='short'?[...(o.holdSkus||[])
   return `<table class="mini"><thead><tr><th>Item</th><th>Location</th><th class="right">Qty</th><th class="right">On hand</th><th class="right">Available</th></tr></thead><tbody>${irows}</tbody></table>`}
 
 
-const ITC=[['ship','To ship',0],['price','Unit price',1],['weight','Weight',1],['size','Size',1],['loc','Location',2],['onhand','On hand',2],['avail','Available',2],['colour','Colour',2],['hs','HS code',2]];
+/* v1113 Items columns: no Unit price, Colour or HS code; default shows Product name, SKU, To ship, On hand, Available */
+const ITC=[['ship','To ship',0],['weight','Weight',1],['size','Size',1],['loc','Location',2],['onhand','On hand',2],['avail','Available',2]];
 const unitPrice=p=>p.price!=null?p.price:Math.round(((p.kg||1)*7+25)*100)/100;
 function itColMenu(on,fixedNames){
   const opt=ITC.filter(c=>c[2]!==0),all=opt.every(c=>on[c[0]]);
   const lock=l=>`<div class="cm-row cm-lock" aria-disabled="true"><span class="cm-chk">${ico('lock')}</span><span class="cm-lbl">${l}</span></div>`;
   return `<div class="colmenu itcm" role="menu" aria-label="Columns" style="top:calc(100% + 4px);right:0"><div class="cm-row cm-all" data-act="itColAll" role="menuitemcheckbox" aria-checked="${all}"><span class="cm-chk">${all?ico('check'):''}</span><span class="cm-lbl">All</span></div><div class="cm-list">${fixedNames.map(lock).join('')}${ITC.filter(c=>c[2]===0).map(c=>lock(c[1])).join('')}${opt.map(c=>`<div class="cm-row" data-act="itCol" data-v="${c[0]}" role="menuitemcheckbox" aria-checked="${!!on[c[0]]}"><span class="cm-chk">${on[c[0]]?ico('check'):''}</span><span class="cm-lbl">${c[1]}</span></div>`).join('')}</div></div>`}
-function icOn(){S.ic=S.ic||{onhand:1};return S.ic}
+function icOn(){S.ic=S.ic||{onhand:1,avail:1};return S.ic}
 function itemsApply(x,d,msg){oedTouch(x);const oldFlow=x.flow;x.items=d;x.parcels=null;x.pkg=null;x.manual=false;x.flow=null;x.carrier=null;x.label=null;if(x.delivery==='pickup'||cls(x)==='mixed'||cls(x)==='unknown')x.flow=oldFlow;refresh(x);checkClass(x);hist(x,msg||'Items edited');if(!x.draft&&(x.status==='new'||x.status==='short')){x.status='short';placeOrder(x)}}
 function itemsCard(o,ed){
   const on=icOn(),open=!!S.sec.items;
